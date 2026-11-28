@@ -235,6 +235,11 @@
       "fg": "tonal.fg",
       "bg": ["tonal.bg", "tonal.bgHover"],
       "level": "text"
+    },
+    {
+      "fg": "intelligence.onGradient",
+      "bg": ["gradient.intelligence"],
+      "level": "ui"
     }
   ]
 }

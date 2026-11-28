@@ -18,9 +18,10 @@
   --color-nav-item-active: rgba(255, 255, 255, 0.10);
   --color-nav-active-accent: #A4EB71;
   --color-gradient-intelligence: linear-gradient(90deg, #5353FA, #E122F6);
-  --color-gradient-halo: conic-gradient(from var(--halo-angle, 0deg), transparent 0deg, #5353FA 80deg, #E122F6 150deg, #FFFFFF 172deg, transparent 190deg);
+  --color-gradient-halo: conic-gradient(transparent 0deg, #5353FA 80deg, #E122F6 150deg, #FFFFFF 172deg, transparent 190deg);
   --color-gradient-stage: radial-gradient(120% 90% at 15% 0%, #003580 0%, #011131 60%);
-  --color-gradient-halo-ring: conic-gradient(from var(--halo-angle, 0deg), #5353FA, #E122F6, #5353FA);
+  --color-gradient-halo-ring: conic-gradient(#5353FA, #E122F6, #5353FA);
+  --color-intelligence-on-gradient: #FFFFFF;
   --shadow-card: 0 1px 2px 0 rgba(1, 17, 49, 0.04), 0 2px 8px 0 rgba(1, 17, 49, 0.04);
   --shadow-raised: 0 2px 4px 0 rgba(1, 17, 49, 0.04), 0 8px 24px 0 rgba(1, 17, 49, 0.08);
   --shadow-overlay: 0 8px 16px 0 rgba(1, 17, 49, 0.08), 0 24px 48px 0 rgba(1, 17, 49, 0.16);
