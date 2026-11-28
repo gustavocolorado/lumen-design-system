@@ -92,8 +92,18 @@
       "level": "ui"
     },
     {
-      "fg": "primary.base",
+      "fg": "selection.base",
       "bg": ["bg.base", "bg.surface"],
+      "level": "ui"
+    },
+    {
+      "fg": "selection.fg",
+      "bg": ["selection.base"],
+      "level": "text"
+    },
+    {
+      "fg": "primary.base",
+      "bg": ["nav.bg", "intelligence.surface"],
       "level": "ui"
     },
     {

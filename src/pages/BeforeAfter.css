@@ -32,7 +32,7 @@
 .ba__chip--after { right: var(--space-3); }
 
 .ba__range { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-4); font: var(--font-label-md); color: var(--color-fg-medium-emphasis); }
-.ba__range input { width: 100%; accent-color: var(--color-primary-base); }
+.ba__range input { width: 100%; accent-color: var(--color-selection-base); }
 
 .ba__side { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
 .ba__figure { margin: 0; }
