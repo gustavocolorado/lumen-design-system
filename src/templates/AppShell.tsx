@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { BarChart3, CreditCard, Home, Receipt, Settings, Users, Wallet } from "lucide-react";
 import { SideNav, TopBar, type NavItem } from "../components/organisms";
+import { resolvedTheme, useTheme } from "../lib/theme";
 import "./AppShell.css";
 
 export type Section = "inicio" | "tarjetas" | "gastos" | "pagos" | "proveedores" | "reportes";
@@ -21,6 +22,8 @@ type AppShellProps = { active: Section; children: ReactNode };
  * Measured from screens/home.png at 1440px: 232px nav, 56px top bar, 32px content gutters.
  */
 export function AppShell({ active, children }: AppShellProps) {
+  const { theme, setTheme } = useTheme();
+  const showing = resolvedTheme(theme);
   return (
     <div className="app-shell">
       <SideNav
@@ -30,7 +33,13 @@ export function AppShell({ active, children }: AppShellProps) {
         footerItem={{ label: "Configuración", icon: Settings, href: "#/home" }}
       />
       <div className="app-shell__main">
-        <TopBar userInitials="MO" userName="Mariana Ortega" hasNotifications />
+        <TopBar
+          userInitials="MO"
+          userName="Mariana Ortega"
+          hasNotifications
+          theme={showing}
+          onToggleTheme={() => setTheme(showing === "dark" ? "light" : "dark")}
+        />
         <main className="app-shell__content">{children}</main>
       </div>
     </div>
