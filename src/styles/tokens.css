@@ -191,13 +191,13 @@
   --color-glass-critical: rgba(196, 3, 38, 0.08);
   --color-glass-advice: rgba(78, 47, 137, 0.10);
   --color-glass-intelligence: rgba(46, 107, 18, 0.10);
-  --color-glass-light-neutral: rgba(113, 117, 122, 0.08);
-  --color-glass-light-info: rgba(0, 79, 119, 0.12);
-  --color-glass-light-success: rgba(18, 88, 0, 0.10);
-  --color-glass-light-warning: rgba(107, 59, 0, 0.12);
-  --color-glass-light-critical: rgba(137, 6, 25, 0.12);
-  --color-glass-light-advice: rgba(78, 47, 137, 0.12);
-  --color-glass-light-intelligence: rgba(46, 107, 18, 0.12);
+  --color-glass-light-neutral: rgba(113, 117, 122, 0.16);
+  --color-glass-light-info: rgba(0, 79, 119, 0.18);
+  --color-glass-light-success: rgba(18, 88, 0, 0.16);
+  --color-glass-light-warning: rgba(107, 59, 0, 0.18);
+  --color-glass-light-critical: rgba(137, 6, 25, 0.18);
+  --color-glass-light-advice: rgba(78, 47, 137, 0.18);
+  --color-glass-light-intelligence: rgba(46, 107, 18, 0.16);
   --color-overlay: rgba(113, 117, 122, 0.64);
 }
 
@@ -470,12 +470,12 @@
   --color-glass-critical: rgba(196, 3, 38, 0.08);
   --color-glass-advice: rgba(78, 47, 137, 0.10);
   --color-glass-intelligence: rgba(46, 107, 18, 0.10);
-  --color-glass-light-neutral: rgba(113, 117, 122, 0.08);
-  --color-glass-light-info: rgba(0, 79, 119, 0.12);
-  --color-glass-light-success: rgba(18, 88, 0, 0.10);
-  --color-glass-light-warning: rgba(107, 59, 0, 0.12);
-  --color-glass-light-critical: rgba(137, 6, 25, 0.12);
-  --color-glass-light-advice: rgba(78, 47, 137, 0.12);
-  --color-glass-light-intelligence: rgba(46, 107, 18, 0.12);
+  --color-glass-light-neutral: rgba(113, 117, 122, 0.16);
+  --color-glass-light-info: rgba(0, 79, 119, 0.18);
+  --color-glass-light-success: rgba(18, 88, 0, 0.16);
+  --color-glass-light-warning: rgba(107, 59, 0, 0.18);
+  --color-glass-light-critical: rgba(137, 6, 25, 0.18);
+  --color-glass-light-advice: rgba(78, 47, 137, 0.18);
+  --color-glass-light-intelligence: rgba(46, 107, 18, 0.16);
   --color-overlay: rgba(113, 117, 122, 0.64);
 }
