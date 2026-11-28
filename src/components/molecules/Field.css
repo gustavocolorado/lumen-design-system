@@ -1,5 +1,8 @@
 /*
- * Outlined field. States map to field.* tokens:
+ * Outlined field. The label lives inside the box: centered at rest, it moves to the top inside
+ * edge (12px) when the field has focus or a value, and the value sits below it. Nothing crosses
+ * the outline, so the outline, the Luz de IA ring and the status colors never fight.
+ * States map to field.* tokens:
  * rest 1px field.outline · hover 1px field.outlineHover · focus 2px field.outlineFocus (+ label)
  * error/warning/success 1px (2px on focus) in the status border color, label in the status fg.
  */
@@ -16,48 +19,31 @@
 
 .field__box { position: relative; }
 
-/* The control loses its own border and box: the fieldset draws the outline. */
+/* The control loses its own border: the outline layer draws it. Content sits in the lower part,
+   leaving the top for the floated label. */
 .field .field__box .control,
 .field .field__box .control:hover,
 .field .field__box .control:focus-within {
   height: var(--size-field-md);
-  padding: 0 var(--space-4);
+  padding: var(--space-5) var(--space-4) 0;
   border-color: transparent;
   box-shadow: none;
   color: var(--color-field-value);
   font: var(--font-body-lg);
 }
 .field .field__box .control--select { padding-right: var(--space-10); }
+.field .field__box .control__chevron { top: 50%; transform: translateY(-50%); }
 .field .field__box .control__input::placeholder { color: transparent; }
+.field .field__box:focus-within .control__input::placeholder { color: var(--color-fg-low-emphasis); }
 
 .field__outline {
   position: absolute;
   inset: 0;
-  top: -0.5em;
-  margin: 0;
-  padding: 0 var(--space-3);
   border: var(--field-outline-width) solid var(--field-outline);
   border-radius: var(--radius-control);
-  font: var(--font-label-sm);
-  line-height: 1;
   pointer-events: none;
   transition: border-color var(--motion-duration-fast) var(--motion-easing-standard);
 }
-/* The legend carries the label's text at its floated size: its width is the notch. Hidden until floated. */
-.field__legend {
-  float: none;
-  width: auto;
-  max-width: 0.01px;
-  height: 1em;
-  padding: 0;
-  overflow: hidden;
-  visibility: hidden;
-  white-space: nowrap;
-  font: inherit;
-  line-height: 1;
-  transition: max-width var(--motion-duration-instant) var(--motion-easing-standard);
-}
-.field__legend > span { display: inline-block; padding: 0 var(--space-1); opacity: 0; }
 
 .field__label {
   position: absolute;
@@ -71,7 +57,7 @@
   text-overflow: ellipsis;
   pointer-events: none;
   transform: translateY(-50%);
-  transform-origin: left center;
+  transform-origin: left top;
   transition:
     transform var(--motion-duration-normal) var(--motion-easing-standard),
     top var(--motion-duration-normal) var(--motion-easing-standard),
@@ -79,18 +65,15 @@
 }
 .field__required { color: var(--color-fg-critical); }
 
-/* Floated: focus, a value, or a control that always shows something (select, date, a prefix). */
+/* Floated, inside the box: focus, a value, or a control that always shows something (select, date, a prefix). */
 .field__box:focus-within .field__label,
 .field__box:has(.control__input:not(:placeholder-shown)) .field__label,
 .field__box:has(select, input[type="date"], .control__affix) .field__label {
-  top: 0;
+  top: var(--space-2);
   max-width: calc((100% - var(--space-8)) / 0.75);
   color: var(--field-label-float);
-  transform: translateY(-50%) scale(0.75);
+  transform: scale(0.75);
 }
-.field__box:focus-within .field__legend,
-.field__box:has(.control__input:not(:placeholder-shown)) .field__legend,
-.field__box:has(select, input[type="date"], .control__affix) .field__legend { max-width: 100%; }
 
 .field__box:hover { --field-outline: var(--color-field-outline-hover); }
 .field__box:focus-within {
@@ -133,5 +116,5 @@
 .field__message--success { color: var(--color-fg-success); }
 
 @media (prefers-reduced-motion: reduce) {
-  .field__label, .field__legend { transition: none; }
+  .field__label { transition: none; }
 }

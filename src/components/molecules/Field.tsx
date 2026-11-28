@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useId, type CSSProperties, type ReactNode } from "react";
 import { CheckCircle2, CircleAlert, AlertTriangle } from "lucide-react";
 import { cx } from "../../lib/cx";
 import { Halo } from "../atoms/Halo";
@@ -32,7 +32,7 @@ type FieldProps = {
    * Clara Intelligence filled this value (Luz de IA, the standard for any field):
    * read = one beam of light along the outline as the value arrives, then nothing (low emphasis);
    * suggested = a lit ring and glow until the user confirms or edits it (medium emphasis).
-   * Leave it out once the value is the user's. The light skips the label's notch.
+   * Leave it out once the value is the user's.
    */
   intelligence?: "read" | "suggested";
   /** Change it to play the light again, e.g. the value after a suggestion is accepted. */
@@ -47,10 +47,10 @@ type FieldProps = {
 const statusIcon = { error: CircleAlert, warning: AlertTriangle, success: CheckCircle2 } as const;
 
 /**
- * Molecule. Outlined text field (Material 3's pattern, Prism's tokens): the label rests inside the
- * box and floats into a notch in the outline when the field has focus or a value. The outline is a
- * fieldset/legend, so the notch is a real gap and works on any background. Helper and message sit
- * under it as supporting text; the label still names the control and errors set aria-invalid.
+ * Molecule. Outlined text field (Material 3's outlined container, Prism's tokens). The label stays
+ * inside the box: centered at rest, at the top inside edge when the field has focus or a value.
+ * It never crosses the outline, so status colors and the Luz de IA ring have the edge to themselves.
+ * Helper and message sit under it as supporting text; the label names the control and errors set aria-invalid.
  * `intelligence` adds the Luz de IA standard for values Clara filled (see the prop).
  */
 export function Field({
@@ -74,21 +74,7 @@ export function Field({
   const helperId = helper ? `${id}-helper` : undefined;
   const messageId = message ? `${id}-message` : undefined;
   const describedBy = [messageId, helperId].filter(Boolean).join(" ") || undefined;
-  const text = required ? `${label} *` : label;
 
-  // The legend's box is the notch: measure it so the light can skip it.
-  const legendRef = useRef<HTMLLegendElement>(null);
-  const [notch, setNotch] = useState<{ left: number; width: number }>();
-  useLayoutEffect(() => {
-    const legend = legendRef.current;
-    if (!intelligence || !legend) return;
-    const measure = () => setNotch({ left: legend.offsetLeft, width: legend.offsetWidth });
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(measure);
-    ro.observe(legend);
-    return () => ro.disconnect();
-  }, [intelligence]);
 
   return (
     <div className={cx("field", `field--${status}`, intelligence && `field--${intelligence}`, className)} style={style}>
@@ -101,7 +87,6 @@ export function Field({
           glow={intelligence === "suggested"}
           cue={intelligenceCue}
           delay={intelligenceDelay}
-          notch={intelligence ? notch : undefined}
         >
           {children({ id, "aria-describedby": describedBy, "aria-invalid": status === "error" || undefined, required, placeholder: " " })}
         </Halo>
@@ -114,11 +99,7 @@ export function Field({
             </span>
           )}
         </label>
-        <fieldset className="field__outline" aria-hidden="true">
-          <legend ref={legendRef} className="field__legend">
-            <span>{text}</span>
-          </legend>
-        </fieldset>
+        <span className="field__outline" aria-hidden="true" />
       </div>
       {(message || helper || labelAddon) && (
         <div className="field__support">

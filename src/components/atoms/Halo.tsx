@@ -22,8 +22,6 @@ type HaloProps = {
   ring?: boolean;
   /** Wait before the sweep starts, e.g. to stagger fields as Clara finds them. */
   delay?: string;
-  /** A gap in the top edge, in px from the left, where a floated field label sits, so the light never crosses it. */
-  notch?: { left: number; width: number };
   className?: string;
 };
 
@@ -34,18 +32,15 @@ type HaloProps = {
  * so the light follows the stroke of any shape. It's decoration: what the AI did is always said in
  * text too. Reduced motion keeps the ring and drops the travel.
  */
-export function Halo({ children, mode = "rest", cue, shape = "card", glow = false, ring = true, delay, notch, className }: HaloProps) {
+export function Halo({ children, mode = "rest", cue, shape = "card", glow = false, ring = true, delay, className }: HaloProps) {
   // Remount the trail so the sweep animation restarts whenever the cue changes.
   const [run, setRun] = useState(0);
   useEffect(() => setRun((r) => r + 1), [cue]);
 
-  const style = {
-    ...(delay ? { "--halo-delay": delay } : {}),
-    ...(notch ? { "--halo-notch-left": `${notch.left}px`, "--halo-notch-width": `${notch.width}px` } : {}),
-  } as CSSProperties;
+  const style = (delay ? { "--halo-delay": delay } : undefined) as CSSProperties | undefined;
 
   return (
-    <div className={cx("halo", `halo--${mode}`, `halo--${shape}`, glow && "halo--glow", notch && "halo--notched", className)} style={style}>
+    <div className={cx("halo", `halo--${mode}`, `halo--${shape}`, glow && "halo--glow", className)} style={style}>
       {glow && <span className="halo__glow" aria-hidden="true" />}
       {children}
       {ring && <span className="halo__ring" aria-hidden="true" />}

@@ -24,20 +24,6 @@
 }
 .halo__ring { padding: 1px; background: var(--color-gradient-halo-ring); opacity: 0.56; }
 
-/* A notch in the top edge where a floated label sits: a strip the height of the stroke is cut out. */
-.halo--notched .halo__ring,
-.halo--notched .halo__trail {
-  -webkit-mask:
-    linear-gradient(#000 0 0) no-repeat var(--halo-notch-left) 0 / var(--halo-notch-width) var(--halo-stroke),
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor, xor;
-  mask:
-    linear-gradient(#000 0 0) no-repeat var(--halo-notch-left) 0 / var(--halo-notch-width) var(--halo-stroke) exclude,
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-}
-
 /* The beam: a still conic gradient, larger than the shape, rotating around its center. */
 .halo__trail { overflow: hidden; }
 .halo__beam {
