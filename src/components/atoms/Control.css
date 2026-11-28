@@ -1,0 +1,59 @@
+.control {
+  --control-border: var(--color-border-control);
+  --control-bg: var(--color-bg-surface);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--size-control-md);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--control-bg);
+  color: var(--color-fg-high-emphasis);
+  font: var(--font-body-md);
+  transition:
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    background-color var(--motion-duration-slow) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.control:hover { --control-border: var(--color-border-hover); }
+.control:focus-within {
+  --control-border: var(--color-border-focus);
+  box-shadow: 0 0 0 1px var(--color-border-focus);
+}
+
+.control--sm { height: var(--size-control-sm); }
+.control--lg { height: var(--size-control-lg); font: var(--font-body-lg); }
+
+.control__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.control__input:focus { outline: none; }
+.control__input::placeholder { color: var(--color-fg-low-emphasis); }
+.control__affix { color: var(--color-fg-low-emphasis); }
+
+.control--error, .control--error:hover { --control-border: var(--color-border-critical); }
+.control--warning, .control--warning:hover { --control-border: var(--color-border-warning); }
+.control--success, .control--success:hover { --control-border: var(--color-border-success); }
+.control--intelligence { --control-bg: var(--color-intelligence-bg); }
+
+.control--readonly { --control-border: transparent; --control-bg: var(--color-bg-highlight); }
+.control--disabled {
+  --control-border: var(--color-border-base);
+  --control-bg: var(--color-bg-disabled);
+  color: var(--color-fg-disabled);
+}
+
+.control--select { padding-right: var(--space-8); }
+.control--select .control__input { appearance: none; cursor: pointer; }
+.control__chevron { position: absolute; right: var(--space-3); pointer-events: none; color: var(--color-fg-medium-emphasis); }

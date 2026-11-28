@@ -1,0 +1,12 @@
+.confidence-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font: var(--font-label-sm);
+  white-space: nowrap;
+}
+.confidence-marker--read,
+.confidence-marker--suggested { color: var(--color-intelligence-fg); }
+.confidence-marker--review { color: var(--color-fg-warning); }
+.confidence-marker--mismatch { color: var(--color-fg-critical); }
+.confidence-marker--edited { color: var(--color-fg-low-emphasis); }

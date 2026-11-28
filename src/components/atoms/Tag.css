@@ -1,0 +1,17 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 24px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  font: var(--font-label-sm);
+  white-space: nowrap;
+}
+.tag--neutral { background: var(--color-bg-highlight); color: var(--color-fg-medium-emphasis); }
+.tag--info { background: var(--color-bg-info); color: var(--color-fg-info); }
+.tag--success { background: var(--color-bg-success); color: var(--color-fg-success); }
+.tag--warning { background: var(--color-bg-warning); color: var(--color-fg-warning); }
+.tag--critical { background: var(--color-bg-critical); color: var(--color-fg-critical); }
+.tag--advice { background: var(--color-bg-advice); color: var(--color-fg-advice); }
+.tag--intelligence { background: var(--color-intelligence-bg); color: var(--color-intelligence-fg); }
