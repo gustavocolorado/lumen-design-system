@@ -130,6 +130,9 @@
   --color-destructive-base: #C40326;
   --color-destructive-hover: #890619;
   --color-destructive-on-destructive: #FFFFFF;
+  --color-chart-bar: #3F80E8;
+  --color-chart-bar-active: #011131;
+  --color-chart-grid: #E6EAF0;
   --color-intelligence-fg: #8618F1;
   --color-intelligence-bg: #F5EEFF;
   --color-intelligence-border: #8618F1;
@@ -182,6 +185,9 @@
     --color-destructive-base: #E88383;
     --color-destructive-hover: #FFDBDB;
     --color-destructive-on-destructive: #011131;
+    --color-chart-bar: #5C98F4;
+    --color-chart-bar-active: #DBE9FE;
+    --color-chart-grid: #3E4349;
     --color-intelligence-fg: #C9A2FF;
     --color-intelligence-bg: #2A1D45;
     --color-intelligence-border: #C9A2FF;
@@ -234,6 +240,9 @@
   --color-destructive-base: #E88383;
   --color-destructive-hover: #FFDBDB;
   --color-destructive-on-destructive: #011131;
+  --color-chart-bar: #5C98F4;
+  --color-chart-bar-active: #DBE9FE;
+  --color-chart-grid: #3E4349;
   --color-intelligence-fg: #C9A2FF;
   --color-intelligence-bg: #2A1D45;
   --color-intelligence-border: #C9A2FF;

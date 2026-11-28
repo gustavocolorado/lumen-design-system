@@ -135,6 +135,16 @@
       "fg": "fg.onInverse",
       "bg": ["bg.inverse"],
       "level": "text"
+    },
+    {
+      "fg": "chart.bar",
+      "bg": ["bg.surface"],
+      "level": "ui"
+    },
+    {
+      "fg": "chart.barActive",
+      "bg": ["bg.surface"],
+      "level": "ui"
     }
   ]
 }

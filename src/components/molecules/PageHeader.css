@@ -1,0 +1,4 @@
+.page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+.page-header__title { margin: 0; font: var(--font-heading-lg); letter-spacing: var(--tracking-heading-lg); color: var(--color-fg-high-emphasis); }
+.page-header__description { margin: var(--space-1) 0 0; font: var(--font-body-lg); color: var(--color-fg-medium-emphasis); }
+.page-header__actions { display: flex; gap: var(--space-3); }
