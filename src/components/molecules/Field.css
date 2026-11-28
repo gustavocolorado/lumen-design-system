@@ -115,6 +115,11 @@
 .field__box:has(.control--disabled) { --field-outline: var(--color-border-base); --field-label: var(--color-fg-disabled); }
 .field__box:has(.control--readonly) { --field-outline: transparent; }
 
+/* Luz de IA: a suggested value's lit ring is its outline (until focus brings back the 2px focus outline),
+   and its label takes the Intelligence color so it reads over the glow. */
+.field--suggested .field__box:not(:focus-within) .field__outline { border-color: transparent; }
+.field--suggested .field__box:not(:focus-within) .field__label { color: var(--color-intelligence-fg); }
+
 /* Supporting text row: message and helper start, addon (e.g. ConfidenceMarker) end. */
 .field__support { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); padding: 0 var(--space-4); }
 .field__support-text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }

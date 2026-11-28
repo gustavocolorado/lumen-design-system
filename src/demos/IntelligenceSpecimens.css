@@ -1,6 +1,4 @@
 /* Demo layout only; every visual comes from Prism components and the theme scope around them. */
 .ai-demo__stack { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); width: 100%; }
 .ai-demo__field { display: flex; flex-direction: column; gap: var(--space-2); width: min(100%, 360px); }
-.ai-demo__field-label { display: flex; align-items: center; gap: var(--space-2); font: var(--font-label-md); color: var(--color-intelligence-on-surface); }
-.ai-demo__field-help { margin: 0; font: var(--font-body-sm); color: var(--color-intelligence-on-surface-low); }
 .ai-demo__row { display: flex; gap: var(--space-2); margin-top: var(--space-2); }

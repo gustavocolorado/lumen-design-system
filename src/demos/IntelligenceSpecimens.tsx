@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, RotateCcw } from "lucide-react";
 import processing from "../../data/ocr/processing.json";
 import { Button, ConfidenceMarker, Halo, Input, type ButtonVariant } from "../components/atoms";
+import { Field } from "../components/molecules";
 import { Banner, ReadingRing } from "../components/organisms";
 import "./IntelligenceSpecimens.css";
 
@@ -79,17 +80,17 @@ export function ReadingSpecimen({ tone }: { tone: Tone }) {
 }
 
 export function FieldSpecimen({ tone }: { tone: Tone }) {
-  const id = useId();
   const [confirmed, setConfirmed] = useState(false);
   return (
     <div className="ai-demo__field">
-      <label className="ai-demo__field-label" htmlFor={id}>
-        RFC del proveedor <ConfidenceMarker provenance={confirmed ? "confirmed" : "suggested"} />
-      </label>
-      <Halo shape="control" mode={confirmed ? "rest" : "sweep"} glow={!confirmed}>
-        <Input id={id} defaultValue="TCA210407Q52" status={confirmed ? "default" : "intelligence"} />
-      </Halo>
-      <p className="ai-demo__field-help">{confirmed ? "Confirmaste el RFC." : "Clara lo tomó de tus proveedores: Transportes Cerro Alto."}</p>
+      <Field
+        label="RFC del proveedor"
+        intelligence={confirmed ? undefined : "suggested"}
+        labelAddon={<ConfidenceMarker provenance={confirmed ? "confirmed" : "suggested"} />}
+        helper={confirmed ? "Confirmaste el RFC." : "Clara lo tomó de tus proveedores: Transportes Cerro Alto."}
+      >
+        {(p) => <Input {...p} defaultValue="TCA210407Q52" status={confirmed ? "default" : "intelligence"} />}
+      </Field>
       <div className="ai-demo__row">
         <Button variant={variants[tone].medium} size="sm" onClick={() => setConfirmed((c) => !c)}>
           {confirmed ? "Deshacer" : "Confirmar RFC"}

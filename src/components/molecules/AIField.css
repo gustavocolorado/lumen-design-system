@@ -13,10 +13,6 @@
   to { opacity: 1; transform: none; }
 }
 
-/* A suggested value: the lit ring is its outline, until focus brings back the 2px focus outline. */
-.ai-field--lit .field__box:not(:focus-within) .field__outline { border-color: transparent; }
-.ai-field--lit .field__box:not(:focus-within) .field__label { color: var(--color-intelligence-fg); }
-
 .ai-field__suggestion {
   display: flex;
   align-items: center;

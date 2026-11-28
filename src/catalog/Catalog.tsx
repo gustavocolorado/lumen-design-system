@@ -48,6 +48,28 @@ function HaloModes() {
   );
 }
 
+/** The Luz de IA standard on plain MD3 fields: a value Clara read (one beam) and one it suggests (lit ring). */
+function IntelligenceFields() {
+  const [run, setRun] = useState(0);
+  return (
+    <div className="stack">
+      <div className="grid-3" key={run}>
+        <Field label="Proveedor" intelligence="read" helper="intelligence=&quot;read&quot;: un haz al llegar.">
+          {(p) => <Input {...p} status="intelligence" defaultValue="Papelería Lumbre, S.A. de C.V." />}
+        </Field>
+        <Field label="RFC del proveedor" intelligence="suggested" helper="intelligence=&quot;suggested&quot;: anillo hasta confirmar.">
+          {(p) => <Input {...p} status="intelligence" defaultValue="TCA210407Q52" />}
+        </Field>
+      </div>
+      <div className="row">
+        <Button variant="ghost" size="sm" onClick={() => setRun((r) => r + 1)}>
+          Repetir la luz
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 function Specimen({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   return (
     <section className="specimen" aria-labelledby={`sp-${title}`}>
@@ -170,7 +192,7 @@ export function Catalog() {
       </Level>
 
       <Level id="molecules" title="Molecules" intro="Atoms working as a unit with one responsibility.">
-        <Specimen title="Field" note="Label, control, helper and message, wired with aria-describedby.">
+        <Specimen title="Field" note="Outlined (MD3) with Prism tokens. Label, control, helper and message, wired with aria-describedby. The intelligence prop adds the Luz de IA standard to any field.">
           <div className="grid-3">
             <Field label="RFC del proveedor" helper="12 caracteres para empresas.">
               {(p) => <Input {...p} placeholder="Ej. ABC123456XY1" />}
@@ -182,6 +204,7 @@ export function Catalog() {
               {(p) => <CurrencyInput {...p} value={amount} onValueChange={setAmount} />}
             </Field>
           </div>
+          <IntelligenceFields />
         </Specimen>
         <Specimen title="AIField · New" note="A Field Clara Intelligence filled. Try editing, or accept the suggestion.">
           <div className="grid-3">
