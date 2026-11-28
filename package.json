@@ -12,6 +12,7 @@
     "contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
+    "lucide-react": "1.82.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

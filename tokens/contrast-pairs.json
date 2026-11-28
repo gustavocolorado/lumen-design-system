@@ -105,6 +105,26 @@
       "fg": "nav.activeAccent",
       "bg": ["nav.bg"],
       "level": "ui"
+    },
+    {
+      "fg": "destructive.onDestructive",
+      "bg": ["destructive.base", "destructive.hover"],
+      "level": "text"
+    },
+    {
+      "fg": "inverse.fg",
+      "bg": ["inverse.bg", "inverse.hover"],
+      "level": "text"
+    },
+    {
+      "fg": "inverse.border",
+      "bg": ["nav.bg", "intelligence.surface"],
+      "level": "ui"
+    },
+    {
+      "fg": "inverse.bg",
+      "bg": ["nav.bg", "intelligence.surface"],
+      "level": "ui"
     }
   ]
 }
