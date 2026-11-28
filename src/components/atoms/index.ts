@@ -6,3 +6,7 @@ export { Skeleton } from "./Skeleton";
 export { Spinner } from "./Spinner";
 export { Tag, type TagStatus } from "./Tag";
 export { Card } from "./Card";
+export { Count } from "./Count";
+export { Highlight } from "./Highlight";
+export { Sequence } from "./Sequence";
+export { Halo, HaloOrb, type HaloMode } from "./Halo";

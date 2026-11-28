@@ -47,10 +47,12 @@
 }
 .button--primary:active:not(:disabled) { background: var(--color-primary-active); }
 
+/* Secondary: a quiet surface button. Ink (primary) carries the one main action; blue is for links. */
 .button--secondary {
-  --button-border: var(--color-primary-base);
-  --button-fg: var(--color-fg-link);
-  --button-bg-hover: var(--color-bg-selected);
+  --button-bg: var(--color-bg-surface);
+  --button-border: var(--color-border-control);
+  --button-fg: var(--color-fg-high-emphasis);
+  --button-bg-hover: var(--color-bg-highlight);
 }
 
 .button--ghost { --button-fg: var(--color-fg-link); }
@@ -75,6 +77,14 @@
   --button-fg: var(--color-inverse-bg);
   --button-bg-hover: var(--color-inverse-ghost-hover);
 }
+.button--intelligence {
+  --button-bg: var(--color-intelligence-raised);
+  --button-bg-hover: var(--color-intelligence-surface);
+  --button-fg: var(--color-intelligence-on-surface);
+  border-radius: var(--radius-pill);
+  padding: 0 var(--space-6);
+}
 .button--inversePrimary:focus-visible,
+.button--intelligence:focus-visible,
 .button--inverseSecondary:focus-visible,
 .button--inverseGhost:focus-visible { outline-color: var(--color-inverse-bg); }

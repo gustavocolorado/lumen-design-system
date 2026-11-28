@@ -1,0 +1,20 @@
+.count { display: inline-block; }
+.count__glyphs { display: inline-flex; }
+.count__digit {
+  position: relative;
+  display: inline-block;
+  height: 1lh;
+  overflow: hidden;
+}
+.count__sizer { visibility: hidden; }
+.count__strip {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, calc(var(--count-value, 0) * -10%));
+  transition: transform var(--motion-count-roll) var(--motion-easing-travel);
+  transition-delay: calc(var(--count-order, 0) * var(--motion-count-stagger));
+}

@@ -1,0 +1,86 @@
+@property --halo-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.halo {
+  --halo-radius: var(--radius-card);
+  position: relative;
+  border-radius: var(--halo-radius);
+  isolation: isolate;
+}
+.halo--control { --halo-radius: var(--radius-control); }
+.halo--pill { --halo-radius: var(--radius-pill); }
+.halo > :not(.halo__ring):not(.halo__trail):not(.halo__glow) { border-radius: var(--halo-radius); }
+
+/* Ring and trail: a gradient painted on the border box with the content box masked out. */
+.halo__ring,
+.halo__trail {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.halo__ring { background: var(--color-gradient-halo-ring); opacity: 0.56; }
+.halo__trail { padding: 1.5px; background: var(--color-gradient-halo); }
+
+.halo__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: var(--shadow-halo);
+  pointer-events: none;
+}
+
+/* sweep: one turn, slowing as it lands, then the trail fades and the quiet ring stays. */
+.halo--sweep .halo__trail {
+  opacity: 0;
+  animation: halo-sweep var(--motion-intelligence-sweep) var(--motion-easing-travel) backwards;
+}
+@keyframes halo-sweep {
+  0% { --halo-angle: -90deg; opacity: 1; }
+  80% { opacity: 1; }
+  100% { --halo-angle: 270deg; opacity: 0; }
+}
+
+/* orbit: the AI is working. Linear, so it reads as "in progress", not as an event. */
+.halo--orbit .halo__trail { animation: halo-orbit var(--motion-intelligence-orbit) linear infinite; }
+.halo--orbit .halo__glow { animation: halo-breathe var(--motion-intelligence-pulse) var(--motion-easing-standard) infinite alternate; }
+@keyframes halo-orbit {
+  from { --halo-angle: 0deg; }
+  to { --halo-angle: 360deg; }
+}
+@keyframes halo-breathe {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+/* Orb: the mark that replaces the sparkles icon on Intelligence surfaces. */
+.halo-orb {
+  --orb-size: var(--size-icon-lg);
+  display: inline-block;
+  flex: none;
+  width: var(--orb-size);
+  height: var(--orb-size);
+  border-radius: var(--radius-pill);
+  --orb-hole: 52%;
+  background: var(--color-gradient-halo-ring);
+  -webkit-mask: radial-gradient(circle, transparent 0 calc(var(--orb-hole) - 1%), #000 var(--orb-hole));
+  mask: radial-gradient(circle, transparent 0 calc(var(--orb-hole) - 1%), #000 var(--orb-hole));
+}
+.halo-orb--sm { --orb-size: var(--size-icon-sm); --orb-hole: 44%; }
+.halo-orb--lg { --orb-size: var(--size-control-lg); }
+.halo-orb--working { animation: halo-orbit var(--motion-intelligence-orbit) linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .halo--orbit .halo__trail,
+  .halo-orb--working { animation: none; }
+  .halo--orbit .halo__trail { opacity: 0; }
+}

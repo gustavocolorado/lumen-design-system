@@ -1,0 +1,11 @@
+.sequence__item {
+  min-width: 0;
+  animation: sequence-arrive var(--motion-sequence-arrival) var(--motion-easing-arrival) backwards;
+  animation-delay: calc(var(--sequence-index, 0) * var(--motion-sequence-stagger));
+}
+
+@keyframes sequence-arrive {
+  0% { opacity: 0; transform: translateY(var(--space-2)); }
+  40% { opacity: 1; }
+  100% { transform: none; }
+}
