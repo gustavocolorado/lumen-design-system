@@ -241,6 +241,11 @@
       "fg": "intelligence.onGradient",
       "bg": ["gradient.intelligenceMark"],
       "level": "ui"
+    },
+    {
+      "fg": "selection.base",
+      "bg": ["bg.highlight"],
+      "level": "ui"
     }
   ]
 }

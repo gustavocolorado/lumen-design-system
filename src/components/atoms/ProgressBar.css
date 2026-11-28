@@ -1,0 +1,8 @@
+.progress-bar { height: var(--space-2); border-radius: var(--radius-pill); background: var(--color-bg-highlight); overflow: hidden; }
+.progress-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-selection-base);
+  transition: width var(--motion-duration-deliberate) var(--motion-easing-arrival);
+}

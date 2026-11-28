@@ -11,3 +11,4 @@ export { BarChart, type BarDatum } from "./BarChart";
 export { TaskList, type Task } from "./TaskList";
 export { ReadingRing } from "./ReadingRing";
 export { StoryTimeline, type Beat } from "./StoryTimeline";
+export { IntelligenceCard } from "./IntelligenceCard";

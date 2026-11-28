@@ -83,6 +83,8 @@
   --motion-sequence-arrival: 560ms;
   --motion-count-roll: 720ms;
   --motion-count-stagger: 40ms;
+  --motion-effect-sparkle: 4800ms;
+  --motion-effect-drift: 14000ms;
   --motion-intelligence-reveal: 320ms;
   --motion-intelligence-stagger: 80ms;
   --motion-intelligence-pulse: 1600ms;
@@ -177,6 +179,14 @@
   --color-field-label: #5F646B;
   --color-field-label-focus: #0853B6;
   --color-field-value: #011131;
+  --color-effect-grid-line: rgba(8, 83, 182, 0.06);
+  --color-effect-glow-strong: rgba(188, 214, 254, 0.45);
+  --color-effect-glow-soft: rgba(188, 214, 254, 0.18);
+  --color-effect-sparkle: #8DB9FC;
+  --color-glass-neutral: rgba(113, 117, 122, 0.10);
+  --color-glass-info: rgba(86, 137, 172, 0.12);
+  --color-glass-success: rgba(45, 131, 26, 0.10);
+  --color-glass-critical: rgba(196, 3, 38, 0.08);
   --color-overlay: rgba(113, 117, 122, 0.64);
 }
 
@@ -246,6 +256,14 @@
     --color-field-label: #CFD0D3;
     --color-field-label-focus: #8DB9FC;
     --color-field-value: #FFFFFF;
+    --color-effect-grid-line: rgba(170, 194, 254, 0.10);
+    --color-effect-glow-strong: rgba(63, 128, 232, 0.75);
+    --color-effect-glow-soft: rgba(63, 128, 232, 0.32);
+    --color-effect-sparkle: #DBE9FE;
+    --color-glass-neutral: rgba(207, 208, 211, 0.12);
+    --color-glass-info: rgba(134, 177, 208, 0.16);
+    --color-glass-success: rgba(126, 186, 122, 0.16);
+    --color-glass-critical: rgba(232, 131, 131, 0.16);
     --color-overlay: rgba(0, 13, 36, 0.80);
   }
 }
@@ -316,6 +334,14 @@
   --color-field-label: #CFD0D3;
   --color-field-label-focus: #8DB9FC;
   --color-field-value: #FFFFFF;
+  --color-effect-grid-line: rgba(170, 194, 254, 0.10);
+  --color-effect-glow-strong: rgba(63, 128, 232, 0.75);
+  --color-effect-glow-soft: rgba(63, 128, 232, 0.32);
+  --color-effect-sparkle: #DBE9FE;
+  --color-glass-neutral: rgba(207, 208, 211, 0.12);
+  --color-glass-info: rgba(134, 177, 208, 0.16);
+  --color-glass-success: rgba(126, 186, 122, 0.16);
+  --color-glass-critical: rgba(232, 131, 131, 0.16);
   --color-overlay: rgba(0, 13, 36, 0.80);
 }
 
@@ -384,5 +410,13 @@
   --color-field-label: #5F646B;
   --color-field-label-focus: #0853B6;
   --color-field-value: #011131;
+  --color-effect-grid-line: rgba(8, 83, 182, 0.06);
+  --color-effect-glow-strong: rgba(188, 214, 254, 0.45);
+  --color-effect-glow-soft: rgba(188, 214, 254, 0.18);
+  --color-effect-sparkle: #8DB9FC;
+  --color-glass-neutral: rgba(113, 117, 122, 0.10);
+  --color-glass-info: rgba(86, 137, 172, 0.12);
+  --color-glass-success: rgba(45, 131, 26, 0.10);
+  --color-glass-critical: rgba(196, 3, 38, 0.08);
   --color-overlay: rgba(113, 117, 122, 0.64);
 }

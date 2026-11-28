@@ -1,0 +1,44 @@
+.intelligence-card { min-height: calc(var(--size-control-lg) * 4.5); }
+.intelligence-card .card__content { justify-content: space-between; gap: var(--space-6); }
+
+.intelligence-card__chip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-intelligence-border);
+  border-radius: var(--radius-control);
+  background: var(--color-intelligence-bg);
+  color: var(--color-intelligence-fg);
+  font: var(--font-label-sm);
+}
+
+.intelligence-card__body { max-width: 52ch; }
+.intelligence-card__dots { display: flex; gap: var(--space-0_5); margin: 0 0 var(--space-3) calc(var(--space-2) * -1); }
+.intelligence-card__dot {
+  display: grid;
+  place-items: center;
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  cursor: pointer;
+}
+.intelligence-card__dot span {
+  width: calc(var(--space-1) + var(--space-0_5));
+  height: calc(var(--space-1) + var(--space-0_5));
+  border-radius: var(--radius-pill);
+  background: var(--color-fg-low-emphasis);
+  transition: width var(--motion-duration-normal) var(--motion-easing-standard), background-color var(--motion-duration-normal) var(--motion-easing-standard);
+}
+.intelligence-card__dot[aria-current="true"] span { width: var(--space-4); background: var(--color-fg-high-emphasis); }
+
+.intelligence-card__text {
+  margin: 0;
+  font: var(--font-heading-sm);
+  letter-spacing: var(--tracking-heading-sm);
+  color: var(--color-fg-high-emphasis);
+}

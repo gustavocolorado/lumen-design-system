@@ -55,3 +55,7 @@
 .accent-swatch { height: var(--space-6); border-radius: var(--radius-pill); }
 .accent-swatch--fill { background: var(--color-gradient-intelligence); }
 .accent-swatch--mark { width: var(--size-control-lg); height: var(--size-control-lg); background: var(--color-gradient-intelligence-mark); }
+
+/* Insight demo: the dark scope needs its own padding and radius to read as a panel. */
+.insight-demo { padding: var(--space-4); border-radius: var(--radius-card); background: var(--color-bg-base); }
+.duo__panel > .intelligence-card { width: 100%; }

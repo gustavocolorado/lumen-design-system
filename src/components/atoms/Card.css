@@ -13,3 +13,97 @@
   :root:not([data-theme="light"]) .card { box-shadow: inset 0 0 0 1px var(--color-border-subtle); }
 }
 [data-theme="dark"] .card { box-shadow: inset 0 0 0 1px var(--color-border-subtle); }
+
+/*
+ * Insight variant (design/handoff/cards-sparkle). The card itself is a positioning box; its surface
+ * (background, grid, halo, sparkles) is a decorative layer underneath, so a cut-out corner can clip
+ * the surface while content, focus rings and the corner action stay unclipped.
+ */
+.card--insight { position: relative; display: flex; flex-direction: column; background: none; box-shadow: none; isolation: isolate; }
+[data-theme="dark"] .card--insight { box-shadow: none; }
+.card__surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-bg-surface);
+  pointer-events: none;
+}
+.card--cut .card__surface { border-radius: 0; }
+.card__content { position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.card--cut .card__content { padding-right: calc(var(--size-control-lg) + var(--space-3)); }
+
+/* Grid: 32px cells (space-8), fading out from the focus point. */
+.card__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--color-effect-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-effect-grid-line) 1px, transparent 1px);
+  background-size: var(--space-8) var(--space-8);
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 85% at var(--insight-x) var(--insight-y), #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 75% 85% at var(--insight-x) var(--insight-y), #000 20%, transparent 75%);
+}
+
+/* Halo: brand blue light that drifts slowly around the focus point. */
+.card__glow {
+  position: absolute;
+  left: var(--insight-x);
+  top: var(--insight-y);
+  width: 90%;
+  aspect-ratio: 5 / 4;
+  border-radius: var(--radius-pill);
+  background: radial-gradient(closest-side, var(--color-effect-glow-soft), transparent);
+  filter: blur(var(--space-2));
+  transform: translate(-50%, -50%);
+  animation: card-drift var(--motion-effect-drift) var(--motion-easing-standard) infinite alternate;
+}
+.card--glow-strong .card__glow { background: radial-gradient(closest-side, var(--color-effect-glow-strong), var(--color-effect-glow-soft) 55%, transparent); }
+@keyframes card-drift {
+  from { transform: translate(-50%, -50%); }
+  to { transform: translate(calc(-50% - var(--space-5)), calc(-50% - var(--space-2))); }
+}
+
+/* Sparkles: decorative, twinkle slowly and out of step. */
+.card__sparkle {
+  position: absolute;
+  color: var(--color-effect-sparkle);
+  fill: currentColor;
+  stroke: none;
+  transform: translate(-50%, -50%);
+  animation: card-twinkle var(--motion-effect-sparkle) var(--motion-easing-standard) infinite;
+}
+.card__sparkle--sm { width: var(--space-2); height: var(--space-2); }
+.card__sparkle--md { width: var(--space-3); height: var(--space-3); }
+@keyframes card-twinkle {
+  0%, 100% { opacity: 0.25; transform: translate(-50%, -50%) scale(0.7); }
+  50% { opacity: 0.95; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Corner action: sits in the cut-out, space-2 from the edges. */
+.card__corner-action {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: calc(var(--size-control-lg) + var(--space-3));
+  height: calc(var(--size-control-lg) + var(--space-3));
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-surface);
+  color: var(--color-fg-high-emphasis);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-normal) var(--motion-easing-standard),
+    transform var(--motion-duration-normal) var(--motion-easing-standard);
+}
+.card__corner-action:hover { background: var(--color-bg-highlight); transform: translateY(calc(var(--space-0_5) * -1)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card__glow, .card__sparkle { animation: none; }
+}
+/* Beats the dark-mode hairline rules above, whatever mode the page is in. */
+:root .card.card--insight { background: none; box-shadow: none; }

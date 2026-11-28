@@ -15,3 +15,9 @@
 .tag--critical { background: var(--color-bg-critical); color: var(--color-fg-critical); }
 .tag--advice { background: var(--color-bg-advice); color: var(--color-fg-advice); }
 .tag--intelligence { background: var(--color-intelligence-bg); color: var(--color-intelligence-fg); }
+
+/* Glass: translucent status tint over an insight card; text keeps the status color (5.3:1+ on navy.800). */
+.tag--glass.tag--neutral { background: var(--color-glass-neutral); }
+.tag--glass.tag--info { background: var(--color-glass-info); }
+.tag--glass.tag--success { background: var(--color-glass-success); }
+.tag--glass.tag--critical { background: var(--color-glass-critical); }

@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, Home, Plus, Receipt, Settings, Users, Wallet } from "lucide-react";
-import { Button, Card, ConfidenceMarker, Halo, Input, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
+import { Button, Card, ConfidenceMarker, Halo, Input, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
 import { AIField, Alert, CurrencyInput, Field, FileItem, RadioCardGroup, StatCard, useToast } from "../components/molecules";
-import { Banner, FileUpload, FileViewer, ReadingProgress, SideNav, Stepper, Table, TopBar, ValidationSummary } from "../components/organisms";
+import { Banner, IntelligenceCard, FileUpload, FileViewer, ReadingProgress, SideNav, Stepper, Table, TopBar, ValidationSummary } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, FieldSpecimen, ReadingSpecimen, type Tone } from "../demos/IntelligenceSpecimens";
 import { formatMoney } from "../lib/format";
 import "./Catalog.css";
@@ -295,6 +295,39 @@ export function Catalog() {
             <StatCard label="Línea de crédito disponible" value={formatMoney(120000)} meta={`de ${formatMoney(500000)}`} />
           </div>
         </Specimen>
+        <Specimen title="StatCard · insight, Tag · glass, ProgressBar · New" note="The insight look (grid, halo, sparkles) on a dark theme scope, as in Home. Decor is aria-hidden; the numbers are always text.">
+          <ThemeScope theme="dark" className="grid-3 insight-demo">
+            <StatCard
+              label="Saldo disponible"
+              value={formatMoney(485320.18)}
+              meta="Cuenta Clara •• 4417"
+              insight={{ focus: "top-right", sparkles: [{ x: 85, y: 20 }] }}
+              actions={
+                <Button variant="secondary" size="sm">
+                  Agregar fondos
+                </Button>
+              }
+            />
+            <StatCard
+              label="Gasto de noviembre"
+              value={formatMoney(1284560.4)}
+              meta="Comparado con octubre"
+              aside={
+                <Tag status="critical" variant="glass">
+                  +12% vs. octubre
+                </Tag>
+              }
+              insight={{ focus: "bottom-right" }}
+            />
+            <StatCard
+              label="Línea de crédito utilizada"
+              value={formatMoney(380000)}
+              valueSuffix={`de ${formatMoney(500000)}`}
+              footer={<ProgressBar label="Línea de crédito utilizada" value={380000} max={500000} valueText="$380,000.00 de $500,000.00" />}
+              insight={{ focus: "bottom-left" }}
+            />
+          </ThemeScope>
+        </Specimen>
       </Level>
 
       <Level id="organisms" title="Organisms" intro="Sections of a screen, shown in context.">
@@ -414,6 +447,16 @@ export function Catalog() {
         </Specimen>
         <Specimen title="Banner · intelligence" note="The light sweeps the edge once when it arrives.">
           <Duo>{(tone) => <BannerSpecimen tone={tone} />}</Duo>
+        </Specimen>
+        <Specimen title="IntelligenceCard · New" note="Clara's insight card: sparkle chip, one sentence per insight, dots to move between them (no autoplay) and a cut-out corner action.">
+          <Duo>
+            {() => (
+              <IntelligenceCard
+                insights={["Clara clasificó 128 gastos esta semana. 6 sugerencias esperan tu confirmación.", "El gasto de noviembre va 12% arriba de octubre."]}
+                actionLabel="Revisar sugerencias de Clara"
+              />
+            )}
+          </Duo>
         </Specimen>
         <Specimen title="ReadingRing · New" note="Compact reading progress. Its light orbits in a loop.">
           <Duo>{(tone) => <ReadingSpecimen tone={tone} />}</Duo>
