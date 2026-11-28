@@ -38,7 +38,12 @@ export function TokenPreview() {
       <section aria-labelledby="tp-type">
         <h2 id="tp-type" className="tp-h2">typography</h2>
         {typeStyles.map((v) => (
-          <p key={v} style={{ font: `var(${v})`, margin: "0 0 var(--space-2)" }}>
+          <p key={v} style={{
+              font: `var(${v})`,
+              letterSpacing: `var(${v.replace("--font-", "--tracking-")}, normal)`,
+              fontVariantNumeric: `var(${v.replace("--font-", "--numeric-")}, normal)`,
+              margin: "0 0 var(--space-2)",
+            }}>
             Pagarás $18,336.40 a Papelería Lumbre <code className="tp-meta">{v}</code>
           </p>
         ))}

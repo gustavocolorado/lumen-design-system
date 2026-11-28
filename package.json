@@ -6,9 +6,10 @@
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
     "dev": "npm run tokens && vite",
-    "build": "npm run tokens && tsc --noEmit && vite build",
+    "build": "npm run tokens && node scripts/check-contrast.mjs --strict && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

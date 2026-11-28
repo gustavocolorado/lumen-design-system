@@ -11,8 +11,9 @@
 // Semantic colors with { light, dark } emit light values on the scope and dark
 // values under prefers-color-scheme and [data-theme="dark"].
 
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+import { loadTokens, kebab } from "./lib/tokens.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, all) => (a.startsWith("--") ? [...acc, [a.slice(2), all[i + 1]]] : acc), []),
@@ -21,24 +22,8 @@ const IN = args.in ?? "tokens/tokens.json";
 const OUT = args.out ?? "src/styles/tokens.css";
 const SCOPE = args.scope ?? ":root";
 
-const tokens = JSON.parse(readFileSync(IN, "utf8"));
+const { tokens, resolve } = loadTokens(IN);
 const { primitive, semantic } = tokens;
-
-const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, "$1-$2").replace(/\./g, "-").toLowerCase();
-
-function lookup(path) {
-  const parts = path.split(".");
-  const roots = [primitive.color, primitive];
-  for (const root of roots) {
-    let node = root;
-    for (const p of parts) node = node?.[p];
-    if (node !== undefined && typeof node !== "object") return node;
-  }
-  throw new Error(`Unresolved token reference {${path}} in ${IN}`);
-}
-
-const resolve = (value) =>
-  typeof value === "string" ? value.replace(/\{([^}]+)\}/g, (_, ref) => String(lookup(ref))) : value;
 
 const px = (n) => (typeof n === "number" ? `${n}px` : n);
 
@@ -71,6 +56,9 @@ const fallback = { heading: "system-ui, sans-serif", body: "system-ui, sans-seri
 for (const [k, t] of Object.entries(semantic.typography ?? {})) {
   const family = `var(--font-family-${t.family}), ${fallback[t.family] ?? "sans-serif"}`;
   fixed.push([`--font-${kebab(k)}`, `${t.weight} ${px(t.size)}/${px(t.lineHeight)} ${family}`]);
+  // The font shorthand cannot carry these, so they get their own variables.
+  if (t.letterSpacing) fixed.push([`--tracking-${kebab(k)}`, t.letterSpacing]);
+  if (t.numeric) fixed.push([`--numeric-${kebab(k)}`, t.numeric]);
 }
 
 // Sizes
@@ -80,11 +68,13 @@ for (const [group, sizes] of Object.entries(semantic.size ?? {}))
 // Motion
 for (const [group, values] of Object.entries(semantic.motion ?? {}))
   for (const [k, v] of Object.entries(values))
-    fixed.push([`--motion-${kebab(group)}-${kebab(k)}`, group === "duration" ? `${v}ms` : v]);
+    fixed.push([`--motion-${kebab(group)}-${kebab(k)}`, typeof v === "number" ? `${v}ms` : v]);
 
 // Spacing and radius have no semantic layer in Prism; they're exposed as scales.
 for (const [k, v] of Object.entries(primitive.spacing ?? {})) fixed.push([`--space-${k.replace(".", "_")}`, px(v)]);
 for (const [k, v] of Object.entries(primitive.radius ?? {})) fixed.push([`--radius-${kebab(k)}`, px(v)]);
+// Semantic radius: what each kind of element uses. Components use these, not the scale.
+for (const [k, v] of Object.entries(semantic.radius ?? {})) fixed.push([`--radius-${kebab(k)}`, px(Number(resolve(v)))]);
 
 const block = (selector, entries) =>
   `${selector} {\n${entries.map(([n, v]) => `  ${n}: ${v};`).join("\n")}\n}\n`;
