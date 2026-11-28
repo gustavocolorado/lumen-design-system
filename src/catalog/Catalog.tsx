@@ -1,0 +1,346 @@
+import { useState, type ReactNode } from "react";
+import { ArrowRight, BarChart3, CreditCard, Home, Plus, Receipt, Settings, Users, Wallet } from "lucide-react";
+import { Button, Card, ConfidenceMarker, Input, Select, Skeleton, Spinner, Tag } from "../components/atoms";
+import { AIField, Alert, CurrencyInput, Field, FileItem, RadioCardGroup, StatCard, useToast } from "../components/molecules";
+import { Banner, FileUpload, FileViewer, ReadingProgress, SideNav, Stepper, Table, TopBar, ValidationSummary } from "../components/organisms";
+import { formatMoney } from "../lib/format";
+import "./Catalog.css";
+
+function Specimen({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
+  return (
+    <section className="specimen" aria-labelledby={`sp-${title}`}>
+      <h3 id={`sp-${title}`} className="specimen__title">
+        {title}
+      </h3>
+      {note && <p className="specimen__note">{note}</p>}
+      <div className="specimen__stage">{children}</div>
+    </section>
+  );
+}
+
+function Level({ id, title, intro, children }: { id: string; title: string; intro: string; children: ReactNode }) {
+  return (
+    <section id={id} className="level" aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`} className="level__title">
+        {title}
+      </h2>
+      <p className="level__intro">{intro}</p>
+      {children}
+    </section>
+  );
+}
+
+export function Catalog() {
+  const toast = useToast();
+  const [rfc, setRfc] = useState("TCA21040");
+  const [rfcProvenance, setRfcProvenance] = useState<"review" | "suggested" | "edited">("review");
+  const [total, setTotal] = useState<number | null>(2900);
+  const [amount, setAmount] = useState<number | null>(18336.4);
+  const [source, setSource] = useState("src_01");
+
+  return (
+    <div className="catalog">
+      <header className="catalog__header">
+        <h1 className="catalog__title">Prism components</h1>
+        <p className="catalog__lede">
+          Organized with atomic design: atoms combine into molecules, molecules into organisms. Every piece reads semantic tokens only.{" "}
+          <strong>New</strong> marks components the invoice flow asked for.
+        </p>
+        <nav aria-label="Niveles" className="catalog__toc">
+          <a href="#atoms">Atoms</a>
+          <a href="#molecules">Molecules</a>
+          <a href="#organisms">Organisms</a>
+        </nav>
+      </header>
+
+      <Level id="atoms" title="Atoms" intro="The smallest pieces that still do a job.">
+        <Specimen title="Button" note="7 variants, 3 sizes, loading keeps width.">
+          <div className="row">
+            <Button>Pagar factura</Button>
+            <Button variant="secondary">Cancelar</Button>
+            <Button variant="ghost">Ver detalle</Button>
+            <Button variant="destructive">Bloquear tarjeta</Button>
+            <Button disabled>Continuar</Button>
+            <Button loading>Pagar factura</Button>
+          </div>
+          <div className="row">
+            <Button size="sm">Pequeño</Button>
+            <Button size="md" iconStart={Plus}>
+              Nueva tarjeta
+            </Button>
+            <Button size="lg" iconEnd={ArrowRight}>
+              Continuar
+            </Button>
+          </div>
+          <div className="row row--inverse">
+            <Button variant="inversePrimary">Revisar</Button>
+            <Button variant="inverseSecondary">Más tarde</Button>
+            <Button variant="inverseGhost">Saber más</Button>
+          </div>
+        </Specimen>
+        <Specimen title="Tag" note="The label carries the status; color reinforces it.">
+          <div className="row">
+            <Tag>Programado</Tag>
+            <Tag status="info">En proceso</Tag>
+            <Tag status="success">Pagado</Tag>
+            <Tag status="warning">Por aprobar</Tag>
+            <Tag status="critical">Fallido</Tag>
+            <Tag status="advice">Sugerencia</Tag>
+            <Tag status="intelligence">Leída por Clara</Tag>
+          </div>
+        </Specimen>
+        <Specimen title="ConfidenceMarker · New" note="Where a value came from, in words and an icon.">
+          <div className="row">
+            <ConfidenceMarker provenance="read" />
+            <ConfidenceMarker provenance="suggested" />
+            <ConfidenceMarker provenance="review" />
+            <ConfidenceMarker provenance="mismatch" />
+            <ConfidenceMarker provenance="edited" />
+          </div>
+        </Specimen>
+        <Specimen title="Input and Select" note="No label of their own: they live inside a Field.">
+          <div className="grid-3">
+            <Input aria-label="Ejemplo vacío" placeholder="Ej. ABC123456XY1" />
+            <Input aria-label="Ejemplo leído por Clara" status="intelligence" defaultValue="Papelería Lumbre" />
+            <Input aria-label="Ejemplo con error" status="error" defaultValue="01218000123" />
+            <Input aria-label="Ejemplo deshabilitado" disabled defaultValue="MXN" />
+            <Input aria-label="Ejemplo de solo lectura" readOnly defaultValue="GAC180215KX3" />
+            <Select aria-label="Cuenta de origen" defaultValue="a">
+              <option value="a">Cuenta Clara •• 4417</option>
+              <option value="b">Línea de crédito Clara</option>
+            </Select>
+          </div>
+        </Specimen>
+        <Specimen title="Spinner, Skeleton and Card">
+          <div className="row">
+            <Spinner size="sm" />
+            <Spinner />
+            <Spinner size="lg" />
+          </div>
+          <Card className="skeleton-demo">
+            <Skeleton width="30%" />
+            <Skeleton width="60%" />
+            <Skeleton shape="control" />
+          </Card>
+        </Specimen>
+      </Level>
+
+      <Level id="molecules" title="Molecules" intro="Atoms working as a unit with one responsibility.">
+        <Specimen title="Field" note="Label, control, helper and message, wired with aria-describedby.">
+          <div className="grid-3">
+            <Field label="RFC del proveedor" helper="12 caracteres para empresas.">
+              {(p) => <Input {...p} placeholder="Ej. ABC123456XY1" />}
+            </Field>
+            <Field label="CLABE" status="error" message="La CLABE debe tener 18 dígitos." required>
+              {(p) => <Input {...p} status="error" defaultValue="01218000123" />}
+            </Field>
+            <Field label="Monto">
+              {(p) => <CurrencyInput {...p} value={amount} onValueChange={setAmount} />}
+            </Field>
+          </div>
+        </Specimen>
+        <Specimen title="AIField · New" note="A Field Clara Intelligence filled. Try editing, or accept the suggestion.">
+          <div className="grid-3">
+            <AIField label="Proveedor" provenance="read" value="Papelería Lumbre, S.A. de C.V." onChange={() => {}} />
+            <AIField
+              label="RFC del proveedor"
+              provenance={rfcProvenance}
+              value={rfc}
+              onChange={(v) => {
+                setRfc(v);
+                setRfcProvenance("edited");
+              }}
+              message={rfcProvenance === "review" ? "Leímos 8 de 12 caracteres." : undefined}
+              suggestion={
+                rfcProvenance === "review"
+                  ? {
+                      text: "Transportes Cerro Alto está en tus proveedores con el RFC TCA210407Q52.",
+                      actionLabel: "Usar este RFC",
+                      onAccept: () => {
+                        setRfc("TCA210407Q52");
+                        setRfcProvenance("suggested");
+                      },
+                    }
+                  : undefined
+              }
+            />
+            <AIField
+              kind="money"
+              label="Total"
+              provenance={total === 29000 ? "edited" : "mismatch"}
+              value={total}
+              onChange={setTotal}
+              message={total === 29000 ? undefined : "Subtotal más IVA da $29,000.00. Revisa el total en la factura."}
+            />
+          </div>
+        </Specimen>
+        <Specimen title="Alert">
+          <div className="stack">
+            <Alert status="warning" title="Tienes 1 pago por aprobar" action={<a href="#molecules">Revisar pago</a>}>
+              El pago a Papelería Lumbre vence el 08 nov 2026.
+            </Alert>
+            <Alert status="critical" title="No pudimos leer la factura" onDismiss={() => {}}>
+              Sube una foto más nítida o el XML.
+            </Alert>
+          </div>
+        </Specimen>
+        <Specimen title="Toast">
+          <div className="row">
+            <Button
+              variant="secondary"
+              onClick={() => toast({ message: "Pago programado.", status: "success", action: { label: "Deshacer", onClick: () => {} } })}
+            >
+              Mostrar toast
+            </Button>
+          </div>
+        </Specimen>
+        <Specimen title="RadioCardGroup">
+          <RadioCardGroup
+            legend="Paga desde"
+            value={source}
+            onChange={setSource}
+            options={[
+              { value: "src_01", title: "Cuenta Clara •• 4417", description: "Disponible hoy", aside: formatMoney(485320.18) },
+              { value: "src_02", title: "Línea de crédito Clara", description: "Se suma a tu estado de cuenta", aside: formatMoney(120000) },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="FileItem">
+          <ul className="stack plain">
+            <FileItem name="factura-octubre.pdf" status="uploading" />
+            <FileItem name="factura-A4821.xml" size={24576} status="success" onRemove={() => {}} />
+            <FileItem name="escaneo-flete.pdf" status="invalid" message="Este archivo pesa más de 10 MB." onRemove={() => {}} />
+          </ul>
+        </Specimen>
+        <Specimen title="StatCard · New">
+          <div className="grid-3">
+            <StatCard label="Saldo disponible" value={formatMoney(485320.18)} meta="Cuenta Clara •• 4417" />
+            <StatCard
+              label="Gasto de noviembre"
+              value={formatMoney(1284560.4)}
+              meta={
+                <>
+                  vs. octubre <Tag status="critical">+12%</Tag>
+                </>
+              }
+            />
+            <StatCard label="Línea de crédito disponible" value={formatMoney(120000)} meta={`de ${formatMoney(500000)}`} />
+          </div>
+        </Specimen>
+      </Level>
+
+      <Level id="organisms" title="Organisms" intro="Sections of a screen, shown in context.">
+        <Specimen title="Banner" note="Intelligence variant: navy surface, gradient as accent.">
+          <div className="stack">
+            <Banner
+              variant="intelligence"
+              eyebrow="Clara Intelligence"
+              title="Clara clasificó 128 gastos esta semana"
+              description="Revisa las 6 sugerencias que necesitan tu confirmación."
+              actions={
+                <>
+                  <Button variant="inversePrimary">Revisar</Button>
+                  <Button variant="inverseSecondary">Más tarde</Button>
+                </>
+              }
+            />
+            <Banner title="Nuevo: tarjetas para viajes" description="Límites por viaje y reportes en un clic." actions={<Button variant="secondary">Conocer más</Button>} />
+          </div>
+        </Specimen>
+        <Specimen title="Stepper">
+          <Stepper
+            onStepClick={() => {}}
+            steps={[
+              { id: "upload", label: "Subir factura", state: "completed" },
+              { id: "review", label: "Revisar datos", state: "current" },
+              { id: "confirm", label: "Confirmar", state: "upcoming" },
+              { id: "done", label: "Listo", state: "upcoming" },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="FileUpload">
+          <FileUpload accept={["pdf", "xml", "jpg", "png"]} maxBytes={10 * 1024 * 1024} hint="PDF, XML, JPG o PNG. Máximo 10 MB." onSelect={() => {}} onReject={() => {}}>
+            <FileItem name="factura-A4821.xml" size={24576} status="success" onRemove={() => {}} />
+          </FileUpload>
+        </Specimen>
+        <Specimen title="ReadingProgress · New">
+          <ReadingProgress
+            title="Leyendo tu factura…"
+            hint="Suele tardar menos de 10 segundos."
+            percent={62}
+            found="2 de 11 datos encontrados"
+            steps={[
+              { id: "uploading", label: "Subiendo archivo", state: "done" },
+              { id: "reading_document", label: "Leyendo documento", state: "done" },
+              { id: "extracting_fields", label: "Extrayendo datos", state: "active" },
+              { id: "validating_with_sat", label: "Validando con el SAT", state: "pending" },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="ValidationSummary · New">
+          <ValidationSummary
+            confidentCount={9}
+            onSelect={() => {}}
+            items={[
+              { key: "supplier_rfc", label: "RFC del proveedor", detail: "Leímos 8 de 12 caracteres.", severity: "review" },
+              { key: "total", label: "Total", detail: "Subtotal más IVA no da el total leído.", severity: "mismatch" },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="FileViewer" note="With the reading scan on.">
+          <FileViewer
+            src="/invoices/invoice-c-agencia-brujula.pdf"
+            kind="pdf"
+            fileName="invoice-c-agencia-brujula.pdf"
+            reading
+            header={
+              <>
+                <span>
+                  Proveedor: <strong>Agencia Brújula Creativa</strong>
+                </span>
+                <Tag status="intelligence">Leyendo</Tag>
+              </>
+            }
+          />
+        </Specimen>
+        <Specimen title="Table">
+          <Card padding="none">
+            <Table
+              caption="Últimas transacciones"
+              columns={[
+                { key: "c", header: "Comercio", render: (r: { c: string; s: string; m: number }) => r.c },
+                { key: "s", header: "Estatus", render: (r) => <Tag status={r.s === "Conciliado" ? "success" : "warning"}>{r.s}</Tag> },
+                { key: "m", header: "Monto", align: "end", render: (r) => formatMoney(r.m) },
+              ]}
+              rows={[
+                { c: "Amazon Web Services", s: "Conciliado", m: 18420 },
+                { c: "Aeroméxico", s: "Sin comprobante", m: 7836 },
+              ]}
+              rowKey={(r) => r.c}
+            />
+          </Card>
+        </Specimen>
+        <Specimen title="SideNav and TopBar · New">
+          <div className="shell-demo">
+            <SideNav
+              company="Grupo Andino Comercial"
+              companyMeta="México · MXN"
+              items={[
+                { label: "Inicio", icon: Home, href: "#organisms", active: true },
+                { label: "Tarjetas", icon: CreditCard, href: "#organisms" },
+                { label: "Gastos", icon: Receipt, href: "#organisms" },
+                { label: "Pagos", icon: Wallet, href: "#organisms" },
+                { label: "Proveedores", icon: Users, href: "#organisms" },
+                { label: "Reportes", icon: BarChart3, href: "#organisms" },
+              ]}
+              footerItem={{ label: "Configuración", icon: Settings, href: "#organisms" }}
+            />
+            <div className="shell-demo__main">
+              <TopBar userInitials="MO" userName="Mariana Ortega" hasNotifications />
+            </div>
+          </div>
+        </Specimen>
+      </Level>
+    </div>
+  );
+}

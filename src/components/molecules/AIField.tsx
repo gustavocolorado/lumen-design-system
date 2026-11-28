@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { Sparkles } from "lucide-react";
 import { cx } from "../../lib/cx";
 import { Button } from "../atoms/Button";
@@ -56,6 +56,8 @@ const fieldStatus: Record<Provenance, FieldStatus> = {
 export function AIField(props: TextField | MoneyField) {
   const { label, provenance, message, helper, suggestion, required, revealIndex, inputMode, className } = props;
   const status = controlStatus[provenance];
+  // The suggestion button disappears once accepted; focus moves to the field so keyboard users aren't dropped.
+  const controlId = useRef<string>("");
 
   return (
     <Field
@@ -72,7 +74,14 @@ export function AIField(props: TextField | MoneyField) {
           <div className="ai-field__suggestion">
             <Sparkles aria-hidden="true" width={16} height={16} className="ai-field__suggestion-icon" />
             <p className="ai-field__suggestion-text">{suggestion.text}</p>
-            <Button size="sm" variant="secondary" onClick={suggestion.onAccept}>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => {
+                suggestion.onAccept();
+                requestAnimationFrame(() => document.getElementById(controlId.current)?.focus());
+              }}
+            >
               {suggestion.actionLabel}
             </Button>
           </div>
@@ -80,6 +89,7 @@ export function AIField(props: TextField | MoneyField) {
       }
     >
       {(control) => {
+        controlId.current = control.id;
         return (
           <div className="ai-field__control">
             {props.kind === "money" ? (
