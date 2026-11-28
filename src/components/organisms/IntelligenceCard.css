@@ -22,7 +22,7 @@
   position: absolute;
   inset: -4px;
   border-radius: var(--radius-pill);
-  background: var(--color-fg-high-emphasis);
+  background: #02050B;
   z-index: -1;
 }
 @media (prefers-color-scheme: dark) {
