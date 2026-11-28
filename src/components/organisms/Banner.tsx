@@ -44,11 +44,12 @@ export function Banner({ variant = "info", eyebrow, title, description, actions,
       )}
     </section>
   );
-  return variant === "intelligence" ? (
-    <Halo mode="sweep" glow>
-      {banner}
-    </Halo>
-  ) : (
-    banner
-  );
+  if (variant === "intelligence") {
+    return (
+      <Halo mode="sweep" glow>
+        {banner}
+      </Halo>
+    );
+  }
+  return banner;
 }

@@ -17,18 +17,18 @@
   --color-nav-item-hover: rgba(255, 255, 255, 0.06);
   --color-nav-item-active: rgba(255, 255, 255, 0.10);
   --color-nav-active-accent: #A4EB71;
-  --color-gradient-intelligence: linear-gradient(90deg, #5353FA, #E122F6);
-  --color-gradient-halo: conic-gradient(from var(--halo-angle, 0deg), transparent 0deg, #5353FA 80deg, #E122F6 150deg, #FFFFFF 172deg, transparent 190deg);
+  --color-gradient-intelligence-mark: linear-gradient(135deg, #FFD54A, #86EA63 50%, #AAC2FE);
+  --color-gradient-halo: conic-gradient(transparent 0deg, #FFD54A 60deg, #86EA63 100deg, #AAC2FE 135deg, #0853B6 160deg, #FFFFFF 176deg, transparent 194deg);
   --color-gradient-stage: radial-gradient(120% 90% at 15% 0%, #003580 0%, #011131 60%);
-  --color-gradient-halo-ring: conic-gradient(from var(--halo-angle, 0deg), #5353FA, #E122F6, #5353FA);
-  --color-intelligence-track: rgba(255, 255, 255, 0.10);
-  --color-intelligence-raised: #011131;
+  --color-gradient-halo-ring: conic-gradient(#FFD54A, #86EA63, #AAC2FE, #0853B6, #FFD54A);
+  --color-intelligence-on-gradient: #011131;
+  --color-intelligence-glint: #FFFFFF;
   --shadow-card: 0 1px 2px 0 rgba(1, 17, 49, 0.04), 0 2px 8px 0 rgba(1, 17, 49, 0.04);
   --shadow-raised: 0 2px 4px 0 rgba(1, 17, 49, 0.04), 0 8px 24px 0 rgba(1, 17, 49, 0.08);
   --shadow-overlay: 0 8px 16px 0 rgba(1, 17, 49, 0.08), 0 24px 48px 0 rgba(1, 17, 49, 0.16);
   --shadow-left: -16px 0 48px 0 rgba(1, 17, 49, 0.16);
-  --shadow-intelligence: 0 0 0 1px rgba(134, 24, 241, 0.24), 0 4px 24px 0 rgba(134, 24, 241, 0.16);
-  --shadow-halo: 0 0 24px 0 rgba(83, 83, 250, 0.32), 0 0 64px 0 rgba(225, 34, 246, 0.18);
+  --shadow-intelligence: 0 0 0 1px rgba(8, 83, 182, 0.20), 0 4px 24px 0 rgba(134, 234, 99, 0.20);
+  --shadow-halo: 0 0 24px 0 rgba(8, 83, 182, 0.24), 0 0 56px 0 rgba(134, 234, 99, 0.22);
   --shadow-hero: 0 1px 0 0 rgba(255, 255, 255, 0.10) inset, 0 24px 64px 0 rgba(0, 13, 36, 0.48), 0 4px 12px 0 rgba(0, 13, 36, 0.24);
   --font-family-heading: "DM Sans";
   --font-family-body: "Inter";
@@ -162,12 +162,15 @@
   --color-chart-bar: #3F80E8;
   --color-chart-bar-active: #011131;
   --color-chart-grid: #E6EAF0;
-  --color-intelligence-fg: #8618F1;
-  --color-intelligence-bg: #F5EEFF;
-  --color-intelligence-border: #8618F1;
-  --color-intelligence-surface: #02050B;
-  --color-intelligence-on-surface: #FFFFFF;
-  --color-intelligence-on-surface-low: #CFD0D3;
+  --color-gradient-intelligence: linear-gradient(90deg, #FFD54A, #86EA63 30%, #AAC2FE 62%, #0853B6);
+  --color-intelligence-fg: #2E6B12;
+  --color-intelligence-bg: #F4FCEF;
+  --color-intelligence-border: #2E6B12;
+  --color-intelligence-surface: #FFFFFF;
+  --color-intelligence-on-surface: #011131;
+  --color-intelligence-on-surface-low: #5F646B;
+  --color-intelligence-track: #E6EAF0;
+  --color-intelligence-raised: #F9FAFC;
   --color-field-outline: #858A91;
   --color-field-outline-hover: #011131;
   --color-field-outline-focus: #0853B6;
@@ -201,7 +204,7 @@
     --color-fg-on-inverse: #13171C;
     --color-fg-info: #86B1D0;
     --color-fg-success: #7EBA7A;
-    --color-fg-warning: #D6AE5E;
+    --color-fg-warning: #FFD54A;
     --color-fg-critical: #E88383;
     --color-fg-advice: #AEA1DA;
     --color-border-base: #3E4349;
@@ -211,7 +214,7 @@
     --color-border-focus: #5C98F4;
     --color-border-info: #86B1D0;
     --color-border-success: #7EBA7A;
-    --color-border-warning: #D6AE5E;
+    --color-border-warning: #FFD54A;
     --color-border-critical: #E88383;
     --color-border-advice: #AEA1DA;
     --color-tonal-bg: #000D24;
@@ -228,12 +231,15 @@
     --color-chart-bar: #5C98F4;
     --color-chart-bar-active: #86EA63;
     --color-chart-grid: #3E4349;
-    --color-intelligence-fg: #C9A2FF;
-    --color-intelligence-bg: #2A1D45;
-    --color-intelligence-border: #C9A2FF;
+    --color-gradient-intelligence: linear-gradient(90deg, #FFD54A, #86EA63 30%, #AAC2FE 62%, #5C98F4);
+    --color-intelligence-fg: #86EA63;
+    --color-intelligence-bg: #16260F;
+    --color-intelligence-border: #86EA63;
     --color-intelligence-surface: #02050B;
     --color-intelligence-on-surface: #FFFFFF;
     --color-intelligence-on-surface-low: #CFD0D3;
+    --color-intelligence-track: rgba(255, 255, 255, 0.10);
+    --color-intelligence-raised: #011131;
     --color-field-outline: #95989D;
     --color-field-outline-hover: #E6EAF0;
     --color-field-outline-focus: #5C98F4;
@@ -244,7 +250,8 @@
   }
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+[data-theme="dark"] {
   --color-bg-base: #13171C;
   --color-bg-surface: #1E2329;
   --color-bg-highlight: #3E4349;
@@ -267,7 +274,7 @@
   --color-fg-on-inverse: #13171C;
   --color-fg-info: #86B1D0;
   --color-fg-success: #7EBA7A;
-  --color-fg-warning: #D6AE5E;
+  --color-fg-warning: #FFD54A;
   --color-fg-critical: #E88383;
   --color-fg-advice: #AEA1DA;
   --color-border-base: #3E4349;
@@ -277,7 +284,7 @@
   --color-border-focus: #5C98F4;
   --color-border-info: #86B1D0;
   --color-border-success: #7EBA7A;
-  --color-border-warning: #D6AE5E;
+  --color-border-warning: #FFD54A;
   --color-border-critical: #E88383;
   --color-border-advice: #AEA1DA;
   --color-tonal-bg: #000D24;
@@ -294,12 +301,15 @@
   --color-chart-bar: #5C98F4;
   --color-chart-bar-active: #86EA63;
   --color-chart-grid: #3E4349;
-  --color-intelligence-fg: #C9A2FF;
-  --color-intelligence-bg: #2A1D45;
-  --color-intelligence-border: #C9A2FF;
+  --color-gradient-intelligence: linear-gradient(90deg, #FFD54A, #86EA63 30%, #AAC2FE 62%, #5C98F4);
+  --color-intelligence-fg: #86EA63;
+  --color-intelligence-bg: #16260F;
+  --color-intelligence-border: #86EA63;
   --color-intelligence-surface: #02050B;
   --color-intelligence-on-surface: #FFFFFF;
   --color-intelligence-on-surface-low: #CFD0D3;
+  --color-intelligence-track: rgba(255, 255, 255, 0.10);
+  --color-intelligence-raised: #011131;
   --color-field-outline: #95989D;
   --color-field-outline-hover: #E6EAF0;
   --color-field-outline-focus: #5C98F4;
@@ -307,4 +317,72 @@
   --color-field-label-focus: #8DB9FC;
   --color-field-value: #FFFFFF;
   --color-overlay: rgba(19, 23, 28, 0.80);
+}
+
+[data-theme="light"] {
+  --color-bg-base: #F3F5F8;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-highlight: #F3F5F8;
+  --color-bg-hover: rgba(69, 81, 104, 0.04);
+  --color-bg-selected: #EEF4FF;
+  --color-bg-disabled: #F3F5F8;
+  --color-bg-info: #CAEAFF;
+  --color-bg-success: #CFF1CF;
+  --color-bg-warning: #FFF5D0;
+  --color-bg-critical: #FFDBDB;
+  --color-bg-advice: #EBE0FF;
+  --color-bg-inverse: #13171C;
+  --color-fg-high-emphasis: #011131;
+  --color-fg-medium-emphasis: #3E4349;
+  --color-fg-low-emphasis: #5F646B;
+  --color-fg-disabled: #95989D;
+  --color-fg-link: #0853B6;
+  --color-fg-on-primary: #011131;
+  --color-fg-inverse: #FFFFFF;
+  --color-fg-on-inverse: #FFFFFF;
+  --color-fg-info: #004F77;
+  --color-fg-success: #125800;
+  --color-fg-warning: #6B3B00;
+  --color-fg-critical: #890619;
+  --color-fg-advice: #4E2F89;
+  --color-border-base: #DDE0E4;
+  --color-border-subtle: #E6EAF0;
+  --color-border-control: #858A91;
+  --color-border-hover: #71757A;
+  --color-border-focus: #00449D;
+  --color-border-info: #5689AC;
+  --color-border-success: #2D831A;
+  --color-border-warning: #BE8213;
+  --color-border-critical: #C40326;
+  --color-border-advice: #8B78C0;
+  --color-tonal-bg: #EEF4FF;
+  --color-tonal-bg-hover: #DBE9FE;
+  --color-tonal-fg: #003580;
+  --color-selection-base: #0853B6;
+  --color-selection-fg: #FFFFFF;
+  --color-accent-surface: #0853B6;
+  --color-accent-fg: #FFFFFF;
+  --color-accent-fg-low: #DBE9FE;
+  --color-destructive-base: #C40326;
+  --color-destructive-hover: #890619;
+  --color-destructive-on-destructive: #FFFFFF;
+  --color-chart-bar: #3F80E8;
+  --color-chart-bar-active: #011131;
+  --color-chart-grid: #E6EAF0;
+  --color-gradient-intelligence: linear-gradient(90deg, #FFD54A, #86EA63 30%, #AAC2FE 62%, #0853B6);
+  --color-intelligence-fg: #2E6B12;
+  --color-intelligence-bg: #F4FCEF;
+  --color-intelligence-border: #2E6B12;
+  --color-intelligence-surface: #FFFFFF;
+  --color-intelligence-on-surface: #011131;
+  --color-intelligence-on-surface-low: #5F646B;
+  --color-intelligence-track: #E6EAF0;
+  --color-intelligence-raised: #F9FAFC;
+  --color-field-outline: #858A91;
+  --color-field-outline-hover: #011131;
+  --color-field-outline-focus: #0853B6;
+  --color-field-label: #5F646B;
+  --color-field-label-focus: #0853B6;
+  --color-field-value: #011131;
+  --color-overlay: rgba(113, 117, 122, 0.64);
 }

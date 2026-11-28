@@ -56,12 +56,21 @@ const fieldStatus: Record<Provenance, FieldStatus> = {
  * It shows where the value came from (ConfidenceMarker), tints values nobody has checked yet,
  * escalates to warning or error when confidence is low or a check fails, and can offer a fix.
  * Editing the value hands it to the user: provenance becomes "edited" (the screen decides that).
+ *
+ * Luz de IA, by emphasis: a value Clara reads (low) gets one beam of light along its outline as it
+ * arrives, then nothing; a value Clara suggests (medium) keeps a lit ring until the user confirms or
+ * edits it, and the light sweeps again when a suggestion is accepted. Review and mismatch carry no
+ * light: the status color speaks. The light itself is Field's `intelligence` standard.
  */
 export function AIField(props: TextField | MoneyField) {
   const { label, id, provenance, message, helper, suggestion, required, revealIndex, inputMode, className } = props;
   const status = controlStatus[provenance];
   // The suggestion button disappears once accepted; focus moves to the field so keyboard users aren't dropped.
   const controlId = useRef<string>("");
+
+  // The Luz de IA standard lives in Field: AIField only maps provenance to it.
+  const intelligence = provenance === "suggested" ? "suggested" : provenance === "read" && revealIndex !== undefined ? "read" : undefined;
+  const revealDelay = `calc(${revealIndex ?? 0} * var(--motion-intelligence-stagger) + var(--motion-intelligence-reveal))`;
 
   return (
     <Field
@@ -72,6 +81,9 @@ export function AIField(props: TextField | MoneyField) {
       message={message}
       status={fieldStatus[provenance]}
       required={required}
+      intelligence={intelligence}
+      intelligenceCue={intelligence === "suggested" ? String(props.value) : undefined}
+      intelligenceDelay={intelligence === "read" ? revealDelay : undefined}
       className={cx("ai-field", revealIndex !== undefined && "ai-field--reveal", className)}
       style={revealIndex !== undefined ? ({ "--reveal-index": revealIndex } as CSSProperties) : undefined}
       footer={
@@ -81,7 +93,7 @@ export function AIField(props: TextField | MoneyField) {
             <p className="ai-field__suggestion-text">{suggestion.text}</p>
             <Button
               size="sm"
-              variant="tonal"
+              variant="intelligenceSecondary"
               onClick={() => {
                 suggestion.onAccept();
                 requestAnimationFrame(() => document.getElementById(controlId.current)?.focus());

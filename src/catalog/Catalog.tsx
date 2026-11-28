@@ -1,10 +1,74 @@
 import { useState, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, Home, Plus, Receipt, Settings, Users, Wallet } from "lucide-react";
-import { Button, Card, ConfidenceMarker, Input, Select, Skeleton, Spinner, Tag } from "../components/atoms";
+import { Button, Card, ConfidenceMarker, Halo, Input, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
 import { AIField, Alert, CurrencyInput, Field, FileItem, RadioCardGroup, StatCard, useToast } from "../components/molecules";
 import { Banner, FileUpload, FileViewer, ReadingProgress, SideNav, Stepper, Table, TopBar, ValidationSummary } from "../components/organisms";
+import { ApplySpecimen, BannerSpecimen, FieldSpecimen, ReadingSpecimen, type Tone } from "../demos/IntelligenceSpecimens";
 import { formatMoney } from "../lib/format";
 import "./Catalog.css";
+
+/** The same demo on a light and a dark Intelligence surface, side by side (theme scopes). */
+function Duo({ children }: { children: (tone: Tone) => ReactNode }) {
+  return (
+    <div className="duo">
+      {(["light", "dark"] as const).map((tone) => (
+        <figure key={tone} className="duo__figure">
+          <ThemeScope theme={tone} className="duo__panel">
+            {children(tone)}
+          </ThemeScope>
+          <figcaption className="duo__caption">{tone === "light" ? "Fondo claro" : "Fondo oscuro"}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+function HaloModes() {
+  const [cue, setCue] = useState(0);
+  const modes: Array<[HaloMode, string]> = [
+    ["rest", "Reposo"],
+    ["sweep", "Barrido"],
+    ["orbit", "Órbita"],
+  ];
+  return (
+    <div className="duo__halos">
+      {modes.map(([mode, label]) => (
+        <Halo key={mode} mode={mode} cue={mode === "sweep" ? cue : undefined} glow={mode !== "rest"}>
+          {mode === "sweep" ? (
+            <button type="button" className="duo__halo-box duo__halo-box--action" onClick={() => setCue((c) => c + 1)}>
+              {label}
+              <span className="visually-hidden">, repetir</span>
+            </button>
+          ) : (
+            <span className="duo__halo-box">{label}</span>
+          )}
+        </Halo>
+      ))}
+    </div>
+  );
+}
+
+/** The Luz de IA standard on plain MD3 fields: a value Clara read (one beam) and one it suggests (lit ring). */
+function IntelligenceFields() {
+  const [run, setRun] = useState(0);
+  return (
+    <div className="stack">
+      <div className="grid-3" key={run}>
+        <Field label="Proveedor" intelligence="read" helper="intelligence=&quot;read&quot;: un haz al llegar.">
+          {(p) => <Input {...p} status="intelligence" defaultValue="Papelería Lumbre, S.A. de C.V." />}
+        </Field>
+        <Field label="RFC del proveedor" intelligence="suggested" helper="intelligence=&quot;suggested&quot;: anillo hasta confirmar.">
+          {(p) => <Input {...p} status="intelligence" defaultValue="TCA210407Q52" />}
+        </Field>
+      </div>
+      <div className="row">
+        <Button variant="ghost" size="sm" onClick={() => setRun((r) => r + 1)}>
+          Repetir la luz
+        </Button>
+      </div>
+    </div>
+  );
+}
 
 function Specimen({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   return (
@@ -50,6 +114,7 @@ export function Catalog() {
           <a href="#atoms">Atoms</a>
           <a href="#molecules">Molecules</a>
           <a href="#organisms">Organisms</a>
+          <a href="#intelligence">Clara Intelligence</a>
         </nav>
       </header>
 
@@ -57,7 +122,8 @@ export function Catalog() {
         <Specimen title="Button" note="Emphasis pyramid: one high (primary) per view, a few medium (tonal, secondary), the rest low (ghost).">
           <div className="row">
             <Button>Pagar factura</Button>
-            <Button variant="tonal">Usar este RFC</Button>
+            <Button variant="tonal">Ver sugerencias</Button>
+            <Button variant="intelligenceSecondary">Usar este RFC</Button>
             <Button variant="secondary">Nueva tarjeta</Button>
             <Button variant="ghost">Ver detalle</Button>
             <Button variant="destructive">Bloquear tarjeta</Button>
@@ -73,11 +139,11 @@ export function Catalog() {
               Continuar
             </Button>
           </div>
-          <div className="row row--inverse">
+          <ThemeScope theme="dark" className="row row--inverse">
             <Button variant="inversePrimary">Revisar</Button>
             <Button variant="inverseSecondary">Más tarde</Button>
             <Button variant="inverseGhost">Saber más</Button>
-          </div>
+          </ThemeScope>
         </Specimen>
         <Specimen title="Tag" note="The label carries the status; color reinforces it.">
           <div className="row">
@@ -127,7 +193,7 @@ export function Catalog() {
       </Level>
 
       <Level id="molecules" title="Molecules" intro="Atoms working as a unit with one responsibility.">
-        <Specimen title="Field" note="Label, control, helper and message, wired with aria-describedby.">
+        <Specimen title="Field" note="Outlined (MD3) with Prism tokens. Label, control, helper and message, wired with aria-describedby. The intelligence prop adds the Luz de IA standard to any field.">
           <div className="grid-3">
             <Field label="RFC del proveedor" helper="12 caracteres para empresas.">
               {(p) => <Input {...p} placeholder="Ej. ABC123456XY1" />}
@@ -139,6 +205,7 @@ export function Catalog() {
               {(p) => <CurrencyInput {...p} value={amount} onValueChange={setAmount} />}
             </Field>
           </div>
+          <IntelligenceFields />
         </Specimen>
         <Specimen title="AIField · New" note="A Field Clara Intelligence filled. Try editing, or accept the suggestion.">
           <div className="grid-3">
@@ -231,20 +298,8 @@ export function Catalog() {
       </Level>
 
       <Level id="organisms" title="Organisms" intro="Sections of a screen, shown in context.">
-        <Specimen title="Banner" note="Intelligence variant: navy surface, gradient as accent.">
+        <Specimen title="Banner" note="Info variant. The intelligence variant is under Clara Intelligence.">
           <div className="stack">
-            <Banner
-              variant="intelligence"
-              eyebrow="Clara Intelligence"
-              title="Clara clasificó 128 gastos esta semana"
-              description="Revisa las 6 sugerencias que necesitan tu confirmación."
-              actions={
-                <>
-                  <Button variant="inversePrimary">Revisar</Button>
-                  <Button variant="inverseSecondary">Más tarde</Button>
-                </>
-              }
-            />
             <Banner title="Nuevo: tarjetas para viajes" description="Límites por viaje y reportes en un clic." actions={<Button variant="secondary">Conocer más</Button>} />
           </div>
         </Specimen>
@@ -340,6 +395,34 @@ export function Catalog() {
               <TopBar userInitials="MO" userName="Mariana Ortega" hasNotifications />
             </div>
           </div>
+        </Specimen>
+      </Level>
+
+      <Level
+        id="intelligence"
+        title="Clara Intelligence"
+        intro="The sparkle says Clara did it; the light says what it's doing. The light is a gradient from amber.300 (a saturated yellow) through accent.highlight (spring green) and sky blue to accent.surface (Clara blue): sky blue bridges green and blue so they never turn muddy. Every piece works on light and dark surfaces: each is shown in both."
+      >
+        <Specimen title="gradient.intelligence" note="Full gradient for fills (progress, the story timeline); intelligenceMark is its light half, behind the navy sparkle.">
+          <div className="accent-swatches">
+            <div className="accent-swatch accent-swatch--fill" />
+            <div className="accent-swatch accent-swatch--mark" />
+          </div>
+        </Specimen>
+        <Specimen title="Halo · New" note="Rest: Clara touched this. Sweep: Clara just finished (replays on click). Orbit: a loop, wherever it's used.">
+          <Duo>{() => <HaloModes />}</Duo>
+        </Specimen>
+        <Specimen title="Banner · intelligence" note="The light sweeps the edge once when it arrives.">
+          <Duo>{(tone) => <BannerSpecimen tone={tone} />}</Duo>
+        </Specimen>
+        <Specimen title="ReadingRing · New" note="Compact reading progress. Its light orbits in a loop.">
+          <Duo>{(tone) => <ReadingSpecimen tone={tone} />}</Duo>
+        </Specimen>
+        <Specimen title="Suggested value" note="A value Clara proposed keeps its ring until you confirm it.">
+          <Duo>{(tone) => <FieldSpecimen tone={tone} />}</Duo>
+        </Specimen>
+        <Specimen title="Button · intelligence" note="Confirms the AI's work. Its light orbits in a loop.">
+          <Duo>{() => <ApplySpecimen />}</Duo>
         </Specimen>
       </Level>
     </div>

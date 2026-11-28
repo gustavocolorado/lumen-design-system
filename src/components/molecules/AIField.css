@@ -1,24 +1,16 @@
 /*
- * Reveal: the field lands in place as Clara finds it. The value arrives with a short
- * Intelligence glow that fades, so the eye follows the AI from field to field.
+ * Reveal: the field lands in place as Clara finds it, and a beam of light travels its outline once
+ * (Halo, see AIField.tsx), so the eye follows the AI from field to field.
  * Timing comes from motion.intelligence.*; the global reduced-motion rule makes it instant.
  */
 .ai-field--reveal {
   animation: ai-field-in var(--motion-intelligence-reveal) var(--motion-easing-emphasized) both;
   animation-delay: calc(var(--reveal-index, 0) * var(--motion-intelligence-stagger));
 }
-.ai-field--reveal .ai-field__control > .control {
-  animation: ai-field-glow var(--motion-duration-deliberate) var(--motion-easing-standard) backwards;
-  animation-delay: calc(var(--reveal-index, 0) * var(--motion-intelligence-stagger) + var(--motion-intelligence-reveal));
-}
 
 @keyframes ai-field-in {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
-}
-@keyframes ai-field-glow {
-  from { box-shadow: var(--shadow-intelligence); }
-  to { box-shadow: none; }
 }
 
 .ai-field__suggestion {

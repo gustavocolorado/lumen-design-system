@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 import account from "../../data/account.json";
-import { Button, Highlight, Select, Sequence, Tag, type TagStatus } from "../components/atoms";
+import { Button, Highlight, Select, Sequence, Tag, ThemeScope, type TagStatus } from "../components/atoms";
 import { Banner, BarChart, Table, TaskList, type BarDatum, type Task } from "../components/organisms";
 import { PageHeader, SectionCard, StatCard } from "../components/molecules";
 import { formatMoney } from "../lib/format";
@@ -63,18 +63,21 @@ export function Home() {
           }
         />
 
-        <Banner
-          variant="intelligence"
-          title="Clara Intelligence clasificó 128 gastos esta semana"
-          description="Revisa las 6 sugerencias que necesitan tu confirmación."
-          actions={
-            <>
-              {/* "Pagar a proveedor" is this view's one high-emphasis action; the banner's is medium. */}
-              <Button variant="inverseSecondary">Revisar</Button>
-              <Button variant="inverseGhost">Más tarde</Button>
-            </>
-          }
-        />
+        {/* The AI banner stays on the dark Intelligence surface in both modes: it's the one place Home talks about the AI. */}
+        <ThemeScope theme="dark">
+          <Banner
+            variant="intelligence"
+            title="Clara Intelligence clasificó 128 gastos esta semana"
+            description="Revisa las 6 sugerencias que necesitan tu confirmación."
+            actions={
+              <>
+                {/* "Pagar a proveedor" is this view's one high-emphasis action; the banner's is medium. */}
+                <Button variant="inverseSecondary">Revisar</Button>
+                <Button variant="inverseGhost">Más tarde</Button>
+              </>
+            }
+          />
+        </ThemeScope>
 
         <div className="home__stats">
           <StatCard tone="accent" label="Saldo disponible" value={formatMoney(clara.available_balance)} meta={`${clara.label} •• ${clara.last4}`} />

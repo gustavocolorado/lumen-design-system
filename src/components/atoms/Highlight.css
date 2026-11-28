@@ -11,4 +11,4 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .highlight { background: var(--color-accent-highlight); }
 }
-:root[data-theme="dark"] .highlight { background: var(--color-accent-highlight); }
+[data-theme="dark"] .highlight { background: var(--color-accent-highlight); }
