@@ -1,0 +1,30 @@
+.bar-chart { margin: 0; display: flex; flex-direction: column; }
+.bar-chart__summary { display: flex; align-items: baseline; gap: var(--space-2); margin-bottom: var(--space-4); }
+.bar-chart__summary-label { font: var(--font-body-md); color: var(--color-fg-medium-emphasis); }
+.bar-chart__summary-value { font: var(--font-amount-md); font-variant-numeric: var(--numeric-amount-md); color: var(--color-fg-high-emphasis); }
+
+.bar-chart__plot,
+.bar-chart__labels { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-3); justify-items: center; }
+.bar-chart__plot {
+  grid-template-rows: 100%;
+  align-items: end;
+  height: 168px;
+  border-bottom: 1px solid var(--color-chart-grid);
+  background-image: linear-gradient(to top, var(--color-chart-grid) 1px, transparent 1px);
+  background-size: 100% 25%;
+}
+.bar-chart__bar {
+  width: min(100%, 40px);
+  border-radius: var(--radius-control) var(--radius-control) var(--radius-sm) var(--radius-sm);
+  background: var(--color-chart-bar);
+  transform-origin: bottom;
+  /* Bars rise left to right, in reading order, landing softly (stageshow: decelerate, no bounce). */
+  animation: bar-grow var(--motion-duration-deliberate) var(--motion-easing-arrival) backwards;
+  animation-delay: calc(var(--motion-sequence-arrival) * 0.5 + var(--bar-index, 0) * var(--motion-count-stagger));
+}
+.bar-chart__bar--active { background: var(--color-chart-bar-active); }
+.bar-chart__labels { margin-top: var(--space-2); }
+.bar-chart__label { font: var(--font-body-sm); color: var(--color-fg-low-emphasis); }
+.bar-chart__label--active { font: var(--font-label-sm); color: var(--color-fg-high-emphasis); }
+
+@keyframes bar-grow { from { transform: scaleY(0); } }

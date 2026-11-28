@@ -7,3 +7,6 @@ export { Stepper, type Step, type StepState } from "./Stepper";
 export { Table, type Column } from "./Table";
 export { TopBar } from "./TopBar";
 export { ValidationSummary, type ValidationItem } from "./ValidationSummary";
+export { BarChart, type BarDatum } from "./BarChart";
+export { TaskList, type Task } from "./TaskList";
+export { ReadingRing } from "./ReadingRing";

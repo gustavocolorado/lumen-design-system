@@ -11,7 +11,7 @@
   background: var(--color-border-subtle);
   transition: background-color var(--motion-duration-slow) var(--motion-easing-standard);
 }
-.stepper__step--completed:not(:last-child)::after { background: var(--color-primary-base); }
+.stepper__step--completed:not(:last-child)::after { background: var(--color-selection-base); }
 
 .stepper__button {
   display: inline-flex;
@@ -41,9 +41,9 @@ button.stepper__button:hover .stepper__label { text-decoration: underline; text-
 }
 .stepper__label { font: var(--font-label-md); color: var(--color-fg-low-emphasis); }
 
-.stepper__step--current .stepper__indicator { border-color: var(--color-primary-base); background: var(--color-primary-base); color: var(--color-fg-on-primary); }
+.stepper__step--current .stepper__indicator { border-color: var(--color-selection-base); background: var(--color-selection-base); color: var(--color-selection-fg); }
 .stepper__step--current .stepper__label { color: var(--color-fg-high-emphasis); }
-.stepper__step--completed .stepper__indicator { border-color: var(--color-primary-base); background: var(--color-primary-base); color: var(--color-fg-on-primary); }
+.stepper__step--completed .stepper__indicator { border-color: var(--color-selection-base); background: var(--color-selection-base); color: var(--color-selection-fg); }
 .stepper__step--completed .stepper__label { color: var(--color-fg-medium-emphasis); }
 .stepper__step--error .stepper__indicator { border-color: var(--color-border-critical); color: var(--color-fg-critical); }
 .stepper__step--error .stepper__label { color: var(--color-fg-critical); }

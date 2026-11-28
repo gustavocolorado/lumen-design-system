@@ -1,0 +1,44 @@
+/* Exploration page. Layout only; every visual comes from Halo, ReadingRing, Banner, Button and Input. */
+.lab {
+  min-height: 100vh;
+  padding: var(--space-12) var(--space-8) var(--space-16);
+  background: var(--color-intelligence-surface);
+  color: var(--color-intelligence-on-surface);
+}
+.lab__header { max-width: 72ch; margin: 0 auto var(--space-12); text-align: center; }
+.lab__eyebrow { margin: 0 0 var(--space-2); font: var(--font-caption-lg); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-intelligence-on-surface-low); }
+.lab__title { margin: 0; font: var(--font-display-lg); letter-spacing: var(--tracking-display-lg); }
+.lab__lede { margin: var(--space-3) 0 0; font: var(--font-body-lg); color: var(--color-intelligence-on-surface-low); }
+
+.lab__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-intelligence-track);
+}
+.lab__cell {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8) var(--space-6);
+  border-bottom: 1px solid var(--color-intelligence-track);
+}
+.lab__cell:nth-child(odd) { border-right: 1px solid var(--color-intelligence-track); }
+.lab__stage { display: grid; place-items: center; flex: 1; min-height: calc(var(--size-control-lg) * 6); }
+.lab__caption { margin: var(--space-6) 0 0; font: var(--font-label-md); }
+.lab__number { font-variant-numeric: tabular-nums; color: var(--color-intelligence-on-surface-low); margin-right: var(--space-2); }
+.lab__note { margin: var(--space-1) 0 0; font: var(--font-body-sm); color: var(--color-intelligence-on-surface-low); }
+
+.lab__stack { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); width: 100%; }
+.lab__field { display: flex; flex-direction: column; gap: var(--space-2); width: min(100%, 360px); }
+.lab__field-label { display: flex; align-items: center; gap: var(--space-2); font: var(--font-label-md); }
+.lab__field-help { margin: 0; font: var(--font-body-sm); color: var(--color-intelligence-on-surface-low); }
+.lab__row { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+
+@media (max-width: 800px) {
+  .lab { padding: var(--space-8) var(--space-4); }
+  .lab__grid { grid-template-columns: 1fr; }
+  .lab__cell:nth-child(odd) { border-right: 0; }
+}

@@ -1,0 +1,15 @@
+.section-card { display: flex; flex-direction: column; }
+.section-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--space-16);
+  padding: var(--space-4) var(--space-6) 0;
+}
+.section-card__title { margin: 0; font: var(--font-heading-sm); letter-spacing: var(--tracking-heading-sm); }
+.section-card__header a { color: var(--color-fg-link); font: var(--font-label-md); text-decoration: none; }
+.section-card__header a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.section-card__body { flex: 1; }
+.section-card__body--padded { padding: var(--space-4) var(--space-6) var(--space-6); }
+.section-card__body--flush { padding-top: var(--space-3); }

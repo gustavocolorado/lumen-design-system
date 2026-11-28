@@ -1,0 +1,50 @@
+@property --reading-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.reading-ring { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); text-align: center; }
+.reading-ring__dial {
+  --ring-size: calc(var(--size-control-lg) * 4);
+  --ring-width: var(--space-2);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--ring-size);
+  height: var(--ring-size);
+  border-radius: var(--radius-pill);
+  background: var(--color-intelligence-raised);
+}
+.reading-ring__track,
+.reading-ring__fill {
+  position: absolute;
+  inset: var(--space-3);
+  border-radius: var(--radius-pill);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-width)), #000 calc(100% - var(--ring-width) + 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-width)), #000 calc(100% - var(--ring-width) + 1px));
+}
+.reading-ring__track { background: var(--color-intelligence-track); }
+/* The fill is the brand gradient revealed clockwise; the angle eases toward each new value. */
+.reading-ring__fill {
+  --reading-angle: calc(var(--reading-percent, 0) * 3.6deg);
+  background: var(--color-gradient-halo-ring);
+  -webkit-mask:
+    conic-gradient(#000 var(--reading-angle), transparent 0),
+    radial-gradient(farthest-side, transparent calc(100% - var(--ring-width)), #000 calc(100% - var(--ring-width) + 1px));
+  -webkit-mask-composite: source-in;
+  mask:
+    conic-gradient(#000 var(--reading-angle), transparent 0) intersect,
+    radial-gradient(farthest-side, transparent calc(100% - var(--ring-width)), #000 calc(100% - var(--ring-width) + 1px));
+  transition: --reading-angle var(--motion-duration-deliberate) var(--motion-easing-standard);
+}
+.reading-ring__value {
+  position: relative;
+  font: var(--font-amount-xl);
+  letter-spacing: var(--tracking-amount-xl);
+  font-variant-numeric: var(--numeric-amount-xl);
+  color: var(--color-intelligence-on-surface);
+}
+.reading-ring__unit { font: var(--font-label-md); color: var(--color-intelligence-on-surface-low); }
+.reading-ring__label { margin: var(--space-3) 0 0; font: var(--font-label-md); color: var(--color-intelligence-on-surface); }
+.reading-ring__status { margin: 0; min-height: 1lh; font: var(--font-body-sm); color: var(--color-intelligence-on-surface-low); }

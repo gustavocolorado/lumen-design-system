@@ -6,3 +6,5 @@ export { FileItem, type FileStatus } from "./FileItem";
 export { RadioCardGroup, type RadioCardOption } from "./RadioCardGroup";
 export { StatCard } from "./StatCard";
 export { ToastProvider, useToast } from "./Toast";
+export { PageHeader } from "./PageHeader";
+export { SectionCard } from "./SectionCard";

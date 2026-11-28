@@ -68,7 +68,7 @@
     },
     {
       "fg": "intelligence.onSurface",
-      "bg": ["intelligence.surface"],
+      "bg": ["intelligence.surface", "intelligence.raised"],
       "level": "text"
     },
     {
@@ -92,8 +92,18 @@
       "level": "ui"
     },
     {
-      "fg": "primary.base",
+      "fg": "selection.base",
       "bg": ["bg.base", "bg.surface"],
+      "level": "ui"
+    },
+    {
+      "fg": "selection.fg",
+      "bg": ["selection.base"],
+      "level": "text"
+    },
+    {
+      "fg": "primary.base",
+      "bg": ["nav.bg", "intelligence.surface"],
       "level": "ui"
     },
     {
@@ -128,12 +138,37 @@
     },
     {
       "fg": "intelligence.onSurfaceLow",
-      "bg": ["intelligence.surface"],
+      "bg": ["intelligence.surface", "intelligence.raised"],
       "level": "text"
     },
     {
       "fg": "fg.onInverse",
       "bg": ["bg.inverse"],
+      "level": "text"
+    },
+    {
+      "fg": "chart.bar",
+      "bg": ["bg.surface"],
+      "level": "ui"
+    },
+    {
+      "fg": "chart.barActive",
+      "bg": ["bg.surface"],
+      "level": "ui"
+    },
+    {
+      "fg": "accent.fg",
+      "bg": ["accent.surface"],
+      "level": "text"
+    },
+    {
+      "fg": "accent.onHighlight",
+      "bg": ["accent.highlight"],
+      "level": "text"
+    },
+    {
+      "fg": "accent.fgLow",
+      "bg": ["accent.surface"],
       "level": "text"
     }
   ]

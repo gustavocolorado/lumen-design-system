@@ -41,26 +41,8 @@
 .banner--info .banner__description { color: var(--color-fg-medium-emphasis); }
 .banner--info .banner__eyebrow { color: var(--color-fg-low-emphasis); }
 
-/* intelligence: navy surface, gradient as a 2px top hairline and as the icon's tile */
-.banner--intelligence { background: var(--color-intelligence-surface); color: var(--color-intelligence-on-surface); }
-.banner--intelligence::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background: var(--color-gradient-intelligence);
-}
-.banner--intelligence::after {
-  content: "";
-  position: absolute;
-  inset: -40% -10% auto auto;
-  width: 360px;
-  height: 360px;
-  background: var(--color-gradient-intelligence);
-  opacity: 0.16;
-  filter: blur(80px);
-  pointer-events: none;
-}
+/* intelligence: near-black surface lit by a Halo ring (see Banner.tsx); the sparkle sits on the gradient tile. */
+.banner--intelligence { background: var(--color-intelligence-surface); color: var(--color-intelligence-on-surface); overflow: visible; }
 .banner--intelligence .banner__mark { background: var(--color-gradient-intelligence); color: var(--color-intelligence-on-surface); }
 .banner--intelligence .banner__eyebrow,
 .banner--intelligence .banner__description { color: var(--color-intelligence-on-surface-low); }

@@ -1,10 +1,20 @@
 .stat-card { display: flex; flex-direction: column; gap: var(--space-2); }
-.stat-card__label { margin: 0; font: var(--font-body-md); color: var(--color-fg-medium-emphasis); }
+.stat-card__label { margin: 0; font: var(--font-label-md); color: var(--color-fg-medium-emphasis); }
 .stat-card__value {
   margin: 0;
-  font: var(--font-amount-lg);
-  letter-spacing: var(--tracking-amount-lg);
-  font-variant-numeric: var(--numeric-amount-lg);
+  font: var(--font-amount-xl);
+  letter-spacing: var(--tracking-amount-xl);
+  font-variant-numeric: var(--numeric-amount-xl);
   color: var(--color-fg-high-emphasis);
 }
 .stat-card__meta { display: flex; align-items: center; gap: var(--space-2); font: var(--font-body-sm); color: var(--color-fg-low-emphasis); }
+
+/* accent: same card on Clara blue; white ink in light, navy ink in dark. */
+.stat-card--accent,
+:root[data-theme="dark"] .stat-card--accent { background: var(--color-accent-surface); box-shadow: none; }
+.stat-card--accent .stat-card__label,
+.stat-card--accent .stat-card__meta { color: var(--color-accent-fg-low); }
+.stat-card--accent .stat-card__value { color: var(--color-accent-fg); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .stat-card--accent { box-shadow: none; }
+}

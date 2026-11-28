@@ -1,29 +1,54 @@
 import { useEffect, useState } from "react";
 import { Catalog } from "./catalog/Catalog";
 import { ToastProvider } from "./components/molecules";
+import { BeforeAfter } from "./pages/BeforeAfter";
+import { Home } from "./pages/Home";
+import { IntelligenceLab } from "./pages/IntelligenceLab";
 import { TokenPreview } from "./TokenPreview";
 
 type Theme = "system" | "light" | "dark";
-type Route = "components" | "tokens";
+type Route = "components" | "tokens" | "home" | "before-after" | "intelligence";
 
 // Hash routes that start with "#/" are pages; plain anchors (#atoms) stay on the current page.
-const readRoute = (): Route => (window.location.hash.startsWith("#/tokens") ? "tokens" : "components");
+const readRoute = (): Route => {
+  const hash = window.location.hash;
+  if (hash.startsWith("#/tokens")) return "tokens";
+  if (hash.startsWith("#/home")) return "home";
+  if (hash.startsWith("#/before-after")) return "before-after";
+  if (hash.startsWith("#/intelligence")) return "intelligence";
+  return "components";
+};
 
 export function App() {
-  const [theme, setTheme] = useState<Theme>("system");
+  // "?theme=light" in the hash pins a theme, so the before/after iframe matches the light screenshot.
+  const [theme, setTheme] = useState<Theme>(() => {
+    const m = window.location.hash.match(/theme=(light|dark)/);
+    return m ? (m[1] as Theme) : "system";
+  });
   const [route, setRoute] = useState<Route>(readRoute);
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === "system") root.removeAttribute("data-theme");
-    else root.setAttribute("data-theme", theme);
-  }, [theme]);
+    // The Intelligence exploration is designed on the dark surface, so it pins dark.
+    const effective = route === "intelligence" ? "dark" : theme;
+    if (effective === "system") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", effective);
+  }, [theme, route]);
 
   useEffect(() => {
     const onHash = () => setRoute(readRoute());
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
+
+  // Product screens render full-bleed, without the project bar, so they match the screenshots.
+  if (route === "home") {
+    return (
+      <ToastProvider>
+        <Home />
+      </ToastProvider>
+    );
+  }
 
   return (
     <ToastProvider>
@@ -35,6 +60,13 @@ export function App() {
           <a href="#/tokens" aria-current={route === "tokens" ? "page" : undefined}>
             Tokens
           </a>
+          <a href="#/before-after" aria-current={route === "before-after" ? "page" : undefined}>
+            Antes y después
+          </a>
+          <a href="#/intelligence" aria-current={route === "intelligence" ? "page" : undefined}>
+            Luz de IA
+          </a>
+          <a href="#/home">Home</a>
         </nav>
         <label className="dev-bar__theme">
           Tema
@@ -47,6 +79,8 @@ export function App() {
       </div>
       <main>
         {route === "components" && <Catalog />}
+        {route === "before-after" && <BeforeAfter />}
+        {route === "intelligence" && <IntelligenceLab />}
         {route === "tokens" && (
           <div className="app">
             <h1 className="app-title">Prism tokens</h1>

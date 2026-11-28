@@ -12,7 +12,9 @@ export type ButtonVariant =
   | "destructive"
   | "inversePrimary"
   | "inverseSecondary"
-  | "inverseGhost";
+  | "inverseGhost"
+  /** Confirms the AI's work. Dark pill meant to sit inside a Halo (shape="pill"). */
+  | "intelligence";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;

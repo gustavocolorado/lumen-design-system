@@ -18,7 +18,7 @@
 .file-item--warning .file-item__status, .file-item--warning .file-item__detail { color: var(--color-fg-warning); }
 .file-item--invalid { border-color: var(--color-border-critical); }
 .file-item--invalid .file-item__status, .file-item--invalid .file-item__detail { color: var(--color-fg-critical); }
-.file-item--uploading .file-item__status { color: var(--color-primary-base); }
+.file-item--uploading .file-item__status { color: var(--color-selection-base); }
 .file-item__remove {
   display: inline-grid;
   place-items: center;
