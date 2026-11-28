@@ -1,0 +1,40 @@
+.segmented {
+  display: inline-flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-surface);
+}
+.segmented__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-control-md);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  color: var(--color-fg-medium-emphasis);
+  font: var(--font-label-md);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-normal) var(--motion-easing-standard), color var(--motion-duration-normal) var(--motion-easing-standard);
+}
+.segmented__input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.segmented__option:hover { background: var(--color-bg-hover); }
+.segmented__option--selected { background: var(--color-bg-inverse); color: var(--color-fg-on-inverse); }
+.segmented__option:has(.segmented__input:focus-visible) { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+
+.segmented__dot { width: var(--space-2); height: var(--space-2); border-radius: var(--radius-pill); flex: none; }
+.segmented__dot--success { background: var(--color-border-success); }
+.segmented__dot--warning { background: var(--color-border-warning); }
+.segmented__dot--critical { background: var(--color-border-critical); }
+.segmented__dot--neutral { background: var(--color-border-control); }
+
+/* inverse: glass on a dark stage; the selected segment becomes the light surface. */
+.segmented--inverse { border-color: var(--color-inverse-border); background: var(--color-inverse-ghost-hover); }
+.segmented--inverse .segmented__option { color: var(--color-intelligence-on-surface); }
+.segmented--inverse .segmented__option:hover { background: var(--color-inverse-ghost-hover); }
+.segmented--inverse .segmented__option--selected { background: var(--color-inverse-bg); color: var(--color-inverse-fg); }
+.segmented--inverse .segmented__option:has(.segmented__input:focus-visible) { outline-color: var(--color-inverse-bg); }

@@ -8,3 +8,5 @@ export { StatCard } from "./StatCard";
 export { ToastProvider, useToast } from "./Toast";
 export { PageHeader } from "./PageHeader";
 export { SectionCard } from "./SectionCard";
+export { SummaryList, type SummaryItem } from "./SummaryList";
+export { SegmentedControl, type Segment } from "./SegmentedControl";

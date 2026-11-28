@@ -17,6 +17,8 @@ type Suggestion = {
 
 type Common = {
   label: string;
+  /** Control id, so a ValidationSummary can move focus here. */
+  id?: string;
   provenance: Provenance;
   /** Why the field needs attention, and what to do. */
   message?: ReactNode;
@@ -38,6 +40,7 @@ const controlStatus: Record<Provenance, ControlStatus> = {
   review: "warning",
   mismatch: "error",
   edited: "default",
+  confirmed: "default",
 };
 const fieldStatus: Record<Provenance, FieldStatus> = {
   read: "default",
@@ -45,6 +48,7 @@ const fieldStatus: Record<Provenance, FieldStatus> = {
   review: "warning",
   mismatch: "error",
   edited: "default",
+  confirmed: "default",
 };
 
 /**
@@ -54,7 +58,7 @@ const fieldStatus: Record<Provenance, FieldStatus> = {
  * Editing the value hands it to the user: provenance becomes "edited" (the screen decides that).
  */
 export function AIField(props: TextField | MoneyField) {
-  const { label, provenance, message, helper, suggestion, required, revealIndex, inputMode, className } = props;
+  const { label, id, provenance, message, helper, suggestion, required, revealIndex, inputMode, className } = props;
   const status = controlStatus[provenance];
   // The suggestion button disappears once accepted; focus moves to the field so keyboard users aren't dropped.
   const controlId = useRef<string>("");
@@ -62,6 +66,7 @@ export function AIField(props: TextField | MoneyField) {
   return (
     <Field
       label={label}
+      id={id}
       labelAddon={<ConfidenceMarker provenance={provenance} />}
       helper={helper}
       message={message}

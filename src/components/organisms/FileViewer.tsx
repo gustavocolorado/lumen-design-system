@@ -53,7 +53,7 @@ export function FileViewer({ src, kind, fileName, header, state = "ready", error
             </Alert>
           </div>
         )}
-        {state === "ready" && kind === "pdf" && <iframe className="file-viewer__pdf" src={`${src}#view=FitH`} title={fileName} />}
+        {state === "ready" && kind === "pdf" && <iframe className="file-viewer__pdf" src={`${src}#view=FitH&navpanes=0&pagemode=none`} title={fileName} />}
         {state === "ready" && kind === "image" && (
           <div className="file-viewer__scroll">
             <img className="file-viewer__image" src={src} alt={`Documento ${fileName}`} style={{ width: `${zoom}%` }} />

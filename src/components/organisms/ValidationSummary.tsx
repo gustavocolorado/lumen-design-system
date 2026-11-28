@@ -18,6 +18,8 @@ type ValidationSummaryProps = {
   /** Fields Clara read with high confidence, for the "all good" count. */
   confidentCount: number;
   onSelect: (key: string) => void;
+  /** Id for the heading, so the screen can move focus to it when reading finishes. */
+  headingId?: string;
   className?: string;
 };
 
@@ -25,8 +27,9 @@ type ValidationSummaryProps = {
  * Organism, new in Prism. The review's table of contents: what Clara read well, what needs a look and
  * what doesn't add up. Each item jumps to its field. Mismatches go first: they're the ones that cost money.
  */
-export function ValidationSummary({ items, confidentCount, onSelect, className }: ValidationSummaryProps) {
-  const titleId = useId();
+export function ValidationSummary({ items, confidentCount, onSelect, headingId, className }: ValidationSummaryProps) {
+  const autoId = useId();
+  const titleId = headingId ?? autoId;
   const sorted = [...items].sort((a, b) => (a.severity === b.severity ? 0 : a.severity === "mismatch" ? -1 : 1));
   const title =
     items.length === 0
@@ -40,7 +43,7 @@ export function ValidationSummary({ items, confidentCount, onSelect, className }
       <header className="validation-summary__head">
         {items.length === 0 ? <Icon icon={CheckCircle2} size="md" className="validation-summary__icon" /> : <HaloOrb size="md" />}
         <div>
-          <h2 id={titleId} className="validation-summary__title">
+          <h2 id={titleId} className="validation-summary__title" tabIndex={-1}>
             {title}
           </h2>
           <p className="validation-summary__meta">

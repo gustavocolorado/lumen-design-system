@@ -10,3 +10,4 @@
 .confidence-marker--review { color: var(--color-fg-warning); }
 .confidence-marker--mismatch { color: var(--color-fg-critical); }
 .confidence-marker--edited { color: var(--color-fg-low-emphasis); }
+.confidence-marker--confirmed { color: var(--color-fg-success); }
