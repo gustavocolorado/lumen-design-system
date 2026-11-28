@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { Bell, Search } from "lucide-react";
 import { Icon } from "../atoms/Icon";
 import "./TopBar.css";
@@ -6,14 +7,15 @@ type TopBarProps = { userInitials: string; userName: string; hasNotifications?: 
 
 /** Organism, new in the kit. Global search, notifications and the user. */
 export function TopBar({ userInitials, userName, hasNotifications }: TopBarProps) {
+  const searchId = useId();
   return (
     <header className="top-bar">
       <form role="search" className="top-bar__search" onSubmit={(e) => e.preventDefault()}>
-        <label htmlFor="global-search" className="visually-hidden">
+        <label htmlFor={searchId} className="visually-hidden">
           Buscar
         </label>
         <Icon icon={Search} size="sm" className="top-bar__search-icon" />
-        <input id="global-search" type="search" placeholder="Buscar transacciones, tarjetas o proveedores" className="top-bar__search-input" />
+        <input id={searchId} type="search" placeholder="Buscar transacciones, tarjetas o proveedores" className="top-bar__search-input" />
       </form>
       <div className="top-bar__actions">
         <button type="button" className="top-bar__icon-button" aria-label={hasNotifications ? "Notificaciones, hay nuevas" : "Notificaciones"}>

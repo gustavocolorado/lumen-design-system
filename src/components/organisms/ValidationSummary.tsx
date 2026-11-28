@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { AlertTriangle, CheckCircle2, CircleAlert, Sparkles } from "lucide-react";
 import { cx } from "../../lib/cx";
 import { Icon } from "../atoms/Icon";
@@ -24,6 +25,7 @@ type ValidationSummaryProps = {
  * what doesn't add up. Each item jumps to its field. Mismatches go first: they're the ones that cost money.
  */
 export function ValidationSummary({ items, confidentCount, onSelect, className }: ValidationSummaryProps) {
+  const titleId = useId();
   const sorted = [...items].sort((a, b) => (a.severity === b.severity ? 0 : a.severity === "mismatch" ? -1 : 1));
   const title =
     items.length === 0
@@ -33,11 +35,11 @@ export function ValidationSummary({ items, confidentCount, onSelect, className }
         : `${items.length} datos necesitan tu revisión`;
 
   return (
-    <section className={cx("validation-summary", items.length === 0 && "validation-summary--clear", className)} aria-labelledby="validation-summary-title">
+    <section className={cx("validation-summary", items.length === 0 && "validation-summary--clear", className)} aria-labelledby={titleId}>
       <header className="validation-summary__head">
         <Icon icon={items.length === 0 ? CheckCircle2 : Sparkles} size="md" className="validation-summary__icon" />
         <div>
-          <h2 id="validation-summary-title" className="validation-summary__title">
+          <h2 id={titleId} className="validation-summary__title">
             {title}
           </h2>
           <p className="validation-summary__meta">
