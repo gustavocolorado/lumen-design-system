@@ -148,23 +148,18 @@
     },
     {
       "fg": "accent.fg",
-      "bg": ["accent.surface", "accent.highlight"],
+      "bg": ["accent.surface"],
+      "level": "text"
+    },
+    {
+      "fg": "accent.onHighlight",
+      "bg": ["accent.highlight"],
       "level": "text"
     },
     {
       "fg": "accent.fgLow",
       "bg": ["accent.surface"],
       "level": "text"
-    },
-    {
-      "fg": "accent.chipFg",
-      "bg": ["accent.chipBg"],
-      "level": "text"
-    },
-    {
-      "fg": "accent.surface",
-      "bg": ["nav.bg", "intelligence.surface"],
-      "level": "ui"
     }
   ]
 }

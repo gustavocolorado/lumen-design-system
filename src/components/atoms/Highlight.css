@@ -3,12 +3,12 @@
   margin: 0 calc(var(--space-1) * -1);
   border-radius: var(--radius-sm);
   background: linear-gradient(to top, var(--color-accent-highlight) 45%, transparent 45%);
-  color: inherit;
+  color: var(--color-accent-on-highlight);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-/* On dark surfaces the stroke covers the whole word so navy text stays legible on it. */
+/* On dark surfaces the stroke covers the whole word, so the navy text always sits on sky blue. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .highlight { background: var(--color-accent-highlight); color: var(--color-accent-fg); }
+  :root:not([data-theme="light"]) .highlight { background: var(--color-accent-highlight); }
 }
-:root[data-theme="dark"] .highlight { background: var(--color-accent-highlight); color: var(--color-accent-fg); }
+:root[data-theme="dark"] .highlight { background: var(--color-accent-highlight); }
