@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 import account from "../../data/account.json";
-import { Button, Select, Tag, type TagStatus } from "../components/atoms";
+import { Button, Highlight, Select, Sequence, Tag, type TagStatus } from "../components/atoms";
 import { Banner, BarChart, Table, TaskList, type BarDatum, type Task } from "../components/organisms";
 import { PageHeader, SectionCard, StatCard } from "../components/molecules";
 import { formatMoney } from "../lib/format";
@@ -45,9 +45,13 @@ export function Home() {
   const first = account.user.name.split(" ")[0];
   return (
     <AppShell active="inicio">
-      <div className="home">
+      <Sequence className="home">
         <PageHeader
-          title={`Hola, ${first}`}
+          title={
+            <>
+              Hola, <Highlight>{first}</Highlight>
+            </>
+          }
           description="Esto es lo que pasa hoy en Grupo Andino Comercial."
           actions={
             <>
@@ -72,7 +76,7 @@ export function Home() {
         />
 
         <div className="home__stats">
-          <StatCard label="Saldo disponible" value={formatMoney(clara.available_balance)} meta={`${clara.label} •• ${clara.last4}`} />
+          <StatCard tone="accent" label="Saldo disponible" value={formatMoney(clara.available_balance)} meta={`${clara.label} •• ${clara.last4}`} />
           <StatCard
             label="Gasto de noviembre"
             value={formatMoney(1284560.4)}
@@ -126,7 +130,7 @@ export function Home() {
             ]}
           />
         </SectionCard>
-      </div>
+      </Sequence>
     </AppShell>
   );
 }
