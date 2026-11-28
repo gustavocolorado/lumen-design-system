@@ -1,11 +1,132 @@
-.field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
-.field__label-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
-.field__label { font: var(--font-label-md); color: var(--color-fg-high-emphasis); }
+/*
+ * Outlined field. States map to field.* tokens:
+ * rest 1px field.outline · hover 1px field.outlineHover · focus 2px field.outlineFocus (+ label)
+ * error/warning/success 1px (2px on focus) in the status border color, label in the status fg.
+ */
+.field {
+  --field-outline: var(--color-field-outline);
+  --field-outline-width: 1px;
+  --field-label: var(--color-field-label);
+  --field-label-float: var(--field-label);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.field__box { position: relative; }
+
+/* The control loses its own border and box: the fieldset draws the outline. */
+.field .field__box .control,
+.field .field__box .control:hover,
+.field .field__box .control:focus-within {
+  height: var(--size-field-md);
+  padding: 0 var(--space-4);
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--color-field-value);
+  font: var(--font-body-lg);
+}
+.field .field__box .control--select { padding-right: var(--space-10); }
+.field .field__box .control__input::placeholder { color: transparent; }
+
+.field__outline {
+  position: absolute;
+  inset: 0;
+  top: -0.5em;
+  margin: 0;
+  padding: 0 var(--space-3);
+  border: var(--field-outline-width) solid var(--field-outline);
+  border-radius: var(--radius-control);
+  font: var(--font-label-sm);
+  line-height: 1;
+  pointer-events: none;
+  transition: border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+/* The legend carries the label's text at its floated size: its width is the notch. Hidden until floated. */
+.field__legend {
+  float: none;
+  width: auto;
+  max-width: 0.01px;
+  height: 1em;
+  padding: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: nowrap;
+  font: inherit;
+  line-height: 1;
+  transition: max-width var(--motion-duration-instant) var(--motion-easing-standard);
+}
+.field__legend > span { display: inline-block; padding: 0 var(--space-1); opacity: 0; }
+
+.field__label {
+  position: absolute;
+  top: 50%;
+  left: var(--space-4);
+  max-width: calc(100% - var(--space-8));
+  overflow: hidden;
+  font: var(--font-body-lg);
+  color: var(--field-label);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transform-origin: left center;
+  transition:
+    transform var(--motion-duration-normal) var(--motion-easing-standard),
+    top var(--motion-duration-normal) var(--motion-easing-standard),
+    color var(--motion-duration-fast) var(--motion-easing-standard);
+}
 .field__required { color: var(--color-fg-critical); }
+
+/* Floated: focus, a value, or a control that always shows something (select, date, a prefix). */
+.field__box:focus-within .field__label,
+.field__box:has(.control__input:not(:placeholder-shown)) .field__label,
+.field__box:has(select, input[type="date"], .control__affix) .field__label {
+  top: 0;
+  max-width: calc((100% - var(--space-8)) / 0.75);
+  color: var(--field-label-float);
+  transform: translateY(-50%) scale(0.75);
+}
+.field__box:focus-within .field__legend,
+.field__box:has(.control__input:not(:placeholder-shown)) .field__legend,
+.field__box:has(select, input[type="date"], .control__affix) .field__legend { max-width: 100%; }
+
+.field__box:hover { --field-outline: var(--color-field-outline-hover); }
+.field__box:focus-within {
+  --field-outline: var(--color-field-outline-focus);
+  --field-outline-width: 2px;
+  --field-label-float: var(--color-field-label-focus);
+}
+
+/* Status: outline and label take the status color; focus thickens the outline. */
+.field--error { --field-outline: var(--color-border-critical); --field-label: var(--color-fg-critical); }
+.field--warning { --field-outline: var(--color-border-warning); --field-label: var(--color-fg-warning); }
+.field--success { --field-outline: var(--color-border-success); }
+.field--error .field__box,
+.field--warning .field__box,
+.field--success .field__box { --field-outline: inherit; }
+.field--error .field__box:focus-within { --field-label-float: var(--color-fg-critical); }
+.field--warning .field__box:focus-within { --field-label-float: var(--color-fg-warning); }
+.field--error .field__box:focus-within,
+.field--warning .field__box:focus-within,
+.field--success .field__box:focus-within { --field-outline: inherit; }
+
+.field__box:has(.control--disabled) { --field-outline: var(--color-border-base); --field-label: var(--color-fg-disabled); }
+.field__box:has(.control--readonly) { --field-outline: transparent; }
+
+/* Supporting text row: message and helper start, addon (e.g. ConfidenceMarker) end. */
+.field__support { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); padding: 0 var(--space-4); }
+.field__support-text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.field__addon { flex: none; }
 .field__helper { margin: 0; font: var(--font-body-sm); color: var(--color-fg-low-emphasis); }
 .field__message { display: flex; align-items: flex-start; gap: var(--space-1); margin: 0; font: var(--font-body-sm); }
-.field__message svg { flex: none; margin-top: 0; }
+.field__message svg { flex: none; }
 .field__message--default { color: var(--color-fg-medium-emphasis); }
 .field__message--error { color: var(--color-fg-critical); }
 .field__message--warning { color: var(--color-fg-warning); }
 .field__message--success { color: var(--color-fg-success); }
+
+@media (prefers-reduced-motion: reduce) {
+  .field__label, .field__legend { transition: none; }
+}

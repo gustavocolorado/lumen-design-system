@@ -64,6 +64,7 @@
   --size-control-sm: 32px;
   --size-control-md: 40px;
   --size-control-lg: 48px;
+  --size-field-md: 56px;
   --size-icon-sm: 16px;
   --size-icon-md: 20px;
   --size-icon-lg: 24px;
@@ -164,6 +165,12 @@
   --color-intelligence-surface: #02050B;
   --color-intelligence-on-surface: #FFFFFF;
   --color-intelligence-on-surface-low: #CFD0D3;
+  --color-field-outline: #858A91;
+  --color-field-outline-hover: #011131;
+  --color-field-outline-focus: #0853B6;
+  --color-field-label: #5F646B;
+  --color-field-label-focus: #0853B6;
+  --color-field-value: #011131;
   --color-overlay: rgba(113, 117, 122, 0.64);
 }
 
@@ -221,6 +228,12 @@
     --color-intelligence-surface: #02050B;
     --color-intelligence-on-surface: #FFFFFF;
     --color-intelligence-on-surface-low: #CFD0D3;
+    --color-field-outline: #95989D;
+    --color-field-outline-hover: #E6EAF0;
+    --color-field-outline-focus: #5C98F4;
+    --color-field-label: #DDE0E4;
+    --color-field-label-focus: #8DB9FC;
+    --color-field-value: #FFFFFF;
     --color-overlay: rgba(19, 23, 28, 0.80);
   }
 }
@@ -278,5 +291,11 @@
   --color-intelligence-surface: #02050B;
   --color-intelligence-on-surface: #FFFFFF;
   --color-intelligence-on-surface-low: #CFD0D3;
+  --color-field-outline: #95989D;
+  --color-field-outline-hover: #E6EAF0;
+  --color-field-outline-focus: #5C98F4;
+  --color-field-label: #DDE0E4;
+  --color-field-label-focus: #8DB9FC;
+  --color-field-value: #FFFFFF;
   --color-overlay: rgba(19, 23, 28, 0.80);
 }
