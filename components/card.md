@@ -37,7 +37,6 @@ A surface that groups related content: `bg.surface`, `radius.card` and `shadow.c
 
 ## Accessibility
 
-- Contrast on the dark insight surface (`navy.800`): text 17.7:1, secondary text 11.5:1, carousel dots and outlines 5.6:1, glass tags 5.3:1 (critical) to 5.9:1, sparkles 8.2:1 (springGreen).
+- Contrast on the dark insight surface (`navy.800`): text 17.7:1, secondary text 11.5:1, carousel dots and outlines 5.6:1, glass tags 5.3:1 (critical) to 5.9:1.
 - Targets: carousel dots are 24 × 24 px, the corner action is 60 × 60 px. Both show the `border.focus` ring.
 - Motion: the halo drifts (`motion.effect.drift`, 14 s) and the sparkles twinkle (`motion.effect.sparkle`, 4.8 s). With `prefers-reduced-motion` both stop.
-- Sparkles use `color-effect-sparkle` (light: `claraBlue.300`, dark: `brand.springGreen`) for visibility against the dark surface.
