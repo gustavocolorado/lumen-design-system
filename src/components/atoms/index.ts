@@ -9,4 +9,4 @@ export { Card } from "./Card";
 export { Count } from "./Count";
 export { Highlight } from "./Highlight";
 export { Sequence } from "./Sequence";
-export { Halo, HaloOrb, type HaloMode } from "./Halo";
+export { Halo, type HaloMode } from "./Halo";

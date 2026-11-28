@@ -62,25 +62,7 @@
   to { opacity: 1; }
 }
 
-/* Orb: the mark that replaces the sparkles icon on Intelligence surfaces. */
-.halo-orb {
-  --orb-size: var(--size-icon-lg);
-  display: inline-block;
-  flex: none;
-  width: var(--orb-size);
-  height: var(--orb-size);
-  border-radius: var(--radius-pill);
-  --orb-hole: 52%;
-  background: var(--color-gradient-halo-ring);
-  -webkit-mask: radial-gradient(circle, transparent 0 calc(var(--orb-hole) - 1%), #000 var(--orb-hole));
-  mask: radial-gradient(circle, transparent 0 calc(var(--orb-hole) - 1%), #000 var(--orb-hole));
-}
-.halo-orb--sm { --orb-size: var(--size-icon-sm); --orb-hole: 44%; }
-.halo-orb--lg { --orb-size: var(--size-control-lg); }
-.halo-orb--working { animation: halo-orbit var(--motion-intelligence-orbit) linear infinite; }
-
 @media (prefers-reduced-motion: reduce) {
-  .halo--orbit .halo__trail,
-  .halo-orb--working { animation: none; }
+  .halo--orbit .halo__trail { animation: none; }
   .halo--orbit .halo__trail { opacity: 0; }
 }

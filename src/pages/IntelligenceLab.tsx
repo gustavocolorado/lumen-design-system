@@ -18,8 +18,8 @@ export function IntelligenceLab() {
         <p className="lab__eyebrow">Exploración · Clara Intelligence</p>
         <h1 className="lab__title">Una sola luz</h1>
         <p className="lab__lede">
-          La IA de Clara se reconoce por la luz, no por chispas. Se mueve solo cuando la IA trabaja o termina; en reposo es un anillo quieto. Lo que hizo
-          siempre se dice también con texto.
+          La chispa dice que fue Clara Intelligence; la luz dice qué está haciendo. Se mueve solo cuando la IA trabaja o termina; en reposo es un anillo
+          quieto. Lo que hizo siempre se dice también con texto.
         </p>
       </header>
 
