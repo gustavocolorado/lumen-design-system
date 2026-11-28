@@ -1,0 +1,28 @@
+/* Layout only. Every visual comes from Prism components. */
+.pay { display: flex; flex-direction: column; gap: var(--space-6); }
+
+.pay__upload { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-4); align-items: start; }
+.pay__samples { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+
+.pay__review { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+/* The document stays in view while the user checks fields against it. Explicit height so the PDF fills it. */
+.pay__viewer { position: sticky; top: var(--space-6); height: calc(100vh - var(--space-12) - var(--size-control-lg)); }
+.pay__viewer > * { height: 100%; }
+.pay__form { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.pay__fields { display: flex; flex-direction: column; gap: var(--space-4); }
+.pay__pending { display: flex; flex-direction: column; gap: var(--space-2); }
+
+.pay__actions { display: flex; justify-content: flex-end; gap: var(--space-3); padding-top: var(--space-2); }
+.pay__row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.pay__confirm { display: flex; flex-direction: column; gap: var(--space-4); max-width: 720px; }
+
+.pay__paid { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); max-width: 560px; }
+.pay__paid-icon { color: var(--color-fg-success); }
+.pay__paid-title { margin: 0; font: var(--font-heading-md); letter-spacing: var(--tracking-heading-md); }
+.pay__paid-text { margin: 0 0 var(--space-2); font: var(--font-body-lg); color: var(--color-fg-medium-emphasis); }
+
+@media (max-width: 1100px) {
+  .pay__upload, .pay__review { grid-template-columns: 1fr; }
+  .pay__viewer { position: static; height: 60vh; }
+}
