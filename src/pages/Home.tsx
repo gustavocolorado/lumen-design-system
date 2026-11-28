@@ -69,8 +69,9 @@ export function Home() {
           description="Revisa las 6 sugerencias que necesitan tu confirmación."
           actions={
             <>
-              <Button variant="inversePrimary">Revisar</Button>
-              <Button variant="inverseSecondary">Más tarde</Button>
+              {/* "Pagar a proveedor" is this view's one high-emphasis action; the banner's is medium. */}
+              <Button variant="inverseSecondary">Revisar</Button>
+              <Button variant="inverseGhost">Más tarde</Button>
             </>
           }
         />

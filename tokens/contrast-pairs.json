@@ -215,6 +215,11 @@
       "fg": "field.value",
       "bg": ["bg.surface", "intelligence.bg"],
       "level": "text"
+    },
+    {
+      "fg": "tonal.fg",
+      "bg": ["tonal.bg", "tonal.bgHover"],
+      "level": "text"
     }
   ]
 }

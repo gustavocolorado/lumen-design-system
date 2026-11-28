@@ -5,8 +5,13 @@ import { Icon } from "./Icon";
 import { Spinner } from "./Spinner";
 import "./Button.css";
 
+/**
+ * Emphasis levels (the pyramid): high = primary (one per view); medium = tonal, secondary;
+ * low = ghost. Destructive is high and replaces primary. Inverse variants are the same levels on dark.
+ */
 export type ButtonVariant =
   | "primary"
+  | "tonal"
   | "secondary"
   | "ghost"
   | "destructive"
@@ -26,7 +31,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   children: ReactNode;
 };
 
-/** Atom. Infinitive verb, 3 words max: "Pagar factura". One primary per view. */
+/** Atom. Infinitive verb, 3 words max: "Pagar factura". One high-emphasis (primary) action per view. */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   { variant = "primary", size = "md", iconStart, iconEnd, loading, disabled, className, children, type = "button", ...rest },
   ref,
