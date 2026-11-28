@@ -9,13 +9,6 @@
   height: var(--size-icon-lg);
   border-radius: var(--radius-pill);
   background: var(--color-gradient-intelligence-mark);
-  display: none;
-}
-
-@media (prefers-color-scheme: light) {
-  .intelligence-card__mark {
-    display: block;
-  }
 }
 
 .intelligence-card__mark::after {
