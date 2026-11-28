@@ -1,7 +1,7 @@
 import { useRef, type CSSProperties, type ReactNode } from "react";
+import { Sparkles } from "lucide-react";
 import { cx } from "../../lib/cx";
 import { Button } from "../atoms/Button";
-import { HaloOrb } from "../atoms/Halo";
 import { ConfidenceMarker, type Provenance } from "../atoms/ConfidenceMarker";
 import { Input, type ControlStatus } from "../atoms/Control";
 import { CurrencyInput } from "./CurrencyInput";
@@ -72,7 +72,7 @@ export function AIField(props: TextField | MoneyField) {
       footer={
         suggestion && (
           <div className="ai-field__suggestion">
-            <HaloOrb size="sm" />
+            <Sparkles aria-hidden="true" width={16} height={16} className="ai-field__suggestion-icon" />
             <p className="ai-field__suggestion-text">{suggestion.text}</p>
             <Button
               size="sm"

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { Megaphone, X } from "lucide-react";
+import { Megaphone, Sparkles, X } from "lucide-react";
 import { cx } from "../../lib/cx";
-import { Halo, HaloOrb } from "../atoms/Halo";
+import { Halo } from "../atoms/Halo";
 import { Icon } from "../atoms/Icon";
 import "./Banner.css";
 
@@ -22,14 +22,14 @@ type BannerProps = {
  * The intelligence variant changed: navy surface with the gradient as a hairline and icon,
  * instead of text on the gradient (white on its magenta end is 3.65:1 and fails AA).
  * Since the visual pass it sits inside a Halo: the light sweeps the edge once when the banner arrives
- * (the AI just finished), and the sparkles icon became a HaloOrb (no sparkles, no wands).
+ * (the AI just finished). The sparkle stays: it is Clara Intelligence's mark, drawn from the logo's star.
  * The "featured" (teal) variant is cut: nothing in Home or the invoice flow uses it.
  */
 export function Banner({ variant = "info", eyebrow, title, description, actions, onDismiss, className }: BannerProps) {
   const banner = (
     <section className={cx("banner", `banner--${variant}`, className)} aria-label={eyebrow ?? title}>
       <span className="banner__mark" aria-hidden="true">
-        {variant === "intelligence" ? <HaloOrb size="lg" /> : <Icon icon={Megaphone} size="md" />}
+        <Icon icon={variant === "intelligence" ? Sparkles : Megaphone} size="md" />
       </span>
       <div className="banner__body">
         {eyebrow && <p className="banner__eyebrow">{eyebrow}</p>}

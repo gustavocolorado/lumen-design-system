@@ -42,7 +42,3 @@ export function Halo({ children, mode = "rest", cue, shape = "card", glow = fals
   );
 }
 
-/** The Clara Intelligence mark as a point of light: one ring of the gradient on the dark surface. */
-export function HaloOrb({ size = "md", working = false }: { size?: "sm" | "md" | "lg"; working?: boolean }) {
-  return <span className={cx("halo-orb", `halo-orb--${size}`, working && "halo-orb--working")} aria-hidden="true" />;
-}

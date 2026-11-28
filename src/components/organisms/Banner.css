@@ -41,9 +41,9 @@
 .banner--info .banner__description { color: var(--color-fg-medium-emphasis); }
 .banner--info .banner__eyebrow { color: var(--color-fg-low-emphasis); }
 
-/* intelligence: near-black surface lit by a Halo ring (see Banner.tsx). The orb replaces the sparkles icon. */
+/* intelligence: near-black surface lit by a Halo ring (see Banner.tsx); the sparkle sits on the gradient tile. */
 .banner--intelligence { background: var(--color-intelligence-surface); color: var(--color-intelligence-on-surface); overflow: visible; }
-.banner--intelligence .banner__mark { width: auto; height: auto; }
+.banner--intelligence .banner__mark { background: var(--color-gradient-intelligence); color: var(--color-intelligence-on-surface); }
 .banner--intelligence .banner__eyebrow,
 .banner--intelligence .banner__description { color: var(--color-intelligence-on-surface-low); }
 .banner--intelligence .banner__body,

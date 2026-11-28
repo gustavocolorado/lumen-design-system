@@ -1,7 +1,6 @@
 import { useId } from "react";
-import { AlertTriangle, CheckCircle2, CircleAlert } from "lucide-react";
+import { AlertTriangle, CheckCircle2, CircleAlert, Sparkles } from "lucide-react";
 import { cx } from "../../lib/cx";
-import { HaloOrb } from "../atoms/Halo";
 import { Icon } from "../atoms/Icon";
 import "./ValidationSummary.css";
 
@@ -38,7 +37,7 @@ export function ValidationSummary({ items, confidentCount, onSelect, className }
   return (
     <section className={cx("validation-summary", items.length === 0 && "validation-summary--clear", className)} aria-labelledby={titleId}>
       <header className="validation-summary__head">
-        {items.length === 0 ? <Icon icon={CheckCircle2} size="md" className="validation-summary__icon" /> : <HaloOrb size="md" />}
+        <Icon icon={items.length === 0 ? CheckCircle2 : Sparkles} size="md" className="validation-summary__icon" />
         <div>
           <h2 id={titleId} className="validation-summary__title">
             {title}

@@ -1,7 +1,6 @@
 import { useId } from "react";
-import { Check, CircleAlert } from "lucide-react";
+import { Check, CircleAlert, Sparkles } from "lucide-react";
 import { cx } from "../../lib/cx";
-import { HaloOrb } from "../atoms/Halo";
 import { Icon } from "../atoms/Icon";
 import { Spinner } from "../atoms/Spinner";
 import "./ReadingProgress.css";
@@ -34,7 +33,7 @@ export function ReadingProgress({ title, steps, percent, hint, found, className 
     <section className={cx("reading-progress", failed && "reading-progress--failed", className)} aria-labelledby={titleId}>
       <div className="reading-progress__head">
         <span className="reading-progress__mark" aria-hidden="true">
-          {failed ? <Icon icon={CircleAlert} size="md" /> : <HaloOrb size="md" working />}
+          <Icon icon={Sparkles} size="md" />
         </span>
         <div>
           <h2 id={titleId} className="reading-progress__title">
