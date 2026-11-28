@@ -8,16 +8,16 @@ WCAG 2.2 AA: text 4.5:1 (1.4.3), large text 3:1, non-text UI 3:1 (1.4.11). A gra
 
 | Mode | Foreground | Background | Needs | Values | Ratio | Result |
 |---|---|---|---|---|---|---|
-| light | `fg.highEmphasis` | `bg.base` | text 4.5:1 | #13171C on #F9FAFC | **17.23** | Pass |
+| light | `fg.highEmphasis` | `bg.base` | text 4.5:1 | #13171C on #F3F5F8 | **16.48** | Pass |
 | light | `fg.highEmphasis` | `bg.surface` | text 4.5:1 | #13171C on #FFFFFF | **17.99** | Pass |
 | light | `fg.highEmphasis` | `bg.highlight` | text 4.5:1 | #13171C on #F3F5F8 | **16.48** | Pass |
-| light | `fg.mediumEmphasis` | `bg.base` | text 4.5:1 | #3E4349 on #F9FAFC | **9.56** | Pass |
+| light | `fg.mediumEmphasis` | `bg.base` | text 4.5:1 | #3E4349 on #F3F5F8 | **9.14** | Pass |
 | light | `fg.mediumEmphasis` | `bg.surface` | text 4.5:1 | #3E4349 on #FFFFFF | **9.98** | Pass |
 | light | `fg.mediumEmphasis` | `bg.highlight` | text 4.5:1 | #3E4349 on #F3F5F8 | **9.14** | Pass |
-| light | `fg.lowEmphasis` | `bg.base` | text 4.5:1 | #5F646B on #F9FAFC | **5.71** | Pass |
+| light | `fg.lowEmphasis` | `bg.base` | text 4.5:1 | #5F646B on #F3F5F8 | **5.46** | Pass |
 | light | `fg.lowEmphasis` | `bg.surface` | text 4.5:1 | #5F646B on #FFFFFF | **5.96** | Pass |
 | light | `fg.lowEmphasis` | `bg.highlight` | text 4.5:1 | #5F646B on #F3F5F8 | **5.46** | Pass |
-| light | `fg.link` | `bg.base` | text 4.5:1 | #0853B6 on #F9FAFC | **6.88** | Pass |
+| light | `fg.link` | `bg.base` | text 4.5:1 | #0853B6 on #F3F5F8 | **6.58** | Pass |
 | light | `fg.link` | `bg.surface` | text 4.5:1 | #0853B6 on #FFFFFF | **7.18** | Pass |
 | light | `fg.onPrimary` | `primary.base` | text 4.5:1 | #FFFFFF on #0853B6 | **7.18** | Pass |
 | light | `fg.onPrimary` | `primary.hover` | text 4.5:1 | #FFFFFF on #00449D | **9.08** | Pass |
@@ -34,18 +34,18 @@ WCAG 2.2 AA: text 4.5:1 (1.4.3), large text 3:1, non-text UI 3:1 (1.4.11). A gra
 | light | `fg.advice` | `bg.surface` | text 4.5:1 | #4E2F89 on #FFFFFF | **10.04** | Pass |
 | light | `nav.fg` | `nav.bg` | text 4.5:1 | #FFFFFF on #011131 | **18.65** | Pass |
 | light | `nav.fgLow` | `nav.bg` | text 4.5:1 | #8A919E on #011131 | **5.88** | Pass |
-| light | `intelligence.fg` | `bg.base` | text 4.5:1 | #8618F1 on #F9FAFC | **5.89** | Pass |
+| light | `intelligence.fg` | `bg.base` | text 4.5:1 | #8618F1 on #F3F5F8 | **5.63** | Pass |
 | light | `intelligence.fg` | `bg.surface` | text 4.5:1 | #8618F1 on #FFFFFF | **6.15** | Pass |
 | light | `intelligence.fg` | `intelligence.bg` | text 4.5:1 | #8618F1 on #F5EEFF | **5.43** | Pass |
 | light | `intelligence.onSurface` | `intelligence.surface` | text 4.5:1 | #FFFFFF on #011131 | **18.65** | Pass |
 | light | `gradient.intelligence` | `bg.surface` | ui 3:1 | #5353FA → #E122F6 on #FFFFFF | **3.65** | Pass |
 | light | `gradient.intelligence` | `intelligence.surface` | ui 3:1 | #5353FA → #E122F6 on #011131 | **3.54** | Pass |
 | light | `intelligence.border` | `bg.surface` | ui 3:1 | #8618F1 on #FFFFFF | **6.15** | Pass |
-| light | `border.control` | `bg.base` | ui 3:1 | #858A91 on #F9FAFC | **3.33** | Pass |
+| light | `border.control` | `bg.base` | ui 3:1 | #858A91 on #F3F5F8 | **3.18** | Pass |
 | light | `border.control` | `bg.surface` | ui 3:1 | #858A91 on #FFFFFF | **3.48** | Pass |
-| light | `border.focus` | `bg.base` | ui 3:1 | #00449D on #F9FAFC | **8.69** | Pass |
+| light | `border.focus` | `bg.base` | ui 3:1 | #00449D on #F3F5F8 | **8.31** | Pass |
 | light | `border.focus` | `bg.surface` | ui 3:1 | #00449D on #FFFFFF | **9.08** | Pass |
-| light | `primary.base` | `bg.base` | ui 3:1 | #0853B6 on #F9FAFC | **6.88** | Pass |
+| light | `primary.base` | `bg.base` | ui 3:1 | #0853B6 on #F3F5F8 | **6.58** | Pass |
 | light | `primary.base` | `bg.surface` | ui 3:1 | #0853B6 on #FFFFFF | **7.18** | Pass |
 | light | `border.critical` | `bg.surface` | ui 3:1 | #C40326 on #FFFFFF | **6.20** | Pass |
 | light | `nav.activeAccent` | `nav.bg` | ui 3:1 | #A4EB71 on #011131 | **13.06** | Pass |

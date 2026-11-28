@@ -70,6 +70,8 @@ for (const [group, values] of Object.entries(semantic.motion ?? {}))
 // Spacing and radius have no semantic layer in Prism; they're exposed as scales.
 for (const [k, v] of Object.entries(primitive.spacing ?? {})) fixed.push([`--space-${k.replace(".", "_")}`, px(v)]);
 for (const [k, v] of Object.entries(primitive.radius ?? {})) fixed.push([`--radius-${kebab(k)}`, px(v)]);
+// Semantic radius: what each kind of element uses. Components use these, not the scale.
+for (const [k, v] of Object.entries(semantic.radius ?? {})) fixed.push([`--radius-${kebab(k)}`, px(Number(resolve(v)))]);
 
 const block = (selector, entries) =>
   `${selector} {\n${entries.map(([n, v]) => `  ${n}: ${v};`).join("\n")}\n}\n`;
