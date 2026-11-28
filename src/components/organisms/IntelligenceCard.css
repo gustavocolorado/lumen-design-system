@@ -20,9 +20,9 @@
 .intelligence-card__mark::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: -4px;
   border-radius: var(--radius-pill);
-  background: var(--color-bg-inverse);
+  background: var(--color-fg-high-emphasis);
   z-index: -1;
 }
 @media (prefers-color-scheme: dark) {
