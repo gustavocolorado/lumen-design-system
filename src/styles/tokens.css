@@ -100,6 +100,7 @@
   --color-bg-warning: #FFF5D0;
   --color-bg-critical: #FFDBDB;
   --color-bg-advice: #EBE0FF;
+  --color-bg-inverse: #13171C;
   --color-fg-high-emphasis: #13171C;
   --color-fg-medium-emphasis: #3E4349;
   --color-fg-low-emphasis: #5F646B;
@@ -107,6 +108,7 @@
   --color-fg-link: #0853B6;
   --color-fg-on-primary: #FFFFFF;
   --color-fg-inverse: #FFFFFF;
+  --color-fg-on-inverse: #FFFFFF;
   --color-fg-info: #004F77;
   --color-fg-success: #125800;
   --color-fg-warning: #6B3B00;
@@ -150,6 +152,7 @@
     --color-bg-warning: #2E1F05;
     --color-bg-critical: #3B1015;
     --color-bg-advice: #221A3A;
+    --color-bg-inverse: #F3F5F8;
     --color-fg-high-emphasis: #FFFFFF;
     --color-fg-medium-emphasis: #DDE0E4;
     --color-fg-low-emphasis: #B9BCC1;
@@ -157,6 +160,7 @@
     --color-fg-link: #8DB9FC;
     --color-fg-on-primary: #011131;
     --color-fg-inverse: #FFFFFF;
+    --color-fg-on-inverse: #13171C;
     --color-fg-info: #86B1D0;
     --color-fg-success: #7EBA7A;
     --color-fg-warning: #D6AE5E;
@@ -200,6 +204,7 @@
   --color-bg-warning: #2E1F05;
   --color-bg-critical: #3B1015;
   --color-bg-advice: #221A3A;
+  --color-bg-inverse: #F3F5F8;
   --color-fg-high-emphasis: #FFFFFF;
   --color-fg-medium-emphasis: #DDE0E4;
   --color-fg-low-emphasis: #B9BCC1;
@@ -207,6 +212,7 @@
   --color-fg-link: #8DB9FC;
   --color-fg-on-primary: #011131;
   --color-fg-inverse: #FFFFFF;
+  --color-fg-on-inverse: #13171C;
   --color-fg-info: #86B1D0;
   --color-fg-success: #7EBA7A;
   --color-fg-warning: #D6AE5E;

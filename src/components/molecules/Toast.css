@@ -15,8 +15,8 @@
   min-height: var(--size-control-lg);
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
   border-radius: var(--radius-control);
-  background: var(--color-fg-high-emphasis);
-  color: var(--color-bg-surface);
+  background: var(--color-bg-inverse);
+  color: var(--color-fg-on-inverse);
   box-shadow: var(--shadow-overlay);
   font: var(--font-body-md);
   animation: toast-in var(--motion-duration-slow) var(--motion-easing-emphasized);
@@ -43,7 +43,7 @@
   color: inherit;
   cursor: pointer;
 }
-.toast button:focus-visible { outline-color: var(--color-bg-surface); }
+.toast button:focus-visible { outline-color: var(--color-fg-on-inverse); }
 
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
 

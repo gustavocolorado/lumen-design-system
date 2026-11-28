@@ -130,6 +130,11 @@
       "fg": "intelligence.onSurfaceLow",
       "bg": ["intelligence.surface"],
       "level": "text"
+    },
+    {
+      "fg": "fg.onInverse",
+      "bg": ["bg.inverse"],
+      "level": "text"
     }
   ]
 }
