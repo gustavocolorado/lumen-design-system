@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional CFDI 4.0 created for a design exercise. Simplified: no seals or certificates. -->
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" Version="4.0" Serie="A" Folio="4821"
+  Fecha="2026-11-02T10:14:22" FormaPago="99" MetodoPago="PPD" Moneda="MXN"
+  SubTotal="15807.24" Total="18336.40" TipoDeComprobante="I" LugarExpedicion="03100">
+  <cfdi:Emisor Rfc="PLU150310AB7" Nombre="Papelería Lumbre, S.A. de C.V." RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="GAC180215KX3" Nombre="Grupo Andino Comercial, S.A. de C.V." DomicilioFiscalReceptor="06600" RegimenFiscalReceptor="601" UsoCFDI="G03"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="44121618" Cantidad="40" ClaveUnidad="H87" Descripcion="Engrapadora de escritorio" ValorUnitario="186.21" Importe="7448.40" ObjetoImp="02"/>
+    <cfdi:Concepto ClaveProdServ="14111507" Cantidad="60" ClaveUnidad="XBX" Descripcion="Papel bond carta, caja con 5,000 hojas" ValorUnitario="98.28" Importe="5896.80" ObjetoImp="02"/>
+    <cfdi:Concepto ClaveProdServ="44103103" Cantidad="12" ClaveUnidad="H87" Descripcion="Tóner negro para impresora láser" ValorUnitario="205.17" Importe="2462.04" ObjetoImp="02"/>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="2529.16"/>
+  <cfdi:Complemento>
+    <tfd:TimbreFiscalDigital xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital" Version="1.1" UUID="6F1C2B9A-3D4E-4A7B-9C21-8E5F0D3A1B77"/>
+  </cfdi:Complemento>
+</cfdi:Comprobante>

@@ -1,0 +1,40 @@
+{
+  "status": "processing",
+  "progress": {
+    "current_step": "extracting_fields",
+    "percent": 62,
+    "elapsed_ms": 4100
+  },
+  "steps": [
+    {
+      "id": "uploading",
+      "label": "Subiendo archivo",
+      "typical_ms": { "min": 300, "max": 1500 },
+      "note": "Depends on file size and connection"
+    },
+    {
+      "id": "reading_document",
+      "label": "Leyendo documento",
+      "typical_ms": { "min": 800, "max": 4000 },
+      "note": "XML is almost instant. Scans and photos take the longest"
+    },
+    {
+      "id": "extracting_fields",
+      "label": "Extrayendo datos",
+      "typical_ms": { "min": 1000, "max": 4500 },
+      "note": "Fields arrive one by one, so they can appear as they're found"
+    },
+    {
+      "id": "validating_with_sat",
+      "label": "Validando con el SAT",
+      "typical_ms": { "min": 500, "max": 2000 },
+      "note": "Checks that the invoice exists and is valid"
+    }
+  ],
+  "partial_fields": {
+    "supplier_name": { "value": "Papelería Lumbre, S.A. de C.V.", "confidence": 0.98 },
+    "supplier_rfc": { "value": "PLU150310AB7", "confidence": 0.98 },
+    "total": null,
+    "due_date": null
+  }
+}

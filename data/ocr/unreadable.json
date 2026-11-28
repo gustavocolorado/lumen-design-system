@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "source": "image",
+  "processing_ms": 6100,
+  "error": {
+    "code": "UNREADABLE_DOCUMENT",
+    "message": "The document is too blurry to read.",
+    "retryable": true
+  }
+}

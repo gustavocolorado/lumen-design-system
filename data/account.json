@@ -1,0 +1,34 @@
+{
+  "company": {
+    "name": "Grupo Andino Comercial, S.A. de C.V.",
+    "rfc": "GAC180215KX3",
+    "country": "MX",
+    "currency": "MXN"
+  },
+  "user": {
+    "name": "Mariana Ortega",
+    "role": "Finance manager"
+  },
+  "funding_sources": [
+    {
+      "id": "src_01",
+      "type": "clara_account",
+      "label": "Cuenta Clara",
+      "last4": "4417",
+      "available_balance": 485320.18,
+      "default": true
+    },
+    {
+      "id": "src_02",
+      "type": "credit_line",
+      "label": "Línea de crédito Clara",
+      "available_balance": 120000.0,
+      "default": false
+    }
+  ],
+  "rules": {
+    "payment_rail": "SPEI",
+    "same_day_cutoff_local": "17:30",
+    "timezone": "America/Mexico_City"
+  }
+}

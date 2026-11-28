@@ -1,0 +1,72 @@
+{
+  "status": "completed",
+  "source": "pdf_digital",
+  "processing_ms": 3200,
+  "fields": {
+    "supplier_name": {
+      "value": "Papelería Lumbre, S.A. de C.V.",
+      "confidence": 0.98
+    },
+    "supplier_rfc": {
+      "value": "PLU150310AB7",
+      "confidence": 0.98
+    },
+    "receiver_rfc": {
+      "value": "GAC180215KX3",
+      "confidence": 0.98
+    },
+    "invoice_uuid": {
+      "value": "6F1C2B9A-3D4E-4A7B-9C21-8E5F0D3A1B77",
+      "confidence": 0.98
+    },
+    "issue_date": {
+      "value": "2026-11-02",
+      "confidence": 0.98
+    },
+    "due_date": {
+      "value": "2026-11-17",
+      "confidence": 0.9
+    },
+    "currency": {
+      "value": "MXN",
+      "confidence": 0.98
+    },
+    "subtotal": {
+      "value": 15807.24,
+      "confidence": 0.98
+    },
+    "tax_iva": {
+      "value": 2529.16,
+      "confidence": 0.98
+    },
+    "total": {
+      "value": 18336.4,
+      "confidence": 0.98
+    },
+    "payment_method": {
+      "value": "PPD",
+      "confidence": 0.98
+    }
+  },
+  "line_items": [
+    {
+      "description": "Engrapadora de escritorio",
+      "quantity": 40,
+      "unit_price": 186.21,
+      "amount": 7448.4
+    },
+    {
+      "description": "Papel bond carta, caja con 5,000 hojas",
+      "quantity": 60,
+      "unit_price": 98.28,
+      "amount": 5896.8
+    },
+    {
+      "description": "Tóner negro para impresora láser",
+      "quantity": 12,
+      "unit_price": 205.17,
+      "amount": 2462.04
+    }
+  ],
+  "warnings": []
+}

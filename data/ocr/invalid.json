@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "source": "pdf_digital",
+  "processing_ms": 4300,
+  "error": {
+    "code": "NOT_AN_INVOICE",
+    "message": "This file isn't a CFDI. It looks like a quote.",
+    "retryable": false
+  }
+}

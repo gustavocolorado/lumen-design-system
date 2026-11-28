@@ -1,0 +1,72 @@
+{
+  "status": "completed",
+  "source": "pdf_digital",
+  "processing_ms": 2900,
+  "fields": {
+    "supplier_name": {
+      "value": "Agencia Brújula Creativa, S.C.",
+      "confidence": 0.97
+    },
+    "supplier_rfc": {
+      "value": "ABC190722LM4",
+      "confidence": 0.97
+    },
+    "receiver_rfc": {
+      "value": "GAC180215KX3",
+      "confidence": 0.97
+    },
+    "invoice_uuid": {
+      "value": "C9E4F1A2-7B6D-4E3C-A501-2F8D9B6E4C13",
+      "confidence": 0.97
+    },
+    "issue_date": {
+      "value": "2026-11-04",
+      "confidence": 0.97
+    },
+    "due_date": {
+      "value": "2026-11-20",
+      "confidence": 0.97
+    },
+    "currency": {
+      "value": "MXN",
+      "confidence": 0.97
+    },
+    "subtotal": {
+      "value": 25000.0,
+      "confidence": 0.97
+    },
+    "tax_iva": {
+      "value": 4000.0,
+      "confidence": 0.97
+    },
+    "total": {
+      "value": 2900.0,
+      "confidence": 0.95
+    },
+    "payment_method": {
+      "value": "PUE",
+      "confidence": 0.97
+    }
+  },
+  "line_items": [
+    {
+      "description": "Campaña digital noviembre: diseño y pauta",
+      "quantity": 1,
+      "unit_price": 25000.0,
+      "amount": 25000.0
+    }
+  ],
+  "warnings": [
+    {
+      "code": "TOTALS_DONT_MATCH",
+      "message": "Subtotal plus IVA doesn't equal the total that was read.",
+      "fields": [
+        "subtotal",
+        "tax_iva",
+        "total"
+      ],
+      "expected_total": 29000.0,
+      "found_total": 2900.0
+    }
+  ]
+}

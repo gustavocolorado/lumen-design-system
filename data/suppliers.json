@@ -1,0 +1,38 @@
+[
+  {
+    "id": "sup_011",
+    "name": "Papelería Lumbre, S.A. de C.V.",
+    "rfc": "PLU150310AB7",
+    "bank": "BBVA México",
+    "clabe": "012180001234567891",
+    "email": "cobranza@papelerialumbre.example",
+    "payments_count": 14
+  },
+  {
+    "id": "sup_041",
+    "name": "Transportes Cerro Alto, S.A. de C.V.",
+    "rfc": "TCA210407Q52",
+    "bank": "Banamex",
+    "clabe": "002180007788990011",
+    "email": "facturacion@cerroalto.example",
+    "payments_count": 9
+  },
+  {
+    "id": "sup_027",
+    "name": "Agencia Brújula Creativa, S.C.",
+    "rfc": "ABC190722LM4",
+    "bank": "Banorte",
+    "clabe": "072180009876543210",
+    "email": "admin@brujulacreativa.example",
+    "payments_count": 6
+  },
+  {
+    "id": "sup_034",
+    "name": "Limpieza Integral del Bajío, S.A. de C.V.",
+    "rfc": "LIB170905RT2",
+    "bank": "Santander",
+    "clabe": "014180005555444433",
+    "email": "facturas@limpiezabajio.example",
+    "payments_count": 22
+  }
+]

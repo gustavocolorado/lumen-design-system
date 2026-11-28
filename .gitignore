@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Dependencies and builds
+node_modules/
+dist/
+build/
+.vite/
+
+# Env and local config
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Logs
+*.log

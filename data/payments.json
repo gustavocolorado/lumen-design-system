@@ -1,0 +1,69 @@
+[
+  {
+    "id": "pay_0201",
+    "supplier_id": "sup_034",
+    "supplier": "Limpieza Integral del Bajío, S.A. de C.V.",
+    "invoice_uuid": "1B3C5D7E-2A4F-4C6B-8D0E-9F1A3B5C7D90",
+    "amount": 9860.0,
+    "currency": "MXN",
+    "status": "scheduled",
+    "scheduled_for": "2026-11-10",
+    "paid_at": null
+  },
+  {
+    "id": "pay_0198",
+    "supplier_id": "sup_011",
+    "supplier": "Papelería Lumbre, S.A. de C.V.",
+    "invoice_uuid": "4E6A8C0B-1D3F-4B5A-9C7E-2F4A6B8C0D12",
+    "amount": 6214.5,
+    "currency": "MXN",
+    "status": "needs_approval",
+    "scheduled_for": "2026-11-08",
+    "paid_at": null
+  },
+  {
+    "id": "pay_0195",
+    "supplier_id": "sup_034",
+    "supplier": "Limpieza Integral del Bajío, S.A. de C.V.",
+    "invoice_uuid": "7C9E1A3B-5D7F-4A2C-B6E8-0D2F4A6C8E31",
+    "amount": 9860.0,
+    "currency": "MXN",
+    "status": "failed",
+    "scheduled_for": "2026-10-27",
+    "paid_at": null,
+    "failure_reason": "The receiving bank rejected the transfer. CLABE closed."
+  },
+  {
+    "id": "pay_0192",
+    "supplier_id": "sup_027",
+    "supplier": "Agencia Brújula Creativa, S.C.",
+    "invoice_uuid": "5A7C9E1B-3D5F-4B7A-9C1E-6F8A0B2C4D61",
+    "amount": 29000.0,
+    "currency": "MXN",
+    "status": "paid",
+    "scheduled_for": "2026-10-22",
+    "paid_at": "2026-10-22T11:03:40-06:00"
+  },
+  {
+    "id": "pay_0187",
+    "supplier_id": "sup_011",
+    "supplier": "Papelería Lumbre, S.A. de C.V.",
+    "invoice_uuid": "2D4F6A8C-0E1B-4D3F-A5C7-9E1B3D5F7A20",
+    "amount": 11402.32,
+    "currency": "MXN",
+    "status": "paid",
+    "scheduled_for": "2026-10-15",
+    "paid_at": "2026-10-15T09:41:12-06:00"
+  },
+  {
+    "id": "pay_0181",
+    "supplier_id": "sup_034",
+    "supplier": "Limpieza Integral del Bajío, S.A. de C.V.",
+    "invoice_uuid": "8A0C2E4B-6D8F-4C1E-B3A5-7D9F1B3D5E42",
+    "amount": 9860.0,
+    "currency": "MXN",
+    "status": "paid",
+    "scheduled_for": "2026-10-01",
+    "paid_at": "2026-10-01T10:12:05-06:00"
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "status": "completed",
+  "source": "pdf_scanned",
+  "processing_ms": 11400,
+  "fields": {
+    "supplier_name": {
+      "value": "Transportes Cerro Alto, S.A. de C.V.",
+      "confidence": 0.94
+    },
+    "supplier_rfc": {
+      "value": "TCA21040",
+      "confidence": 0.41,
+      "issue": "incomplete",
+      "note": "Company RFCs have 12 characters. 8 were read."
+    },
+    "receiver_rfc": {
+      "value": "GAC180215KX3",
+      "confidence": 0.92
+    },
+    "invoice_uuid": {
+      "value": "A2D7E410-5B3C-4F19-8E62-1C9B4D7F2A08",
+      "confidence": 0.88
+    },
+    "issue_date": {
+      "value": "2026-11-03",
+      "confidence": 0.9
+    },
+    "due_date": {
+      "value": "2026-11-18",
+      "confidence": 0.62,
+      "issue": "low_confidence"
+    },
+    "currency": {
+      "value": "MXN",
+      "confidence": 0.95
+    },
+    "subtotal": {
+      "value": 48500.0,
+      "confidence": 0.93
+    },
+    "tax_iva": {
+      "value": 7760.0,
+      "confidence": 0.91
+    },
+    "total": {
+      "value": 56260.0,
+      "confidence": 0.93
+    },
+    "payment_method": {
+      "value": "PUE",
+      "confidence": 0.85
+    }
+  },
+  "line_items": [
+    {
+      "description": "Flete Ciudad de México – Monterrey, caja seca 53 ft",
+      "quantity": 1,
+      "unit_price": 32000.0,
+      "amount": 32000.0
+    },
+    {
+      "description": "Maniobras de carga y descarga",
+      "quantity": 1,
+      "unit_price": 6500.0,
+      "amount": 6500.0
+    },
+    {
+      "description": "Seguro de mercancía en tránsito",
+      "quantity": 1,
+      "unit_price": 10000.0,
+      "amount": 10000.0
+    }
+  ],
+  "warnings": []
+}
