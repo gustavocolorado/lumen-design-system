@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Megaphone, Sparkles, X } from "lucide-react";
 import { cx } from "../../lib/cx";
+import { EdgeLight } from "../atoms/EdgeLight";
 import { Halo } from "../atoms/Halo";
 import { Icon } from "../atoms/Icon";
 import "./Banner.css";
@@ -14,6 +15,8 @@ type BannerProps = {
   /** Buttons. On the intelligence variant use the inverse button variants. */
   actions?: ReactNode;
   onDismiss?: () => void;
+  /** Info variant: Clara's accent light under the banner, for a brand moment (something new, a next step). */
+  accentLight?: boolean;
   className?: string;
 };
 
@@ -25,7 +28,7 @@ type BannerProps = {
  * (the AI just finished). The sparkle stays: it is Clara Intelligence's mark, drawn from the logo's star.
  * The "featured" (teal) variant is cut: nothing in Home or the invoice flow uses it.
  */
-export function Banner({ variant = "info", eyebrow, title, description, actions, onDismiss, className }: BannerProps) {
+export function Banner({ variant = "info", eyebrow, title, description, actions, onDismiss, accentLight, className }: BannerProps) {
   const banner = (
     <section className={cx("banner", `banner--${variant}`, className)} aria-label={eyebrow ?? title}>
       <span className="banner__mark" aria-hidden="true">
@@ -44,10 +47,18 @@ export function Banner({ variant = "info", eyebrow, title, description, actions,
       )}
     </section>
   );
-  return variant === "intelligence" ? (
-    <Halo mode="sweep" glow>
+  if (variant === "intelligence") {
+    return (
+      <Halo mode="sweep" glow>
+        {banner}
+      </Halo>
+    );
+  }
+  return accentLight ? (
+    <div className="banner-lit">
       {banner}
-    </Halo>
+      <EdgeLight edge="bottom" />
+    </div>
   ) : (
     banner
   );

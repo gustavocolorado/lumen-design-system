@@ -54,3 +54,6 @@
   .banner { flex-wrap: wrap; }
   .banner__actions { width: 100%; }
 }
+
+/* Accent light: the wrapper holds the edge light outside the banner's clipped box. */
+.banner-lit { position: relative; }

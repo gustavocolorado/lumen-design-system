@@ -161,6 +161,8 @@
   --color-chart-bar: #3F80E8;
   --color-chart-bar-active: #011131;
   --color-chart-grid: #E6EAF0;
+  --color-gradient-accent: linear-gradient(90deg, #86EA63, #AAC2FE, #0853B6);
+  --color-gradient-accent-line: linear-gradient(90deg, transparent, #86EA63 22%, #AAC2FE 52%, #0853B6 82%, transparent);
   --color-intelligence-fg: #8618F1;
   --color-intelligence-bg: #F5EEFF;
   --color-intelligence-border: #8618F1;
@@ -229,6 +231,8 @@
     --color-chart-bar: #5C98F4;
     --color-chart-bar-active: #86EA63;
     --color-chart-grid: #3E4349;
+    --color-gradient-accent: linear-gradient(90deg, #86EA63, #AAC2FE, #5C98F4);
+    --color-gradient-accent-line: linear-gradient(90deg, transparent, #86EA63 22%, #AAC2FE 52%, #5C98F4 82%, transparent);
     --color-intelligence-fg: #C9A2FF;
     --color-intelligence-bg: #2A1D45;
     --color-intelligence-border: #C9A2FF;
@@ -298,6 +302,8 @@
   --color-chart-bar: #5C98F4;
   --color-chart-bar-active: #86EA63;
   --color-chart-grid: #3E4349;
+  --color-gradient-accent: linear-gradient(90deg, #86EA63, #AAC2FE, #5C98F4);
+  --color-gradient-accent-line: linear-gradient(90deg, transparent, #86EA63 22%, #AAC2FE 52%, #5C98F4 82%, transparent);
   --color-intelligence-fg: #C9A2FF;
   --color-intelligence-bg: #2A1D45;
   --color-intelligence-border: #C9A2FF;
@@ -365,6 +371,8 @@
   --color-chart-bar: #3F80E8;
   --color-chart-bar-active: #011131;
   --color-chart-grid: #E6EAF0;
+  --color-gradient-accent: linear-gradient(90deg, #86EA63, #AAC2FE, #0853B6);
+  --color-gradient-accent-line: linear-gradient(90deg, transparent, #86EA63 22%, #AAC2FE 52%, #0853B6 82%, transparent);
   --color-intelligence-fg: #8618F1;
   --color-intelligence-bg: #F5EEFF;
   --color-intelligence-border: #8618F1;

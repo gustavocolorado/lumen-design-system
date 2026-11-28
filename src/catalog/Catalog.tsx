@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, Home, Plus, Receipt, Settings, Users, Wallet } from "lucide-react";
-import { Button, Card, ConfidenceMarker, Halo, Input, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
+import { Button, Card, ConfidenceMarker, EdgeLight, Halo, Input, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
 import { AIField, Alert, CurrencyInput, Field, FileItem, RadioCardGroup, StatCard, useToast } from "../components/molecules";
 import { Banner, FileUpload, FileViewer, ReadingProgress, SideNav, Stepper, Table, TopBar, ValidationSummary } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, FieldSpecimen, ReadingSpecimen, type Tone } from "../demos/IntelligenceSpecimens";
@@ -115,6 +115,7 @@ export function Catalog() {
           <a href="#molecules">Molecules</a>
           <a href="#organisms">Organisms</a>
           <a href="#intelligence">Clara Intelligence</a>
+          <a href="#accent">Luz de acento</a>
         </nav>
       </header>
 
@@ -417,6 +418,50 @@ export function Catalog() {
         </Specimen>
         <Specimen title="Button · intelligence" note="Confirms the AI's work. Its light orbits in a loop.">
           <Duo>{() => <ApplySpecimen />}</Duo>
+        </Specimen>
+      </Level>
+
+      <Level
+        id="accent"
+        title="Luz de acento"
+        intro="Clara's brand light: accent.highlight (spring green) to accent.surface (Clara blue), bridged by sky blue so it never turns muddy. It marks a brand moment, a new feature or a suggested next step. It isn't the AI: Clara Intelligence keeps its purple light."
+      >
+        <Specimen title="gradient.accent · New" note="Full gradient for fills; accentLine fades at both ends for edge lights.">
+          <div className="accent-swatches">
+            <div className="accent-swatch accent-swatch--fill" />
+            <div className="accent-swatch accent-swatch--line" />
+          </div>
+        </Specimen>
+        <Specimen title="Banner · accentLight" note="The light rests under the card, with a soft glow of the same colors.">
+          <Duo>
+            {() => (
+              <Banner
+                accentLight
+                title="Programa tus próximos pagos"
+                description="Activa recordatorios de vencimiento y más."
+                actions={<Button variant="tonal">Programar pagos</Button>}
+                onDismiss={() => {}}
+              />
+            )}
+          </Duo>
+        </Specimen>
+        <Specimen title="EdgeLight on actions · New" note="A short light on the top edge points to the suggested next step. One per group.">
+          <Duo>
+            {() => (
+              <div className="accent-actions">
+                <p className="accent-actions__title">Ya pagaste</p>
+                <div className="row">
+                  <Button variant="secondary" size="lg">
+                    Buscar comprobantes
+                    <EdgeLight edge="top" />
+                  </Button>
+                  <Button variant="secondary" size="lg">
+                    Ver pagos por mes
+                  </Button>
+                </div>
+              </div>
+            )}
+          </Duo>
         </Specimen>
       </Level>
     </div>

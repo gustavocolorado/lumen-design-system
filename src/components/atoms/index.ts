@@ -11,3 +11,4 @@ export { Highlight } from "./Highlight";
 export { Sequence } from "./Sequence";
 export { Halo, type HaloMode } from "./Halo";
 export { ThemeScope } from "./ThemeScope";
+export { EdgeLight } from "./EdgeLight";
