@@ -1,0 +1,29 @@
+/* Presentation stage. Layout and framing only. */
+.flow-stage {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--size-control-lg));
+  padding: var(--space-8) var(--space-12);
+  background: var(--color-gradient-stage);
+  color: var(--color-intelligence-on-surface);
+}
+.flow-stage__header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; margin-bottom: var(--space-6); }
+.flow-stage__eyebrow { margin: 0 0 var(--space-2); font: var(--font-caption-lg); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-intelligence-on-surface-low); }
+.flow-stage__title { margin: 0; font: var(--font-heading-lg); letter-spacing: var(--tracking-heading-lg); }
+.flow-stage__note { max-width: 64ch; margin: var(--space-2) 0 0; min-height: 2lh; font: var(--font-body-md); color: var(--color-intelligence-on-surface-low); }
+
+/* stageshow: the window keeps its device shape and runs past its own foot, which fades into the stage. */
+.flow-stage__frame { display: flex; justify-content: center; }
+.flow-stage__window {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-overlay) var(--radius-overlay) 0 0;
+  background: var(--color-bg-base);
+  box-shadow: var(--shadow-hero);
+  -webkit-mask: linear-gradient(to bottom, #000 calc(100% - var(--space-16)), transparent);
+  mask: linear-gradient(to bottom, #000 calc(100% - var(--space-16)), transparent);
+}
+.flow-stage__window iframe { display: block; border: 0; transform-origin: 0 0; }
+
+.flow-stage__footer { display: flex; align-items: flex-end; gap: var(--space-8); margin-top: var(--space-6); }
+.flow-stage__footer .story { flex: 1; }

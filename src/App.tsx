@@ -4,10 +4,12 @@ import { ToastProvider } from "./components/molecules";
 import { BeforeAfter } from "./pages/BeforeAfter";
 import { Home } from "./pages/Home";
 import { IntelligenceLab } from "./pages/IntelligenceLab";
+import { PayInvoice } from "./pages/PayInvoice";
+import { FlowStage } from "./pages/FlowStage";
 import { TokenPreview } from "./TokenPreview";
 
 type Theme = "system" | "light" | "dark";
-type Route = "components" | "tokens" | "home" | "before-after" | "intelligence";
+type Route = "components" | "tokens" | "home" | "before-after" | "intelligence" | "pay" | "stage";
 
 // Hash routes that start with "#/" are pages; plain anchors (#atoms) stay on the current page.
 const readRoute = (): Route => {
@@ -16,6 +18,8 @@ const readRoute = (): Route => {
   if (hash.startsWith("#/home")) return "home";
   if (hash.startsWith("#/before-after")) return "before-after";
   if (hash.startsWith("#/intelligence")) return "intelligence";
+  if (hash.startsWith("#/pagar")) return "pay";
+  if (hash.startsWith("#/flujo")) return "stage";
   return "components";
 };
 
@@ -42,12 +46,8 @@ export function App() {
   }, []);
 
   // Product screens render full-bleed, without the project bar, so they match the screenshots.
-  if (route === "home") {
-    return (
-      <ToastProvider>
-        <Home />
-      </ToastProvider>
-    );
+  if (route === "home" || route === "pay") {
+    return <ToastProvider>{route === "home" ? <Home /> : <PayInvoice />}</ToastProvider>;
   }
 
   return (
@@ -67,6 +67,10 @@ export function App() {
             Luz de IA
           </a>
           <a href="#/home">Home</a>
+          <a href="#/pagar">Pagar factura</a>
+          <a href="#/flujo" aria-current={route === "stage" ? "page" : undefined}>
+            Flujo en escena
+          </a>
         </nav>
         <label className="dev-bar__theme">
           Tema
@@ -81,6 +85,7 @@ export function App() {
         {route === "components" && <Catalog />}
         {route === "before-after" && <BeforeAfter />}
         {route === "intelligence" && <IntelligenceLab />}
+        {route === "stage" && <FlowStage />}
         {route === "tokens" && (
           <div className="app">
             <h1 className="app-title">Prism tokens</h1>
