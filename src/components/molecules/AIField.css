@@ -1,0 +1,34 @@
+/*
+ * Reveal: the field lands in place as Clara finds it. The value arrives with a short
+ * Intelligence glow that fades, so the eye follows the AI from field to field.
+ * Timing comes from motion.intelligence.*; the global reduced-motion rule makes it instant.
+ */
+.ai-field--reveal {
+  animation: ai-field-in var(--motion-intelligence-reveal) var(--motion-easing-emphasized) both;
+  animation-delay: calc(var(--reveal-index, 0) * var(--motion-intelligence-stagger));
+}
+.ai-field--reveal .ai-field__control > .control {
+  animation: ai-field-glow var(--motion-duration-deliberate) var(--motion-easing-standard) backwards;
+  animation-delay: calc(var(--reveal-index, 0) * var(--motion-intelligence-stagger) + var(--motion-intelligence-reveal));
+}
+
+@keyframes ai-field-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ai-field-glow {
+  from { box-shadow: var(--shadow-intelligence); }
+  to { box-shadow: none; }
+}
+
+.ai-field__suggestion {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--color-intelligence-bg);
+}
+.ai-field__suggestion-icon { flex: none; color: var(--color-intelligence-fg); }
+.ai-field__suggestion-text { flex: 1; margin: 0; font: var(--font-body-sm); color: var(--color-fg-high-emphasis); }

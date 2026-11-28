@@ -5,3 +5,4 @@ export { Icon, type IconSize } from "./Icon";
 export { Skeleton } from "./Skeleton";
 export { Spinner } from "./Spinner";
 export { Tag, type TagStatus } from "./Tag";
+export { Card } from "./Card";

@@ -1,0 +1,51 @@
+.alert {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  color: var(--color-fg-high-emphasis);
+}
+.alert__icon { flex: none; margin-top: 0; }
+.alert__body { flex: 1; min-width: 0; }
+.alert__title { margin: 0; font: var(--font-label-md); }
+.alert__description { margin-top: var(--space-1); font: var(--font-body-md); color: var(--color-fg-medium-emphasis); }
+.alert__description p { margin: 0; }
+.alert__action { margin-top: var(--space-2); }
+.alert__action a,
+.alert__action .link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-fg-high-emphasis);
+  font: var(--font-label-md);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.alert__dismiss {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--size-control-sm);
+  height: var(--size-control-sm);
+  margin: calc(var(--space-1) * -1) calc(var(--space-2) * -1) 0 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-fg-medium-emphasis);
+  cursor: pointer;
+}
+.alert__dismiss:hover { background: var(--color-bg-hover); }
+
+.alert--neutral { background: var(--color-bg-highlight); }
+.alert--neutral .alert__icon { color: var(--color-fg-medium-emphasis); }
+.alert--info { background: var(--color-bg-info); }
+.alert--info .alert__icon, .alert--info .alert__title { color: var(--color-fg-info); }
+.alert--success { background: var(--color-bg-success); }
+.alert--success .alert__icon, .alert--success .alert__title { color: var(--color-fg-success); }
+.alert--warning { background: var(--color-bg-warning); }
+.alert--warning .alert__icon, .alert--warning .alert__title { color: var(--color-fg-warning); }
+.alert--critical { background: var(--color-bg-critical); }
+.alert--critical .alert__icon, .alert--critical .alert__title { color: var(--color-fg-critical); }
+.alert--advice { background: var(--color-bg-advice); }
+.alert--advice .alert__icon, .alert--advice .alert__title { color: var(--color-fg-advice); }
