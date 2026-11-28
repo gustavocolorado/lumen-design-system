@@ -50,12 +50,8 @@
 }
 .duo__halo-box--action { cursor: pointer; }
 
-/* Clara Intelligence: gradient swatches and suggested actions */
+/* Clara Intelligence: gradient swatches */
 .accent-swatches { display: flex; flex-direction: column; gap: var(--space-3); max-width: 560px; }
 .accent-swatch { height: var(--space-6); border-radius: var(--radius-pill); }
 .accent-swatch--fill { background: var(--color-gradient-intelligence); }
-.accent-swatch--line { height: var(--space-1); background: var(--color-gradient-intelligence-line); }
 .accent-swatch--mark { width: var(--size-control-lg); height: var(--size-control-lg); background: var(--color-gradient-intelligence-mark); }
-.accent-actions__mark { color: var(--color-intelligence-fg); }
-.accent-actions { display: flex; flex-direction: column; gap: var(--space-4); }
-.accent-actions__title { margin: 0; font: var(--font-heading-sm); color: var(--color-fg-high-emphasis); }

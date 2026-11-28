@@ -54,6 +54,3 @@
   .banner { flex-wrap: wrap; }
   .banner__actions { width: 100%; }
 }
-
-/* Edge light: the wrapper holds the light outside the banner's clipped box. */
-.banner-lit { position: relative; }
