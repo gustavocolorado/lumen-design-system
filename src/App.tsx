@@ -1,22 +1,28 @@
 import { useEffect, useState } from "react";
 import { Catalog } from "./catalog/Catalog";
 import { ToastProvider } from "./components/molecules";
+import { BeforeAfter } from "./pages/BeforeAfter";
 import { Home } from "./pages/Home";
 import { TokenPreview } from "./TokenPreview";
 
 type Theme = "system" | "light" | "dark";
-type Route = "components" | "tokens" | "home";
+type Route = "components" | "tokens" | "home" | "before-after";
 
 // Hash routes that start with "#/" are pages; plain anchors (#atoms) stay on the current page.
 const readRoute = (): Route => {
   const hash = window.location.hash;
   if (hash.startsWith("#/tokens")) return "tokens";
   if (hash.startsWith("#/home")) return "home";
+  if (hash.startsWith("#/before-after")) return "before-after";
   return "components";
 };
 
 export function App() {
-  const [theme, setTheme] = useState<Theme>("system");
+  // "?theme=light" in the hash pins a theme, so the before/after iframe matches the light screenshot.
+  const [theme, setTheme] = useState<Theme>(() => {
+    const m = window.location.hash.match(/theme=(light|dark)/);
+    return m ? (m[1] as Theme) : "system";
+  });
   const [route, setRoute] = useState<Route>(readRoute);
 
   useEffect(() => {
@@ -50,6 +56,9 @@ export function App() {
           <a href="#/tokens" aria-current={route === "tokens" ? "page" : undefined}>
             Tokens
           </a>
+          <a href="#/before-after" aria-current={route === "before-after" ? "page" : undefined}>
+            Antes y después
+          </a>
           <a href="#/home">Home</a>
         </nav>
         <label className="dev-bar__theme">
@@ -63,6 +72,7 @@ export function App() {
       </div>
       <main>
         {route === "components" && <Catalog />}
+        {route === "before-after" && <BeforeAfter />}
         {route === "tokens" && (
           <div className="app">
             <h1 className="app-title">Prism tokens</h1>

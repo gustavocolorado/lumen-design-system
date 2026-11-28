@@ -1,0 +1,39 @@
+.ba { max-width: 1280px; margin: 0 auto; padding: var(--space-8) var(--space-6) var(--space-16); }
+.ba__header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; margin-bottom: var(--space-6); }
+.ba__title { margin: 0; font: var(--font-display-lg); letter-spacing: var(--tracking-display-lg); }
+.ba__lede { max-width: 72ch; margin: var(--space-2) 0 0; font: var(--font-body-lg); color: var(--color-fg-medium-emphasis); }
+.ba__modes { display: flex; gap: var(--space-4); margin: 0; padding: var(--space-2) var(--space-3); border: 0; border-radius: var(--radius-pill); background: var(--color-bg-surface); box-shadow: var(--shadow-card); font: var(--font-label-md); }
+.ba__modes label { display: inline-flex; align-items: center; gap: var(--space-2); cursor: pointer; }
+
+.ba__viewport { position: relative; overflow: hidden; border-radius: var(--radius-card); box-shadow: var(--shadow-raised); background: var(--color-bg-surface); }
+.ba__layer { position: absolute; top: 0; left: 0; width: 1440px; height: 1100px; transform-origin: 0 0; }
+.ba__img, .ba__iframe { display: block; width: 1440px; height: 1100px; border: 0; }
+.ba__layer--after { pointer-events: none; }
+.ba__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-gradient-intelligence);
+  box-shadow: 0 0 0 1px var(--color-bg-surface);
+  pointer-events: none;
+}
+.ba__chip {
+  position: absolute;
+  bottom: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-inverse);
+  color: var(--color-fg-on-inverse);
+  font: var(--font-label-sm);
+}
+.ba__chip--before { left: var(--space-3); }
+.ba__chip--after { right: var(--space-3); }
+
+.ba__range { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-4); font: var(--font-label-md); color: var(--color-fg-medium-emphasis); }
+.ba__range input { width: 100%; accent-color: var(--color-primary-base); }
+
+.ba__side { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.ba__figure { margin: 0; }
+.ba__figure figcaption { margin-top: var(--space-2); font: var(--font-label-md); color: var(--color-fg-medium-emphasis); }
