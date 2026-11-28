@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
-import { Sparkle, type LucideIcon } from "lucide-react";
+import { Sparkle } from "lucide-react";
 import { cx } from "../../lib/cx";
-import { Icon } from "./Icon";
 import "./Card.css";
 
 /** Where the insight decor gathers: the grid fades out from here and the halo sits here. */
@@ -14,8 +13,10 @@ type Insight = {
   /** strong: the halo of the main card on a page; soft: the others. */
   glow?: "strong" | "soft";
   sparkles?: InsightSparkle[];
-  /** The card's one action, in a corner cut out of the card. */
-  cornerAction?: { label: string; icon: LucideIcon; onClick?: () => void };
+  /** Clara Intelligence's light orbiting the card's outline, cut-out corner included. */
+  orbit?: boolean;
+  /** Actions in a corner cut out of the card; the cut follows their size. */
+  corner?: ReactNode;
 };
 
 type CardProps = HTMLAttributes<HTMLElement> & {
@@ -46,7 +47,8 @@ const focusAt: Record<InsightFocus, [string, string]> = {
  */
 export function Card({ as: Tag = "div", padding = "lg", variant = "default", insight, className, style, children, ...rest }: CardProps) {
   const surfaceRef = useRef<HTMLSpanElement>(null);
-  const clip = useCutout(surfaceRef, variant === "insight" && Boolean(insight?.cornerAction));
+  const cornerRef = useRef<HTMLDivElement>(null);
+  const { clip, ring } = useCutout(surfaceRef, cornerRef, variant === "insight" && Boolean(insight?.corner));
 
   if (variant !== "insight") {
     return (
@@ -57,10 +59,10 @@ export function Card({ as: Tag = "div", padding = "lg", variant = "default", ins
   }
 
   const [x, y] = focusAt[insight?.focus ?? "bottom-right"];
-  const corner = insight?.cornerAction;
+  const corner = insight?.corner;
   return (
     <Tag
-      className={cx("card", "card--insight", `card--glow-${insight?.glow ?? "soft"}`, corner && "card--cut", `card--pad-${padding}`, className)}
+      className={cx("card", "card--insight", `card--glow-${insight?.glow ?? "soft"}`, Boolean(corner) && "card--cut", insight?.orbit && "card--orbit", `card--pad-${padding}`, className)}
       style={{ ...style, "--insight-x": x, "--insight-y": y } as CSSProperties}
       {...rest}
     >
@@ -75,11 +77,19 @@ export function Card({ as: Tag = "div", padding = "lg", variant = "default", ins
           />
         ))}
       </span>
+      {insight?.orbit && ring && (
+        <>
+          <span className="card__orbit-ring" aria-hidden="true" style={{ clipPath: ring }} />
+          <span className="card__orbit-trail" aria-hidden="true" style={{ clipPath: ring }}>
+            <span className="card__orbit-beam" />
+          </span>
+        </>
+      )}
       <div className="card__content">{children}</div>
       {corner && (
-        <button type="button" className="card__corner-action" aria-label={corner.label} onClick={corner.onClick}>
-          <Icon icon={corner.icon} size="md" />
-        </button>
+        <div ref={cornerRef} className="card__corner">
+          {corner}
+        </div>
       )}
     </Tag>
   );
@@ -91,36 +101,47 @@ function tokenPx(name: string) {
 }
 
 /**
- * The cut-out corner as a clip-path, rebuilt when the card resizes. Clockwise from the top-left:
- * the card's own corners use radius.card; the hole is the corner action plus a space-2 gap around it,
- * its inner corner rounds with radius.xl + space-1 and its two mouths with space-5.
+ * The cut-out corner as a clip-path, rebuilt when the card or its corner actions resize. Clockwise from
+ * the top-left: the card's own corners use radius.card; the hole is the corner actions plus a space-2 gap
+ * around them, its inner corner rounds with radius.xl + space-1 and its two mouths with space-5.
  */
-function useCutout(ref: React.RefObject<HTMLSpanElement | null>, enabled: boolean) {
-  const [clip, setClip] = useState<string>();
+function useCutout(ref: React.RefObject<HTMLSpanElement | null>, cornerRef: React.RefObject<HTMLDivElement | null>, enabled: boolean) {
+  const [paths, setPaths] = useState<{ clip?: string; ring?: string }>({});
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!enabled || !el) return;
+    const cornerEl = cornerRef.current;
+    if (!enabled || !el || !cornerEl) return;
     const build = () => {
       const w = el.offsetWidth;
       const h = el.offsetHeight;
       const R = tokenPx("--radius-card");
-      const C = tokenPx("--size-control-lg") + tokenPx("--space-3") + 2 * tokenPx("--space-2");
+      const gap = 2 * tokenPx("--space-2");
+      const Cw = cornerEl.offsetWidth + gap;
+      const Ch = cornerEl.offsetHeight + gap;
       const r = tokenPx("--radius-xl") + tokenPx("--space-1");
       const f = tokenPx("--space-5");
-      if (!w || !h || !C) return;
-      setClip(
-        `path('M ${R} 0 H ${w - R} A ${R} ${R} 0 0 1 ${w} ${R} V ${h - C - f} A ${f} ${f} 0 0 1 ${w - f} ${h - C} ` +
-          `H ${w - C + r} A ${r} ${r} 0 0 0 ${w - C} ${h - C + r} V ${h - f} A ${f} ${f} 0 0 1 ${w - C - f} ${h} ` +
-          `H ${R} A ${R} ${R} 0 0 1 0 ${h - R} V ${R} A ${R} ${R} 0 0 1 ${R} 0 Z')`,
-      );
+      if (!w || !h || !Cw) return;
+      // The outline inset by d: card corners and mouths shrink, the hole's inner corner grows.
+      const outline = (d: number) => {
+        const [L, T, Rt, B] = [d, d, w - d, h - d];
+        const [hx, hy, Rc, F, r2] = [w - Cw - d, h - Ch - d, R - d, f - d, r + d];
+        return (
+          `M ${L + Rc} ${T} H ${Rt - Rc} A ${Rc} ${Rc} 0 0 1 ${Rt} ${T + Rc} V ${hy - F} A ${F} ${F} 0 0 1 ${Rt - F} ${hy} ` +
+          `H ${hx + r2} A ${r2} ${r2} 0 0 0 ${hx} ${hy + r2} V ${B - F} A ${F} ${F} 0 0 1 ${hx - F} ${B} ` +
+          `H ${L + Rc} A ${Rc} ${Rc} 0 0 1 ${L} ${B - Rc} V ${T + Rc} A ${Rc} ${Rc} 0 0 1 ${L + Rc} ${T} Z`
+        );
+      };
+      const stroke = 1.5;
+      setPaths({ clip: `path('${outline(0)}')`, ring: `path(evenodd, '${outline(0)} ${outline(stroke)}')` });
     };
     build();
     if (typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(build);
     ro.observe(el);
+    ro.observe(cornerEl);
     return () => ro.disconnect();
-  }, [ref, enabled]);
-  return clip;
+  }, [ref, cornerRef, enabled]);
+  return paths;
 }
 
 export type CardInsight = Insight;

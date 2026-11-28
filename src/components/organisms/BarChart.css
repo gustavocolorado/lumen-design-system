@@ -1,18 +1,38 @@
-.bar-chart { margin: 0; display: flex; flex-direction: column; }
+.bar-chart { --bar-chart-h: 168px; margin: 0; display: flex; flex-direction: column; }
+.bar-chart--sm { --bar-chart-h: calc(var(--size-control-lg) * 3); }
+.bar-chart--lg { --bar-chart-h: calc(var(--size-control-lg) * 4.5); }
 .bar-chart__summary { display: flex; align-items: baseline; gap: var(--space-2); margin-bottom: var(--space-4); }
 .bar-chart__summary-label { font: var(--font-body-md); color: var(--color-fg-medium-emphasis); }
 .bar-chart__summary-value { font: var(--font-amount-md); font-variant-numeric: var(--numeric-amount-md); color: var(--color-fg-high-emphasis); }
 
+.bar-chart__frame { display: flex; gap: var(--space-3); }
+.bar-chart__area { flex: 1; min-width: 0; }
+/* Axis labels sit on the guides: centered on each 25% step from the top of the plot to its base. */
+.bar-chart__ticks {
+  position: relative;
+  flex: none;
+  height: var(--bar-chart-h);
+  font: var(--font-body-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-fg-low-emphasis);
+  text-align: right;
+}
+.bar-chart__ticks span { display: block; transform: translateY(-50%); }
+.bar-chart__ticks span + span { margin-top: calc(var(--bar-chart-h) / 4 - 1lh); }
+
 .bar-chart__plot,
 .bar-chart__labels { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-3); justify-items: center; }
 .bar-chart__plot {
+  position: relative;
   grid-template-rows: 100%;
   align-items: end;
-  height: 168px;
+  height: var(--bar-chart-h);
   border-bottom: 1px solid var(--color-chart-grid);
   background-image: linear-gradient(to top, var(--color-chart-grid) 1px, transparent 1px);
   background-size: 100% 25%;
 }
+.bar-chart__plot:focus-visible { outline-offset: var(--space-2); border-radius: var(--radius-sm); }
+.bar-chart__col { position: relative; display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 100%; }
 .bar-chart__bar {
   width: min(100%, 40px);
   border-radius: var(--radius-control) var(--radius-control) var(--radius-sm) var(--radius-sm);
@@ -26,5 +46,59 @@
 .bar-chart__labels { margin-top: var(--space-2); }
 .bar-chart__label { font: var(--font-body-sm); color: var(--color-fg-low-emphasis); }
 .bar-chart__label--active { font: var(--font-label-sm); color: var(--color-fg-high-emphasis); }
+
+/* Dashed guides (reference look): three dashed lines at 25% steps and a dashed base. */
+.bar-chart--dashed .bar-chart__plot { background-image: none; border-bottom-style: dashed; }
+.bar-chart__guides { position: absolute; inset: 0; pointer-events: none; }
+.bar-chart__guides span { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--color-chart-grid); }
+.bar-chart__guides span:nth-child(1) { top: 25%; }
+.bar-chart__guides span:nth-child(2) { top: 50%; }
+.bar-chart__guides span:nth-child(3) { top: 75%; }
+
+/* Fade: each bar fades downward from its own token color under a solid cap line of that color.
+   Same tokens as plain bars (chart.bar, chart.barActive); only transparency changes. The cap carries
+   the 3:1 against the surface. */
+.bar-chart--fade .bar-chart__bar {
+  --bar-color: var(--color-chart-bar);
+  position: relative;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--bar-color) 40%, transparent), color-mix(in srgb, var(--bar-color) 4%, transparent));
+}
+.bar-chart--fade .bar-chart__bar--active,
+.bar-chart--fade .bar-chart__bar--shown { --bar-color: var(--color-chart-bar-active); }
+.bar-chart--fade .bar-chart__bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--space-2) * -1);
+  height: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--bar-color);
+}
+
+/* Tooltip: an inverse pill with a dot, sitting above the bar's cap. */
+.bar-chart__tooltip {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-inverse);
+  color: var(--color-fg-on-inverse);
+  font: var(--font-label-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.bar-chart__tooltip-dot { width: var(--space-2); height: var(--space-2); border-radius: var(--radius-pill); background: var(--color-fg-on-inverse); }
+/* Near the edges the tooltip opens inward so it never leaves the card. */
+.bar-chart__col:nth-child(-n + 3 of .bar-chart__col) .bar-chart__tooltip { left: 0; transform: none; }
+.bar-chart__col:nth-last-child(-n + 3) .bar-chart__tooltip { left: auto; right: 0; transform: none; }
 
 @keyframes bar-grow { from { transform: scaleY(0); } }

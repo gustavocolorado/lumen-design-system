@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { ChevronDown } from "lucide-react";
 import { cx } from "../../lib/cx";
 import { Icon } from "../atoms/Icon";
+import logo from "../../../brand/logo.svg";
 import logoWhite from "../../../brand/logo-white.svg";
 import "./SideNav.css";
 
@@ -24,7 +25,9 @@ export function SideNav({ company, companyMeta, items, footerItem }: SideNavProp
   );
   return (
     <aside className="side-nav">
-      <img src={logoWhite} alt="Clara" className="side-nav__logo" />
+      {/* Both brand files, untouched: the theme decides which one shows. */}
+      <img src={logo} alt="Clara" className="side-nav__logo side-nav__logo--on-light" />
+      <img src={logoWhite} alt="Clara" className="side-nav__logo side-nav__logo--on-dark" />
       <button type="button" className="side-nav__company">
         <span className="side-nav__company-text">
           <span className="side-nav__company-name">{company}</span>

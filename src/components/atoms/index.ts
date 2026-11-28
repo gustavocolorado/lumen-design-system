@@ -12,3 +12,4 @@ export { Sequence } from "./Sequence";
 export { Halo, type HaloMode } from "./Halo";
 export { ThemeScope } from "./ThemeScope";
 export { ProgressBar } from "./ProgressBar";
+export { IconButton } from "./IconButton";

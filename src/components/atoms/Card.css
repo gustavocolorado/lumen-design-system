@@ -32,7 +32,6 @@
 }
 .card--cut .card__surface { border-radius: 0; }
 .card__content { position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; }
-.card--cut .card__content { padding-right: calc(var(--size-control-lg) + var(--space-3)); }
 
 /* Grid: 32px cells (space-8), fading out from the focus point. */
 .card__grid {
@@ -83,18 +82,21 @@
 }
 
 /* Corner action: sits in the cut-out, space-2 from the edges. */
+.card__corner { position: absolute; right: var(--space-2); bottom: var(--space-2); display: flex; align-items: center; gap: var(--space-2); }
+/* Corner buttons, the handoff's look: a 16px-radius box with a hairline, lifting slightly on hover. */
 .card__corner-action {
-  position: absolute;
-  right: var(--space-2);
-  bottom: var(--space-2);
-  display: grid;
-  place-items: center;
-  width: calc(var(--size-control-lg) + var(--space-3));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
   height: calc(var(--size-control-lg) + var(--space-3));
+  min-width: calc(var(--size-control-lg) + var(--space-3));
+  padding: 0 var(--space-5);
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-xl);
   background: var(--color-bg-surface);
   color: var(--color-fg-high-emphasis);
+  font: var(--font-label-md);
   cursor: pointer;
   transition:
     background-color var(--motion-duration-normal) var(--motion-easing-standard),
@@ -102,8 +104,38 @@
 }
 .card__corner-action:hover { background: var(--color-bg-highlight); transform: translateY(calc(var(--space-0_5) * -1)); }
 
+
 @media (prefers-reduced-motion: reduce) {
   .card__glow, .card__sparkle { animation: none; }
 }
 /* Beats the dark-mode hairline rules above, whatever mode the page is in. */
 :root .card.card--insight { background: none; box-shadow: none; }
+/* PLAYGROUND: elevation that follows the cut-out shape (drop-shadow, not box-shadow). Tokenize before promoting. */
+.card--insight { filter: drop-shadow(0 2px 8px rgba(1, 17, 49, 0.06)); }
+
+/* Orbit: Clara Intelligence's light travelling the card's outline (a ring clipped to the cut-out shape).
+   Same light as Halo: the quiet ring, a rotating beam and the halo glow. */
+.card__orbit-ring,
+.card__orbit-trail { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.card__orbit-ring { background: var(--color-gradient-halo-ring); opacity: 0.56; }
+.card__orbit-trail { overflow: hidden; }
+.card__orbit-beam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  background: var(--color-gradient-halo);
+  transform: translate(-50%, -50%);
+  animation: card-orbit var(--motion-intelligence-orbit) linear infinite;
+}
+@keyframes card-orbit {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+/* PLAYGROUND: shadow.halo as a drop-shadow so the glow follows the cut-out. Tokenize before promoting. */
+.card--insight.card--orbit { filter: drop-shadow(0 0 16px rgba(8, 83, 182, 0.22)) drop-shadow(0 0 40px rgba(134, 234, 99, 0.18)); }
+@media (prefers-reduced-motion: reduce) {
+  .card__orbit-beam { animation: none; }
+  .card__orbit-trail { opacity: 0; }
+}

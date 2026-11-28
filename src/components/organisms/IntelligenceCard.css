@@ -1,35 +1,44 @@
 .intelligence-card { min-height: calc(var(--size-control-lg) * 4.5); }
 .intelligence-card .card__content { justify-content: space-between; gap: var(--space-6); }
 
-.intelligence-card__chip {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-intelligence-border);
-  border-radius: var(--radius-control);
-  background: var(--color-intelligence-bg);
-  color: var(--color-intelligence-fg);
-  font: var(--font-label-sm);
+.intelligence-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.intelligence-card__chip { display: inline-flex; align-items: center; gap: var(--space-2); font: var(--font-label-md); color: var(--color-fg-high-emphasis); }
+.intelligence-card__mark {
+  --mark-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.5C12.45 8.6 15.4 11.55 20.5 12C15.4 12.45 12.45 15.4 12 20.5C11.55 15.4 8.6 12.45 3.5 12C8.6 11.55 11.55 8.6 12 3.5Z'/%3E%3C/svg%3E");
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+  border-radius: var(--radius-pill);
+  background: var(--color-gradient-intelligence-mark);
+  /* The star is negative space: the circle minus the star. */
+  -webkit-mask: var(--mark-star) center / 72% no-repeat, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: var(--mark-star) center / 72% no-repeat exclude, linear-gradient(#000 0 0);
 }
 
 .intelligence-card__body { max-width: 52ch; }
-.intelligence-card__dots { display: flex; gap: var(--space-0_5); margin: 0 0 var(--space-3) calc(var(--space-2) * -1); }
+.intelligence-card__dots {
+  /* Each dot's button keeps a 24px target (space-6) and grows with its dot, so the first dot starts
+     exactly at the text's edge and every gap between dots is the same. */
+  --dot: calc(var(--space-1) + var(--space-0_5));
+  --dot-pad: calc((var(--space-6) - var(--dot)) / 2);
+  display: flex;
+  align-items: center;
+  margin: 0 0 var(--space-3) calc(var(--dot-pad) * -1);
+}
 .intelligence-card__dot {
-  display: grid;
-  place-items: center;
-  width: var(--size-icon-lg);
-  height: var(--size-icon-lg);
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  height: var(--space-6);
+  min-width: var(--space-6);
+  padding: 0 var(--dot-pad);
   border: 0;
   border-radius: var(--radius-pill);
   background: none;
   cursor: pointer;
 }
 .intelligence-card__dot span {
-  width: calc(var(--space-1) + var(--space-0_5));
-  height: calc(var(--space-1) + var(--space-0_5));
+  width: var(--dot);
+  height: var(--dot);
   border-radius: var(--radius-pill);
   background: var(--color-fg-low-emphasis);
   transition: width var(--motion-duration-normal) var(--motion-easing-standard), background-color var(--motion-duration-normal) var(--motion-easing-standard);
@@ -42,3 +51,7 @@
   letter-spacing: var(--tracking-heading-sm);
   color: var(--color-fg-high-emphasis);
 }
+.intelligence-card__toggle { justify-content: center; padding: 0; margin-left: var(--space-2); color: var(--color-fg-medium-emphasis); }
+.intelligence-card__toggle:hover { color: var(--color-fg-high-emphasis); }
+.intelligence-card__line { display: block; animation: insight-in var(--motion-duration-slow) var(--motion-easing-standard); }
+@keyframes insight-in { from { opacity: 0; } }

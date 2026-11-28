@@ -1,0 +1,15 @@
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-surface);
+  color: var(--color-fg-medium-emphasis);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard), color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.icon-button--sm { width: var(--size-control-sm); height: var(--size-control-sm); }
+.icon-button--md { width: var(--size-control-md); height: var(--size-control-md); }
+.icon-button:hover { background: var(--color-bg-highlight); color: var(--color-fg-high-emphasis); }
+.icon-button[aria-pressed="true"] { background: var(--color-bg-selected); color: var(--color-fg-link); }

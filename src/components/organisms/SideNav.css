@@ -9,6 +9,15 @@
   color: var(--color-nav-fg);
 }
 .side-nav__logo { height: 28px; width: auto; align-self: flex-start; margin-left: var(--space-2); }
+.side-nav__logo--on-dark { display: none; }
+[data-theme="dark"] .side-nav__logo--on-light { display: none; }
+[data-theme="dark"] .side-nav__logo--on-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .side-nav__logo--on-light { display: none; }
+  :root:not([data-theme="light"]) .side-nav__logo--on-dark { display: block; }
+}
+/* PLAYGROUND: a hairline separates the light nav from the page. Tokenize before promoting. */
+.side-nav { box-shadow: inset -1px 0 0 var(--color-border-subtle); }
 .side-nav__company {
   display: flex;
   align-items: center;

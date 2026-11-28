@@ -1,15 +1,15 @@
-import { useId, useState } from "react";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { useEffect, useId, useState } from "react";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { cx } from "../../lib/cx";
-import { Card, type InsightSparkle } from "../atoms/Card";
 import { Icon } from "../atoms/Icon";
+import { Card, type InsightSparkle } from "../atoms/Card";
 import "./IntelligenceCard.css";
 
 type IntelligenceCardProps = {
   /** One sentence each: what Clara noticed and why it matters. */
   insights: string[];
-  /** The corner action: where the insight leads, e.g. "Revisar sugerencias". */
-  actionLabel: string;
+  /** Medium action in the cut-out corner, with an arrow: where the insight leads. Default "Revisar". */
+  actionLabel?: string;
   onAction?: () => void;
   className?: string;
 };
@@ -24,23 +24,59 @@ const sparkles: InsightSparkle[] = [
  * Organism, new in Prism (design/handoff/cards-sparkle). Clara Intelligence's insight card: the
  * sparkle chip says the AI wrote it, the insight reads as one sentence, the dots move between insights
  * (each a 24px target, the current one marked aria-current) and the cut-out corner leads to the detail.
- * Insights only change when the user asks: no autoplay, so nothing moves text out from under anyone.
+ * Insights rotate on their own (every 6s) and pause on hover, on focus, with the pause button
+ * (WCAG 2.2.2) and with reduced motion. While rotating the text isn't announced; when the user picks
+ * an insight it is, politely.
  */
-export function IntelligenceCard({ insights, actionLabel, onAction, className }: IntelligenceCardProps) {
+const ROTATE_MS = 6000; // motion.effect.rotate from tokens
+export function IntelligenceCard({ insights, actionLabel = "Revisar", onAction, className }: IntelligenceCardProps) {
   const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [held, setHeld] = useState(false);
+  const [picked, setPicked] = useState(false);
   const textId = useId();
+  const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const rotating = insights.length > 1 && !paused && !held && !reduced;
+
+  useEffect(() => {
+    if (!rotating) return;
+    const id = window.setInterval(() => setCurrent((c) => (c + 1) % insights.length), ROTATE_MS);
+    return () => window.clearInterval(id);
+  }, [rotating, insights.length]);
   return (
     <Card
       as="section"
       variant="insight"
       aria-label="Clara Intelligence"
       className={cx("intelligence-card", className)}
-      insight={{ focus: "bottom-right", glow: "strong", sparkles, cornerAction: { label: actionLabel, icon: ArrowUpRight, onClick: onAction } }}
+      onMouseEnter={() => setHeld(true)}
+      onMouseLeave={() => setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setHeld(false)}
+      insight={{
+        focus: "bottom-right",
+        glow: "strong",
+        sparkles,
+        orbit: true,
+        corner: (
+          <>
+            {/* PLAYGROUND: the card's own corner buttons (handoff look), not the system Button yet. */}
+            <button type="button" className="card__corner-action" onClick={onAction}>
+              {actionLabel}
+              <Icon icon={ArrowUpRight} size="md" />
+            </button>
+          </>
+        ),
+      }}
     >
-      <span className="intelligence-card__chip">
-        <Icon icon={Sparkles} size="sm" className="intelligence-card__chip-icon" />
-        Clara Intelligence
-      </span>
+      <div className="intelligence-card__head">
+        <span className="intelligence-card__chip">
+          {/* In the logo's style (a concave four-point star cut out of a circle) but not the logo: the
+              circle is the Intelligence gradient and has no notch. */}
+          <span className="intelligence-card__mark" aria-hidden="true" />
+          Clara Intelligence
+        </span>
+      </div>
       <div className="intelligence-card__body">
         {insights.length > 1 && (
           <div className="intelligence-card__dots" role="group" aria-label="Insights">
@@ -52,15 +88,28 @@ export function IntelligenceCard({ insights, actionLabel, onAction, className }:
                 aria-label={`Insight ${i + 1} de ${insights.length}`}
                 aria-current={i === current ? "true" : undefined}
                 aria-controls={textId}
-                onClick={() => setCurrent(i)}
+                onClick={() => {
+                  setCurrent(i);
+                  setPicked(true);
+                }}
               >
                 <span />
               </button>
             ))}
+            <button
+              type="button"
+              className="intelligence-card__dot intelligence-card__toggle"
+              aria-label={paused ? "Reanudar insights" : "Pausar insights"}
+              onClick={() => setPaused((p) => !p)}
+            >
+              <Icon icon={paused ? Play : Pause} size="sm" />
+            </button>
           </div>
         )}
-        <p id={textId} className="intelligence-card__text" aria-live="polite">
-          {insights[current]}
+        <p id={textId} className="intelligence-card__text" aria-live={picked && !rotating ? "polite" : "off"}>
+          <span key={current} className="intelligence-card__line">
+            {insights[current]}
+          </span>
         </p>
       </div>
     </Card>

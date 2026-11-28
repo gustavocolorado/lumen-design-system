@@ -1,8 +1,9 @@
-import { Plus, Wallet } from "lucide-react";
+import { useState } from "react";
+import { Maximize2, Minimize2, MoreHorizontal, Plus, Wallet } from "lucide-react";
 import account from "../../data/account.json";
-import { Button, Highlight, ProgressBar, Select, Sequence, Tag, ThemeScope, type TagStatus } from "../components/atoms";
+import { Button, Highlight, IconButton, ProgressBar, Select, Sequence, Tag, type TagStatus } from "../components/atoms";
 import { BarChart, IntelligenceCard, Table, TaskList, type BarDatum, type Task } from "../components/organisms";
-import { PageHeader, SectionCard, StatCard } from "../components/molecules";
+import { PageHeader, SectionCard, StatCard, useToast } from "../components/molecules";
 import { formatMoney } from "../lib/format";
 import { AppShell } from "../templates/AppShell";
 import "./Home.css";
@@ -19,6 +20,8 @@ const insights = [
   "El gasto de noviembre va 12% arriba de octubre.",
   "El pago a Papelería Lumbre vence el 08 nov 2026 y está por aprobar.",
   "3 gastos del equipo de Ventas siguen sin comprobante.",
+  `La línea de crédito va al ${Math.round((creditUsed / creditLimit) * 100)}%: quedan ${formatMoney(credit.available_balance)} disponibles.`,
+  "El cierre de octubre lleva 12 de 14 tareas listas.",
 ];
 
 const months: BarDatum[] = [
@@ -50,8 +53,61 @@ const transactions: Txn[] = [
   { merchant: "Office Depot", category: "Papelería", person: "Ana Torres", date: "03 nov 2026", status: "Pendiente", tone: "neutral", amount: 2145.9 },
 ];
 
+const total12 = months.reduce((sum, m) => sum + m.value, 0);
+const peak = months.reduce((a, b) => (b.value > a.value ? b : a));
+
+/** Header actions: period select, expand and more options. */
+function ChartActions({ expanded, onExpand }: { expanded: boolean; onExpand: () => void }) {
+  const toast = useToast();
+  return (
+    <div className="home__chart-actions">
+      <Select aria-label="Periodo de la gráfica" controlSize="sm" defaultValue="12">
+        <option value="12">Últimos 12 meses</option>
+        <option value="6">Últimos 6 meses</option>
+      </Select>
+      <IconButton icon={expanded ? Minimize2 : Maximize2} label={expanded ? "Reducir gráfica" : "Ampliar gráfica"} aria-pressed={expanded} onClick={onExpand} />
+      <IconButton icon={MoreHorizontal} label="Más opciones de la gráfica" onClick={() => toast({ message: "Pronto: exportar CSV y comparar con el año anterior." })} />
+    </div>
+  );
+}
+
+/** Spend card: key figures + a detailed chart with an axis and an explorable tooltip. */
+function SpendCard({ expanded, onExpand }: { expanded: boolean; onExpand: () => void }) {
+  const figures = [
+    { label: "Total 12 meses", value: formatMoney(total12) },
+    { label: "Promedio mensual", value: formatMoney(total12 / months.length) },
+    { label: `Mes más alto · ${peak.label}`, value: formatMoney(peak.value) },
+  ];
+  return (
+    <SectionCard title="Gasto por mes" action={<ChartActions expanded={expanded} onExpand={onExpand} />}>
+      <dl className="home__figures">
+        {figures.map((f) => (
+          <div key={f.label} className="home__figure">
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <BarChart
+        title="Gasto por mes, últimos 12 meses"
+        data={months}
+        activeIndex={months.length - 1}
+        format={formatMoney}
+        look="fade"
+        dashed
+        tooltip
+        explore
+        max={2000000}
+        ticks={["$0", "$500K", "$1M", "$1.5M", "$2M"]}
+        size="lg"
+      />
+    </SectionCard>
+  );
+}
+
 /** Page. Home with real content, assembled only from Prism components on the AppShell template. */
 export function Home() {
+  const [chartExpanded, setChartExpanded] = useState(false);
   const first = account.user.name.split(" ")[0];
   return (
     <AppShell active="inicio">
@@ -74,13 +130,10 @@ export function Home() {
         />
 
         {/* Insight cards (design/handoff/cards-sparkle, option A): same layout as home.png, the AI banner row
-            becomes Clara's insight card and the three numbers take the insight look. They sit on a dark theme
-            scope in both modes: the 30% navy of the page. */}
-        <ThemeScope theme="dark">
-          <IntelligenceCard insights={insights} actionLabel="Revisar sugerencias de Clara" />
-        </ThemeScope>
+            becomes Clara's insight card and the three numbers take the insight look. They follow the page's theme. */}
+        <IntelligenceCard insights={insights} />
 
-        <ThemeScope theme="dark" className="home__stats">
+        <div className="home__stats">
           <StatCard
             label="Saldo disponible"
             value={formatMoney(clara.available_balance)}
@@ -124,20 +177,10 @@ export function Home() {
             }
             insight={{ focus: "bottom-left", sparkles: [{ x: 19, y: 90, size: "sm", delay: 1200 }] }}
           />
-        </ThemeScope>
+        </div>
 
-        <div className="home__middle">
-          <SectionCard
-            title="Gasto por mes"
-            action={
-              <Select aria-label="Periodo de la gráfica" controlSize="sm" defaultValue="12">
-                <option value="12">Últimos 12 meses</option>
-                <option value="6">Últimos 6 meses</option>
-              </Select>
-            }
-          >
-            <BarChart title="Gasto por mes, últimos 12 meses" data={months} activeIndex={months.length - 1} format={formatMoney} />
-          </SectionCard>
+        <div className={chartExpanded ? "home__middle home__middle--expanded" : "home__middle"}>
+          <SpendCard expanded={chartExpanded} onExpand={() => setChartExpanded((e) => !e)} />
           <SectionCard title="Pendientes" action={<a href="#/home">Ver todos</a>}>
             <TaskList tasks={tasks} />
           </SectionCard>

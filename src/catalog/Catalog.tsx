@@ -453,7 +453,6 @@ export function Catalog() {
             {() => (
               <IntelligenceCard
                 insights={["Clara clasificó 128 gastos esta semana. 6 sugerencias esperan tu confirmación.", "El gasto de noviembre va 12% arriba de octubre."]}
-                actionLabel="Revisar sugerencias de Clara"
               />
             )}
           </Duo>
