@@ -1,0 +1,67 @@
+import { AlertTriangle, CheckCircle2, CircleAlert, Sparkles } from "lucide-react";
+import { cx } from "../../lib/cx";
+import { Icon } from "../atoms/Icon";
+import "./ValidationSummary.css";
+
+export type ValidationItem = {
+  /** Field key, passed back to onSelect so the screen can focus the field. */
+  key: string;
+  label: string;
+  detail: string;
+  severity: "review" | "mismatch";
+};
+
+type ValidationSummaryProps = {
+  items: ValidationItem[];
+  /** Fields Clara read with high confidence, for the "all good" count. */
+  confidentCount: number;
+  onSelect: (key: string) => void;
+  className?: string;
+};
+
+/**
+ * Organism, new in Prism. The review's table of contents: what Clara read well, what needs a look and
+ * what doesn't add up. Each item jumps to its field. Mismatches go first: they're the ones that cost money.
+ */
+export function ValidationSummary({ items, confidentCount, onSelect, className }: ValidationSummaryProps) {
+  const sorted = [...items].sort((a, b) => (a.severity === b.severity ? 0 : a.severity === "mismatch" ? -1 : 1));
+  const title =
+    items.length === 0
+      ? "Clara leyó todo con confianza"
+      : items.length === 1
+        ? "1 dato necesita tu revisión"
+        : `${items.length} datos necesitan tu revisión`;
+
+  return (
+    <section className={cx("validation-summary", items.length === 0 && "validation-summary--clear", className)} aria-labelledby="validation-summary-title">
+      <header className="validation-summary__head">
+        <Icon icon={items.length === 0 ? CheckCircle2 : Sparkles} size="md" className="validation-summary__icon" />
+        <div>
+          <h2 id="validation-summary-title" className="validation-summary__title">
+            {title}
+          </h2>
+          <p className="validation-summary__meta">
+            {confidentCount} {confidentCount === 1 ? "dato leído" : "datos leídos"} con confianza alta.
+            {items.length > 0 && " Revisa el resto antes de pagar."}
+          </p>
+        </div>
+      </header>
+      {sorted.length > 0 && (
+        <ul className="validation-summary__list">
+          {sorted.map((item) => (
+            <li key={item.key}>
+              <button type="button" className={cx("validation-summary__item", `validation-summary__item--${item.severity}`)} onClick={() => onSelect(item.key)}>
+                <Icon icon={item.severity === "mismatch" ? CircleAlert : AlertTriangle} size="sm" />
+                <span className="validation-summary__text">
+                  <span className="validation-summary__label">{item.label}</span>
+                  <span className="validation-summary__detail">{item.detail}</span>
+                </span>
+                <span className="validation-summary__go">Revisar</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}

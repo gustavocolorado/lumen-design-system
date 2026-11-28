@@ -1,0 +1,74 @@
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.banner__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--size-control-lg);
+  height: var(--size-control-lg);
+  border-radius: var(--radius-pill);
+}
+.banner__body { flex: 1; min-width: 0; }
+.banner__eyebrow { margin: 0 0 var(--space-1); font: var(--font-caption-lg); letter-spacing: 0.04em; text-transform: uppercase; }
+.banner__title { margin: 0; font: var(--font-subheading-md); }
+.banner__description { margin: var(--space-1) 0 0; font: var(--font-body-md); }
+.banner__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.banner__dismiss {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: inline-grid;
+  place-items: center;
+  width: var(--size-control-sm);
+  height: var(--size-control-sm);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* info */
+.banner--info { background: var(--color-bg-surface); box-shadow: var(--shadow-card); color: var(--color-fg-high-emphasis); }
+.banner--info .banner__mark { background: var(--color-bg-selected); color: var(--color-fg-link); }
+.banner--info .banner__description { color: var(--color-fg-medium-emphasis); }
+.banner--info .banner__eyebrow { color: var(--color-fg-low-emphasis); }
+
+/* intelligence: navy surface, gradient as a 2px top hairline and as the icon's tile */
+.banner--intelligence { background: var(--color-intelligence-surface); color: var(--color-intelligence-on-surface); }
+.banner--intelligence::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--color-gradient-intelligence);
+}
+.banner--intelligence::after {
+  content: "";
+  position: absolute;
+  inset: -40% -10% auto auto;
+  width: 360px;
+  height: 360px;
+  background: var(--color-gradient-intelligence);
+  opacity: 0.16;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.banner--intelligence .banner__mark { background: var(--color-gradient-intelligence); color: var(--color-intelligence-on-surface); }
+.banner--intelligence .banner__eyebrow,
+.banner--intelligence .banner__description { color: var(--color-intelligence-on-surface-low); }
+.banner--intelligence .banner__body,
+.banner--intelligence .banner__actions { position: relative; z-index: 1; }
+.banner--intelligence .banner__dismiss:focus-visible { outline-color: var(--color-inverse-bg); }
+
+@media (max-width: 720px) {
+  .banner { flex-wrap: wrap; }
+  .banner__actions { width: 100%; }
+}

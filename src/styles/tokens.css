@@ -64,6 +64,7 @@
   --motion-intelligence-reveal: 320ms;
   --motion-intelligence-stagger: 80ms;
   --motion-intelligence-pulse: 1600ms;
+  --motion-intelligence-scan: 2400ms;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -132,6 +133,7 @@
   --color-intelligence-border: #8618F1;
   --color-intelligence-surface: #011131;
   --color-intelligence-on-surface: #FFFFFF;
+  --color-intelligence-on-surface-low: #CFD0D3;
   --color-overlay: rgba(113, 117, 122, 0.64);
 }
 
@@ -181,6 +183,7 @@
     --color-intelligence-border: #C9A2FF;
     --color-intelligence-surface: #011131;
     --color-intelligence-on-surface: #FFFFFF;
+    --color-intelligence-on-surface-low: #CFD0D3;
     --color-overlay: rgba(19, 23, 28, 0.80);
   }
 }
@@ -230,5 +233,6 @@
   --color-intelligence-border: #C9A2FF;
   --color-intelligence-surface: #011131;
   --color-intelligence-on-surface: #FFFFFF;
+  --color-intelligence-on-surface-low: #CFD0D3;
   --color-overlay: rgba(19, 23, 28, 0.80);
 }

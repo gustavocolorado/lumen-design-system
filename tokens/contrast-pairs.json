@@ -125,6 +125,11 @@
       "fg": "inverse.bg",
       "bg": ["nav.bg", "intelligence.surface"],
       "level": "ui"
+    },
+    {
+      "fg": "intelligence.onSurfaceLow",
+      "bg": ["intelligence.surface"],
+      "level": "text"
     }
   ]
 }
