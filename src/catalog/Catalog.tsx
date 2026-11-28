@@ -157,7 +157,7 @@ export function Catalog() {
             <IconButton icon={MoreHorizontal} size="md" label="Más opciones de la gráfica" aria-pressed={true} />
           </div>
         </Specimen>
-        <Specimen title="Tag" note="Translucent status tint for insight cards (dark theme). Text keeps the status color (5.3:1+ contrast on navy.800).">
+        <Specimen title="Tag · glass" note="Dark variant: translucent for insight cards (navy.800+). Text keeps status color (5.3:1+ contrast).">
           <ThemeScope theme="dark" style={{ background: "var(--color-bg-insight)", padding: "var(--space-3)", borderRadius: "var(--radius-md)" }}>
             <div className="row">
               <Tag variant="glass">Programado</Tag>
@@ -170,7 +170,7 @@ export function Catalog() {
             </div>
           </ThemeScope>
         </Specimen>
-        <Specimen title="Tag · glass-light" note="Translucent status tint for light backgrounds (white, #F3F5F8). Text keeps the status color (4.5:1+ contrast on light).">
+        <Specimen title="Tag · glass-light" note="Light variant: saturated solid colors for tables and lists. Text keeps status color (5.3:1+ contrast).">
           <div className="row" style={{ background: "#FFFFFF", padding: "var(--space-3)", borderRadius: "var(--radius-md)" }}>
             <Tag variant="glass-light">Programado</Tag>
             <Tag status="info" variant="glass-light">En proceso</Tag>
