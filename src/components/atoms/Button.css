@@ -1,0 +1,80 @@
+.button {
+  --button-bg: transparent;
+  --button-fg: var(--color-fg-high-emphasis);
+  --button-border: transparent;
+  --button-bg-hover: var(--color-bg-hover);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-control-md);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--button-border);
+  border-radius: var(--radius-control);
+  background: var(--button-bg);
+  color: var(--button-fg);
+  font: var(--font-label-md);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-standard),
+    border-color var(--motion-duration-fast) var(--motion-easing-standard),
+    transform var(--motion-duration-instant) var(--motion-easing-standard);
+}
+.button:hover:not(:disabled) { background: var(--button-bg-hover); }
+.button:active:not(:disabled) { transform: scale(0.98); }
+.button:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.button:disabled:not(.button--loading) {
+  --button-bg: var(--color-bg-disabled);
+  --button-fg: var(--color-fg-disabled);
+  --button-border: transparent;
+  cursor: not-allowed;
+}
+
+.button__content { display: inline-flex; align-items: center; gap: var(--space-2); }
+.button--loading { cursor: progress; }
+.button--loading .button__content { visibility: hidden; }
+.button__spinner { position: absolute; }
+
+.button--sm { height: var(--size-control-sm); padding: 0 var(--space-3); font: var(--font-label-sm); }
+.button--lg { height: var(--size-control-lg); padding: 0 var(--space-5); font: var(--font-label-lg); }
+
+.button--primary {
+  --button-bg: var(--color-primary-base);
+  --button-bg-hover: var(--color-primary-hover);
+  --button-fg: var(--color-fg-on-primary);
+}
+.button--primary:active:not(:disabled) { background: var(--color-primary-active); }
+
+.button--secondary {
+  --button-border: var(--color-primary-base);
+  --button-fg: var(--color-fg-link);
+  --button-bg-hover: var(--color-bg-selected);
+}
+
+.button--ghost { --button-fg: var(--color-fg-link); }
+
+.button--destructive {
+  --button-bg: var(--color-destructive-base);
+  --button-bg-hover: var(--color-destructive-hover);
+  --button-fg: var(--color-destructive-on-destructive);
+}
+
+.button--inversePrimary {
+  --button-bg: var(--color-inverse-bg);
+  --button-bg-hover: var(--color-inverse-hover);
+  --button-fg: var(--color-inverse-fg);
+}
+.button--inverseSecondary {
+  --button-border: var(--color-inverse-border);
+  --button-fg: var(--color-inverse-bg);
+  --button-bg-hover: var(--color-inverse-ghost-hover);
+}
+.button--inverseGhost {
+  --button-fg: var(--color-inverse-bg);
+  --button-bg-hover: var(--color-inverse-ghost-hover);
+}
+.button--inversePrimary:focus-visible,
+.button--inverseSecondary:focus-visible,
+.button--inverseGhost:focus-visible { outline-color: var(--color-inverse-bg); }

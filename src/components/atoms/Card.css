@@ -1,0 +1,15 @@
+.card {
+  background: var(--color-bg-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+.card--pad-none { padding: 0; overflow: hidden; }
+.card--pad-md { padding: var(--space-4); }
+.card--pad-lg { padding: var(--space-6); }
+
+/* In dark mode shadows barely read; a hairline keeps the edge. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .card { box-shadow: inset 0 0 0 1px var(--color-border-subtle); }
+}
+:root[data-theme="dark"] .card { box-shadow: inset 0 0 0 1px var(--color-border-subtle); }

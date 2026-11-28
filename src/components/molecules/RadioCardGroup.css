@@ -1,0 +1,42 @@
+.radio-card-group { margin: 0; padding: 0; border: 0; min-width: 0; }
+.radio-card-group__legend { padding: 0; margin-bottom: var(--space-2); font: var(--font-label-md); color: var(--color-fg-high-emphasis); }
+.radio-card-group__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-3); }
+
+.radio-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-surface);
+  cursor: pointer;
+  transition: border-color var(--motion-duration-fast) var(--motion-easing-standard), background-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.radio-card:hover { border-color: var(--color-border-hover); }
+.radio-card:has(.radio-card__input:checked) {
+  border-color: var(--color-primary-base);
+  box-shadow: inset 0 0 0 1px var(--color-primary-base);
+  background: var(--color-bg-selected);
+}
+.radio-card:has(.radio-card__input:focus-visible) { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.radio-card--disabled { background: var(--color-bg-disabled); color: var(--color-fg-disabled); cursor: not-allowed; }
+
+.radio-card__input { position: absolute; opacity: 0; pointer-events: none; }
+.radio-card__indicator {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 0;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-surface);
+}
+.radio-card:has(.radio-card__input:checked) .radio-card__indicator {
+  border: 6px solid var(--color-primary-base);
+}
+.radio-card__text { display: flex; flex-direction: column; gap: var(--space-1); flex: 1; min-width: 0; }
+.radio-card__title { font: var(--font-label-md); }
+.radio-card__description { font: var(--font-body-sm); color: var(--color-fg-low-emphasis); }
+.radio-card__aside { font: var(--font-amount-sm); font-variant-numeric: var(--numeric-amount-sm); }

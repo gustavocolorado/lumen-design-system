@@ -1,0 +1,11 @@
+.skeleton {
+  display: block;
+  background: var(--color-bg-highlight);
+  animation: skeleton-pulse var(--motion-intelligence-pulse) var(--motion-easing-standard) infinite;
+}
+.skeleton--text { height: 12px; border-radius: var(--radius-sm); }
+.skeleton--control { height: var(--size-control-md); border-radius: var(--radius-control); }
+.skeleton--circle { border-radius: var(--radius-pill); aspect-ratio: 1; height: auto; }
+
+@keyframes skeleton-pulse { 50% { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
