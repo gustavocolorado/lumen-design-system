@@ -9,7 +9,7 @@ type HaloProps = {
   /**
    * rest: a quiet ring, the AI touched this.
    * sweep: one pass of light along the edge, the AI just finished something. Replays when `cue` changes.
-   * orbit: the light keeps travelling the edge, the AI is working right now. Only while it really is.
+   * orbit: the light travels the edge in an endless loop: the object's own Intelligence signature.
    */
   mode?: HaloMode;
   /** Change it to play the sweep again (e.g. a counter bumped when the AI finishes). */
@@ -45,7 +45,8 @@ export function Halo({ children, mode = "rest", cue, shape = "card", glow = fals
       {children}
       {ring && <span className="halo__ring" aria-hidden="true" />}
       {mode !== "rest" && (
-        <span key={run} className="halo__trail" aria-hidden="true">
+        // Only the sweep restarts on a new cue; an orbit keeps turning without a jump.
+        <span key={mode === "sweep" ? run : "orbit"} className="halo__trail" aria-hidden="true">
           <span className="halo__beam" />
         </span>
       )}

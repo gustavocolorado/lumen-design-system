@@ -3,9 +3,9 @@ import "./IntelligenceLab.css";
 
 /**
  * Exploration: Clara Intelligence as light (reference: "Halo", one light, nine controls).
- * Four moments the invoice flow needs, on the near-black Intelligence surface. The rule they share:
- * the light only moves when the AI is working (orbit) or has just finished (one sweep). At rest
- * it's a quiet ring. With reduced motion every specimen shows its final state, which tells the story alone.
+ * Four moments the invoice flow needs, on the near-black Intelligence surface. The light sweeps once
+ * when Clara finishes something, orbits in a loop on Intelligence objects, and rests as a quiet ring.
+ * With reduced motion every specimen shows its final state, which tells the story alone.
  */
 export function IntelligenceLab() {
   return (
@@ -14,8 +14,8 @@ export function IntelligenceLab() {
         <p className="lab__eyebrow">Exploración · Clara Intelligence</p>
         <h1 className="lab__title">Una sola luz</h1>
         <p className="lab__lede">
-          La chispa dice que fue Clara Intelligence; la luz dice qué está haciendo. Se mueve solo cuando la IA trabaja o termina; en reposo es un anillo
-          quieto. Lo que hizo siempre se dice también con texto.
+          La chispa dice que fue Clara Intelligence; la luz dice qué está haciendo. Un barrido cuando termina algo, una órbita en loop en los
+          objetos de IA y un anillo quieto en reposo. Lo que hizo siempre se dice también con texto.
         </p>
       </header>
 
@@ -23,13 +23,13 @@ export function IntelligenceLab() {
         <Specimen n="01" name="Aviso" note="La luz recorre el borde una vez al llegar: Clara terminó algo para ti.">
           <BannerSpecimen tone="dark" />
         </Specimen>
-        <Specimen n="02" name="Lectura" note="Mientras lee, la luz orbita. Al terminar, un barrido y se detiene.">
+        <Specimen n="02" name="Lectura" note="La luz orbita en loop alrededor del anillo mientras se llena.">
           <ReadingSpecimen tone="dark" />
         </Specimen>
         <Specimen n="03" name="Sugerencia" note="Un dato que propuso Clara lleva el anillo hasta que lo confirmas.">
           <FieldSpecimen tone="dark" />
         </Specimen>
-        <Specimen n="04" name="Aplicar" note="La acción que confirma el trabajo de la IA: trabaja, termina, se apaga.">
+        <Specimen n="04" name="Aplicar" note="La acción que confirma el trabajo de la IA, con su luz en órbita continua.">
           <ApplySpecimen />
         </Specimen>
       </ol>

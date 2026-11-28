@@ -122,7 +122,8 @@ export function Catalog() {
         <Specimen title="Button" note="Emphasis pyramid: one high (primary) per view, a few medium (tonal, secondary), the rest low (ghost).">
           <div className="row">
             <Button>Pagar factura</Button>
-            <Button variant="tonal">Usar este RFC</Button>
+            <Button variant="tonal">Ver sugerencias</Button>
+            <Button variant="intelligenceSecondary">Usar este RFC</Button>
             <Button variant="secondary">Nueva tarjeta</Button>
             <Button variant="ghost">Ver detalle</Button>
             <Button variant="destructive">Bloquear tarjeta</Button>
@@ -402,19 +403,19 @@ export function Catalog() {
         title="Clara Intelligence"
         intro="The sparkle says Clara did it; the light says what it's doing. Every piece works on light and dark surfaces: each is shown in both."
       >
-        <Specimen title="Halo · New" note="Rest: Clara touched this. Sweep: Clara just finished (replays on click). Orbit: Clara is working.">
+        <Specimen title="Halo · New" note="Rest: Clara touched this. Sweep: Clara just finished (replays on click). Orbit: a loop, wherever it's used.">
           <Duo>{() => <HaloModes />}</Duo>
         </Specimen>
         <Specimen title="Banner · intelligence" note="The light sweeps the edge once when it arrives.">
           <Duo>{(tone) => <BannerSpecimen tone={tone} />}</Duo>
         </Specimen>
-        <Specimen title="ReadingRing · New" note="Compact reading progress: orbits while Clara reads, one sweep when it's done.">
+        <Specimen title="ReadingRing · New" note="Compact reading progress. Its light orbits in a loop.">
           <Duo>{(tone) => <ReadingSpecimen tone={tone} />}</Duo>
         </Specimen>
         <Specimen title="Suggested value" note="A value Clara proposed keeps its ring until you confirm it.">
           <Duo>{(tone) => <FieldSpecimen tone={tone} />}</Duo>
         </Specimen>
-        <Specimen title="Button · intelligence" note="Confirms the AI's work: it works, finishes, goes quiet.">
+        <Specimen title="Button · intelligence" note="Confirms the AI's work. Its light orbits in a loop.">
           <Duo>{() => <ApplySpecimen />}</Duo>
         </Specimen>
       </Level>

@@ -78,7 +78,7 @@
     },
     {
       "fg": "intelligence.border",
-      "bg": ["bg.surface"],
+      "bg": ["bg.surface", "bg.base", "intelligence.bg"],
       "level": "ui"
     },
     {

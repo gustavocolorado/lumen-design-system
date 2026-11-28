@@ -11,22 +11,20 @@ type ReadingRingProps = {
   /** Accessible name of the progressbar, e.g. "Lectura de la factura". */
   label: string;
   done?: boolean;
-  /** Bump it when a reading finishes so the light sweeps once. */
-  cue?: number;
   className?: string;
 };
 
 /**
  * Organism, new in Prism (exploration for the invoice flow). The compact form of ReadingProgress:
- * the gradient fills a ring as Clara reads; while it works the Halo light orbits, when it finishes
+ * the gradient fills a ring as Clara reads, inside a Halo whose light orbits in a loop; when it finishes
  * the light sweeps once and stops. The number and the status are text, so nothing depends on the ring.
  */
-export function ReadingRing({ percent, status, label, done = false, cue, className }: ReadingRingProps) {
+export function ReadingRing({ percent, status, label, done = false, className }: ReadingRingProps) {
   const labelId = useId();
   const value = Math.round(percent);
   return (
     <div className={cx("reading-ring", done && "reading-ring--done", className)}>
-      <Halo shape="pill" mode={done ? "sweep" : percent > 0 ? "orbit" : "rest"} cue={cue} glow={percent > 0}>
+      <Halo shape="pill" mode="orbit" glow>
         <div
           className="reading-ring__dial"
           role="progressbar"

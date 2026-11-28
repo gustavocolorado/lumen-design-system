@@ -102,6 +102,11 @@
    and its label takes the Intelligence color so it reads over the glow. */
 .field--suggested .field__box:not(:focus-within) .field__outline { border-color: transparent; }
 .field--suggested .field__box:not(:focus-within) .field__label { color: var(--color-intelligence-fg); }
+/* Focus on a suggested value stays in the Intelligence family (2px), so it doesn't jump to blue mid-review. */
+.field--suggested .field__box:focus-within {
+  --field-outline: var(--color-intelligence-border);
+  --field-label-float: var(--color-intelligence-fg);
+}
 
 /* Supporting text row: message and helper start, addon (e.g. ConfidenceMarker) end. */
 .field__support { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); padding: 0 var(--space-4); }

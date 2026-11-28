@@ -41,7 +41,6 @@ const steps = processing.steps;
 
 export function ReadingSpecimen({ tone }: { tone: Tone }) {
   const [percent, setPercent] = useState(0);
-  const [cue, setCue] = useState(0);
   const timer = useRef<number | undefined>(undefined);
   const done = percent >= 100;
   const step = steps[Math.min(steps.length - 1, Math.floor((percent / 100) * steps.length))];
@@ -54,10 +53,7 @@ export function ReadingSpecimen({ tone }: { tone: Tone }) {
     timer.current = window.setInterval(() => {
       setPercent((p) => {
         const next = Math.min(100, p + 4 + Math.random() * 6);
-        if (next >= 100) {
-          window.clearInterval(timer.current);
-          setCue((c) => c + 1);
-        }
+        if (next >= 100) window.clearInterval(timer.current);
         return next;
       });
     }, 260);
@@ -67,7 +63,6 @@ export function ReadingSpecimen({ tone }: { tone: Tone }) {
     <div className="ai-demo__stack">
       <ReadingRing
         percent={percent}
-        cue={cue}
         done={done}
         label="Lectura de la factura"
         status={percent === 0 ? "Sin empezar" : done ? "Lista para revisar" : `${step.label}…`}
@@ -104,7 +99,6 @@ type ApplyState = "idle" | "working" | "done";
 
 export function ApplySpecimen() {
   const [state, setState] = useState<ApplyState>("idle");
-  const [cue, setCue] = useState(0);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -114,15 +108,12 @@ export function ApplySpecimen() {
       return;
     }
     setState("working");
-    timer.current = window.setTimeout(() => {
-      setState("done");
-      setCue((c) => c + 1);
-    }, 1600);
+    timer.current = window.setTimeout(() => setState("done"), 1600);
   };
 
   return (
     <div className="ai-demo__stack">
-      <Halo shape="pill" mode={state === "working" ? "orbit" : state === "done" ? "sweep" : "rest"} cue={cue} glow={state !== "idle"}>
+      <Halo shape="pill" mode="orbit" glow>
         <Button variant="intelligence" size="lg" iconStart={state === "done" ? Check : undefined} onClick={apply} aria-disabled={state === "working"}>
           {state === "idle" && "Aplicar 6 sugerencias"}
           {state === "working" && "Aplicando…"}

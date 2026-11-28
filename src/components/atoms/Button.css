@@ -59,6 +59,15 @@
   --button-fg: var(--color-tonal-fg);
 }
 
+/* Medium, Intelligence family: accepting what Clara suggests, on its tinted suggestion box. */
+.button--intelligenceSecondary {
+  --button-bg: var(--color-bg-surface);
+  --button-border: var(--color-intelligence-border);
+  --button-fg: var(--color-intelligence-fg);
+  --button-bg-hover: var(--color-intelligence-bg);
+}
+.button--intelligenceSecondary:focus-visible { outline-color: var(--color-intelligence-border); }
+
 /* Medium, outlined: an alternative the user may well take (Nueva tarjeta next to Pagar a proveedor). */
 .button--secondary {
   --button-bg: var(--color-bg-surface);
