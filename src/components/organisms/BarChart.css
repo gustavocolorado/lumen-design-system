@@ -15,10 +15,12 @@
 }
 .bar-chart__bar {
   width: min(100%, 40px);
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  border-radius: var(--radius-control) var(--radius-control) var(--radius-sm) var(--radius-sm);
   background: var(--color-chart-bar);
   transform-origin: bottom;
-  animation: bar-grow var(--motion-duration-deliberate) var(--motion-easing-emphasized) both;
+  /* Bars rise left to right, in reading order, landing softly (stageshow: decelerate, no bounce). */
+  animation: bar-grow var(--motion-duration-deliberate) var(--motion-easing-arrival) backwards;
+  animation-delay: calc(var(--motion-sequence-arrival) * 0.5 + var(--bar-index, 0) * var(--motion-count-stagger));
 }
 .bar-chart__bar--active { background: var(--color-chart-bar-active); }
 .bar-chart__labels { margin-top: var(--space-2); }

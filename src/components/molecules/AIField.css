@@ -30,5 +30,4 @@
   border-radius: var(--radius-control);
   background: var(--color-intelligence-bg);
 }
-.ai-field__suggestion-icon { flex: none; color: var(--color-intelligence-fg); }
 .ai-field__suggestion-text { flex: 1; margin: 0; font: var(--font-body-sm); color: var(--color-fg-high-emphasis); }

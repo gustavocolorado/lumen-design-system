@@ -37,7 +37,7 @@ export function BarChart({ title, data, activeIndex, format, summary, className 
           <span
             key={d.label}
             className={cx("bar-chart__bar", i === activeIndex && "bar-chart__bar--active")}
-            style={{ height: `${(d.value / max) * 100}%` }}
+            style={{ height: `${(d.value / max) * 100}%`, "--bar-index": i } as React.CSSProperties}
             title={`${d.fullLabel}: ${format(d.value)}`}
           />
         ))}
