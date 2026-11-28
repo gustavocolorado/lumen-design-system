@@ -56,6 +56,9 @@ const fallback = { heading: "system-ui, sans-serif", body: "system-ui, sans-seri
 for (const [k, t] of Object.entries(semantic.typography ?? {})) {
   const family = `var(--font-family-${t.family}), ${fallback[t.family] ?? "sans-serif"}`;
   fixed.push([`--font-${kebab(k)}`, `${t.weight} ${px(t.size)}/${px(t.lineHeight)} ${family}`]);
+  // The font shorthand cannot carry these, so they get their own variables.
+  if (t.letterSpacing) fixed.push([`--tracking-${kebab(k)}`, t.letterSpacing]);
+  if (t.numeric) fixed.push([`--numeric-${kebab(k)}`, t.numeric]);
 }
 
 // Sizes
@@ -65,7 +68,7 @@ for (const [group, sizes] of Object.entries(semantic.size ?? {}))
 // Motion
 for (const [group, values] of Object.entries(semantic.motion ?? {}))
   for (const [k, v] of Object.entries(values))
-    fixed.push([`--motion-${kebab(group)}-${kebab(k)}`, group === "duration" ? `${v}ms` : v]);
+    fixed.push([`--motion-${kebab(group)}-${kebab(k)}`, typeof v === "number" ? `${v}ms` : v]);
 
 // Spacing and radius have no semantic layer in Prism; they're exposed as scales.
 for (const [k, v] of Object.entries(primitive.spacing ?? {})) fixed.push([`--space-${k.replace(".", "_")}`, px(v)]);
