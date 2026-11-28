@@ -170,6 +170,21 @@
       "fg": "accent.fgLow",
       "bg": ["accent.surface"],
       "level": "text"
+    },
+    {
+      "fg": "intelligence.onSurface",
+      "bg": ["gradient.stage"],
+      "level": "text"
+    },
+    {
+      "fg": "intelligence.onSurfaceLow",
+      "bg": ["gradient.stage"],
+      "level": "text"
+    },
+    {
+      "fg": "primary.base",
+      "bg": ["gradient.stage"],
+      "level": "ui"
     }
   ]
 }

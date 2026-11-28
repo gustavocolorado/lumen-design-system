@@ -15,6 +15,8 @@ export type ControlProps = {
 
 type FieldProps = {
   label: string;
+  /** Control id. Pass one when the screen needs to focus the field (e.g. from a ValidationSummary). */
+  id?: string;
   /** Rendered after the label, e.g. a ConfidenceMarker. */
   labelAddon?: ReactNode;
   helper?: ReactNode;
@@ -34,8 +36,9 @@ const statusIcon = { error: CircleAlert, warning: AlertTriangle, success: CheckC
  * Molecule. Label + control + helper + message, wired for assistive tech:
  * the label names the control, helper and message describe it, errors set aria-invalid.
  */
-export function Field({ label, labelAddon, helper, message, status = "default", required, footer, className, style, children }: FieldProps) {
-  const id = useId();
+export function Field({ label, id: idProp, labelAddon, helper, message, status = "default", required, footer, className, style, children }: FieldProps) {
+  const autoId = useId();
+  const id = idProp ?? autoId;
   const helperId = helper ? `${id}-helper` : undefined;
   const messageId = message ? `${id}-message` : undefined;
   const describedBy = [messageId, helperId].filter(Boolean).join(" ") || undefined;

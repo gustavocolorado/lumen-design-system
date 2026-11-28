@@ -1,11 +1,15 @@
 // Accessibility smoke test: renders the component catalog and runs axe-core on it.
 // jsdom has no layout, so color contrast is checked by scripts/check-contrast.mjs instead;
 // this catches structure: names, roles, labels, ids, ARIA, landmarks inside components.
-import { render } from "@testing-library/react";
+import { cleanup, render } from "@testing-library/react";
 import axe from "axe-core";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
+
+afterEach(cleanup);
 import { Catalog } from "../src/catalog/Catalog";
 import { ToastProvider } from "../src/components/molecules";
+import { PayInvoice } from "../src/pages/PayInvoice";
+import { FlowStage } from "../src/pages/FlowStage";
 
 describe("component catalog", () => {
   it("has no axe violations", async () => {
@@ -20,6 +24,24 @@ describe("component catalog", () => {
       iframes: false, // the PDF preview iframe has no document in jsdom
       rules: { "color-contrast": { enabled: false } },
     });
+    const report = results.violations.map((v) => `${v.id}: ${v.help}\n  ${v.nodes.map((n) => n.target.join(" ")).join("\n  ")}`);
+    expect(report).toEqual([]);
+  });
+});
+
+describe("invoice flow pages", () => {
+  // jsdom has no ResizeObserver; the stage only needs it for scaling.
+  globalThis.ResizeObserver ??= class {
+    observe() {}
+    disconnect() {}
+  } as unknown as typeof ResizeObserver;
+
+  it.each([
+    ["upload step", <PayInvoice key="pay" />],
+    ["presentation stage", <FlowStage key="stage" />],
+  ])("%s has no axe violations", async (_name, page) => {
+    const { container } = render(<ToastProvider>{page}</ToastProvider>);
+    const results = await axe.run(container, { iframes: false, rules: { "color-contrast": { enabled: false } } });
     const report = results.violations.map((v) => `${v.id}: ${v.help}\n  ${v.nodes.map((n) => n.target.join(" ")).join("\n  ")}`);
     expect(report).toEqual([]);
   });

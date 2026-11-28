@@ -1,4 +1,4 @@
-import { AlertTriangle, CircleAlert, PencilLine, Sparkles } from "lucide-react";
+import { AlertTriangle, CircleAlert, CircleCheck, PencilLine, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { cx } from "../../lib/cx";
 import { Icon } from "./Icon";
@@ -11,8 +11,9 @@ import "./ConfidenceMarker.css";
  * - review: low confidence or incomplete. The user should check it.
  * - mismatch: a check failed (e.g. totals don't add up). The user must fix or confirm it.
  * - edited: the user changed what Clara read. Clara steps back.
+ * - confirmed: the user checked a value Clara flagged and kept it.
  */
-export type Provenance = "read" | "suggested" | "review" | "mismatch" | "edited";
+export type Provenance = "read" | "suggested" | "review" | "mismatch" | "edited" | "confirmed";
 
 const config: Record<Provenance, { icon: LucideIcon; label: string }> = {
   read: { icon: Sparkles, label: "Leído por Clara" },
@@ -20,6 +21,7 @@ const config: Record<Provenance, { icon: LucideIcon; label: string }> = {
   review: { icon: AlertTriangle, label: "Revisa este dato" },
   mismatch: { icon: CircleAlert, label: "No cuadra" },
   edited: { icon: PencilLine, label: "Editado por ti" },
+  confirmed: { icon: CircleCheck, label: "Confirmado por ti" },
 };
 
 type ConfidenceMarkerProps = {

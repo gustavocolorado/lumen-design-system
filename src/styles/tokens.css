@@ -19,6 +19,7 @@
   --color-nav-active-accent: #A4EB71;
   --color-gradient-intelligence: linear-gradient(90deg, #5353FA, #E122F6);
   --color-gradient-halo: conic-gradient(from var(--halo-angle, 0deg), transparent 0deg, #5353FA 80deg, #E122F6 150deg, #FFFFFF 172deg, transparent 190deg);
+  --color-gradient-stage: radial-gradient(120% 90% at 15% 0%, #003580 0%, #011131 60%);
   --color-gradient-halo-ring: conic-gradient(from var(--halo-angle, 0deg), #5353FA, #E122F6, #5353FA);
   --color-intelligence-track: rgba(255, 255, 255, 0.10);
   --color-intelligence-raised: #011131;
@@ -28,6 +29,7 @@
   --shadow-left: -16px 0 48px 0 rgba(1, 17, 49, 0.16);
   --shadow-intelligence: 0 0 0 1px rgba(134, 24, 241, 0.24), 0 4px 24px 0 rgba(134, 24, 241, 0.16);
   --shadow-halo: 0 0 24px 0 rgba(83, 83, 250, 0.32), 0 0 64px 0 rgba(225, 34, 246, 0.18);
+  --shadow-hero: 0 1px 0 0 rgba(255, 255, 255, 0.10) inset, 0 24px 64px 0 rgba(0, 13, 36, 0.48), 0 4px 12px 0 rgba(0, 13, 36, 0.24);
   --font-family-heading: "DM Sans";
   --font-family-body: "Inter";
   --font-family-mono: "JetBrains Mono";
