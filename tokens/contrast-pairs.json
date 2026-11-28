@@ -185,6 +185,41 @@
       "fg": "primary.base",
       "bg": ["gradient.stage"],
       "level": "ui"
+    },
+    {
+      "fg": "field.outline",
+      "bg": ["bg.base", "bg.surface", "intelligence.bg"],
+      "level": "ui"
+    },
+    {
+      "fg": "field.outlineHover",
+      "bg": ["bg.base", "bg.surface", "intelligence.bg"],
+      "level": "ui"
+    },
+    {
+      "fg": "field.outlineFocus",
+      "bg": ["bg.base", "bg.surface", "intelligence.bg"],
+      "level": "ui"
+    },
+    {
+      "fg": "field.label",
+      "bg": ["bg.base", "bg.surface", "intelligence.bg"],
+      "level": "text"
+    },
+    {
+      "fg": "field.labelFocus",
+      "bg": ["bg.base", "bg.surface", "intelligence.bg"],
+      "level": "text"
+    },
+    {
+      "fg": "field.value",
+      "bg": ["bg.surface", "intelligence.bg"],
+      "level": "text"
+    },
+    {
+      "fg": "tonal.fg",
+      "bg": ["tonal.bg", "tonal.bgHover"],
+      "level": "text"
     }
   ]
 }

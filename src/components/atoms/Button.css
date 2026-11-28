@@ -9,9 +9,9 @@
   align-items: center;
   justify-content: center;
   height: var(--size-control-md);
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-5);
   border: 1px solid var(--button-border);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: var(--button-bg);
   color: var(--button-fg);
   font: var(--font-label-md);
@@ -37,8 +37,8 @@
 .button--loading .button__content { visibility: hidden; }
 .button__spinner { position: absolute; }
 
-.button--sm { height: var(--size-control-sm); padding: 0 var(--space-3); font: var(--font-label-sm); }
-.button--lg { height: var(--size-control-lg); padding: 0 var(--space-5); font: var(--font-label-lg); }
+.button--sm { height: var(--size-control-sm); padding: 0 var(--space-4); font: var(--font-label-sm); }
+.button--lg { height: var(--size-control-lg); padding: 0 var(--space-6); font: var(--font-label-lg); }
 
 .button--primary {
   --button-bg: var(--color-primary-base);
@@ -47,7 +47,19 @@
 }
 .button--primary:active:not(:disabled) { background: var(--color-primary-active); }
 
-/* Secondary: a quiet surface button. Ink (primary) carries the one main action; blue is for links. */
+/*
+ * Emphasis pyramid: one high-emphasis action per view (primary), a few medium (tonal, secondary),
+ * the rest low (ghost). Color follows the same split: green only for the one high action.
+ */
+
+/* Medium, filled: Clara blue tint. For the supporting action that still matters (accept a suggestion). */
+.button--tonal {
+  --button-bg: var(--color-tonal-bg);
+  --button-bg-hover: var(--color-tonal-bg-hover);
+  --button-fg: var(--color-tonal-fg);
+}
+
+/* Medium, outlined: an alternative the user may well take (Nueva tarjeta next to Pagar a proveedor). */
 .button--secondary {
   --button-bg: var(--color-bg-surface);
   --button-border: var(--color-border-control);

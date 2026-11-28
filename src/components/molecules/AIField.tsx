@@ -81,7 +81,7 @@ export function AIField(props: TextField | MoneyField) {
             <p className="ai-field__suggestion-text">{suggestion.text}</p>
             <Button
               size="sm"
-              variant="secondary"
+              variant="tonal"
               onClick={() => {
                 suggestion.onAccept();
                 requestAnimationFrame(() => document.getElementById(controlId.current)?.focus());

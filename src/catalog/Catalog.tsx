@@ -54,10 +54,11 @@ export function Catalog() {
       </header>
 
       <Level id="atoms" title="Atoms" intro="The smallest pieces that still do a job.">
-        <Specimen title="Button" note="7 variants, 3 sizes, loading keeps width.">
+        <Specimen title="Button" note="Emphasis pyramid: one high (primary) per view, a few medium (tonal, secondary), the rest low (ghost).">
           <div className="row">
             <Button>Pagar factura</Button>
-            <Button variant="secondary">Cancelar</Button>
+            <Button variant="tonal">Usar este RFC</Button>
+            <Button variant="secondary">Nueva tarjeta</Button>
             <Button variant="ghost">Ver detalle</Button>
             <Button variant="destructive">Bloquear tarjeta</Button>
             <Button disabled>Continuar</Button>

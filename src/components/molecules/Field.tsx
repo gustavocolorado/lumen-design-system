@@ -11,19 +11,21 @@ export type ControlProps = {
   "aria-describedby"?: string;
   "aria-invalid"?: boolean;
   required?: boolean;
+  /** A single space, so CSS can tell an empty control from a filled one (:placeholder-shown). */
+  placeholder: string;
 };
 
 type FieldProps = {
   label: string;
   /** Control id. Pass one when the screen needs to focus the field (e.g. from a ValidationSummary). */
   id?: string;
-  /** Rendered after the label, e.g. a ConfidenceMarker. */
+  /** Sits on the supporting-text row, at the end. E.g. a ConfidenceMarker. */
   labelAddon?: ReactNode;
   helper?: ReactNode;
   message?: ReactNode;
   status?: FieldStatus;
   required?: boolean;
-  /** Extra content under the message, e.g. a suggestion the user can accept. */
+  /** Extra content under the supporting text, e.g. a suggestion the user can accept. */
   footer?: ReactNode;
   className?: string;
   style?: CSSProperties;
@@ -33,8 +35,10 @@ type FieldProps = {
 const statusIcon = { error: CircleAlert, warning: AlertTriangle, success: CheckCircle2 } as const;
 
 /**
- * Molecule. Label + control + helper + message, wired for assistive tech:
- * the label names the control, helper and message describe it, errors set aria-invalid.
+ * Molecule. Outlined text field (Material 3's pattern, Prism's tokens): the label rests inside the
+ * box and floats into a notch in the outline when the field has focus or a value. The outline is a
+ * fieldset/legend, so the notch is a real gap and works on any background. Helper and message sit
+ * under it as supporting text; the label still names the control and errors set aria-invalid.
  */
 export function Field({ label, id: idProp, labelAddon, helper, message, status = "default", required, footer, className, style, children }: FieldProps) {
   const autoId = useId();
@@ -42,27 +46,44 @@ export function Field({ label, id: idProp, labelAddon, helper, message, status =
   const helperId = helper ? `${id}-helper` : undefined;
   const messageId = message ? `${id}-message` : undefined;
   const describedBy = [messageId, helperId].filter(Boolean).join(" ") || undefined;
+  const text = required ? `${label} *` : label;
 
   return (
-    <div className={cx("field", className)} style={style}>
-      <div className="field__label-row">
+    <div className={cx("field", `field--${status}`, className)} style={style}>
+      <div className="field__box">
+        {children({ id, "aria-describedby": describedBy, "aria-invalid": status === "error" || undefined, required, placeholder: " " })}
         <label className="field__label" htmlFor={id}>
           {label}
-          {required && <span className="field__required" aria-hidden="true"> *</span>}
+          {required && (
+            <span className="field__required" aria-hidden="true">
+              {" "}
+              *
+            </span>
+          )}
         </label>
-        {labelAddon}
+        <fieldset className="field__outline" aria-hidden="true">
+          <legend className="field__legend">
+            <span>{text}</span>
+          </legend>
+        </fieldset>
       </div>
-      {children({ id, "aria-describedby": describedBy, "aria-invalid": status === "error" || undefined, required })}
-      {message && (
-        <p id={messageId} className={cx("field__message", `field__message--${status}`)}>
-          {status !== "default" && <Icon icon={statusIcon[status]} size="sm" />}
-          <span>{message}</span>
-        </p>
-      )}
-      {helper && (
-        <p id={helperId} className="field__helper">
-          {helper}
-        </p>
+      {(message || helper || labelAddon) && (
+        <div className="field__support">
+          <div className="field__support-text">
+            {message && (
+              <p id={messageId} className={cx("field__message", `field__message--${status}`)}>
+                {status !== "default" && <Icon icon={statusIcon[status]} size="sm" />}
+                <span>{message}</span>
+              </p>
+            )}
+            {helper && (
+              <p id={helperId} className="field__helper">
+                {helper}
+              </p>
+            )}
+          </div>
+          {labelAddon && <span className="field__addon">{labelAddon}</span>}
+        </div>
       )}
       {footer}
     </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ThemeProvider, useTheme, type Theme } from "./lib/theme";
 import { Catalog } from "./catalog/Catalog";
 import { ToastProvider } from "./components/molecules";
 import { BeforeAfter } from "./pages/BeforeAfter";
@@ -8,7 +9,6 @@ import { PayInvoice } from "./pages/PayInvoice";
 import { FlowStage } from "./pages/FlowStage";
 import { TokenPreview } from "./TokenPreview";
 
-type Theme = "system" | "light" | "dark";
 type Route = "components" | "tokens" | "home" | "before-after" | "intelligence" | "pay" | "stage";
 
 // Hash routes that start with "#/" are pages; plain anchors (#atoms) stay on the current page.
@@ -24,20 +24,7 @@ const readRoute = (): Route => {
 };
 
 export function App() {
-  // "?theme=light" in the hash pins a theme, so the before/after iframe matches the light screenshot.
-  const [theme, setTheme] = useState<Theme>(() => {
-    const m = window.location.hash.match(/theme=(light|dark)/);
-    return m ? (m[1] as Theme) : "system";
-  });
   const [route, setRoute] = useState<Route>(readRoute);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    // The Intelligence exploration is designed on the dark surface, so it pins dark.
-    const effective = route === "intelligence" ? "dark" : theme;
-    if (effective === "system") root.removeAttribute("data-theme");
-    else root.setAttribute("data-theme", effective);
-  }, [theme, route]);
 
   useEffect(() => {
     const onHash = () => setRoute(readRoute());
@@ -45,13 +32,25 @@ export function App() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
+  // The Intelligence exploration is designed on the dark surface, so it pins dark.
+  return (
+    <ThemeProvider forced={route === "intelligence" ? "dark" : undefined}>
+      <ToastProvider>
+        <Pages route={route} />
+      </ToastProvider>
+    </ThemeProvider>
+  );
+}
+
+function Pages({ route }: { route: Route }) {
+  const { theme, setTheme } = useTheme();
+
   // Product screens render full-bleed, without the project bar, so they match the screenshots.
-  if (route === "home" || route === "pay") {
-    return <ToastProvider>{route === "home" ? <Home /> : <PayInvoice />}</ToastProvider>;
-  }
+  if (route === "home") return <Home />;
+  if (route === "pay") return <PayInvoice />;
 
   return (
-    <ToastProvider>
+    <>
       <div className="dev-bar">
         <nav aria-label="Páginas del proyecto" className="dev-bar__nav">
           <a href="#/components" aria-current={route === "components" ? "page" : undefined}>
@@ -93,6 +92,6 @@ export function App() {
           </div>
         )}
       </main>
-    </ToastProvider>
+    </>
   );
 }

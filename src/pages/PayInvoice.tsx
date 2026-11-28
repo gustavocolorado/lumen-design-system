@@ -167,7 +167,7 @@ function UploadStep({ dispatch, onSample }: { dispatch: (a: Action) => void; onS
         <ul className="pay__samples">
           {samples.map((s) => (
             <li key={s.id}>
-              <Button variant="secondary" iconStart={s.kind === "image" ? Upload : FileText} onClick={() => onSample(s.id)}>
+              <Button variant="ghost" iconStart={s.kind === "image" ? Upload : FileText} onClick={() => onSample(s.id)}>
                 {s.title} · {s.detail}
               </Button>
             </li>
@@ -466,7 +466,7 @@ function ConfirmStep({ state, dispatch }: { state: FlowState; dispatch: (a: Acti
         />
       </SectionCard>
       <div className="pay__actions">
-        <Button variant="secondary" onClick={() => dispatch({ type: "back" })}>
+        <Button variant="ghost" onClick={() => dispatch({ type: "back" })}>
           Regresar
         </Button>
         <Button size="lg" onClick={() => dispatch({ type: "pay" })}>
@@ -495,10 +495,13 @@ function PaidStep({ state, dispatch }: { state: FlowState; dispatch: (a: Action)
         Enviamos {formatMoney(Number(f.total.value))} a {String(f.supplier_name.value)} por {paymentRules.payment_rail}. Te avisamos cuando llegue.
       </p>
       <div className="pay__row">
-        <Button variant="secondary" onClick={() => dispatch({ type: "reset" })}>
+        {/* The task is done: no high-emphasis action. The likely next step is medium, leaving is low. */}
+        <Button variant="tonal" onClick={() => dispatch({ type: "reset" })}>
           Pagar otra factura
         </Button>
-        <Button onClick={() => (window.location.hash = "#/home")}>Ir a inicio</Button>
+        <Button variant="ghost" onClick={() => (window.location.hash = "#/home")}>
+          Ir a inicio
+        </Button>
       </div>
     </Card>
   );
