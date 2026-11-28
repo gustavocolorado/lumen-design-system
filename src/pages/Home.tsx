@@ -1,7 +1,7 @@
-import { Plus } from "lucide-react";
+import { Plus, Wallet } from "lucide-react";
 import account from "../../data/account.json";
-import { Button, Highlight, Select, Sequence, Tag, ThemeScope, type TagStatus } from "../components/atoms";
-import { Banner, BarChart, Table, TaskList, type BarDatum, type Task } from "../components/organisms";
+import { Button, Highlight, ProgressBar, Select, Sequence, Tag, ThemeScope, type TagStatus } from "../components/atoms";
+import { BarChart, IntelligenceCard, Table, TaskList, type BarDatum, type Task } from "../components/organisms";
 import { PageHeader, SectionCard, StatCard } from "../components/molecules";
 import { formatMoney } from "../lib/format";
 import { AppShell } from "../templates/AppShell";
@@ -10,6 +10,16 @@ import "./Home.css";
 // Content mirrors screens/home.png so the before/after compares the system, not the copy.
 const clara = account.funding_sources.find((s) => s.type === "clara_account")!;
 const credit = account.funding_sources.find((s) => s.type === "credit_line")!;
+const creditLimit = 500000;
+const creditUsed = creditLimit - credit.available_balance;
+
+// What Clara noticed this week, from the same data the rest of Home shows.
+const insights = [
+  "Clara clasificó 128 gastos esta semana. 6 sugerencias esperan tu confirmación.",
+  "El gasto de noviembre va 12% arriba de octubre.",
+  "El pago a Papelería Lumbre vence el 08 nov 2026 y está por aprobar.",
+  "3 gastos del equipo de Ventas siguen sin comprobante.",
+];
 
 const months: BarDatum[] = [
   ["dic", "diciembre 2025", 1243000],
@@ -63,35 +73,58 @@ export function Home() {
           }
         />
 
-        {/* The AI banner stays on the dark Intelligence surface in both modes: it's the one place Home talks about the AI. */}
+        {/* Insight cards (design/handoff/cards-sparkle, option A): same layout as home.png, the AI banner row
+            becomes Clara's insight card and the three numbers take the insight look. They sit on a dark theme
+            scope in both modes: the 30% navy of the page. */}
         <ThemeScope theme="dark">
-          <Banner
-            variant="intelligence"
-            title="Clara Intelligence clasificó 128 gastos esta semana"
-            description="Revisa las 6 sugerencias que necesitan tu confirmación."
+          <IntelligenceCard insights={insights} actionLabel="Revisar sugerencias de Clara" />
+        </ThemeScope>
+
+        <ThemeScope theme="dark" className="home__stats">
+          <StatCard
+            label="Saldo disponible"
+            value={formatMoney(clara.available_balance)}
+            meta={`${clara.label} •• ${clara.last4}`}
+            insight={{ focus: "top-right", sparkles: [{ x: 85, y: 20, size: "md", delay: 800 }, { x: 66, y: 10, size: "sm", delay: 2600 }] }}
             actions={
               <>
-                {/* "Pagar a proveedor" is this view's one high-emphasis action; the banner's is medium. */}
-                <Button variant="inverseSecondary">Revisar</Button>
-                <Button variant="inverseGhost">Más tarde</Button>
+                {/* "Pagar a proveedor" is this view's one high-emphasis action, so these stay medium and low. */}
+                <Button variant="secondary" size="sm" iconStart={Wallet}>
+                  Agregar fondos
+                </Button>
+                <Button variant="ghost" size="sm">
+                  Ver movimientos
+                </Button>
               </>
             }
           />
-        </ThemeScope>
-
-        <div className="home__stats">
-          <StatCard tone="accent" label="Saldo disponible" value={formatMoney(clara.available_balance)} meta={`${clara.label} •• ${clara.last4}`} />
           <StatCard
             label="Gasto de noviembre"
             value={formatMoney(1284560.4)}
-            meta={
-              <>
-                vs. octubre <Tag status="critical">+12%</Tag>
-              </>
+            meta="Comparado con octubre"
+            aside={
+              <Tag status="critical" variant="glass">
+                +12% vs. octubre
+              </Tag>
             }
+            insight={{ focus: "bottom-right", sparkles: [{ x: 80, y: 85, size: "sm", delay: 1900 }] }}
           />
-          <StatCard label="Línea de crédito disponible" value={formatMoney(credit.available_balance)} meta={`de ${formatMoney(500000)}`} />
-        </div>
+          <StatCard
+            label="Línea de crédito utilizada"
+            value={formatMoney(creditUsed)}
+            valueSuffix={`de ${formatMoney(creditLimit)}`}
+            meta={`Disponible ${formatMoney(credit.available_balance)}`}
+            footer={
+              <ProgressBar
+                label="Línea de crédito utilizada"
+                value={creditUsed}
+                max={creditLimit}
+                valueText={`${formatMoney(creditUsed)} de ${formatMoney(creditLimit)}`}
+              />
+            }
+            insight={{ focus: "bottom-left", sparkles: [{ x: 19, y: 90, size: "sm", delay: 1200 }] }}
+          />
+        </ThemeScope>
 
         <div className="home__middle">
           <SectionCard
