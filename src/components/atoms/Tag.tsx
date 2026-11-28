@@ -8,11 +8,10 @@ export type TagStatus = "neutral" | "info" | "success" | "warning" | "critical" 
 type TagProps = {
   status?: TagStatus;
   /**
-   * tint (default): solid tinted pill. glass: a translucent tint that lets an insight card's surface
-   * through (glass.* tokens), with the status text color. Glass exists for neutral, info, success and
-   * critical; other statuses fall back to tint.
+   * tint (default): solid tinted pill. glass: translucent tint on dark backgrounds (navy.800+).
+   * glass-light: translucent tint on light backgrounds (white, #F3F5F8). Both use status text color (5.3:1+ or 4.5:1+ contrast).
    */
-  variant?: "tint" | "glass";
+  variant?: "tint" | "glass" | "glass-light";
   icon?: LucideIcon;
   children: string;
   className?: string;
@@ -21,7 +20,7 @@ type TagProps = {
 /** Atom. A record's status in 1-2 words. The label always carries the meaning; color only reinforces it. */
 export function Tag({ status = "neutral", variant = "tint", icon, children, className }: TagProps) {
   return (
-    <span className={cx("tag", `tag--${status}`, variant === "glass" && "tag--glass", className)}>
+    <span className={cx("tag", `tag--${status}`, variant && `tag--${variant}`, className)}>
       {icon && <Icon icon={icon} size="sm" />}
       {children}
     </span>

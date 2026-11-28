@@ -170,6 +170,17 @@ export function Catalog() {
             </div>
           </ThemeScope>
         </Specimen>
+        <Specimen title="Tag · glass-light" note="Translucent status tint for light backgrounds (white, #F3F5F8). Text keeps the status color (4.5:1+ contrast on light).">
+          <div className="row" style={{ background: "#FFFFFF", padding: "var(--space-3)", borderRadius: "var(--radius-md)" }}>
+            <Tag variant="glass-light">Programado</Tag>
+            <Tag status="info" variant="glass-light">En proceso</Tag>
+            <Tag status="success" variant="glass-light">Pagado</Tag>
+            <Tag status="warning" variant="glass-light">Por aprobar</Tag>
+            <Tag status="critical" variant="glass-light">Fallido</Tag>
+            <Tag status="advice" variant="glass-light">Sugerencia</Tag>
+            <Tag status="intelligence" variant="glass-light">Leída por Clara</Tag>
+          </div>
+        </Specimen>
         <Specimen title="ConfidenceMarker · New" note="Where a value came from, in words and an icon.">
           <div className="row">
             <ConfidenceMarker provenance="read" />

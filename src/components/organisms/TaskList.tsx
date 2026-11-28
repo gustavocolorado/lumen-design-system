@@ -19,7 +19,7 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
             )}
             <span className="task-list__detail">{t.detail}</span>
           </div>
-          <Tag status={t.tone}>{t.status}</Tag>
+          <Tag status={t.tone} variant="glass-light">{t.status}</Tag>
         </li>
       ))}
     </ul>
