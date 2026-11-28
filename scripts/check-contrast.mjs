@@ -34,7 +34,9 @@ const ratio = (a, b) => {
 
 const rows = [];
 for (const mode of ["light", "dark"]) {
-  for (const { fg, bg, level } of pairs) {
+  for (const { fg, bg, level, modes } of pairs) {
+    // A pair can be limited to the modes where it can occur (e.g. text on a stage that is always dark).
+    if (modes && !modes.includes(mode)) continue;
     for (const b of bg) {
       const fgVal = color(fg, mode);
       const bgVal = color(b, mode);

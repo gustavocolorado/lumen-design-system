@@ -41,14 +41,14 @@
 .banner--info .banner__description { color: var(--color-fg-medium-emphasis); }
 .banner--info .banner__eyebrow { color: var(--color-fg-low-emphasis); }
 
-/* intelligence: near-black surface lit by a Halo ring (see Banner.tsx); the sparkle sits on the gradient tile. */
+/* intelligence: the Intelligence surface (white in light, near-black in dark) lit by a Halo ring; the sparkle sits on the gradient tile. */
 .banner--intelligence { background: var(--color-intelligence-surface); color: var(--color-intelligence-on-surface); overflow: visible; }
 .banner--intelligence .banner__mark { background: var(--color-gradient-intelligence); color: var(--color-intelligence-on-surface); }
 .banner--intelligence .banner__eyebrow,
 .banner--intelligence .banner__description { color: var(--color-intelligence-on-surface-low); }
 .banner--intelligence .banner__body,
 .banner--intelligence .banner__actions { position: relative; z-index: 1; }
-.banner--intelligence .banner__dismiss:focus-visible { outline-color: var(--color-inverse-bg); }
+.banner--intelligence .banner__dismiss:focus-visible { outline-color: var(--color-intelligence-on-surface); }
 
 @media (max-width: 720px) {
   .banner { flex-wrap: wrap; }

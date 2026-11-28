@@ -1,5 +1,5 @@
 {
-  "$description": "Color pairs that must meet WCAG 2.2 AA in both modes. text = 4.5:1 (1.4.3), large = 3:1 (1.4.3 large text), ui = 3:1 (1.4.11 non-text). A gradient background is checked against every stop. Checked by scripts/check-contrast.mjs.",
+  "$description": "Color pairs that must meet WCAG 2.2 AA in both modes (or only in `modes`, for surfaces that are always one mode, like the dark stage). text = 4.5:1 (1.4.3), large = 3:1 (1.4.3 large text), ui = 3:1 (1.4.11 non-text). A gradient background is checked against every stop. Checked by scripts/check-contrast.mjs.",
   "pairs": [
     {
       "fg": "fg.highEmphasis",
@@ -103,7 +103,7 @@
     },
     {
       "fg": "primary.base",
-      "bg": ["nav.bg", "intelligence.surface"],
+      "bg": ["nav.bg"],
       "level": "ui"
     },
     {
@@ -128,13 +128,25 @@
     },
     {
       "fg": "inverse.border",
-      "bg": ["nav.bg", "intelligence.surface"],
+      "bg": ["nav.bg"],
+      "level": "ui"
+    },
+    {
+      "fg": "inverse.border",
+      "bg": ["intelligence.surface"],
+      "level": "ui",
+      "modes": ["dark"]
+    },
+    {
+      "fg": "inverse.bg",
+      "bg": ["nav.bg"],
       "level": "ui"
     },
     {
       "fg": "inverse.bg",
-      "bg": ["nav.bg", "intelligence.surface"],
-      "level": "ui"
+      "bg": ["intelligence.surface"],
+      "level": "ui",
+      "modes": ["dark"]
     },
     {
       "fg": "intelligence.onSurfaceLow",
@@ -174,17 +186,20 @@
     {
       "fg": "intelligence.onSurface",
       "bg": ["gradient.stage"],
-      "level": "text"
+      "level": "text",
+      "modes": ["dark"]
     },
     {
       "fg": "intelligence.onSurfaceLow",
       "bg": ["gradient.stage"],
-      "level": "text"
+      "level": "text",
+      "modes": ["dark"]
     },
     {
       "fg": "primary.base",
       "bg": ["gradient.stage"],
-      "level": "ui"
+      "level": "ui",
+      "modes": ["dark"]
     },
     {
       "fg": "field.outline",

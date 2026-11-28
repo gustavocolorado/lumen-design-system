@@ -61,7 +61,8 @@ export function FlowStage() {
   const current = cases.find((c) => c.value === caseId)!;
 
   return (
-    <div className="flow-stage">
+    // The stage is always dark: a theme scope keeps its text and controls right in light mode too.
+    <div className="flow-stage" data-theme="dark">
       <header className="flow-stage__header">
         <div>
           <p className="flow-stage__eyebrow">Prism · Pagar a proveedor</p>
