@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { Check, CircleAlert, Sparkles } from "lucide-react";
 import { cx } from "../../lib/cx";
 import { Icon } from "../atoms/Icon";
@@ -25,16 +26,17 @@ type ReadingProgressProps = {
  * The active step is announced politely; the bar is a real progressbar.
  */
 export function ReadingProgress({ title, steps, percent, hint, found, className }: ReadingProgressProps) {
+  const titleId = useId();
   const active = steps.find((s) => s.state === "active");
   const failed = steps.some((s) => s.state === "error");
   return (
-    <section className={cx("reading-progress", failed && "reading-progress--failed", className)} aria-labelledby="reading-progress-title">
+    <section className={cx("reading-progress", failed && "reading-progress--failed", className)} aria-labelledby={titleId}>
       <div className="reading-progress__head">
         <span className="reading-progress__mark" aria-hidden="true">
           <Icon icon={Sparkles} size="md" />
         </span>
         <div>
-          <h2 id="reading-progress-title" className="reading-progress__title">
+          <h2 id={titleId} className="reading-progress__title">
             {title}
           </h2>
           {hint && <p className="reading-progress__hint">{hint}</p>}
@@ -44,7 +46,7 @@ export function ReadingProgress({ title, steps, percent, hint, found, className 
       <div
         className="reading-progress__bar"
         role="progressbar"
-        aria-labelledby="reading-progress-title"
+        aria-labelledby={titleId}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(percent)}

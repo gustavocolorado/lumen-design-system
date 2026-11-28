@@ -1,0 +1,38 @@
+// Accessibility smoke test: renders the component catalog and runs axe-core on it.
+// jsdom has no layout, so color contrast is checked by scripts/check-contrast.mjs instead;
+// this catches structure: names, roles, labels, ids, ARIA, landmarks inside components.
+import { render } from "@testing-library/react";
+import axe from "axe-core";
+import { describe, expect, it } from "vitest";
+import { Catalog } from "../src/catalog/Catalog";
+import { ToastProvider } from "../src/components/molecules";
+
+describe("component catalog", () => {
+  it("has no axe violations", async () => {
+    const { container } = render(
+      <ToastProvider>
+        <main>
+          <Catalog />
+        </main>
+      </ToastProvider>,
+    );
+    const results = await axe.run(container, {
+      iframes: false, // the PDF preview iframe has no document in jsdom
+      rules: { "color-contrast": { enabled: false } },
+    });
+    const report = results.violations.map((v) => `${v.id}: ${v.help}\n  ${v.nodes.map((n) => n.target.join(" ")).join("\n  ")}`);
+    expect(report).toEqual([]);
+  });
+});
+
+describe("the check itself", () => {
+  it("catches an icon button with no name", async () => {
+    const { container } = render(
+      <button type="button">
+        <svg aria-hidden="true" />
+      </button>,
+    );
+    const results = await axe.run(container, { iframes: false });
+    expect(results.violations.map((v) => v.id)).toContain("button-name");
+  });
+});
