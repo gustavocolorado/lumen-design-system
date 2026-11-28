@@ -1,0 +1,7 @@
+/* Layout measured from screens/home.png at 1440px. Only spacing tokens; every visual comes from components. */
+.home { display: flex; flex-direction: column; gap: var(--space-6); }
+.home__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.home__middle { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--space-4); }
+.home__merchant { display: flex; flex-direction: column; }
+.home__category { font: var(--font-body-sm); color: var(--color-fg-low-emphasis); }
+.home__amount { font: var(--font-amount-sm); font-variant-numeric: var(--numeric-amount-sm); }

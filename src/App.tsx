@@ -1,13 +1,19 @@
 import { useEffect, useState } from "react";
 import { Catalog } from "./catalog/Catalog";
 import { ToastProvider } from "./components/molecules";
+import { Home } from "./pages/Home";
 import { TokenPreview } from "./TokenPreview";
 
 type Theme = "system" | "light" | "dark";
-type Route = "components" | "tokens";
+type Route = "components" | "tokens" | "home";
 
 // Hash routes that start with "#/" are pages; plain anchors (#atoms) stay on the current page.
-const readRoute = (): Route => (window.location.hash.startsWith("#/tokens") ? "tokens" : "components");
+const readRoute = (): Route => {
+  const hash = window.location.hash;
+  if (hash.startsWith("#/tokens")) return "tokens";
+  if (hash.startsWith("#/home")) return "home";
+  return "components";
+};
 
 export function App() {
   const [theme, setTheme] = useState<Theme>("system");
@@ -25,6 +31,15 @@ export function App() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
+  // Product screens render full-bleed, without the project bar, so they match the screenshots.
+  if (route === "home") {
+    return (
+      <ToastProvider>
+        <Home />
+      </ToastProvider>
+    );
+  }
+
   return (
     <ToastProvider>
       <div className="dev-bar">
@@ -35,6 +50,7 @@ export function App() {
           <a href="#/tokens" aria-current={route === "tokens" ? "page" : undefined}>
             Tokens
           </a>
+          <a href="#/home">Home</a>
         </nav>
         <label className="dev-bar__theme">
           Tema
