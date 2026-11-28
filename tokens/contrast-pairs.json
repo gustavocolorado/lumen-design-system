@@ -68,7 +68,7 @@
     },
     {
       "fg": "intelligence.onSurface",
-      "bg": ["intelligence.surface"],
+      "bg": ["intelligence.surface", "intelligence.raised"],
       "level": "text"
     },
     {
@@ -128,7 +128,7 @@
     },
     {
       "fg": "intelligence.onSurfaceLow",
-      "bg": ["intelligence.surface"],
+      "bg": ["intelligence.surface", "intelligence.raised"],
       "level": "text"
     },
     {
@@ -144,6 +144,26 @@
     {
       "fg": "chart.barActive",
       "bg": ["bg.surface"],
+      "level": "ui"
+    },
+    {
+      "fg": "accent.fg",
+      "bg": ["accent.surface", "accent.highlight"],
+      "level": "text"
+    },
+    {
+      "fg": "accent.fgLow",
+      "bg": ["accent.surface"],
+      "level": "text"
+    },
+    {
+      "fg": "accent.chipFg",
+      "bg": ["accent.chipBg"],
+      "level": "text"
+    },
+    {
+      "fg": "accent.surface",
+      "bg": ["nav.bg", "intelligence.surface"],
       "level": "ui"
     }
   ]
