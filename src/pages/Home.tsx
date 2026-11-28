@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Maximize2, Minimize2, MoreHorizontal, Plus, Wallet } from "lucide-react";
 import account from "../../data/account.json";
-import { Button, Highlight, IconButton, ProgressBar, Select, Sequence, Tag, type TagStatus } from "../components/atoms";
+import { Button, IconButton, ProgressBar, Select, Sequence, Tag, type TagStatus } from "../components/atoms";
 import { BarChart, IntelligenceCard, Table, TaskList, type BarDatum, type Task } from "../components/organisms";
 import { PageHeader, SectionCard, StatCard, useToast } from "../components/molecules";
 import { formatMoney } from "../lib/format";
@@ -113,11 +113,7 @@ export function Home() {
     <AppShell active="inicio">
       <Sequence className="home">
         <PageHeader
-          title={
-            <>
-              Hola, <Highlight>{first}</Highlight>
-            </>
-          }
+          title={`Hola, ${first}`}
           description="Esto es lo que pasa hoy en Grupo Andino Comercial."
           actions={
             <>

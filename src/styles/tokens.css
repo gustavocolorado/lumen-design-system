@@ -187,7 +187,10 @@
   --color-glass-neutral: rgba(113, 117, 122, 0.10);
   --color-glass-info: rgba(86, 137, 172, 0.12);
   --color-glass-success: rgba(45, 131, 26, 0.10);
+  --color-glass-warning: rgba(107, 59, 0, 0.10);
   --color-glass-critical: rgba(196, 3, 38, 0.08);
+  --color-glass-advice: rgba(78, 47, 137, 0.10);
+  --color-glass-intelligence: rgba(46, 107, 18, 0.10);
   --color-overlay: rgba(113, 117, 122, 0.64);
 }
 
@@ -270,7 +273,10 @@
     --color-glass-neutral: rgba(207, 208, 211, 0.12);
     --color-glass-info: rgba(134, 177, 208, 0.16);
     --color-glass-success: rgba(126, 186, 122, 0.16);
+    --color-glass-warning: rgba(255, 213, 74, 0.16);
     --color-glass-critical: rgba(232, 131, 131, 0.16);
+    --color-glass-advice: rgba(174, 161, 218, 0.16);
+    --color-glass-intelligence: rgba(201, 162, 255, 0.16);
     --color-overlay: rgba(0, 13, 36, 0.80);
   }
 }
@@ -354,7 +360,10 @@
   --color-glass-neutral: rgba(207, 208, 211, 0.12);
   --color-glass-info: rgba(134, 177, 208, 0.16);
   --color-glass-success: rgba(126, 186, 122, 0.16);
+  --color-glass-warning: rgba(255, 213, 74, 0.16);
   --color-glass-critical: rgba(232, 131, 131, 0.16);
+  --color-glass-advice: rgba(174, 161, 218, 0.16);
+  --color-glass-intelligence: rgba(201, 162, 255, 0.16);
   --color-overlay: rgba(0, 13, 36, 0.80);
 }
 
@@ -436,6 +445,9 @@
   --color-glass-neutral: rgba(113, 117, 122, 0.10);
   --color-glass-info: rgba(86, 137, 172, 0.12);
   --color-glass-success: rgba(45, 131, 26, 0.10);
+  --color-glass-warning: rgba(107, 59, 0, 0.10);
   --color-glass-critical: rgba(196, 3, 38, 0.08);
+  --color-glass-advice: rgba(78, 47, 137, 0.10);
+  --color-glass-intelligence: rgba(46, 107, 18, 0.10);
   --color-overlay: rgba(113, 117, 122, 0.64);
 }

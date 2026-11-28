@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, BarChart3, CreditCard, Home, Plus, Receipt, Settings, Users, Wallet } from "lucide-react";
-import { Button, Card, ConfidenceMarker, Halo, Input, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
+import { ArrowRight, BarChart3, CreditCard, Home, Maximize2, Minimize2, MoreHorizontal, Plus, Receipt, Settings, Users, Wallet } from "lucide-react";
+import { Button, Card, ConfidenceMarker, Halo, IconButton, Input, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
 import { AIField, Alert, CurrencyInput, Field, FileItem, RadioCardGroup, StatCard, useToast } from "../components/molecules";
-import { Banner, IntelligenceCard, FileUpload, FileViewer, ReadingProgress, SideNav, Stepper, Table, TopBar, ValidationSummary } from "../components/organisms";
+import { Banner, BarChart, IntelligenceCard, FileUpload, FileViewer, ReadingProgress, SideNav, Stepper, Table, TopBar, ValidationSummary, type BarDatum } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, FieldSpecimen, ReadingSpecimen, type Tone } from "../demos/IntelligenceSpecimens";
 import { formatMoney } from "../lib/format";
 import "./Catalog.css";
@@ -145,16 +145,30 @@ export function Catalog() {
             <Button variant="inverseGhost">Saber más</Button>
           </ThemeScope>
         </Specimen>
-        <Specimen title="Tag" note="The label carries the status; color reinforces it.">
+        <Specimen title="IconButton · New" note="Icon-only button for compact layouts (chart actions, toggles). Label required for screen readers. Sizes: sm (32px) or md (40px).">
           <div className="row">
-            <Tag>Programado</Tag>
-            <Tag status="info">En proceso</Tag>
-            <Tag status="success">Pagado</Tag>
-            <Tag status="warning">Por aprobar</Tag>
-            <Tag status="critical">Fallido</Tag>
-            <Tag status="advice">Sugerencia</Tag>
-            <Tag status="intelligence">Leída por Clara</Tag>
+            <IconButton icon={Maximize2} label="Ampliar" />
+            <IconButton icon={Minimize2} label="Reducir" />
+            <IconButton icon={MoreHorizontal} label="Más opciones" />
           </div>
+          <div className="row">
+            <IconButton icon={Maximize2} size="md" label="Ampliar gráfica" />
+            <IconButton icon={Minimize2} size="md" label="Reducir gráfica" />
+            <IconButton icon={MoreHorizontal} size="md" label="Más opciones de la gráfica" aria-pressed={true} />
+          </div>
+        </Specimen>
+        <Specimen title="Tag" note="Translucent status tint for insight cards (dark theme). Text keeps the status color (5.3:1+ contrast on navy.800).">
+          <ThemeScope theme="dark" style={{ background: "var(--color-bg-insight)", padding: "var(--space-3)", borderRadius: "var(--radius-md)" }}>
+            <div className="row">
+              <Tag variant="glass">Programado</Tag>
+              <Tag status="info" variant="glass">En proceso</Tag>
+              <Tag status="success" variant="glass">Pagado</Tag>
+              <Tag status="warning" variant="glass">Por aprobar</Tag>
+              <Tag status="critical" variant="glass">Fallido</Tag>
+              <Tag status="advice" variant="glass">Sugerencia</Tag>
+              <Tag status="intelligence" variant="glass">Leída por Clara</Tag>
+            </div>
+          </ThemeScope>
         </Specimen>
         <Specimen title="ConfidenceMarker · New" note="Where a value came from, in words and an icon.">
           <div className="row">
@@ -280,22 +294,7 @@ export function Catalog() {
             <FileItem name="escaneo-flete.pdf" status="invalid" message="Este archivo pesa más de 10 MB." onRemove={() => {}} />
           </ul>
         </Specimen>
-        <Specimen title="StatCard · New">
-          <div className="grid-3">
-            <StatCard label="Saldo disponible" value={formatMoney(485320.18)} meta="Cuenta Clara •• 4417" />
-            <StatCard
-              label="Gasto de noviembre"
-              value={formatMoney(1284560.4)}
-              meta={
-                <>
-                  vs. octubre <Tag status="critical">+12%</Tag>
-                </>
-              }
-            />
-            <StatCard label="Línea de crédito disponible" value={formatMoney(120000)} meta={`de ${formatMoney(500000)}`} />
-          </div>
-        </Specimen>
-        <Specimen title="StatCard · insight, Tag · glass, ProgressBar · New" note="The insight look (grid, halo, sparkles) on a dark theme scope, as in Home. Decor is aria-hidden; the numbers are always text.">
+        <Specimen title="StatCard · insight, Tag · glass, ProgressBar" note="The insight look (grid, halo, sparkles) on a dark theme scope, as in Home. Decor is aria-hidden; the numbers are always text.">
           <ThemeScope theme="dark" className="grid-3 insight-demo">
             <StatCard
               label="Saldo disponible"
@@ -335,6 +334,59 @@ export function Catalog() {
           <div className="stack">
             <Banner title="Nuevo: tarjetas para viajes" description="Límites por viaje y reportes en un clic." actions={<Button variant="secondary">Conocer más</Button>} />
           </div>
+        </Specimen>
+        <Specimen title="BarChart · New" note="12-month spend card with responsive, explorable chart. Fade look with solid cap lines (3:1 contrast). Dashed guides at 25% intervals. Keyboard navigation: Tab to chart, arrow keys to explore months (announces in live region).">
+          {(() => {
+            const months: BarDatum[] = [
+              { label: "dic", fullLabel: "diciembre 2025", value: 1243000 },
+              { label: "ene", fullLabel: "enero 2026", value: 970000 },
+              { label: "feb", fullLabel: "febrero 2026", value: 1434000 },
+              { label: "mar", fullLabel: "marzo 2026", value: 1102000 },
+              { label: "abr", fullLabel: "abril 2026", value: 1674000 },
+              { label: "may", fullLabel: "mayo 2026", value: 1334000 },
+              { label: "jun", fullLabel: "junio 2026", value: 1856000 },
+              { label: "jul", fullLabel: "julio 2026", value: 1483000 },
+              { label: "ago", fullLabel: "agosto 2026", value: 1168000 },
+              { label: "sep", fullLabel: "septiembre 2026", value: 1773000 },
+              { label: "oct", fullLabel: "octubre 2026", value: 1583000 },
+              { label: "nov", fullLabel: "noviembre 2026", value: 1284560.4 },
+            ];
+            return (
+              <div className="stack">
+                <div>
+                  <h4 style={{ marginTop: 0, marginBottom: "var(--space-3)" }}>Fade look + dashed guides + tooltip</h4>
+                  <BarChart
+                    title="Gasto por mes, últimos 12 meses"
+                    data={months}
+                    activeIndex={months.length - 1}
+                    format={(v) => `$${(v / 1e6).toFixed(1)}M`}
+                    look="fade"
+                    dashed
+                    tooltip
+                    max={2000000}
+                    ticks={["$0", "$500K", "$1M", "$1.5M", "$2M"]}
+                    size="md"
+                  />
+                </div>
+                <div>
+                  <h4 style={{ marginTop: "var(--space-6)", marginBottom: "var(--space-3)" }}>With keyboard explore (Tab + arrow keys)</h4>
+                  <BarChart
+                    title="Gasto por mes, últimos 12 meses (explorable)"
+                    data={months}
+                    activeIndex={months.length - 1}
+                    format={(v) => `$${(v / 1e6).toFixed(1)}M`}
+                    look="fade"
+                    dashed
+                    tooltip
+                    explore
+                    max={2000000}
+                    ticks={["$0", "$500K", "$1M", "$1.5M", "$2M"]}
+                    size="md"
+                  />
+                </div>
+              </div>
+            );
+          })()}
         </Specimen>
         <Specimen title="Stepper">
           <Stepper

@@ -20,4 +20,7 @@
 .tag--glass.tag--neutral { background: var(--color-glass-neutral); }
 .tag--glass.tag--info { background: var(--color-glass-info); }
 .tag--glass.tag--success { background: var(--color-glass-success); }
+.tag--glass.tag--warning { background: var(--color-glass-warning); }
 .tag--glass.tag--critical { background: var(--color-glass-critical); }
+.tag--glass.tag--advice { background: var(--color-glass-advice); }
+.tag--glass.tag--intelligence { background: var(--color-glass-intelligence); }
