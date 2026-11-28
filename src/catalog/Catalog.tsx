@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, BarChart3, CreditCard, Home, Plus, Receipt, Settings, Users, Wallet } from "lucide-react";
-import { Button, Card, ConfidenceMarker, EdgeLight, Halo, Input, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
+import { ArrowRight, Sparkles, BarChart3, CreditCard, Home, Plus, Receipt, Settings, Users, Wallet } from "lucide-react";
+import { Button, Card, ConfidenceMarker, EdgeLight, Halo, Icon, Input, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
 import { AIField, Alert, CurrencyInput, Field, FileItem, RadioCardGroup, StatCard, useToast } from "../components/molecules";
 import { Banner, FileUpload, FileViewer, ReadingProgress, SideNav, Stepper, Table, TopBar, ValidationSummary } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, FieldSpecimen, ReadingSpecimen, type Tone } from "../demos/IntelligenceSpecimens";
@@ -115,7 +115,6 @@ export function Catalog() {
           <a href="#molecules">Molecules</a>
           <a href="#organisms">Organisms</a>
           <a href="#intelligence">Clara Intelligence</a>
-          <a href="#accent">Luz de acento</a>
         </nav>
       </header>
 
@@ -402,8 +401,15 @@ export function Catalog() {
       <Level
         id="intelligence"
         title="Clara Intelligence"
-        intro="The sparkle says Clara did it; the light says what it's doing. Every piece works on light and dark surfaces: each is shown in both."
+        intro="The sparkle says Clara did it; the light says what it's doing. The light is a gradient from amber.300 (a saturated yellow) through accent.highlight (spring green) and sky blue to accent.surface (Clara blue): sky blue bridges green and blue so they never turn muddy. Every piece works on light and dark surfaces: each is shown in both."
       >
+        <Specimen title="gradient.intelligence" note="Full gradient for fills (progress, the story timeline); intelligenceLine fades at both ends for edge lights; intelligenceMark is its light half, behind the navy sparkle.">
+          <div className="accent-swatches">
+            <div className="accent-swatch accent-swatch--fill" />
+            <div className="accent-swatch accent-swatch--line" />
+            <div className="accent-swatch accent-swatch--mark" />
+          </div>
+        </Specimen>
         <Specimen title="Halo · New" note="Rest: Clara touched this. Sweep: Clara just finished (replays on click). Orbit: a loop, wherever it's used.">
           <Duo>{() => <HaloModes />}</Duo>
         </Specimen>
@@ -419,38 +425,30 @@ export function Catalog() {
         <Specimen title="Button · intelligence" note="Confirms the AI's work. Its light orbits in a loop.">
           <Duo>{() => <ApplySpecimen />}</Duo>
         </Specimen>
-      </Level>
-
-      <Level
-        id="accent"
-        title="Luz de acento"
-        intro="Clara's brand light: accent.highlight (spring green) to accent.surface (Clara blue), bridged by sky blue so it never turns muddy. It marks a brand moment, a new feature or a suggested next step. It isn't the AI: Clara Intelligence keeps its purple light."
-      >
-        <Specimen title="gradient.accent · New" note="Full gradient for fills; accentLine fades at both ends for edge lights.">
-          <div className="accent-swatches">
-            <div className="accent-swatch accent-swatch--fill" />
-            <div className="accent-swatch accent-swatch--line" />
-          </div>
-        </Specimen>
-        <Specimen title="Banner · accentLight" note="The light rests under the card, with a soft glow of the same colors.">
+        <Specimen title="Banner · edgeLight" note="A Clara suggestion that isn't urgent: the light rests under the card.">
           <Duo>
             {() => (
               <Banner
-                accentLight
+                edgeLight
                 title="Programa tus próximos pagos"
-                description="Activa recordatorios de vencimiento y más."
-                actions={<Button variant="tonal">Programar pagos</Button>}
+                description="Clara puede activar recordatorios de vencimiento y más."
+                actions={
+                  <Button variant="tonal" iconStart={Sparkles}>
+                    Hablar con Clara
+                  </Button>
+                }
                 onDismiss={() => {}}
               />
             )}
           </Duo>
         </Specimen>
-        <Specimen title="EdgeLight on actions · New" note="A short light on the top edge points to the suggested next step. One per group.">
+        <Specimen title="EdgeLight · suggested actions" note="Actions Clara suggests, after the sparkle. A short light on the top edge marks the one it recommends.">
           <Duo>
             {() => (
               <div className="accent-actions">
                 <p className="accent-actions__title">Ya pagaste</p>
                 <div className="row">
+                  <Icon icon={Sparkles} size="lg" className="accent-actions__mark" label="Sugerencias de Clara" />
                   <Button variant="secondary" size="lg">
                     Buscar comprobantes
                     <EdgeLight edge="top" />

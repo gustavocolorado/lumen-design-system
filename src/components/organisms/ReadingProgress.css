@@ -15,7 +15,7 @@
   width: var(--size-control-md);
   height: var(--size-control-md);
   border-radius: var(--radius-pill);
-  background: var(--color-gradient-intelligence);
+  background: var(--color-gradient-intelligence-mark);
   color: var(--color-intelligence-on-gradient);
 }
 .reading-progress--failed .reading-progress__mark { background: var(--color-bg-highlight); color: var(--color-fg-medium-emphasis); }
@@ -38,7 +38,7 @@
   position: absolute;
   inset: 0;
   width: 40%;
-  background: linear-gradient(90deg, transparent, var(--color-intelligence-on-gradient), transparent);
+  background: linear-gradient(90deg, transparent, var(--color-intelligence-glint), transparent);
   opacity: 0.7;
   animation: reading-glint var(--motion-intelligence-scan) var(--motion-easing-travel) infinite;
 }

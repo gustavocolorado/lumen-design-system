@@ -15,8 +15,8 @@ type BannerProps = {
   /** Buttons. On the intelligence variant use the inverse button variants. */
   actions?: ReactNode;
   onDismiss?: () => void;
-  /** Info variant: Clara's accent light under the banner, for a brand moment (something new, a next step). */
-  accentLight?: boolean;
+  /** Info variant: the Intelligence light under the banner, for a Clara suggestion that isn't urgent. */
+  edgeLight?: boolean;
   className?: string;
 };
 
@@ -28,7 +28,7 @@ type BannerProps = {
  * (the AI just finished). The sparkle stays: it is Clara Intelligence's mark, drawn from the logo's star.
  * The "featured" (teal) variant is cut: nothing in Home or the invoice flow uses it.
  */
-export function Banner({ variant = "info", eyebrow, title, description, actions, onDismiss, accentLight, className }: BannerProps) {
+export function Banner({ variant = "info", eyebrow, title, description, actions, onDismiss, edgeLight, className }: BannerProps) {
   const banner = (
     <section className={cx("banner", `banner--${variant}`, className)} aria-label={eyebrow ?? title}>
       <span className="banner__mark" aria-hidden="true">
@@ -54,7 +54,7 @@ export function Banner({ variant = "info", eyebrow, title, description, actions,
       </Halo>
     );
   }
-  return accentLight ? (
+  return edgeLight ? (
     <div className="banner-lit">
       {banner}
       <EdgeLight edge="bottom" />

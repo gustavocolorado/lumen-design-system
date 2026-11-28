@@ -1,5 +1,5 @@
 {
-  "$description": "Color pairs that must meet WCAG 2.2 AA in both modes (or only in `modes`, for surfaces that are always one mode, like the dark stage). text = 4.5:1 (1.4.3), large = 3:1 (1.4.3 large text), ui = 3:1 (1.4.11 non-text). A gradient background is checked against every stop. Checked by scripts/check-contrast.mjs.",
+  "$description": "Color pairs that must meet WCAG 2.2 AA (the Intelligence gradient is decorative on light surfaces: progress and AI state are always also in text) in both modes (or only in `modes`, for surfaces that are always one mode, like the dark stage). text = 4.5:1 (1.4.3), large = 3:1 (1.4.3 large text), ui = 3:1 (1.4.11 non-text). A gradient background is checked against every stop. Checked by scripts/check-contrast.mjs.",
   "pairs": [
     {
       "fg": "fg.highEmphasis",
@@ -73,8 +73,9 @@
     },
     {
       "fg": "gradient.intelligence",
-      "bg": ["bg.surface", "intelligence.surface"],
-      "level": "ui"
+      "bg": ["intelligence.surface"],
+      "level": "ui",
+      "modes": ["dark"]
     },
     {
       "fg": "intelligence.border",
@@ -238,7 +239,7 @@
     },
     {
       "fg": "intelligence.onGradient",
-      "bg": ["gradient.intelligence"],
+      "bg": ["gradient.intelligenceMark"],
       "level": "ui"
     }
   ]

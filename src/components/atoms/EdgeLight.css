@@ -3,7 +3,7 @@
   z-index: 1;
   height: 2px;
   border-radius: var(--radius-pill);
-  background: var(--color-gradient-accent-line);
+  background: var(--color-gradient-intelligence-line);
   pointer-events: none;
 }
 /* The glow: the same gradient, blurred and spread away from the edge. */

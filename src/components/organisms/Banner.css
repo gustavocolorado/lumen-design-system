@@ -43,7 +43,7 @@
 
 /* intelligence: the Intelligence surface (white in light, near-black in dark) lit by a Halo ring; the sparkle sits on the gradient tile. */
 .banner--intelligence { background: var(--color-intelligence-surface); color: var(--color-intelligence-on-surface); overflow: visible; }
-.banner--intelligence .banner__mark { background: var(--color-gradient-intelligence); color: var(--color-intelligence-on-gradient); }
+.banner--intelligence .banner__mark { background: var(--color-gradient-intelligence-mark); color: var(--color-intelligence-on-gradient); }
 .banner--intelligence .banner__eyebrow,
 .banner--intelligence .banner__description { color: var(--color-intelligence-on-surface-low); }
 .banner--intelligence .banner__body,
@@ -55,5 +55,5 @@
   .banner__actions { width: 100%; }
 }
 
-/* Accent light: the wrapper holds the edge light outside the banner's clipped box. */
+/* Edge light: the wrapper holds the light outside the banner's clipped box. */
 .banner-lit { position: relative; }
