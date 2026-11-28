@@ -11,8 +11,9 @@
 // Semantic colors with { light, dark } emit light values on the scope and dark
 // values under prefers-color-scheme and [data-theme="dark"].
 
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+import { loadTokens, kebab } from "./lib/tokens.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, all) => (a.startsWith("--") ? [...acc, [a.slice(2), all[i + 1]]] : acc), []),
@@ -21,24 +22,8 @@ const IN = args.in ?? "tokens/tokens.json";
 const OUT = args.out ?? "src/styles/tokens.css";
 const SCOPE = args.scope ?? ":root";
 
-const tokens = JSON.parse(readFileSync(IN, "utf8"));
+const { tokens, resolve } = loadTokens(IN);
 const { primitive, semantic } = tokens;
-
-const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, "$1-$2").replace(/\./g, "-").toLowerCase();
-
-function lookup(path) {
-  const parts = path.split(".");
-  const roots = [primitive.color, primitive];
-  for (const root of roots) {
-    let node = root;
-    for (const p of parts) node = node?.[p];
-    if (node !== undefined && typeof node !== "object") return node;
-  }
-  throw new Error(`Unresolved token reference {${path}} in ${IN}`);
-}
-
-const resolve = (value) =>
-  typeof value === "string" ? value.replace(/\{([^}]+)\}/g, (_, ref) => String(lookup(ref))) : value;
 
 const px = (n) => (typeof n === "number" ? `${n}px` : n);
 

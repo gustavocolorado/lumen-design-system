@@ -1,0 +1,26 @@
+{
+  "$description": "Color pairs that must meet WCAG 2.2 AA in both modes. text = 4.5:1 (1.4.3), large = 3:1 (1.4.3 large text), ui = 3:1 (1.4.11 non-text). A gradient background is checked against every stop. Checked by scripts/check-contrast.mjs.",
+  "pairs": [
+    { "fg": "fg.highEmphasis",   "bg": ["bg.base", "bg.surface", "bg.highlight"], "level": "text" },
+    { "fg": "fg.mediumEmphasis", "bg": ["bg.base", "bg.surface", "bg.highlight"], "level": "text" },
+    { "fg": "fg.lowEmphasis",    "bg": ["bg.base", "bg.surface", "bg.highlight"], "level": "text" },
+    { "fg": "fg.link",           "bg": ["bg.base", "bg.surface"], "level": "text" },
+    { "fg": "fg.onPrimary",      "bg": ["primary.base", "primary.hover", "primary.active"], "level": "text" },
+
+    { "fg": "fg.info",     "bg": ["bg.info", "bg.surface"],     "level": "text" },
+    { "fg": "fg.success",  "bg": ["bg.success", "bg.surface"],  "level": "text" },
+    { "fg": "fg.warning",  "bg": ["bg.warning", "bg.surface"],  "level": "text" },
+    { "fg": "fg.critical", "bg": ["bg.critical", "bg.surface"], "level": "text" },
+    { "fg": "fg.advice",   "bg": ["bg.advice", "bg.surface"],   "level": "text" },
+
+    { "fg": "nav.fg",    "bg": ["nav.bg"], "level": "text" },
+    { "fg": "nav.fgLow", "bg": ["nav.bg"], "level": "text" },
+    { "fg": "fg.inverse", "bg": ["gradient.intelligence"], "level": "text" },
+
+    { "fg": "border.control", "bg": ["bg.base", "bg.surface"], "level": "ui" },
+    { "fg": "border.focus",   "bg": ["bg.base", "bg.surface"], "level": "ui" },
+    { "fg": "primary.base",   "bg": ["bg.base", "bg.surface"], "level": "ui" },
+    { "fg": "border.critical", "bg": ["bg.surface"], "level": "ui" },
+    { "fg": "nav.activeAccent", "bg": ["nav.bg"], "level": "ui" }
+  ]
+}
