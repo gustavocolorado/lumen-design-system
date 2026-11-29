@@ -151,21 +151,23 @@ export function Catalog() {
           <strong>New</strong> marks components the invoice flow asked for.
         </p>
         <ThemeSwitch className="page-theme" />
-        <nav aria-label="Niveles" className="catalog__toc">
-          {(
-            [
-              ["foundations", "Foundations"],
-              ["atoms", "Atoms"],
-              ["molecules", "Molecules"],
-              ["organisms", "Organisms"],
-              ["intelligence", "Clara Intelligence"],
-            ] as const
-          ).map(([id, label]) => (
-            <a key={id} href={`#${id}`} aria-current={current === id ? "true" : undefined} className="catalog__tab">
-              {label}
-            </a>
-          ))}
-        </nav>
+        <div className="catalog__toc">
+          <Tabs
+            width="hug"
+            label="Niveles"
+            items={[
+              { id: "foundations", label: "Foundations" },
+              { id: "atoms", label: "Atoms" },
+              { id: "molecules", label: "Molecules" },
+              { id: "organisms", label: "Organisms" },
+              { id: "intelligence", label: "Clara Intelligence" },
+            ]}
+            value={current}
+            onChange={(id) => {
+              window.location.hash = id;
+            }}
+          />
+        </div>
       </header>
 
       <Level id="foundations" title="Foundations" intro="The raw decisions every atom reads: sizes come from tokens, never from pixel values.">

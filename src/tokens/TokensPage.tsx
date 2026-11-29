@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Input, Select, Tag, type TagStatus } from "../components/atoms";
-import { Field, SegmentedControl } from "../components/molecules";
+import { Field, Tabs } from "../components/molecules";
 import { ThemeSwitch } from "../components/organisms";
 import { Table, type Column } from "../components/organisms";
 import { iosComponents, matchesComponent, type IosComponent } from "./components";
@@ -346,7 +346,13 @@ export function TokensPage() {
             <code>Prism.Colors.fgLink</code>
           </li>
         </ol>
-        <SegmentedControl legend="Token view" value={view} onChange={(v) => setView(v as View)} segments={views} className="tk__views" />
+        <Tabs
+          width="fill"
+          label="Vista de tokens"
+          items={views.map((v) => ({ id: v.value, label: v.label }))}
+          value={view}
+          onChange={(id) => setView(id as View)}
+        />
       </header>
       {view === "semantic" && <SemanticView />}
       {view === "primitive" && <PrimitiveView />}
