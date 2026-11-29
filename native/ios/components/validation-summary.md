@@ -22,6 +22,6 @@ Web's hover shift has no equivalent; the pressed state is the system row highlig
 - Each row reads: label, state, detail. The hint says "Va al campo".
 - After scrolling, focus moves to the field (`@AccessibilityFocusState`).
 
-## Parity gaps in the mockup
+## Shared source
 
-The mockup's title is "Revisa N datos", the meta line is missing, details are reworded, and items follow field order instead of putting mismatches first. Its note 4 says content and order match web; they don't yet.
+Web and the mockup take the title, meta line and order from `ValidationSummary.tsx`, and each item's detail from `src/flow/copy.tsx`. A Swift build needs the same strings, which aren't generated yet.

@@ -40,8 +40,10 @@
 .ios__issues { margin: var(--space-2) 0 0; padding: 0; list-style: none; }
 .ios__issue { display: flex; align-items: center; gap: var(--space-3); min-height: var(--size-control-lg); padding: var(--space-2) 0; border-top: 1px solid var(--color-border-subtle); }
 .ios__issue-icon { display: inline-flex; }
-.ios__issue-icon--review, .ios__row--review .ios__reason { color: var(--color-fg-warning); }
-.ios__issue-icon--mismatch, .ios__row--mismatch .ios__reason { color: var(--color-fg-critical); }
+.ios__issue-icon--review { color: var(--color-fg-warning); }
+.ios__issue-icon--mismatch { color: var(--color-fg-critical); }
+.ios__summary-meta { margin: var(--space-1) 0 var(--space-2); font: var(--font-body-md); color: var(--color-fg-medium-emphasis); }
+.ios__detail { font: var(--font-body-sm); color: var(--color-fg-high-emphasis); }
 
 .ios__marker { display: flex; justify-content: flex-end; gap: var(--space-1); height: 0; }
 .ios__marker .ios__pin { translate: 0 var(--space-1); }
@@ -52,9 +54,12 @@
 .ios__row--mismatch { box-shadow: inset var(--space-1) 0 0 var(--color-border-critical); }
 .ios__label { font: var(--font-body-sm); color: var(--color-fg-low-emphasis); }
 .ios__value { margin: 0; font: var(--font-body-lg); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.ios__help { display: grid; justify-items: start; gap: var(--space-2); margin: var(--space-2) 0 0; }
-.ios__reason { display: flex; gap: var(--space-2); font: var(--font-body-md); }
-.ios__suggest { display: inline-flex; align-items: center; min-height: var(--size-control-lg); padding: 0 var(--space-4); border-radius: var(--radius-pill); background: var(--color-tonal-bg); font: var(--font-label-md); color: var(--color-tonal-fg); }
+.ios__state, .ios__reason { margin: 0; }
+.ios__reason { margin-top: var(--space-1); font: var(--font-body-md); }
+.ios__row--review .ios__reason { color: var(--color-fg-warning); }
+.ios__row--mismatch .ios__reason { color: var(--color-fg-critical); }
+.ios__suggestion { display: grid; justify-items: start; gap: var(--space-2); margin: var(--space-2) 0 0; padding: var(--space-3); border-radius: var(--radius-control); background: var(--color-intelligence-bg); font: var(--font-body-md); }
+.ios__suggest { display: inline-flex; align-items: center; min-height: var(--size-control-lg); padding: 0 var(--space-4); border: 1px solid var(--color-intelligence-border); border-radius: var(--radius-pill); background: var(--color-bg-surface); font: var(--font-label-md); color: var(--color-intelligence-fg); }
 
 .ios__bar { position: relative; display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-2); border-top: 1px solid var(--color-border-subtle); background: var(--color-bg-surface); }
 .ios__bar > .ios__pin { position: absolute; top: calc(var(--space-3) * -1); right: var(--space-4); }

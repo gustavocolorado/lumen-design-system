@@ -1,6 +1,8 @@
 import { ChevronLeft, ChevronRight, CircleAlert, FileText, Sparkles, TriangleAlert } from "lucide-react";
-import { Icon, Tag, type TagStatus } from "../components/atoms";
-import { caseResponse, fieldLabels, fieldStatus, initialState, issues, matchedSupplier, reducer, samples, totalsCheck, type CaseId, type FieldKey, type FlowState } from "../flow/invoice";
+import { ConfidenceMarker, Icon, Tag, type TagStatus } from "../components/atoms";
+import { sortBySeverity, summaryMeta, summaryTitle } from "../components/organisms/ValidationSummary";
+import { fieldMessage, fieldSuggestion, summaryDetail } from "../flow/copy";
+import { fieldLabels, fieldOrder, fieldStatus, initialState, issues, reducer, samples, type CaseId, type FieldKey, type FlowState } from "../flow/invoice";
 import { cx } from "../lib/cx";
 import { formatDate, formatMoney } from "../lib/format";
 import "./IOSReview.css";
@@ -47,11 +49,8 @@ function reviewState(caseId: CaseId): FlowState {
 
 function Phone({ caseId, caption }: { caseId: "b" | "c"; caption: string }) {
   const state = reviewState(caseId);
-  const list = issues(state);
+  const list = sortBySeverity(issues(state));
   const fields = state.fields!;
-  const expected = totalsCheck(state).expected ?? 0;
-  const supplier = matchedSupplier(state);
-  const warnings = caseResponse(caseId).warnings ?? [];
 
   const display = (key: FieldKey) => {
     const v = fields[key].value;
@@ -59,33 +58,22 @@ function Phone({ caseId, caption }: { caseId: "b" | "c"; caption: string }) {
     return key.endsWith("date") ? formatDate(String(v)) : String(v);
   };
 
-  const help = (key: FieldKey): { reason: string; action?: string } => {
-    if (key === "total") return { reason: `Subtotal más IVA da ${formatMoney(expected)}.`, action: `Usar ${formatMoney(expected)}` };
-    if (key === "supplier_rfc") return { reason: "Leímos solo 8 de 12 caracteres.", action: supplier ? `Usar ${supplier.rfc}` : undefined };
-    return { reason: "La fecha se ve borrosa. Compárala con la factura.", action: "Es correcta" };
-  };
-
-  const summaryDetail = (key: FieldKey) =>
-    key === "total" ? (warnings.length ? "No cuadra con subtotal e IVA" : "Compáralo con la factura") : key === "supplier_rfc" ? "Está incompleto" : "Clara no está segura";
-
   const row = (key: FieldKey) => {
     const status = fieldStatus(state, key);
-    const flagged = status === "review" || status === "mismatch";
-    const h = flagged ? help(key) : null;
+    const message = fieldMessage(state, key);
+    const suggestion = fieldSuggestion(state, key);
     return (
-      <div key={key} className={cx("ios__row", flagged && `ios__row--${status}`)}>
+      <div key={key} className={cx("ios__row", `ios__row--${status}`)}>
         <dt className="ios__label">{fieldLabels[key]}</dt>
         <dd className="ios__value">{display(key)}</dd>
-        {h && (
-          <dd className="ios__help">
-            <span className="ios__reason">
-              <Icon icon={status === "mismatch" ? CircleAlert : TriangleAlert} size="sm" />
-              <span>
-                <strong>{status === "mismatch" ? "No cuadra. " : "Revisar. "}</strong>
-                {h.reason}
-              </span>
-            </span>
-            {h.action && <span className="ios__suggest">{h.action}</span>}
+        <dd className="ios__state">
+          <ConfidenceMarker provenance={status} />
+        </dd>
+        {message && <dd className="ios__reason">{message}</dd>}
+        {suggestion && (
+          <dd className="ios__suggestion">
+            <span>{suggestion.text}</span>
+            <span className="ios__suggest">{suggestion.actionLabel}</span>
           </dd>
         )}
       </div>
@@ -141,7 +129,8 @@ function Phone({ caseId, caption }: { caseId: "b" | "c"; caption: string }) {
               Clara Intelligence
               <Pin n={4} />
             </p>
-            <p className="ios__summary-title">{list.length === 1 ? "Revisa 1 dato" : `Revisa ${list.length} datos`}</p>
+            <p className="ios__summary-title">{summaryTitle(list.length)}</p>
+            <p className="ios__summary-meta">{summaryMeta(fieldOrder.length - list.length, list.length)}</p>
             <ul className="ios__issues">
               {list.map((i) => (
                 <li key={i.key} className="ios__issue">
@@ -150,7 +139,7 @@ function Phone({ caseId, caption }: { caseId: "b" | "c"; caption: string }) {
                   </span>
                   <span className="ios__file">
                     {fieldLabels[i.key]}
-                    <span className="ios__subtitle">{summaryDetail(i.key)}</span>
+                    <span className="ios__detail">{summaryDetail(state, i.key)}</span>
                   </span>
                   <Icon icon={ChevronRight} size="sm" />
                 </li>

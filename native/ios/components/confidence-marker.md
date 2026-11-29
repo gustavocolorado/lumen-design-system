@@ -24,4 +24,3 @@ VoiceOver reads it as part of its field, not as a separate element. The symbol i
 ## Open
 
 - Confirm that `sparkle` can stand for Clara's AI mark. If not, ship the mark as a custom symbol.
-- Parity gap in the mockup: it shows a state only on flagged fields, with "Revisar." instead of "Revisa este dato". Web marks every field.

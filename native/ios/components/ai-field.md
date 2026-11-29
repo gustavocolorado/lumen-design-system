@@ -46,6 +46,6 @@ A `DatePicker` can't be empty and shows no outline. For a `review` date, the row
 
 Label, value, state and message read as one element. The suggestion button is separate and also a custom action. Value changes made by a suggestion are announced.
 
-## Parity gaps in the mockup
+## Shared source
 
-It leaves out the source of the suggestion ("Este proveedor ya está en tus proveedores…"), uses "Usar TCA210407Q52" instead of "Usar este RFC", and shortens the RFC message so it no longer says what to do.
+Web and the mockup take each field's message and suggestion from `src/flow/copy.tsx`. The mockup shows the finished review, so it doesn't draw the tinted input on values Clara read, or the arrival sweep.

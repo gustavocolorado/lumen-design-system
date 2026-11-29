@@ -4,7 +4,7 @@ The web review screen (`#/pagar`) designed for iOS. The annotated mockup is at `
 
 **Platform choice:** iOS, SwiftUI, iOS 17+.
 
-**Component versions:** see [components/](components/README.md). **Token analysis:** see [tokens.md](tokens.md). The mockup still has parity gaps with web, listed in each component file.
+**Component versions:** see [components/](components/README.md). **Token analysis:** see [tokens.md](tokens.md). The mockup takes its review copy and order from the same code as web.
 
 **The rule:** Prism owns meaning (color, state, copy, formats, how Clara Intelligence shows doubt). iOS owns behavior (navigation, forms, keyboards, previews, text scaling, haptics).
 
