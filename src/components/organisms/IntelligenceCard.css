@@ -54,8 +54,7 @@
 }
 .intelligence-card__dot[aria-current="true"] span { width: var(--space-3); background: var(--color-fg-high-emphasis); }
 
-/* One step under the section titles (heading.sm), so the title and its paragraph read as one block. */
-.intelligence-card__title { margin: 0; font: var(--font-subheading-md); color: var(--color-fg-high-emphasis); }
+.intelligence-card__title { margin: 0; font: var(--font-heading-sm); letter-spacing: var(--tracking-heading-sm); color: var(--color-fg-high-emphasis); }
 .intelligence-card__description { margin: var(--space-1) 0 0; font: var(--font-body-md); color: var(--color-fg-medium-emphasis); }
 /* Narrower, a title or paragraph can take two lines: reserve both so rotating never moves the page. */
 @media (max-width: 1023px) { .intelligence-card__title, .intelligence-card__description { min-height: 2lh; } }
