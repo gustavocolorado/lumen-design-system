@@ -22,3 +22,10 @@ It doesn't mention version history or token status such as draft or approved. Pr
 ## Before using any external tool
 
 The kit is confidential. Syncing it to a third-party service needs Clara's approval first.
+
+## Icon size xs (12px): rule
+
+- **Token:** `size.icon.xs` = 12px (`--size-icon-xs`). It is outside the default icon scale (`sm` 16, `md` 20, `lg` 24) and exists for one job: small inline controls where the glyph must stay small.
+- **Where it is allowed:** only the small control glyphs, such as the pause toggle in `IntelligenceCard`. Do not use it for content icons, status icons or buttons with labels.
+- **Glyph style:** at 12px the glyph is filled (`fill: currentColor`, `stroke: none`), not a line icon. Line icons at 12px lose their detail.
+- **Target size:** the control keeps a 24 × 24 px target, so the smaller glyph does not shrink the hit area.

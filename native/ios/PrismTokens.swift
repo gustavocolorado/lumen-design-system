@@ -136,6 +136,7 @@ enum Prism {
         static let controlMd: CGFloat = 40
         static let controlLg: CGFloat = 48
         static let fieldMd: CGFloat = 56
+        static let iconXs: CGFloat = 12
         static let iconSm: CGFloat = 16
         static let iconMd: CGFloat = 20
         static let iconLg: CGFloat = 24
