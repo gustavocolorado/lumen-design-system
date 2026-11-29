@@ -66,7 +66,7 @@ SF Symbols replace Prism's web icons (the mockup uses the web ones as stand-ins)
 
 ## Checked and not checked
 
-- The Swift file type-checks against SwiftUI for macOS. It hasn't been compiled for iOS: this machine has no iOS SDK.
+- The Swift file type-checks against the iOS 27.2 SDK (Xcode 27.2), simulator and device, with an iOS 17 deployment target. It hasn't run in an app.
 - The mockup passes axe in light and dark. That says nothing about the native app: VoiceOver, Dynamic Type and Reduce Motion need a build.
 
 ## Cut
