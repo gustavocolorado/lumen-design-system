@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import { ThemeProvider, useTheme, type Theme } from "./lib/theme";
+import { ThemeProvider, resolvedTheme, useTheme } from "./lib/theme";
 import { Catalog } from "./catalog/Catalog";
 import { ToastProvider } from "./components/molecules";
+import { Icon } from "./components/atoms";
+import { Moon, Sun } from "lucide-react";
 import { BeforeAfter } from "./pages/BeforeAfter";
 import { Home } from "./pages/Home";
 import { IOSReview } from "./pages/IOSReview";
@@ -64,9 +66,6 @@ function Pages({ route }: { route: Route }) {
           <a href="#/before-after" aria-current={route === "before-after" ? "page" : undefined}>
             Antes y después
           </a>
-          <a href="#/intelligence" aria-current={route === "intelligence" ? "page" : undefined}>
-            Luz de IA
-          </a>
           <a href="#/ios" aria-current={route === "ios" ? "page" : undefined}>
             iOS nativo
           </a>
@@ -76,14 +75,15 @@ function Pages({ route }: { route: Route }) {
             Flujo en escena
           </a>
         </nav>
-        <label className="dev-bar__theme">
-          Tema
-          <select value={theme} onChange={(e) => setTheme(e.target.value as Theme)}>
-            <option value="system">Sistema</option>
-            <option value="light">Claro</option>
-            <option value="dark">Oscuro</option>
-          </select>
-        </label>
+        <button
+          type="button"
+          className="dev-bar__mode"
+          onClick={() => setTheme(resolvedTheme(theme) === "dark" ? "light" : "dark")}
+          aria-label={resolvedTheme(theme) === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+          title={resolvedTheme(theme) === "dark" ? "Modo claro" : "Modo oscuro"}
+        >
+          <Icon icon={resolvedTheme(theme) === "dark" ? Sun : Moon} size="sm" />
+        </button>
       </div>
       <main>
         {route === "components" && <Catalog />}
