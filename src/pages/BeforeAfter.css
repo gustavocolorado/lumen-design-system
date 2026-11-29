@@ -2,8 +2,11 @@
 .ba__header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; margin-bottom: var(--space-6); }
 .ba__title { margin: 0; font: var(--font-display-lg); letter-spacing: var(--tracking-display-lg); }
 .ba__lede { max-width: 72ch; margin: var(--space-2) 0 0; font: var(--font-body-lg); color: var(--color-fg-medium-emphasis); }
-.ba__modes { display: flex; gap: var(--space-4); margin: 0; padding: var(--space-2) var(--space-3); border: 0; border-radius: var(--radius-pill); background: var(--color-bg-surface); box-shadow: var(--shadow-card); font: var(--font-label-md); }
-.ba__modes label { display: inline-flex; align-items: center; gap: var(--space-2); cursor: pointer; }
+.ba__modes { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-pill); background: var(--color-bg-surface); }
+.ba__mode { min-height: var(--size-control-sm); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); background: none; font: var(--font-label-md); color: var(--color-fg-medium-emphasis); cursor: pointer; }
+.ba__mode:hover { background: var(--color-bg-hover); color: var(--color-fg-high-emphasis); }
+.ba__mode[aria-pressed="true"] { background: var(--color-bg-highlight); color: var(--color-fg-high-emphasis); }
+.ba__mode:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
 
 .ba__viewport { position: relative; overflow: hidden; border-radius: var(--radius-card); box-shadow: var(--shadow-raised); background: var(--color-bg-surface); }
 .ba__layer { position: absolute; top: 0; left: 0; width: 1440px; height: 1100px; transform-origin: 0 0; }
@@ -17,24 +20,45 @@
   bottom: 0;
   width: 2px;
   margin-left: -1px;
-  background: var(--color-gradient-intelligence);
-  box-shadow: 0 0 0 1px var(--color-bg-surface);
+  background: var(--color-demo-divider);
   pointer-events: none;
 }
+/* The labels sit outside the frame, in the gutters beside it, centred vertically and turned 90 degrees. */
+.ba__stage--slider { position: relative; margin: 0 calc(var(--space-10) * -1); }
+.ba__stage--slider .ba__viewport { margin: 0 var(--space-10); }
 .ba__chip {
   position: absolute;
-  bottom: var(--space-3);
+  top: 50%;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-90deg);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
-  background: var(--color-bg-inverse);
-  color: var(--color-fg-on-inverse);
+  color: var(--color-fg-low-emphasis);
   font: var(--font-label-sm);
 }
-.ba__chip--before { left: var(--space-3); }
-.ba__chip--after { right: var(--space-3); }
+.ba__chip--before { left: calc(var(--space-10) / 2); }
+.ba__chip--after { right: calc(var(--space-10) / 2); transform: translate(50%, -50%) rotate(-90deg); }
 
-.ba__range { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-4); font: var(--font-label-md); color: var(--color-fg-medium-emphasis); }
-.ba__range input { width: 100%; accent-color: var(--color-selection-base); }
+/* The control: a knob centred on the divider. It takes pointer drags and arrow keys; the frame behind it doesn't. */
+.ba__knob {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  grid-auto-flow: column;
+  place-items: center;
+  gap: 0;
+  width: var(--space-8);
+  height: var(--space-8);
+  transform: translate(-50%, -50%);
+  border-radius: var(--radius-pill);
+  background: var(--color-demo-divider);
+  color: var(--color-demo-on-divider);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+.ba__knob:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
 
 .ba__side { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
 .ba__figure { margin: 0; }
