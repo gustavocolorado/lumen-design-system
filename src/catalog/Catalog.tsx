@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
-import { ArrowRight, BarChart3, CreditCard, Home, Maximize2, Minimize2, MoreHorizontal, Plus, Receipt, Settings, Users, Wallet } from "lucide-react";
-import { Button, Card, ConfidenceMarker, Halo, IconButton, Input, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
+import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, Minimize2, MoreHorizontal, Pause, Plus, Receipt, Settings, Users, Wallet } from "lucide-react";
+import { Button, Card, ConfidenceMarker, Halo, Icon, IconButton, Input, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
 import { AIField, Alert, CurrencyInput, Field, FileItem, RadioCardGroup, StatCard, useToast } from "../components/molecules";
 import { Banner, BarChart, IntelligenceCard, FileUpload, FileViewer, ReadingProgress, SideNav, Stepper, Table, TopBar, ValidationSummary, type BarDatum } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, FieldSpecimen, ReadingSpecimen, type Tone } from "../demos/IntelligenceSpecimens";
@@ -70,6 +70,25 @@ function IntelligenceFields() {
   );
 }
 
+/** Filled document at xs: same silhouette as FileText, with its text lines cut out of the page (evenodd). */
+function FilledFileText() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="icon-scale__filled"
+      style={{ width: "var(--size-icon-xs)", height: "var(--size-icon-xs)", flex: "none" }}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        fillRule="evenodd"
+        fill="currentColor"
+        d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2zM8 8h2v2H8zM8 12h8v2H8zM8 16h8v2H8z"
+      />
+    </svg>
+  );
+}
+
 function Specimen({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   return (
     <section className="specimen" aria-labelledby={`sp-${title}`}>
@@ -111,12 +130,52 @@ export function Catalog() {
           <strong>New</strong> marks components the invoice flow asked for.
         </p>
         <nav aria-label="Niveles" className="catalog__toc">
+          <a href="#foundations">Foundations</a>
           <a href="#atoms">Atoms</a>
           <a href="#molecules">Molecules</a>
           <a href="#organisms">Organisms</a>
           <a href="#intelligence">Clara Intelligence</a>
         </nav>
       </header>
+
+      <Level id="foundations" title="Foundations" intro="The raw decisions every atom reads: sizes come from tokens, never from pixel values.">
+        <Specimen title="Icon sizes" note="Four steps from size.icon. Line icons at sm, md and lg. xs is for small control glyphs and is always filled.">
+          <div className="icon-scale">
+            <figure className="icon-scale__cell">
+              <div className="icon-scale__glyphs">
+                <Icon icon={Pause} size="xs" className="icon-scale__filled" />
+                <FilledFileText />
+              </div>
+              <figcaption className="icon-scale__token">xs · 12 px</figcaption>
+              <span className="icon-scale__note">Relleno. Solo controles pequeños.</span>
+            </figure>
+            <figure className="icon-scale__cell">
+              <div className="icon-scale__glyphs">
+                <Icon icon={Pause} size="sm" />
+                <Icon icon={FileText} size="sm" />
+              </div>
+              <figcaption className="icon-scale__token">sm · 16 px</figcaption>
+              <span className="icon-scale__note">Línea. Texto y controles compactos.</span>
+            </figure>
+            <figure className="icon-scale__cell">
+              <div className="icon-scale__glyphs">
+                <Icon icon={Pause} size="md" />
+                <Icon icon={FileText} size="md" />
+              </div>
+              <figcaption className="icon-scale__token">md · 20 px</figcaption>
+              <span className="icon-scale__note">Línea. Acciones por defecto.</span>
+            </figure>
+            <figure className="icon-scale__cell">
+              <div className="icon-scale__glyphs">
+                <Icon icon={Pause} size="lg" />
+                <Icon icon={FileText} size="lg" />
+              </div>
+              <figcaption className="icon-scale__token">lg · 24 px</figcaption>
+              <span className="icon-scale__note">Línea. Encabezados y estados vacíos.</span>
+            </figure>
+          </div>
+        </Specimen>
+      </Level>
 
       <Level id="atoms" title="Atoms" intro="The smallest pieces that still do a job.">
         <Specimen title="Button" note="Emphasis pyramid: one high (primary) per view, a few medium (tonal, secondary), the rest low (ghost).">

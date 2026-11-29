@@ -13,6 +13,16 @@
 .specimen__note { margin: var(--space-1) 0 0; font: var(--font-body-sm); color: var(--color-fg-low-emphasis); }
 .specimen__stage { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-3); }
 
+/* Icon sizes specimen: each size in a column, labelled with its token. */
+.icon-scale { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.icon-scale__cell { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); margin: 0; }
+.icon-scale__glyphs { display: flex; align-items: center; gap: var(--space-4); min-height: var(--size-control-lg); color: var(--color-fg-high-emphasis); }
+.icon-scale__token { font: var(--font-label-md); color: var(--color-fg-high-emphasis); }
+.icon-scale__note { font: var(--font-body-sm); color: var(--color-fg-low-emphasis); }
+/* xs is filled, never a line icon (rule in docs/token-documentation.md). */
+.icon-scale__filled { fill: currentColor; stroke: none; }
+@media (max-width: 720px) { .icon-scale { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .row--inverse { padding: var(--space-4); border-radius: var(--radius-card); background: var(--color-intelligence-surface); }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); align-items: start; }

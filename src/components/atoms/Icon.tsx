@@ -1,7 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 
-export type IconSize = "sm" | "md" | "lg";
-const px: Record<IconSize, number> = { sm: 16, md: 20, lg: 24 };
+export type IconSize = "xs" | "sm" | "md" | "lg";
 
 type IconProps = {
   icon: LucideIcon;
@@ -16,9 +15,9 @@ export function Icon({ icon: Glyph, size = "md", label, className }: IconProps) 
   return (
     <Glyph
       className={className}
-      width={px[size]}
-      height={px[size]}
-      strokeWidth={size === "sm" ? 2 : 1.75}
+      // Sizes come from the size.icon tokens (CSS variables), never from pixel literals.
+      style={{ width: `var(--size-icon-${size})`, height: `var(--size-icon-${size})`, flex: "none" }}
+      strokeWidth={size === "xs" || size === "sm" ? 2 : 1.75}
       aria-hidden={label ? undefined : true}
       aria-label={label}
       role={label ? "img" : undefined}
