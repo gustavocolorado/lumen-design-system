@@ -303,7 +303,7 @@ function GovernanceView() {
   return (
     <>
       <p className="tk__intro">
-        Ideas taken from <a href="https://zeroheight.com/features/tokens/">zeroheight's token features</a>. Nothing is connected to zeroheight: the kit is confidential, so syncing it would need Clara's approval.
+        Practices for keeping tokens in sync with the docs. Nothing is connected to an external docs tool: the kit is confidential, so syncing it would need Clara's approval.
       </p>
       <section className="tk__panel">
         <Table caption="How token changes are kept honest" columns={practiceColumns} rows={practices} rowKey={(r) => r.idea} />

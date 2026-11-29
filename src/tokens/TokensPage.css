@@ -3,7 +3,12 @@
 .tk__title { margin: 0; font: var(--font-heading-lg); letter-spacing: var(--tracking-heading-lg); }
 .tk__intro { max-width: 72ch; margin: 0; font: var(--font-body-md); color: var(--color-fg-medium-emphasis); }
 .tk__intro a { color: var(--color-fg-link); }
-.tk__views { flex-wrap: wrap; }
+/* Views as Material 3 primary tabs: a full-width divider, text labels, a 3px indicator under the selected view. */
+.tk__views { display: flex; flex-wrap: wrap; gap: 0; padding: 0; border: 0; border-bottom: 1px solid var(--color-border-subtle); border-radius: 0; background: none; }
+.tk__views .segmented__option { min-height: var(--size-control-lg); padding: 0 var(--space-4); border-radius: 0; background: none; box-shadow: inset 0 -3px 0 transparent; font: var(--font-label-md); }
+.tk__views .segmented__option:hover { background: none; color: var(--color-fg-high-emphasis); }
+.tk__views .segmented__option--selected { background: none; color: var(--color-fg-link); box-shadow: inset 0 -3px 0 var(--color-fg-link); }
+.tk__views .segmented__option:has(.segmented__input:focus-visible) { outline-offset: -2px; }
 
 .tk__chain { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 .tk__chain li { display: flex; align-items: center; gap: var(--space-2); font: var(--font-label-sm); color: var(--color-fg-low-emphasis); }
