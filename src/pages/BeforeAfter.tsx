@@ -66,7 +66,7 @@ export function BeforeAfter() {
         <div>
           <h1 className="ba__title">Antes y después</h1>
           <p className="ba__lede">
-            Mismo layout, mismo contenido. El cambio está en el core y los nuevos componentes de Prism+
+            Mismo layout. El contenido se transforma con datos del mismo periodo, y el cambio está en el core y en los nuevos componentes de Prism+
           </p>
         </div>
         <div className="ba__modes" role="group" aria-label="Modo de comparación">
