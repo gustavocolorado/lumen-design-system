@@ -78,6 +78,11 @@
       "modes": ["dark"]
     },
     {
+      "fg": "intelligence.dot",
+      "bg": ["bg.surface", "bg.base"],
+      "level": "ui"
+    },
+    {
       "fg": "intelligence.border",
       "bg": ["bg.surface", "bg.base", "intelligence.bg"],
       "level": "ui"

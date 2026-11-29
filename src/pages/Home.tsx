@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Maximize2, Minimize2, MoreHorizontal, Plus, Wallet } from "lucide-react";
 import account from "../../data/account.json";
 import { Button, IconButton, ProgressBar, Select, Sequence, Tag, type TagStatus } from "../components/atoms";
-import { BarChart, IntelligenceCard, Table, TaskList, type BarDatum, type Task } from "../components/organisms";
+import { BarChart, IntelligenceCard, Table, TaskList, type BarDatum, type Insight, type Task } from "../components/organisms";
 import { PageHeader, SectionCard, StatCard, useToast } from "../components/molecules";
 import { formatMoney } from "../lib/format";
 import { AppShell } from "../templates/AppShell";
@@ -15,13 +15,16 @@ const creditLimit = 500000;
 const creditUsed = creditLimit - credit.available_balance;
 
 // What Clara noticed this week, from the same data the rest of Home shows.
-const insights = [
-  "Clara clasificó 128 gastos esta semana. 6 sugerencias esperan tu confirmación.",
-  "El gasto de noviembre va 12% arriba de octubre.",
-  "El pago a Papelería Lumbre vence el 08 nov 2026 y está por aprobar.",
-  "3 gastos del equipo de Ventas siguen sin comprobante.",
-  `La línea de crédito va al ${Math.round((creditUsed / creditLimit) * 100)}%: quedan ${formatMoney(credit.available_balance)} disponibles.`,
-  "El cierre de octubre lleva 12 de 14 tareas listas.",
+const insights: Insight[] = [
+  { title: "Clara clasificó 128 gastos esta semana", description: "Revisa las 6 sugerencias que necesitan tu confirmación." },
+  { title: "Junio fue tu mes con más gasto", description: `Llegó a ${formatMoney(1856000)}, el monto más alto de los últimos 12 meses.` },
+  { title: "El pago a Papelería Lumbre está por aprobar", description: `Son ${formatMoney(6214.5)} y vence el 08 nov 2026.` },
+  { title: "3 gastos siguen sin comprobante", description: "Son del equipo de Ventas y ya están vencidos." },
+  {
+    title: `La línea de crédito va al ${Math.round((creditUsed / creditLimit) * 100)}%`,
+    description: `Quedan ${formatMoney(credit.available_balance)} disponibles de ${formatMoney(creditLimit)}.`,
+  },
+  { title: "El cierre de octubre está en curso", description: "Llevas 12 de 14 tareas listas." },
 ];
 
 const months: BarDatum[] = [
