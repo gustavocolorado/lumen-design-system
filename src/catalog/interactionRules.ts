@@ -22,6 +22,7 @@ export const interactionGroups: Array<{ title: string; rules: InteractionRule[] 
       { id: "R8", title: "Focus follows the work", rule: "When a control disappears or a step changes, focus moves to the next meaningful element.", status: "verify" },
       { id: "R9", title: "Summaries move focus", rule: "Each validation problem moves focus to its field, with a visible focus ring.", status: "verify" },
       { id: "R10", title: "Keys match the control", rule: "Controls that move through values respond to arrows, Home and End.", status: "verify" },
+      { id: "R10b", title: "Tables move by cell", rule: "A table body is one Tab stop. Up and Down move between records; the focus ring wraps the whole row.", status: "enforced" },
       { id: "R11", title: "Escape closes overlays", rule: "Every overlay closes with Escape.", status: "convention" },
     ],
   },

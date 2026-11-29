@@ -68,6 +68,12 @@ Status values: **enforced** (the component does it), **convention** (screens mus
 - **Where:** `BeforeAfter.tsx` (`onKnobKey`: arrows ±5, Shift ±10, Home 0, End 100).
 - **Status:** enforced for the comparison knob. The iframe theme switch in slider mode is not reachable by keyboard yet (open item).
 
+### R10b. Tables: one Tab stop, the record is the unit
+- **Rule:** a table body has one Tab stop. Up and Down move between records (rows), Home and End go to the first and last record. The focused row shows the focus ring around the whole record, not one cell.
+- **Why:** rows are not focusable by default, so a keyboard user could not reach any record in a list. Selecting a record as a whole matches how people read a list.
+- **Where:** `Table.tsx` (roving focus on rows), `Table.css` (focus ring on the row). Used by the transactions list on Home and the tokens tables.
+- **Status:** enforced in `Table`; verified on Home with arrow keys.
+
 ### R11. Escape closes overlays
 - **Rule:** any overlay (dialog, menu, toast with an action) closes with Escape.
 - **Why:** the keyboard user needs a way out that doesn't depend on finding a close button.

@@ -1,0 +1,31 @@
+# Accessibility
+
+What was checked in Prism and the case, how, and what was not checked yet. Dated so the record shows when each check ran. Target: WCAG 2.2 AA.
+
+Checked on 2026-11-29, in the local dev build (`npm run dev`), in Chrome, desktop viewport.
+
+## Verified
+
+- **Contrast of new and changed color tokens:** 165 of 165 pairs pass the gate in `scripts/check-contrast.mjs` (text 4.5:1, large text and non-text UI 3:1). Report: [contrast.md](contrast.md). Exceptions are recorded in [color-decisions.md](color-decisions.md): the decorative sparkle in light mode, and the comparison divider in demo chrome.
+- **Keyboard, comparison (Antes y después):**
+  - The theme switch (Claro / Oscuro) is outside the iframe, so it is reachable with Tab in both modes.
+  - The divider knob moves with the arrow keys (±5), Shift + arrows (±10), Home (0) and End (100).
+  - The comparison mode switch (Deslizador / Lado a lado) is two buttons with `aria-pressed`.
+- **Keyboard, flow (Flujo):** the four case options are a radio group (arrow keys move between them), then the live page in the iframe, then "Repetir".
+- **Focus visibility, comparison and knob:** the knob and the comparison controls show a focus ring when focused (`border.focus`, 2 px). Only these were looked at.
+- **Target size:** the icon-only pause control has a 24 × 24 px target with a 12 px glyph (`size.icon.xs`).
+- **Status:** tags, alerts and progress steps carry text, not color alone (interaction rule R12).
+
+## Not verified yet
+
+- **Full keyboard walkthrough of the invoice flow:** the payment steps (upload, review, confirm) were not walked with the keyboard end to end. Escape was not tested: there is no overlay on these pages yet.
+- **Reduced motion:** the global rule in `src/styles/base.css` removes animation and transition durations and delays. It was not checked in a browser with the system preference on. The browser tool here cannot emulate the preference.
+- **Reflow at 320 px:** the browser pane would not go below its own minimum width, so 320 px could not be measured. At the widths tested (336 px and wider) no page scrolled horizontally.
+- **Horizontal scroll under 1280 px in the comparison:** not measured between 1280 and 1024 px.
+- **Screen reader announcements:** `aria-live` regions (reading progress, alerts) were written to the rules but not tested with a screen reader.
+- **Dark mode focus and contrast in the flow stage:** the stage now follows the page theme; focus rings in dark mode were not measured.
+
+## Known limits
+
+- The iframe of the live page is not in the tab order in slider mode (`tabIndex -1`). The page's own controls inside it are reachable in side-by-side mode only. The theme switch is handled outside the iframe.
+- The sparkle in light mode is about 1.5:1 on white and is decorative. See color-decisions.md.

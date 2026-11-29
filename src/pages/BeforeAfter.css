@@ -63,3 +63,6 @@
 .ba__side { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
 .ba__figure { margin: 0; }
 .ba__figure figcaption { margin-top: var(--space-2); font: var(--font-label-md); color: var(--color-fg-medium-emphasis); }
+
+/* Two groups in the header: the theme of the live page, then the comparison mode. */
+.ba__controls { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-start; }
