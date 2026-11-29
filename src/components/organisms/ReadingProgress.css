@@ -22,6 +22,9 @@
 .reading-progress__title { margin: 0; font: var(--font-heading-sm); letter-spacing: var(--tracking-heading-sm); }
 .reading-progress__hint { margin: var(--space-1) 0 0; font: var(--font-body-md); color: var(--color-fg-medium-emphasis); }
 
+.reading-progress__track { display: flex; align-items: center; gap: var(--space-3); }
+.reading-progress__track .reading-progress__bar { flex: 1; min-width: 0; }
+.reading-progress__percent { flex: none; margin: 0; min-width: var(--space-10); font: var(--font-label-md); font-variant-numeric: tabular-nums; color: var(--color-fg-high-emphasis); text-align: right; }
 .reading-progress__bar { height: 6px; border-radius: var(--radius-pill); background: var(--color-bg-highlight); overflow: hidden; }
 .reading-progress__fill {
   position: relative;

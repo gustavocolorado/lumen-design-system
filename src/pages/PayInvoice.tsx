@@ -69,7 +69,7 @@ export function PayInvoice() {
   return (
     <AppShell active="pagos">
       <div className="pay">
-        <PageHeader title="Pagar a proveedor" description="Sube la factura y Clara Intelligence llena los datos por ti." />
+        <PageHeader title="Pagar a proveedor" description="Sube la factura y Clara llena los datos por ti." />
         <Stepper steps={steps} label="Pasos del pago" />
         {state.phase === "upload" && <UploadStep dispatch={dispatch} onSample={startSample} />}
         {(state.phase === "reading" || state.phase === "review" || state.phase === "failed") && (
@@ -235,7 +235,7 @@ function ReviewStep({ state, dispatch, onRetry }: { state: FlowState; dispatch: 
       <div className="pay__form" ref={formRef}>
         {reading && (
           <ReadingProgress
-            title="Clara Intelligence está leyendo tu factura"
+            title="Clara está leyendo tu factura"
             hint={state.caseId === "b" ? "Es un escaneo, puede tardar hasta 12 segundos." : "Suele tardar menos de 10 segundos."}
             steps={progressSteps}
             percent={state.percent}

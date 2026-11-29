@@ -53,7 +53,7 @@ export function IntelligenceCard({ insights, actionLabel = "Revisar", onAction, 
     <Card
       as="section"
       variant="insight"
-      aria-label="Clara Intelligence"
+      aria-label="Clara"
       className={cx("intelligence-card", className)}
       onMouseEnter={() => setHeld(true)}
       onMouseLeave={() => setHeld(false)}
@@ -80,7 +80,7 @@ export function IntelligenceCard({ insights, actionLabel = "Revisar", onAction, 
           {/* In the logo's style (a concave four-point star cut out of a circle) but not the logo: the
               circle is the Intelligence gradient and has no notch. */}
           <span className="intelligence-card__mark" aria-hidden="true" />
-          Clara Intelligence
+          Clara
         </span>
       </div>
       <div className="intelligence-card__body">

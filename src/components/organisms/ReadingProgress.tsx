@@ -47,15 +47,21 @@ export function ReadingProgress({ title, steps, percent, hint, found, className 
           </div>
         </div>
 
-        <div
-          className="reading-progress__bar"
-          role="progressbar"
-          aria-labelledby={titleId}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(percent)}
-        >
-          <span className="reading-progress__fill" style={{ width: `${percent}%` }} />
+        <div className="reading-progress__track">
+          <div
+            className="reading-progress__bar"
+            role="progressbar"
+            aria-labelledby={titleId}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(percent)}
+          >
+            <span className="reading-progress__fill" style={{ width: `${percent}%` }} />
+          </div>
+          {/* The number is visible text; the progressbar already announces it, so it stays out of the reading order. */}
+          <p className="reading-progress__percent" aria-hidden="true">
+            {Math.round(percent)}%
+          </p>
         </div>
 
         <ol className="reading-progress__steps">
