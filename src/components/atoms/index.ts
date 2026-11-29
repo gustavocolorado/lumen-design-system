@@ -4,6 +4,8 @@ export { Input, Select, type ControlStatus } from "./Control";
 export { Icon, type IconSize } from "./Icon";
 export { Skeleton } from "./Skeleton";
 export { Spinner } from "./Spinner";
+export { Switch, type SwitchProps } from "./Switch";
+export { TextSwitch, type TextSwitchProps } from "./TextSwitch";
 export { Tag, type TagStatus } from "./Tag";
 export { Card, type CardInsight, type InsightFocus, type InsightSparkle } from "./Card";
 export { Count } from "./Count";

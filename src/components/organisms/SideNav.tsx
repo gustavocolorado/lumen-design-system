@@ -1,8 +1,11 @@
 import type { LucideIcon } from "lucide-react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronUp, Moon, Sun } from "lucide-react";
+import { useState } from "react";
 import { cx } from "../../lib/cx";
 import { Icon } from "../atoms/Icon";
+import { Switch } from "../atoms/Switch";
 import { useReducedMotion } from "../../lib/motion";
+import { resolvedTheme, useTheme } from "../../lib/theme";
 import logo from "../../../brand/logo.svg";
 import logoWhite from "../../../brand/logo-white.svg";
 import "./SideNav.css";
@@ -18,15 +21,96 @@ type SideNavProps = {
   motionSwitch?: boolean;
 };
 
+/** Configuración's sections. Their destinations are placeholders until those screens exist. */
+const settingsLinks = [
+  { label: "Mi empresa", href: "#/home" },
+  { label: "Mi plan", href: "#/home" },
+  { label: "Seguridad", href: "#/home" },
+];
+
+/** Configuración: an expandable group in the sidebar footer. Its sections and settings sit inside it. */
+function SettingsGroup({ item }: { item: NavItem }) {
+  const [open, setOpen] = useState(false);
+  const Icon_ = item.icon;
+  return (
+    <div className="side-nav__footer">
+      <button type="button" className={cx("side-nav__item side-nav__group", open && "side-nav__item--active")} aria-expanded={open} aria-controls="side-nav-settings" onClick={() => setOpen((o) => !o)}>
+        <Icon icon={Icon_} size="md" />
+        <span className="side-nav__group-label">{item.label}</span>
+        <Icon icon={open ? ChevronUp : ChevronDown} size="sm" />
+      </button>
+      {open && (
+        <div id="side-nav-settings" className="side-nav__group-items">
+          <div role="group" aria-labelledby="side-nav-cuenta" className="side-nav__section">
+            <p id="side-nav-cuenta" className="side-nav__section-title">
+              Cuenta
+            </p>
+            {settingsLinks.map((s) => (
+              <a key={s.label} href={s.href} className="side-nav__sub">
+                {s.label}
+              </a>
+            ))}
+          </div>
+          <div role="group" aria-labelledby="side-nav-accesibilidad" className="side-nav__section">
+            <p id="side-nav-accesibilidad" className="side-nav__section-title">
+              Accesibilidad
+            </p>
+            <ThemeSwitch tone="nav" />
+            <MotionSwitch />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+
 function MotionSwitch() {
+  // Starts from the system's setting; once the person moves it, their choice is kept on this device.
   const [reducedMotion, setReducedMotion] = useReducedMotion();
   return (
-    <button type="button" role="switch" aria-checked={reducedMotion} className="side-nav__switch" onClick={() => setReducedMotion(!reducedMotion)}>
-      <span className="side-nav__switch-label">Reducir movimiento</span>
-      <span className="side-nav__switch-track" aria-hidden="true">
-        <span className="side-nav__switch-thumb" />
-      </span>
-    </button>
+    <Switch
+      tone="nav"
+      label="Reducir movimiento"
+      checked={reducedMotion}
+      stateText={reducedMotion ? "Movimiento reducido" : "Movimiento completo"}
+      onToggle={() => setReducedMotion(!reducedMotion)}
+    />
+  );
+}
+
+/**
+ * Tema: light or dark for the whole site, built on the Switch atom. Uncontrolled, it changes the site theme;
+ * controlled (checked + onToggle), it can drive another setting, like a page's own theme.
+ */
+export function ThemeSwitch({
+  className,
+  label = "Tema",
+  checked,
+  onToggle,
+  stateText,
+  tone = "page",
+}: {
+  className?: string;
+  label?: string;
+  checked?: boolean;
+  onToggle?: () => void;
+  stateText?: string;
+  tone?: "page" | "nav";
+}) {
+  const { theme, setTheme } = useTheme();
+  const siteDark = resolvedTheme(theme) === "dark";
+  const dark = checked ?? siteDark;
+  return (
+    <Switch
+      className={className}
+      label={label}
+      checked={dark}
+      tone={tone}
+      icon={<Icon icon={dark ? Moon : Sun} size="sm" />}
+      stateText={stateText ?? (dark ? "Modo oscuro" : "Modo claro")}
+      onToggle={onToggle ?? (() => setTheme(siteDark ? "light" : "dark"))}
+    />
   );
 }
 
@@ -53,12 +137,8 @@ export function SideNav({ company, companyMeta, items, footerItem, motionSwitch 
       <nav aria-label="Principal" className="side-nav__nav">
         {items.map(link)}
       </nav>
-      {(footerItem || motionSwitch) && (
-        <div className="side-nav__footer">
-          {motionSwitch && <MotionSwitch />}
-          {footerItem && link(footerItem)}
-        </div>
-      )}
+      {footerItem && motionSwitch && <SettingsGroup item={footerItem} />}
+      {footerItem && !motionSwitch && <div className="side-nav__footer">{link(footerItem)}</div>}
     </aside>
   );
 }

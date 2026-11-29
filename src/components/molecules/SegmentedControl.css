@@ -38,3 +38,25 @@
 .segmented--inverse .segmented__option:hover { background: var(--color-inverse-ghost-hover); }
 .segmented--inverse .segmented__option--selected { background: var(--color-inverse-bg); color: var(--color-inverse-fg); }
 .segmented--inverse .segmented__option:has(.segmented__input:focus-visible) { outline-color: var(--color-inverse-bg); }
+
+/* Optional visible label above the control. */
+.segmented-field { display: inline-flex; flex-direction: column; gap: var(--space-2); max-width: 100%; }
+.segmented__label { font: var(--font-label-md); color: var(--color-fg-medium-emphasis); }
+.segmented__label--inverse { color: var(--color-intelligence-on-surface-low); }
+
+/* The selection slides: one thumb moves to the chosen option with the same timing as the switches. */
+.segmented__thumb { position: absolute; top: var(--space-1); bottom: var(--space-1); left: 0; z-index: 0; border-radius: var(--radius-pill); background: var(--color-bg-inverse); pointer-events: none; }
+.segmented--animated .segmented__thumb { transition: transform var(--motion-duration-fast) var(--motion-easing-standard), width var(--motion-duration-fast) var(--motion-easing-standard); }
+.segmented { position: relative; }
+.segmented__option { z-index: 1; }
+.segmented__option--selected { background: none; }
+.segmented--inverse .segmented__thumb { background: var(--color-inverse-bg); }
+.segmented--animated .segmented__option { transition: color var(--motion-duration-fast) var(--motion-easing-standard); }
+
+/* Sizes match the Button sizes: same height, text and horizontal padding (sm 32, md 40, lg 48). */
+.segmented--sm .segmented__option { min-height: var(--size-control-sm); padding: 0 var(--space-4); font: var(--font-label-sm); }
+.segmented--md .segmented__option { min-height: var(--size-control-md); padding: 0 var(--space-5); font: var(--font-label-md); }
+.segmented--lg .segmented__option { min-height: var(--size-control-lg); padding: 0 var(--space-6); font: var(--font-label-lg); }
+
+/* The control sizes to its options, never stretches to fill a column. Its padding is the same on both sides. */
+.segmented { align-self: flex-start; max-width: 100%; }

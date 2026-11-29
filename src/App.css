@@ -1,4 +1,8 @@
+/* The project bar's height, so the product sidebar can fill the rest of the window. */
+:root { --dev-bar-height: 49px; }
 .dev-bar {
+  height: var(--dev-bar-height);
+  box-sizing: border-box;
   position: sticky;
   top: 0;
   z-index: 50;

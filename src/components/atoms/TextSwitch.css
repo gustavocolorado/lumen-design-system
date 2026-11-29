@@ -1,0 +1,11 @@
+/* The text switch: a label and a pill that shows the current option in words. Same tokens as Switch. */
+.text-switch { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--size-control-md); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-control); background: none; color: var(--color-fg-high-emphasis); font: var(--font-label-md); text-align: left; cursor: pointer; }
+.text-switch:hover { background: var(--color-bg-hover); }
+.text-switch:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.text-switch__label { min-width: 0; line-height: var(--space-5); }
+.text-switch__pill { flex: none; min-width: var(--space-16); padding: 0 var(--space-3); height: var(--space-6); display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-pill); background: var(--color-border-control); color: var(--color-bg-surface); font: var(--font-label-sm); }
+.text-switch[aria-checked="true"] .text-switch__pill { background: var(--color-fg-high-emphasis); color: var(--color-bg-base); }
+.text-switch--nav { color: var(--color-nav-fg); }
+.text-switch--nav:hover { background: var(--color-nav-item-hover); }
+.text-switch--nav .text-switch__pill { background: var(--color-nav-fg-low); color: var(--color-nav-bg); }
+.text-switch--nav[aria-checked="true"] .text-switch__pill { background: var(--color-nav-fg); color: var(--color-nav-bg); }

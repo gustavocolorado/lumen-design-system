@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
-import { ThemeProvider, resolvedTheme, useTheme, type Theme } from "./lib/theme";
+import { ThemeProvider } from "./lib/theme";
 import { Catalog } from "./catalog/Catalog";
 import { ToastProvider } from "./components/molecules";
-import { Icon } from "./components/atoms";
-import { Moon, Sun } from "lucide-react";
 import { BeforeAfter } from "./pages/BeforeAfter";
 import { Home } from "./pages/Home";
 import { IOSReview } from "./pages/IOSReview";
@@ -47,7 +45,7 @@ export function App() {
 }
 
 /** The project bar: the page tabs and the theme toggle. Shown above every screen. */
-function DevBar({ route, theme, setTheme }: { route: Route; theme: Theme; setTheme: (t: Theme) => void }) {
+function DevBar({ route }: { route: Route }) {
   return (
       <div className="dev-bar">
         <nav aria-label="Páginas del proyecto" className="dev-bar__nav">
@@ -69,26 +67,16 @@ function DevBar({ route, theme, setTheme }: { route: Route; theme: Theme; setThe
             Flujo en escena
           </a>
         </nav>
-        <button
-          type="button"
-          className="dev-bar__mode"
-          onClick={() => setTheme(resolvedTheme(theme) === "dark" ? "light" : "dark")}
-          aria-label={resolvedTheme(theme) === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-          title={resolvedTheme(theme) === "dark" ? "Modo claro" : "Modo oscuro"}
-        >
-          <Icon icon={resolvedTheme(theme) === "dark" ? Sun : Moon} size="sm" />
-        </button>
       </div>
   );
 }
 
 function Pages({ route }: { route: Route }) {
-  const { theme, setTheme } = useTheme();
 
   // The project bar sits on every screen, product screens included, so the tabs read the same everywhere.
   return (
     <>
-      <DevBar route={route} theme={theme} setTheme={setTheme} />
+      <DevBar route={route} />
       {route === "home" && <Home />}
       {route === "pay" && <PayInvoice />}
       {route !== "home" && route !== "pay" && (

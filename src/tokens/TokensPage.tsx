@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Input, Select, Tag, type TagStatus } from "../components/atoms";
 import { Field, SegmentedControl } from "../components/molecules";
+import { ThemeSwitch } from "../components/organisms";
 import { Table, type Column } from "../components/organisms";
 import { iosComponents, matchesComponent, type IosComponent } from "./components";
 import {
@@ -326,6 +327,7 @@ export function TokensPage() {
         <p className="tk__intro">
           One source, <code>tokens/tokens.json</code>. A primitive holds a raw value, a semantic token gives it a meaning, and the build writes it for each platform.
         </p>
+        <ThemeSwitch className="page-theme" />
         <ol className="tk__chain" aria-label="From primitive to platform, for example">
           <li>
             <span>Primitive</span>

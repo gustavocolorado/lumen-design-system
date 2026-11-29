@@ -75,3 +75,6 @@
   .ba__chip--after { display: block; width: max-content; margin-left: auto; }
   .ba__stage--slider { display: flex; flex-direction: column; }
 }
+
+/* Two switches for comparison, side by side. */
+.ba__switches { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }

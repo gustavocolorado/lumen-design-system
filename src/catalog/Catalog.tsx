@@ -1,8 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, Minimize2, MoreHorizontal, Pause, Plus, Receipt, Settings, Users, Wallet } from "lucide-react";
-import { Button, Card, ConfidenceMarker, Halo, Icon, IconButton, Input, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
-import { AIField, Alert, CurrencyInput, Field, FileItem, RadioCardGroup, StatCard, useToast } from "../components/molecules";
-import { Banner, BarChart, IntelligenceCard, FileUpload, FileViewer, ReadingProgress, SideNav, Stepper, Table, TopBar, ValidationSummary, type BarDatum } from "../components/organisms";
+import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, Minimize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Users, Wallet } from "lucide-react";
+import { Button, Card, ConfidenceMarker, Halo, Icon, IconButton, Input, Switch, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
+import { AIField, Alert, CurrencyInput, Field, FileItem, RadioCardGroup, SegmentedControl, StatCard, useToast } from "../components/molecules";
+import { Banner, BarChart, IntelligenceCard, FileUpload, FileViewer, ReadingProgress, SideNav, Stepper, Table, ThemeSwitch, TopBar, ValidationSummary, type BarDatum } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, FieldSpecimen, ReadingSpecimen, type Tone } from "../demos/IntelligenceSpecimens";
 import { formatMoney } from "../lib/format";
 import { interactionGroups, statusLabel } from "./interactionRules";
@@ -23,6 +23,8 @@ function Duo({ children }: { children: (tone: Tone) => ReactNode }) {
     </div>
   );
 }
+
+/** The segmented controls, live: each keeps its own selection. */
 
 function HaloModes() {
   const [cue, setCue] = useState(0);
@@ -136,6 +138,7 @@ export function Catalog() {
   const [total, setTotal] = useState<number | null>(2900);
   const [amount, setAmount] = useState<number | null>(18336.4);
   const [source, setSource] = useState("src_01");
+  const [segA, setSegA] = useState("one");
 
   return (
     <div className="catalog" data-level={current}>
@@ -145,6 +148,7 @@ export function Catalog() {
           Organized with atomic design: atoms combine into molecules, molecules into organisms. Every piece reads semantic tokens only.{" "}
           <strong>New</strong> marks components the invoice flow asked for.
         </p>
+        <ThemeSwitch className="page-theme" />
         <nav aria-label="Niveles" className="catalog__toc">
           {(
             [
@@ -225,6 +229,25 @@ export function Catalog() {
       </Level>
 
       <Level id="atoms" title="Atoms" intro="The smallest pieces that still do a job.">
+        <Specimen title="Switch · New" note="A labelled on/off setting. Layout: the row fills its container, the label wraps before the track, and the track sits at the end of the row (40 × 24 px). Source: components/switch.md.">
+          <div className="stack">
+            <div className="switch-demo">
+              <Switch label="Tema" checked={false} onToggle={() => {}} stateText="Modo claro" icon={<Icon icon={Sun} size="sm" />} />
+              <Switch label="Tema" checked onToggle={() => {}} stateText="Modo oscuro" icon={<Icon icon={Moon} size="sm" />} />
+            </div>
+            <div className="switch-demo">
+              <Switch label="Reducir movimiento" checked={false} onToggle={() => {}} stateText="Movimiento completo" />
+              <Switch label="Reducir movimiento" checked onToggle={() => {}} stateText="Movimiento reducido" />
+            </div>
+          </div>
+        </Specimen>
+        <Specimen title="SegmentedControl · New" note="A small set of mutually exclusive views. Every option is visible; the selected one is filled, and the fill slides between options. Built on native radios, so arrow keys move between options. Sizes: sm 32 px, md 40 px (default), lg 48 px. Source: components/segmented-control.md.">
+          <div className="stack">
+            <SegmentedControl size="sm" legend="Opciones sm" value={segA} onChange={setSegA} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} />
+            <SegmentedControl size="md" legend="Opciones md" value={segA} onChange={setSegA} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} />
+            <SegmentedControl size="lg" legend="Opciones lg" value={segA} onChange={setSegA} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} />
+          </div>
+        </Specimen>
         <Specimen title="Button" note="Emphasis pyramid: one high (primary) per view, a few medium (tonal, secondary), the rest low (ghost).">
           <div className="row">
             <Button>Pagar factura</Button>

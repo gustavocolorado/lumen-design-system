@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight, CircleAlert, FileText, Sparkles, TriangleAlert } from "lucide-react";
 import { ConfidenceMarker, Icon, Tag, type TagStatus } from "../components/atoms";
+import { ThemeSwitch } from "../components/organisms";
 import { sortBySeverity, summaryMeta, summaryTitle } from "../components/organisms/ValidationSummary";
 import { fieldMessage, fieldSuggestion, summaryDetail } from "../flow/copy";
 import { fieldLabels, fieldOrder, fieldStatus, initialState, issues, reducer, samples, type CaseId, type FieldKey, type FlowState } from "../flow/invoice";
@@ -178,6 +179,7 @@ export function IOSReview() {
           The same review as web, built on native components. Prism contributes meaning: color, state, copy, amounts and how Clara shows doubt. iOS keeps behavior: navigation,
           forms, keyboards, document preview and text scaling.
         </p>
+        <ThemeSwitch className="page-theme" />
       </header>
 
       <div className="ios__layout">

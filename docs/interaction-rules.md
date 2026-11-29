@@ -109,9 +109,9 @@ Status values: **enforced** (the component does it), **convention** (screens mus
 ## Motion and Intelligence
 
 ### R16. Motion respects reduced motion, and the site has its own switch
-- **Rule:** motion uses `motion.*` tokens. Reduced motion means an instant change, with no delay. It applies when either the system asks for it (`prefers-reduced-motion`) or the site's switch "Reducir movimiento" is on. The switch sits in the product side navigation, above Configuración. The switch starts from the system setting; a click makes an explicit choice, saved on the device.
+- **Rule:** motion uses `motion.*` tokens. Reduced motion means an instant change, with no delay. It applies when either the system asks for it (`prefers-reduced-motion`) or the site's switch "Reducir movimiento" is on. The switch sits inside the product side navigation's Configuración group. The switch starts from the system setting; a click makes an explicit choice, saved on the device.
 - **Why:** motion can cause discomfort, and a delayed reveal can hide content. People should not have to change their whole computer to reduce motion on one site.
-- **Where:** `base.css` (CSS: `data-motion="reduce"` and the system query, with `data-motion="full"` as an explicit override), `lib/motion.ts` (the choice, read by JavaScript such as `Count` and the insight rotation), `SideNav.tsx` (the switch above Configuración on product screens: Home and Pagar factura).
+- **Where:** `base.css` (CSS: `data-motion="reduce"` and the system query, with `data-motion="full"` as an explicit override), `lib/motion.ts` (the choice, read by JavaScript such as `Count` and the insight rotation), `SideNav.tsx` (the switch inside the Configuración group on product screens: Home and Pagar factura).
 - **Status:** enforced. Verified in the browser: the switch changes the setting and the transitions; `Count` shows its value at first paint under reduced motion.
 
 ### R17. Clara's light has one meaning per state
