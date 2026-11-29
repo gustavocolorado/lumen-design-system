@@ -9,6 +9,8 @@
 .ba__layer { position: absolute; top: 0; left: 0; width: 1440px; height: 1100px; transform-origin: 0 0; }
 .ba__img, .ba__iframe { display: block; width: 1440px; height: 1100px; border: 0; }
 .ba__layer--after { pointer-events: none; }
+/* The layer lets clicks through so the slider can move, but the live page inside it must still take them (its theme switch). */
+.ba__layer--after .ba__iframe { pointer-events: auto; }
 .ba__handle {
   position: absolute;
   top: 0;
