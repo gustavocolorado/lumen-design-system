@@ -18,3 +18,6 @@
 .table tbody tr { transition: background-color var(--motion-duration-fast) var(--motion-easing-standard); }
 .table tbody tr:hover { background: var(--color-bg-hover); }
 .table__cell--end { text-align: right !important; font-variant-numeric: tabular-nums; }
+
+/* Keyboard position in a table body: the focused record (row) shows the focus ring around the whole row. */
+.table tbody tr:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }

@@ -17,6 +17,8 @@ type Mode = "slider" | "side";
 export function BeforeAfter() {
   const [mode, setMode] = useState<Mode>("slider");
   const [split, setSplit] = useState(50);
+  // The theme of the live "después" page. Controlled here, outside the iframe, so keyboard users can reach it.
+  const [afterTheme, setAfterTheme] = useState<"light" | "dark">("light");
   const stageRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
 
@@ -57,7 +59,7 @@ export function BeforeAfter() {
     kind === "before" ? (
       <img src={before} alt="Home de Prism hoy, captura original del kit" width={W} height={H} className="ba__img" />
     ) : (
-      <iframe src="/#/home?theme=light" title="Home con el Prism evolucionado, en vivo" width={W} height={H} className="ba__iframe" tabIndex={mode === "slider" ? -1 : 0} />
+      <iframe key={afterTheme} src={`/#/home?theme=${afterTheme}`} title="Home con el Prism evolucionado, en vivo" width={W} height={H} className="ba__iframe" tabIndex={mode === "slider" ? -1 : 0} />
     );
 
   return (
@@ -69,6 +71,15 @@ export function BeforeAfter() {
             Mismo layout. El contenido se transforma con datos del mismo periodo, y el cambio está en el core y en los nuevos componentes de Prism+
           </p>
         </div>
+        <div className="ba__controls">
+        <div className="ba__modes" role="group" aria-label="Tema del después">
+          <button type="button" className="ba__mode" aria-pressed={afterTheme === "light"} onClick={() => setAfterTheme("light")}>
+            Claro
+          </button>
+          <button type="button" className="ba__mode" aria-pressed={afterTheme === "dark"} onClick={() => setAfterTheme("dark")}>
+            Oscuro
+          </button>
+        </div>
         <div className="ba__modes" role="group" aria-label="Modo de comparación">
           <button type="button" className="ba__mode" aria-pressed={mode === "slider"} onClick={() => setMode("slider")}>
             Deslizador
@@ -76,6 +87,7 @@ export function BeforeAfter() {
           <button type="button" className="ba__mode" aria-pressed={mode === "side"} onClick={() => setMode("side")}>
             Lado a lado
           </button>
+        </div>
         </div>
       </header>
 
