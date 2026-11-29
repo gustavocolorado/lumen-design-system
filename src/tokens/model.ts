@@ -31,6 +31,8 @@ export type TokenRow = {
   light: Value;
   /** Only when dark differs from light by definition. */
   dark?: Value;
+  /** The usage rule the token source gives for its group (its "$description"). Shown as a rule, not an iOS note. */
+  usage?: string;
   web?: string;
   swift?: string;
   ios: IosStatus;
@@ -121,9 +123,17 @@ const typography: TokenRow[] = Object.entries(semantic.typography as Record<stri
   note: `SF with the Dynamic Type style .${textStyle[k]}, so it scales with the user's setting. Same weight.`,
 }));
 
-const sizes = Object.entries(semantic.size as Record<string, Record<string, number>>).flatMap(([group, values]) =>
-  Object.entries(values).map(([k, v]) =>
-    row({ id: `size.${group}.${k}`, category: "size", light: { origin: HAND, css: `${v}px` }, web: `--size-${kebab(group)}-${kebab(k)}`, swift: `Prism.Size.${camel([group, k])}` }),
+const sizes = Object.entries(semantic.size as Record<string, Record<string, number | string>>).flatMap(([group, values]) =>
+  Object.entries(values).filter(([k]) => !k.startsWith("$")).map(([k, v]) =>
+    row({
+      id: `size.${group}.${k}`,
+      category: "size",
+      light: { origin: HAND, css: `${v}px` },
+      web: `--size-${kebab(group)}-${kebab(k)}`,
+      swift: `Prism.Size.${camel([group, k])}`,
+      // A group's $description is its usage rule. It shows once, on the group's first token, so the table doesn't repeat it.
+      usage: k === Object.keys(values).find((key) => !key.startsWith("$")) && typeof values["$description"] === "string" ? values["$description"] : undefined,
+    }),
   ),
 );
 

@@ -66,6 +66,7 @@ const columns = (category: Category): Column<TokenRow>[] => [
             $18,336.40
           </span>
         )}
+        {r.usage && <p className="tk__usage">{r.usage}</p>}
         {r.note && (
           <details className="tk__note">
             <summary>
