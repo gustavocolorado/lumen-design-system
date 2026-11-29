@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Icon, Switch } from "../components/atoms";
+import { Icon } from "../components/atoms";
+import { SegmentedControl } from "../components/molecules";
 import { ThemeSwitch } from "../components/organisms";
 import before from "../../screens/home.png";
 import "./BeforeAfter.css";
@@ -75,7 +76,16 @@ export function BeforeAfter() {
         <div className="ba__controls">
         <div className="ba__switches">
           <ThemeSwitch checked={afterTheme === "dark"} onToggle={() => setAfterTheme(afterTheme === "dark" ? "light" : "dark")} />
-          <Switch label="VS" checked={mode === "side"} stateText={mode === "side" ? "Lado a lado" : "Deslizador"} onToggle={() => setMode(mode === "side" ? "slider" : "side")} />
+          <SegmentedControl
+            size="sm"
+            legend="Modo de comparación"
+            value={mode === "side" ? "side" : "slider"}
+            onChange={(v) => setMode(v as Mode)}
+            segments={[
+              { value: "slider", label: "Dividido" },
+              { value: "side", label: "Comparar" },
+            ]}
+          />
         </div>
         </div>
       </header>
