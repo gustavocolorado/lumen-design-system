@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, Minimize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Users, Wallet } from "lucide-react";
 import { Button, Card, ConfidenceMarker, Halo, Icon, IconButton, Input, Switch, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
-import { AIField, Alert, CurrencyInput, Field, FileItem, RadioCardGroup, SegmentedControl, StatCard, useToast } from "../components/molecules";
+import { AIField, Alert, CurrencyInput, Field, FileItem, RadioCardGroup, SegmentedControl, StatCard, Tabs, useToast } from "../components/molecules";
 import { Banner, BarChart, IntelligenceCard, FileUpload, FileViewer, ReadingProgress, SideNav, Stepper, Table, ThemeSwitch, TopBar, ValidationSummary, type BarDatum } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, FieldSpecimen, ReadingSpecimen, type Tone } from "../demos/IntelligenceSpecimens";
 import { formatMoney } from "../lib/format";
@@ -139,6 +139,8 @@ export function Catalog() {
   const [amount, setAmount] = useState<number | null>(18336.4);
   const [source, setSource] = useState("src_01");
   const [segA, setSegA] = useState("one");
+  const [tabA, setTabA] = useState("one");
+  const [tabB, setTabB] = useState("one");
 
   return (
     <div className="catalog" data-level={current}>
@@ -347,6 +349,16 @@ export function Catalog() {
       </Level>
 
       <Level id="molecules" title="Molecules" intro="Atoms working as a unit with one responsibility.">
+        <Specimen title="Tabs · ajustado" note="Hug: each tab is as wide as its label. Use it when the sections have different names and lengths, such as the five levels of this catalog. Source: components/tabs.md.">
+          <div className="stack">
+            <Tabs width="hug" label="Ejemplo ajustado" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value={tabA} onChange={setTabA} />
+          </div>
+        </Specimen>
+        <Specimen title="Tabs · ancho completo" note="Fill: the tabs share the row width equally, with the label centred. Use it for two to four views of the same kind, such as the views of the tokens page. Source: components/tabs.md.">
+          <div className="stack">
+            <Tabs width="fill" label="Ejemplo ancho completo" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value={tabB} onChange={setTabB} />
+          </div>
+        </Specimen>
         <Specimen title="Field" note="Outlined (MD3) with Prism tokens. Label, control, helper and message, wired with aria-describedby. The intelligence prop adds the Luz de IA standard to any field.">
           <div className="grid-3">
             <Field label="RFC del proveedor" helper="12 caracteres para empresas.">

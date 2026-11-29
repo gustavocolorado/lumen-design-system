@@ -1,0 +1,12 @@
+/* Tabs: a full-width divider, text labels, and a 3px indicator under the selected tab. */
+.tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--color-border-subtle); }
+.tabs__tab { position: relative; display: inline-flex; align-items: center; min-height: var(--size-control-lg); padding: 0 var(--space-4); border: 0; border-radius: 0; background: none; color: var(--color-fg-medium-emphasis); font: var(--font-label-md); cursor: pointer; }
+.tabs__tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: transparent; transition: background-color var(--motion-duration-fast) var(--motion-easing-standard); }
+.tabs__tab:hover { color: var(--color-fg-high-emphasis); }
+.tabs__tab--selected { color: var(--color-fg-link); }
+.tabs__tab--selected::after { background: var(--color-fg-link); }
+.tabs__tab:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }
+
+/* Width: hug (default) keeps each tab to its label; fill shares the row equally, with the label centred. */
+.tabs--fill { display: flex; }
+.tabs--fill .tabs__tab { flex: 1 1 0; min-width: 0; justify-content: center; text-align: center; }
