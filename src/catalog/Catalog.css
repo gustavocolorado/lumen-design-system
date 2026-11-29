@@ -1,8 +1,27 @@
 .catalog { max-width: 1120px; margin: 0 auto; padding: var(--space-10) var(--space-6) var(--space-24); }
 .catalog__title { margin: 0; font: var(--font-display-lg); letter-spacing: var(--tracking-display-lg); }
 .catalog__lede { max-width: 64ch; margin: var(--space-3) 0 var(--space-4); font: var(--font-body-lg); color: var(--color-fg-medium-emphasis); }
-.catalog__toc { display: flex; gap: var(--space-4); }
-.catalog__toc a { color: var(--color-fg-link); font: var(--font-label-md); }
+/* Primary tabs, as in Material 3: a full-width divider, text labels, and a 3px indicator under the selected tab. */
+.catalog__toc { display: flex; flex-wrap: wrap; margin-top: var(--space-4); border-bottom: 1px solid var(--color-border-subtle); }
+.catalog__tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-control-lg);
+  padding: 0 var(--space-4);
+  color: var(--color-fg-medium-emphasis);
+  font: var(--font-label-lg);
+  text-decoration: none;
+  box-shadow: inset 0 -3px 0 transparent;
+}
+.catalog__tab:hover { color: var(--color-fg-high-emphasis); }
+.catalog__tab[aria-current="true"] { color: var(--color-fg-link); box-shadow: inset 0 -3px 0 var(--color-fg-link); }
+.catalog__tab:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }
+/* Only the level in the hash is shown. */
+.catalog[data-level="foundations"] .level:not(#foundations),
+.catalog[data-level="atoms"] .level:not(#atoms),
+.catalog[data-level="molecules"] .level:not(#molecules),
+.catalog[data-level="organisms"] .level:not(#organisms),
+.catalog[data-level="intelligence"] .level:not(#intelligence) { display: none; }
 
 .level { margin-top: var(--space-16); }
 .level__title { margin: 0; font: var(--font-heading-lg); letter-spacing: var(--tracking-heading-lg); }
@@ -69,3 +88,13 @@
 /* Insight demo: the dark scope needs its own padding and radius to read as a panel. */
 .insight-demo { padding: var(--space-4); border-radius: var(--radius-card); background: var(--color-bg-base); }
 .duo__panel > .intelligence-card { width: 100%; }
+
+/* Interaction rules in Foundations: one group per block, each rule a term and its text. */
+.rules { display: flex; flex-direction: column; gap: var(--space-6); }
+.rules__title { margin: 0 0 var(--space-2); font: var(--font-subheading-sm); color: var(--color-fg-high-emphasis); }
+.rules__list { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; }
+.rules__item { display: grid; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-2); border-bottom: 1px solid var(--color-border-subtle); }
+.rules__name { margin: 0; font: var(--font-label-md); color: var(--color-fg-high-emphasis); }
+.rules__id { font-variant-numeric: tabular-nums; color: var(--color-fg-low-emphasis); }
+.rules__text { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; font: var(--font-body-sm); color: var(--color-fg-medium-emphasis); }
+@media (max-width: 720px) { .rules__item { grid-template-columns: minmax(0, 1fr); } }

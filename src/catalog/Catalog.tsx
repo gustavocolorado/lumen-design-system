@@ -1,10 +1,11 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, Minimize2, MoreHorizontal, Pause, Plus, Receipt, Settings, Users, Wallet } from "lucide-react";
 import { Button, Card, ConfidenceMarker, Halo, Icon, IconButton, Input, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
 import { AIField, Alert, CurrencyInput, Field, FileItem, RadioCardGroup, StatCard, useToast } from "../components/molecules";
 import { Banner, BarChart, IntelligenceCard, FileUpload, FileViewer, ReadingProgress, SideNav, Stepper, Table, TopBar, ValidationSummary, type BarDatum } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, FieldSpecimen, ReadingSpecimen, type Tone } from "../demos/IntelligenceSpecimens";
 import { formatMoney } from "../lib/format";
+import { interactionGroups, statusLabel } from "./interactionRules";
 import "./Catalog.css";
 
 /** The same demo on a light and a dark Intelligence surface, side by side (theme scopes). */
@@ -113,8 +114,23 @@ function Level({ id, title, intro, children }: { id: string; title: string; intr
   );
 }
 
+const levelIds = ["foundations", "atoms", "molecules", "organisms", "intelligence"] as const;
+type LevelId = (typeof levelIds)[number];
+
+/** The level named in the hash, or Foundations. Plain anchors only: the app's own #/ routes are ignored here. */
+function levelFromHash(): LevelId {
+  const h = window.location.hash.slice(1);
+  return (levelIds as readonly string[]).includes(h) ? (h as LevelId) : "foundations";
+}
+
 export function Catalog() {
   const toast = useToast();
+  const [current, setCurrent] = useState<LevelId>(levelFromHash);
+  useEffect(() => {
+    const onHash = () => setCurrent(levelFromHash());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
   const [rfc, setRfc] = useState("TCA21040");
   const [rfcProvenance, setRfcProvenance] = useState<"review" | "suggested" | "edited">("review");
   const [total, setTotal] = useState<number | null>(2900);
@@ -122,7 +138,7 @@ export function Catalog() {
   const [source, setSource] = useState("src_01");
 
   return (
-    <div className="catalog">
+    <div className="catalog" data-level={current}>
       <header className="catalog__header">
         <h1 className="catalog__title">Prism components</h1>
         <p className="catalog__lede">
@@ -130,11 +146,19 @@ export function Catalog() {
           <strong>New</strong> marks components the invoice flow asked for.
         </p>
         <nav aria-label="Niveles" className="catalog__toc">
-          <a href="#foundations">Foundations</a>
-          <a href="#atoms">Atoms</a>
-          <a href="#molecules">Molecules</a>
-          <a href="#organisms">Organisms</a>
-          <a href="#intelligence">Clara Intelligence</a>
+          {(
+            [
+              ["foundations", "Foundations"],
+              ["atoms", "Atoms"],
+              ["molecules", "Molecules"],
+              ["organisms", "Organisms"],
+              ["intelligence", "Clara Intelligence"],
+            ] as const
+          ).map(([id, label]) => (
+            <a key={id} href={`#${id}`} aria-current={current === id ? "true" : undefined} className="catalog__tab">
+              {label}
+            </a>
+          ))}
         </nav>
       </header>
 
@@ -173,6 +197,29 @@ export function Catalog() {
               <figcaption className="icon-scale__token">lg · 24 px</figcaption>
               <span className="icon-scale__note">Línea. Encabezados y estados vacíos.</span>
             </figure>
+          </div>
+        </Specimen>
+        <Specimen title="Interaction rules" note="How components behave and how screens arrange them. Source: docs/interaction-rules.md.">
+          <div className="rules">
+            {interactionGroups.map((group) => (
+              <section key={group.title} className="rules__group" aria-labelledby={`rules-${group.title}`}>
+                <h4 id={`rules-${group.title}`} className="rules__title">
+                  {group.title}
+                </h4>
+                <dl className="rules__list">
+                  {group.rules.map((r) => (
+                    <div key={r.id} className="rules__item">
+                      <dt className="rules__name">
+                        <span className="rules__id">{r.id}</span> {r.title}
+                      </dt>
+                      <dd className="rules__text">
+                        {r.rule} <Tag status={r.status === "enforced" ? "success" : r.status === "verify" ? "warning" : "neutral"}>{statusLabel[r.status]}</Tag>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ))}
           </div>
         </Specimen>
       </Level>
@@ -424,22 +471,7 @@ export function Catalog() {
             return (
               <div className="stack">
                 <div>
-                  <h4 style={{ marginTop: 0, marginBottom: "var(--space-3)" }}>Fade look + dashed guides + tooltip</h4>
-                  <BarChart
-                    title="Gasto por mes, últimos 12 meses"
-                    data={months}
-                    activeIndex={months.length - 1}
-                    format={(v) => `$${(v / 1e6).toFixed(1)}M`}
-                    look="fade"
-                    dashed
-                    tooltip
-                    max={2000000}
-                    ticks={["$0", "$500K", "$1M", "$1.5M", "$2M"]}
-                    size="md"
-                  />
-                </div>
-                <div>
-                  <h4 style={{ marginTop: "var(--space-6)", marginBottom: "var(--space-3)" }}>With keyboard explore (Tab + arrow keys)</h4>
+                  <h4 style={{ marginTop: 0, marginBottom: "var(--space-3)" }}>Fade look + dashed guides + tooltip, explorable (Tab + arrow keys)</h4>
                   <BarChart
                     title="Gasto por mes, últimos 12 meses (explorable)"
                     data={months}
