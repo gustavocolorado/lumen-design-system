@@ -8,7 +8,7 @@ import { IOSReview } from "./pages/IOSReview";
 import { IntelligenceLab } from "./pages/IntelligenceLab";
 import { PayInvoice } from "./pages/PayInvoice";
 import { FlowStage } from "./pages/FlowStage";
-import { TokenPreview } from "./TokenPreview";
+import { TokensPage } from "./tokens/TokensPage";
 
 type Route = "components" | "tokens" | "home" | "before-after" | "intelligence" | "pay" | "stage" | "ios";
 
@@ -91,12 +91,7 @@ function Pages({ route }: { route: Route }) {
         {route === "intelligence" && <IntelligenceLab />}
         {route === "stage" && <FlowStage />}
         {route === "ios" && <IOSReview />}
-        {route === "tokens" && (
-          <div className="app">
-            <h1 className="app-title">Prism tokens</h1>
-            <TokenPreview />
-          </div>
-        )}
+        {route === "tokens" && <TokensPage />}
       </main>
     </>
   );

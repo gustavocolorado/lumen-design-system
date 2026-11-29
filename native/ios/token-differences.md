@@ -46,7 +46,8 @@ Everything not listed here means the same on web and iOS.
 |---|---|
 | `color.primary.base` | Fill only, with fg.onPrimary on top. Never text, icons or tint on a light surface. |
 | `color.primary.active` | Same value as primary.base, so it can't show a press by itself. |
-| `color.field.*` | The iOS row has no outline: field.outline and outlineFocus are exported but unused. |
+| `color.field.outline` | The iOS row has no outline: exported but unused. |
+| `color.field.outlineFocus` | The iOS row has no outline: exported but unused. Focus is shown by the system and the field.labelFocus color. |
 | `color.glass.*` | A flat translucent color. It isn't Apple's Liquid Glass. |
 | `color.glass-light.*` | Solid in light, translucent in dark. Written by hand, not from primitives. |
 | `size.control.*` | Visual heights. The touch area is never under size.target.min. |
