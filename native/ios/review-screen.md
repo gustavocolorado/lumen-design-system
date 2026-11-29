@@ -4,6 +4,8 @@ The web review screen (`#/pagar`) designed for iOS. The annotated mockup is at `
 
 **Platform choice:** iOS, SwiftUI, iOS 17+.
 
+**Component versions:** see [components/](components/README.md). **Token analysis:** see [tokens.md](tokens.md). The mockup still has parity gaps with web, listed in each component file.
+
 **The rule:** Prism owns meaning (color, state, copy, formats, how Clara Intelligence shows doubt). iOS owns behavior (navigation, forms, keyboards, previews, text scaling, haptics).
 
 ## What comes from where
@@ -58,7 +60,7 @@ SF Symbols replace Prism's web icons (the mockup uses the web ones as stand-ins)
 
 | Group | In Swift | Note |
 |---|---|---|
-| Color | `Prism.Colors` | Semantic only, light and dark in one value. Primitives aren't exported |
+| Color | `Prism.Colors` | Semantic only, light and dark in one value. Color primitives aren't exported |
 | Spacing, radius, size | `Prism.Spacing`, `.Radius`, `.Size` | Points. The grouped form keeps system insets and radius |
 | Typography | `Prism.Typography` | Each web style maps to the closest Dynamic Type style; SF replaces DM Sans and Inter so text scales as users expect |
 | Motion | `Prism.Motion` | Durations in seconds, easing as `Animation.timingCurve` |
