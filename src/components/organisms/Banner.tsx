@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
-import { Megaphone, Sparkles, X } from "lucide-react";
+import { Megaphone, X } from "lucide-react";
 import { cx } from "../../lib/cx";
 import { Halo } from "../atoms/Halo";
 import { Icon } from "../atoms/Icon";
+import { IntelligenceChip } from "../atoms/IntelligenceChip";
 import "./Banner.css";
 
 type BannerProps = {
@@ -28,9 +29,13 @@ type BannerProps = {
 export function Banner({ variant = "info", eyebrow, title, description, actions, onDismiss, className }: BannerProps) {
   const banner = (
     <section className={cx("banner", `banner--${variant}`, className)} aria-label={eyebrow ?? title}>
-      <span className="banner__mark" aria-hidden="true">
-        <Icon icon={variant === "intelligence" ? Sparkles : Megaphone} size="md" />
-      </span>
+      {variant === "intelligence" ? (
+        <IntelligenceChip markOnly className="banner__chip" />
+      ) : (
+        <span className="banner__mark" aria-hidden="true">
+          <Icon icon={Megaphone} size="md" />
+        </span>
+      )}
       <div className="banner__body">
         {eyebrow && <p className="banner__eyebrow">{eyebrow}</p>}
         <p className="banner__title">{title}</p>

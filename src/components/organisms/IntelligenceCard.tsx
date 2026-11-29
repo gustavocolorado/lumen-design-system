@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from "react";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { cx } from "../../lib/cx";
 import { Icon } from "../atoms/Icon";
+import { IntelligenceChip } from "../atoms/IntelligenceChip";
 import { Card, type InsightSparkle } from "../atoms/Card";
 import "./IntelligenceCard.css";
 
@@ -76,12 +77,7 @@ export function IntelligenceCard({ insights, actionLabel = "Revisar", onAction, 
       }}
     >
       <div className="intelligence-card__head">
-        <span className="intelligence-card__chip">
-          {/* In the logo's style (a concave four-point star cut out of a circle) but not the logo: the
-              circle is the Intelligence gradient and has no notch. */}
-          <span className="intelligence-card__mark" aria-hidden="true" />
-          Clara
-        </span>
+        <IntelligenceChip />
       </div>
       <div className="intelligence-card__body">
         <div id={textId} className="intelligence-card__text" aria-live={picked && !rotating ? "polite" : "off"} aria-atomic="true">
