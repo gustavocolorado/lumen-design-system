@@ -2,6 +2,17 @@
 
 **Version:** 0.1 · **Status:** draft · **Parity:** adapted · **Based on:** `Field.tsx`, `Control.tsx`, `CurrencyInput.tsx`, `input.md`
 
+## Composition
+
+**Atomic level:** molecule (Field) around an atom (Input) · **Built from:** Input, label, message; CurrencyInput and DatePicker are variants · **Used by:** AIField
+
+| Use | Tokens on iOS | Difference from web, and why |
+|---|---|---|
+| Text | `field.label`, `field.labelFocus`, `field.value` | Same |
+| Outline | None | `field.outline*` unused: the grouped row has no outline |
+| Messages | `fg.warning`, `fg.critical`, `fg.success` | Same |
+| Size and shape | `size.field.md` as a minimum, system radius | Rows grow with Dynamic Type; grouped lists keep system radius |
+
 ## Contract (same as web)
 
 A visible label, then value, then message or helper. Messages carry a symbol and say how to fix the problem. Money shows `$`; the currency code appears only for foreign amounts. The stored value is a number.

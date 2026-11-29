@@ -2,6 +2,14 @@
 
 **Version:** 0.1 · **Status:** draft · **Parity:** native · **Based on:** `Stepper.tsx`, `stepper.md`
 
+## Composition
+
+**Atomic level:** organism · **Built from:** navigation title and subtitle · **Used by:** review screen
+
+| Use | Tokens on iOS | Difference from web, and why |
+|---|---|---|
+| Subtitle | `fg.lowEmphasis` | `selection.*` and the connector line are web only: there's no step indicator |
+
 ## Contract (same as web)
 
 The user knows which step they're on and how many there are. Going back never skips ahead.

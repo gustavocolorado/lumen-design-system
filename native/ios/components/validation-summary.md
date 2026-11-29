@@ -2,6 +2,15 @@
 
 **Version:** 0.1 · **Status:** draft · **Parity:** shared · **Based on:** `ValidationSummary.tsx`
 
+## Composition
+
+**Atomic level:** organism · **Built from:** SF Symbol, text, row buttons · **Used by:** review screen
+
+| Use | Tokens on iOS | Difference from web, and why |
+|---|---|---|
+| Header | `intelligence.fg`, `fg.success`, `subheading.md` → Headline | `shadow.card` isn't exported |
+| Items | `fg.warning`, `fg.critical`, `fg.highEmphasis`, `label.md`, `body.sm` | The mockup colors only the symbol; web also tints the row with `bg.warning` and `bg.critical`. Decide before `ready` |
+
 ## Contract (same as web)
 
 1. Title: "Clara leyó todo con confianza", "1 dato necesita tu revisión" or "N datos necesitan tu revisión".

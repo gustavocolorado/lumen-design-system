@@ -1,36 +1,34 @@
 # Tokens on iOS
 
-What `tokens/tokens.json` needs so one source can serve web and iOS. This is an analysis: **no token has changed.**
+What `tokens/tokens.json` needs so one source can serve web and iOS. Differences are now recorded in `semantic.platform.ios`, each with a note, and listed in [token-differences.md](token-differences.md). **No shared token value changed, and web output is the same.**
 
 ## Works today
 
-- Semantic colors export with light and dark: 100 constants, type-checked against the iOS SDK.
+- Semantic colors export with light and dark: 92 constants, including the iOS tint, type-checked against the iOS SDK.
 - Names keep their meaning across platforms (`fg.warning` → `fgWarning`).
 - Durations and easing curves convert without loss.
 - The status colors the review screen uses pass AA. Lowest measured: `border.warning` on `bg.surface`, 3.29:1 (needs 3:1).
 
-## Must fix before building
+## Status of each gap
 
-| # | Gap | Evidence | Proposal |
+**Recorded** means iOS now has an answer in the token file. **Open** means it still needs work.
+
+| # | Gap | Evidence | Status |
 |---|---|---|---|
-| 1 | Green can't be the app tint | `primary.base` on white: 1.50:1 | Add `semantic.color.tint` pointing to the `fg.link` values. Document `primary.*` as fill only |
-| 2 | No touch target token | Control sizes are 32 and 40; Apple recommends 44 pt | Add `size.target.min` with a value per platform: web 24, iOS 44 |
-| 3 | No pressed color | `primary.active` equals `primary.base`; iOS has no hover | Add pressed tokens, or a shared press scale in `motion` |
-| 4 | Type styles collapse | `display.lg`, `heading.lg`, `amount.xl` and `amount.lg` all become Large Title. `body.sm`, `label.sm` and `caption.lg` become Caption | Let each style name its Dynamic Type style in the token file instead of guessing from size. Custom sizes need `UIFontMetrics` scaling |
-| 5 | Letter spacing is dropped | The generator ignores `letterSpacing` | Accept it for SF, which has its own tracking, and record the decision |
-
-## Should fix
-
-| # | Gap | Proposal |
-|---|---|---|
-| 6 | Gradients are CSS strings, so 5 aren't exported, including the AI mark's | Store them as data (angle and color stops) and let each generator write its own syntax |
-| 7 | Shadows are CSS strings | Same: x, y, blur, color. Or rely on system elevation on iOS and say so |
-| 8 | Easing is a CSS string that the generator parses | Store four numbers |
-| 9 | 9 hover tokens reach Swift, where nothing can use them | Mark tokens with their platforms and filter in the generator |
-| 10 | No high-contrast values | Add them for Increase Contrast, starting with borders and low-emphasis text |
-| 11 | `glass` and `glass-light` describe a look, collide with Liquid Glass and break camelCase | Rename by meaning, for example `statusTint.onDark` and `statusTint.onLight` |
-| 12 | Translucent colors aren't contrast checked | Composite them over their surfaces in `check-contrast.mjs` |
-| 13 | Spacing has no semantic layer, so iOS gets the primitive scale | Keep the scale; say that grouped lists use system insets |
+| 1 | Green can't be the app tint | `primary.base` on white: 1.50:1 | Recorded: `color.tint` added for iOS |
+| 2 | No touch target token | Control sizes are 32 and 40; Apple recommends 44 pt | Recorded: `size.target.min` added for iOS |
+| 3 | No pressed color | `primary.active` equals `primary.base` | Recorded: `motion.press.scale`. A pressed color is still open |
+| 4 | Type styles collapsed | The generator guessed from size, so four large styles became Large Title | Recorded: each style names its Dynamic Type style. Some still share one. Custom sizes with `UIFontMetrics` are open |
+| 5 | Letter spacing is dropped | SF has its own tracking | Recorded as a decision |
+| 6 | Gradients are CSS strings | 5 aren't exported | Noted one by one. Storing them as angle and stops is open |
+| 7 | Shadows are CSS strings | 7 aren't exported | Noted one by one. Storing them as data is open |
+| 8 | Easing is a CSS string | The generator parses it | Open: store four numbers |
+| 9 | Hover tokens reached Swift | 9 tokens nothing could use | Done: not exported, each with a note |
+| 10 | No high-contrast values | Increase Contrast has nothing to use | Open |
+| 11 | `glass` and `glass-light` describe a look | Collide with Liquid Glass and break camelCase | Open: rename by meaning, for example `statusTint.onDark` |
+| 12 | Translucent colors aren't contrast checked | The script skips them | Open: composite them over their surfaces |
+| 13 | Spacing has no semantic layer | iOS and web read the primitive scale | Noted. Open |
+| 14 | Semantic colors that skip primitives | Counting light and dark separately, 43 semantic color values are written by hand; 28 are `glass` and `glass-light` | Open: add alpha or tint primitives and reference them |
 
 ## Native surfaces
 
@@ -43,6 +41,6 @@ A forced theme (web's `ThemeScope`) maps to `.environment(\.colorScheme, .dark)`
 - `IntelligenceCard.css` draws the AI mark from an inline SVG with a hard-coded black. It needs a shared asset and a token for the star's color.
 - `Tag.css` fixes the height at `24px` instead of using a token.
 
-## Suggested order
+## Next
 
-1, 2 and 4 first, because they change what iOS developers write. Then 6 to 8 as one format change. Each new color pair goes into `tokens/contrast-pairs.json`.
+6 to 8 as one format change, then 14 and 11. Each new color pair goes into `tokens/contrast-pairs.json`.

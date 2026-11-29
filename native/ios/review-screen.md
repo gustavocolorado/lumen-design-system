@@ -64,7 +64,7 @@ SF Symbols replace Prism's web icons (the mockup uses the web ones as stand-ins)
 | Spacing, radius, size | `Prism.Spacing`, `.Radius`, `.Size` | Points. The grouped form keeps system insets and radius |
 | Typography | `Prism.Typography` | Each web style maps to the closest Dynamic Type style; SF replaces DM Sans and Inter so text scales as users expect |
 | Motion | `Prism.Motion` | Durations in seconds, easing as `Animation.timingCurve` |
-| Gradients, shadows | Not exported | CSS-only values; iOS draws its own materials and elevation |
+| Gradients, shadows, hover | Not exported | Each has its reason in [token-differences.md](token-differences.md) |
 
 ## Checked and not checked
 

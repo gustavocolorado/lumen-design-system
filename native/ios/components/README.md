@@ -33,9 +33,21 @@ A component is one thing with one meaning and one version per platform. Platform
 | [Alert](alert.md) | Adapted | 0.1 | draft | Medium |
 | [FileViewer](file-viewer.md) | Native | 0.1 | draft | Low |
 | [Stepper](stepper.md) | Native | 0.1 | draft | Low |
-| SectionCard | Native | none | none | A `Section` with its header |
+| [SectionCard](section-card.md) | Native | 0.1 | draft | Low |
 
 Build order: tokens, then ConfidenceMarker, Button and Field; AIField on top of them; ValidationSummary last.
+
+## Atomic map
+
+```
+tokens        primitive → semantic → semantic.platform.ios
+atoms         ConfidenceMarker · Button · Tag · Input
+molecules     Field (CurrencyInput, DatePicker) · AIField · Alert · SectionCard
+organisms     ValidationSummary · FileViewer · Stepper
+screen        Invoice review
+```
+
+AIField is the clearest chain: Field + Input + ConfidenceMarker + Button. Each file lists its level, parts and tokens under **Composition**. There are no component-level tokens: components read semantic tokens directly. Token differences: [../token-differences.md](../token-differences.md).
 
 ## Not analyzed
 

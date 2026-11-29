@@ -2,6 +2,18 @@
 
 **Version:** 0.1 · **Status:** draft · **Parity:** adapted · **Based on:** `Button.tsx`, `Button.css`
 
+## Composition
+
+**Atomic level:** atom · **Built from:** system `Button`, SF Symbol, `ProgressView` · **Used by:** AIField, Alert, review screen
+
+| Use | Tokens on iOS | Difference from web, and why |
+|---|---|---|
+| Variant colors | `primary.base`, `fg.onPrimary`, `tonal.bg`, `tonal.fg`, `intelligence.border`, `intelligence.fg`, `border.control`, `fg.link`, `destructive.*` | `*.hover` isn't exported: touch has no hover |
+| Accent | `color.tint` | iOS only: green fails as an app tint |
+| Press | `motion.press.scale` | `primary.active` equals `primary.base` |
+| Size | `size.control.*`, `size.target.min` | Touch area of 44 pt; web keeps 32 and 40 |
+| Focus | System | `border.focus` is for web's focus ring |
+
 ## Contract (same as web)
 
 One high-emphasis action per view. Infinitive verb, three words at most. Loading keeps the width and blocks double taps.

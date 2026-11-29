@@ -2,6 +2,17 @@
 
 **Version:** 0.1 · **Status:** draft · **Parity:** adapted · **Based on:** `AIField.tsx`, `Field.tsx`
 
+## Composition
+
+**Atomic level:** molecule · **Built from:** Field, Input, ConfidenceMarker, Button (intelligenceSecondary) · **Used by:** review screen
+
+| Use | Tokens on iOS | Difference from web, and why |
+|---|---|---|
+| Row | `bg.surface`, edge `border.warning` or `border.critical` | A leading edge replaces web's outline |
+| Clara's values | `intelligence.bg`, `intelligence.border` | `gradient.halo` and `shadow.halo` aren't ported: a static stroke carries the meaning |
+| Suggestion | `intelligence.bg`, `intelligence.fg`, `fg.highEmphasis`, `radius.control` | Same |
+| Motion | `motion.intelligence.reveal` and `.stagger` | Skipped with Reduce Motion |
+
 ## Contract (same as web)
 
 - Six provenance states (see [ConfidenceMarker](confidence-marker.md)).

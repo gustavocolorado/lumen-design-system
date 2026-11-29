@@ -2,6 +2,15 @@
 
 **Version:** 0.1 · **Status:** draft · **Parity:** native · **Based on:** `FileViewer.tsx`, `file-viewer.md`
 
+## Composition
+
+**Atomic level:** organism · **Built from:** a list row, `QLPreviewController` · **Used by:** review screen
+
+| Use | Tokens on iOS | Difference from web, and why |
+|---|---|---|
+| Row | `fg.highEmphasis`, `fg.lowEmphasis`, `fg.critical` | Quick Look draws the viewer with system colors |
+| Reading scan | None | `gradient.intelligence` and `shadow.intelligence` aren't exported |
+
 ## Contract (same as web)
 
 The user can compare any value with the document, and sees why a file failed.

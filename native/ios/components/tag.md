@@ -2,6 +2,16 @@
 
 **Version:** 0.1 · **Status:** draft · **Parity:** shared · **Based on:** `Tag.tsx`, `Tag.css`, `tag.md`
 
+## Composition
+
+**Atomic level:** atom · **Built from:** text, optional SF Symbol · **Used by:** FileViewer row, lists
+
+| Use | Tokens on iOS | Difference from web, and why |
+|---|---|---|
+| Tint | `bg.*` with `fg.*`, `intelligence.bg` and `.fg` | Same |
+| Translucent | `glass.*`, `glass-light.*` | Flat color, not Liquid Glass. These values are written by hand, not from primitives |
+| Shape and text | `radius.pill`, `label.sm` | Height is a minimum; web fixes 24 px |
+
 ## Contract (same as web)
 
 One or two words. Seven statuses. The text carries the meaning; color reinforces it.
