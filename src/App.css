@@ -12,7 +12,15 @@
   font: var(--font-body-sm);
 }
 /* Tabs: pill segments, the current page filled. */
-.dev-bar__nav { display: flex; gap: var(--space-1); overflow-x: auto; }
+.dev-bar__nav { display: flex; gap: var(--space-1); overflow-x: auto; padding-bottom: var(--space-2); }
+/* A thin, quiet scroll line for the tabs when they don't fit; it doesn't cover the tabs. */
+.dev-bar__nav::-webkit-scrollbar { height: 3px; }
+.dev-bar__nav::-webkit-scrollbar-track { background: transparent; }
+/* The line is invisible at rest and shows only while the tabs are in use: hover, keyboard focus or dragging. */
+.dev-bar__nav::-webkit-scrollbar-thumb { background: transparent; border-radius: var(--radius-pill); transition: background-color var(--motion-duration-fast) var(--motion-easing-standard); }
+.dev-bar__nav:hover::-webkit-scrollbar-thumb,
+.dev-bar__nav:focus-within::-webkit-scrollbar-thumb,
+.dev-bar__nav:active::-webkit-scrollbar-thumb { background: var(--color-border-base); }
 .dev-bar__nav a {
   display: inline-flex;
   align-items: center;

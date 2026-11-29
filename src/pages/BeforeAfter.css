@@ -66,3 +66,12 @@
 
 /* Two groups in the header: the theme of the live page, then the comparison mode. */
 .ba__controls { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-start; }
+
+/* Narrow screens: the frame takes the full width and the labels sit above it, not in the gutters. */
+@media (max-width: 720px) {
+  .ba__stage--slider { margin: 0; }
+  .ba__stage--slider .ba__viewport { margin: 0; }
+  .ba__chip, .ba__chip--after { position: static; transform: none; margin-bottom: var(--space-2); }
+  .ba__chip--after { display: block; width: max-content; margin-left: auto; }
+  .ba__stage--slider { display: flex; flex-direction: column; }
+}

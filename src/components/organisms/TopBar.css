@@ -62,3 +62,9 @@
   font: var(--font-label-sm);
   cursor: pointer;
 }
+
+/* Narrow screens: the search shrinks instead of pushing the actions off the edge. */
+@media (max-width: 720px) {
+  .top-bar { padding: 0 var(--space-4); }
+  .top-bar__search { flex: 1 1 0; min-width: 0; width: auto; }
+}
