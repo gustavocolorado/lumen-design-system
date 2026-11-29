@@ -26,6 +26,11 @@ Checked on 2026-11-29, in the local dev build (`npm run dev`), in Chrome, deskto
 - **Screen reader announcements:** `aria-live` regions (reading progress, alerts) were written to the rules but not tested with a screen reader.
 - **Dark mode focus and contrast in the flow stage:** the stage now follows the page theme; focus rings in dark mode were not measured.
 
+## Motion
+
+- Reduced motion is an instant change with no delay (CLAUDE.md allows an instant change or a fade). The five components with their own keyframes (Sequence, AIField, Toast, BarChart, StoryTimeline) rely on the shared rule, not a fade.
+- The site switch sits in the project bar and overrides the system setting in both directions.
+
 ## Known limits
 
 - The iframe of the live page is not in the tab order in slider mode (`tabIndex -1`). The page's own controls inside it are reachable in side-by-side mode only. The theme switch is handled outside the iframe.

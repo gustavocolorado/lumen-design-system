@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ThemeProvider, resolvedTheme, useTheme, type Theme } from "./lib/theme";
+import { useReducedMotion } from "./lib/motion";
 import { Catalog } from "./catalog/Catalog";
 import { ToastProvider } from "./components/molecules";
 import { Icon } from "./components/atoms";
@@ -48,6 +49,7 @@ export function App() {
 
 /** The project bar: the page tabs and the theme toggle. Shown above every screen. */
 function DevBar({ route, theme, setTheme }: { route: Route; theme: Theme; setTheme: (t: Theme) => void }) {
+  const [reducedMotion, setReducedMotion] = useReducedMotion();
   return (
       <div className="dev-bar">
         <nav aria-label="Páginas del proyecto" className="dev-bar__nav">
@@ -77,6 +79,13 @@ function DevBar({ route, theme, setTheme }: { route: Route; theme: Theme; setThe
           title={resolvedTheme(theme) === "dark" ? "Modo claro" : "Modo oscuro"}
         >
           <Icon icon={resolvedTheme(theme) === "dark" ? Sun : Moon} size="sm" />
+        </button>
+        {/* Motion switch: on = reduced motion. Starts from the system preference; a click makes an explicit choice. */}
+        <button type="button" role="switch" aria-checked={reducedMotion} className="dev-bar__switch" onClick={() => setReducedMotion(!reducedMotion)}>
+          <span className="dev-bar__switch-label">Reducir movimiento</span>
+          <span className="dev-bar__switch-track" aria-hidden="true">
+            <span className="dev-bar__switch-thumb" />
+          </span>
         </button>
       </div>
   );

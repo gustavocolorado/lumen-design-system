@@ -35,8 +35,10 @@ body {
   border: 0;
 }
 
+/* Reduced motion: the system preference, unless the site's switch chose full motion (data-motion="full"),
+   or the site's switch chose reduced motion (data-motion="reduce"). Both use the same declarations. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  :root:not([data-motion="full"]) *, :root:not([data-motion="full"]) *::before, :root:not([data-motion="full"]) *::after {
     animation-duration: 0.01ms !important;
     /* Staggered reveals would otherwise wait out their delay before showing content. */
     animation-delay: 0ms !important;
@@ -46,3 +48,13 @@ body {
     scroll-behavior: auto !important;
   }
 }
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after {
+    animation-duration: 0.01ms !important;
+    /* Staggered reveals would otherwise wait out their delay before showing content. */
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+}
+

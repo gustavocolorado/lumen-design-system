@@ -108,11 +108,11 @@ Status values: **enforced** (the component does it), **convention** (screens mus
 
 ## Motion and Intelligence
 
-### R16. Motion respects reduced motion
-- **Rule:** motion uses `motion.*` tokens. With `prefers-reduced-motion`, movement becomes an instant change or a fade, and delays are removed so content is never held back.
-- **Why:** motion can cause discomfort; a delayed reveal can hide content for too long.
-- **Where:** `base.css` (global rule: duration 0.01 ms, delays 0 ms), plus component rules (`ReadingProgress.css`, `FileViewer.css`, `Halo.css`).
-- **Status:** enforced by the global rule; to verify in a browser with the preference on.
+### R16. Motion respects reduced motion, and the site has its own switch
+- **Rule:** motion uses `motion.*` tokens. Reduced motion means an instant change, with no delay. It applies when either the system asks for it (`prefers-reduced-motion`) or the site's switch "Reducir movimiento" is on. The switch starts from the system setting; a click makes an explicit choice, saved on the device.
+- **Why:** motion can cause discomfort, and a delayed reveal can hide content. People should not have to change their whole computer to reduce motion on one site.
+- **Where:** `base.css` (CSS: `data-motion="reduce"` and the system query, with `data-motion="full"` as an explicit override), `lib/motion.ts` (the choice, read by JavaScript such as `Count` and the insight rotation), `App.tsx` (the switch in the project bar).
+- **Status:** enforced. Verified in the browser: the switch changes the setting and the transitions; `Count` shows its value at first paint under reduced motion.
 
 ### R17. Clara's light has one meaning per state
 - **Rule:** a beam (one pass of light) marks a value Clara just read. A lit ring marks a value Clara suggests and waits for the user to confirm. The ring stops at focus, and focus stays in the Intelligence color family.
