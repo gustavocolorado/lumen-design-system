@@ -5,6 +5,7 @@ import { Icon } from "../atoms/Icon";
 import { Skeleton } from "../atoms/Skeleton";
 import { Alert } from "../molecules/Alert";
 import "./FileViewer.css";
+import { prefersReducedMotion } from "../../lib/motion";
 
 type FileViewerProps = {
   src: string;
@@ -19,6 +20,8 @@ type FileViewerProps = {
   text?: string;
   /** Clara Intelligence is reading this document: shows the scan. */
   reading?: boolean;
+  /** With reduced motion there is no scan line: this text shows the reading instead, e.g. "Leyendo: 56%". */
+  readingLabel?: string;
   className?: string;
 };
 
@@ -30,7 +33,7 @@ const ZOOM_MAX = 300;
  * New: `reading` draws the Intelligence scan over the page, so the user sees where the AI is looking.
  * Zoom applies to images (PDFs use the browser's own viewer, which has zoom built in).
  */
-export function FileViewer({ src, kind, fileName, header, state = "ready", errorTitle, errorMessage, text, reading, className }: FileViewerProps) {
+export function FileViewer({ src, kind, fileName, header, state = "ready", errorTitle, errorMessage, text, reading, readingLabel, className }: FileViewerProps) {
   const [zoom, setZoom] = useState(100);
   const canZoom = kind === "image" && state === "ready";
 
@@ -60,7 +63,12 @@ export function FileViewer({ src, kind, fileName, header, state = "ready", error
           </div>
         )}
         {state === "ready" && kind === "xml" && <pre className="file-viewer__xml">{text}</pre>}
-        {reading && <span className="file-viewer__scan" aria-hidden="true" />}
+        {reading && !prefersReducedMotion() && <span className="file-viewer__scan" aria-hidden="true" />}
+        {reading && prefersReducedMotion() && readingLabel && (
+          <p className="file-viewer__reading" role="status">
+            {readingLabel}
+          </p>
+        )}
 
         <div className="file-viewer__toolbar" role="toolbar" aria-label="Herramientas del documento">
           {canZoom && (

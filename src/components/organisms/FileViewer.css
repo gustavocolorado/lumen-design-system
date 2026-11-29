@@ -105,3 +105,6 @@
 @media (prefers-reduced-motion: reduce) {
   .file-viewer__scan { animation: none; transform: translateY(40cqh); }
 }
+
+/* Reduced motion: the reading shows as text in the corner, not as a line. It follows the same percentage as the progress bar. */
+.file-viewer__reading { position: absolute; top: var(--space-3); left: var(--space-3); margin: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-intelligence-border); border-radius: var(--radius-control); background: var(--color-intelligence-bg); color: var(--color-intelligence-fg); font: var(--font-label-md); font-variant-numeric: tabular-nums; }

@@ -221,6 +221,7 @@ function ReviewStep({ state, dispatch, onRetry }: { state: FlowState; dispatch: 
           kind={state.fileKind}
           fileName={state.fileName}
           reading={reading}
+          readingLabel={`Clara está leyendo: ${state.percent}%`}
           header={
             <>
               <span>{state.fileName}</span>
