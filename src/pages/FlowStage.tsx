@@ -66,7 +66,7 @@ export function FlowStage() {
       <header className="flow-stage__header">
         <div>
           <p className="flow-stage__eyebrow">Prism · Pagar a proveedor</p>
-          <h1 className="flow-stage__title">De la factura al pago, con Clara Intelligence</h1>
+          <h1 className="flow-stage__title">De la factura al pago, con Clara</h1>
           <p className="flow-stage__note" aria-live="polite">
             {current.note}
           </p>
@@ -102,7 +102,7 @@ function toBeats(msg: FlowMessage | null): Beat[] {
   const b = (title: string, actor: Beat["actor"], state: Beat["state"]): Beat => ({
     title,
     actor,
-    actorLabel: actor === "user" ? "Tú" : "Clara Intelligence",
+    actorLabel: actor === "user" ? "Tú" : "Clara",
     state,
   });
   const phase = msg?.phase ?? "upload";

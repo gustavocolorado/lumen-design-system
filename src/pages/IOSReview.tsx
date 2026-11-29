@@ -25,7 +25,7 @@ const notes: { origin: Origin; title: string; text: string }[] = [
   { origin: "native", title: "Navigation bar", text: "NavigationStack with a system back button, inline title and swipe back. The tab bar hides during the flow." },
   { origin: "adapted", title: "Stepper → subtitle", text: "Prism's three-step Stepper doesn't fit. The step becomes a subtitle under the title." },
   { origin: "adapted", title: "File viewer → QuickLook", text: "The side-by-side viewer becomes a row that opens QLPreviewController in a sheet, with system zoom and share." },
-  { origin: "prism", title: "Validation summary", text: "Same content, order and Clara Intelligence marker as web. Tapping a row scrolls to the field and moves VoiceOver focus there." },
+  { origin: "prism", title: "Validation summary", text: "Same content, order and Clara marker as web. Tapping a row scrolls to the field and moves VoiceOver focus there." },
   { origin: "native", title: "Grouped form", text: "Form with inset grouped sections: system insets, separators, keyboard avoidance and scrolling." },
   { origin: "adapted", title: "AI field", text: "Prism's anatomy (label, value, state, reason, one suggestion) inside a native row, with a TextField, DatePicker or decimal pad." },
   { origin: "prism", title: "State language", text: "Review and mismatch use Prism's status colors, always with an icon and text. Copy and MXN formats match web." },
@@ -126,7 +126,7 @@ function Phone({ caseId, caption }: { caseId: "b" | "c"; caption: string }) {
           <div className="ios__summary">
             <p className="ios__chip">
               <Icon icon={Sparkles} size="sm" />
-              Clara Intelligence
+              Clara
               <Pin n={4} />
             </p>
             <p className="ios__summary-title">{summaryTitle(list.length)}</p>
@@ -175,7 +175,7 @@ export function IOSReview() {
       <header className="ios__intro">
         <h1 className="ios__heading">Review screen, iOS</h1>
         <p className="ios__lead">
-          The same review as web, built on native components. Prism contributes meaning: color, state, copy, amounts and how Clara Intelligence shows doubt. iOS keeps behavior: navigation,
+          The same review as web, built on native components. Prism contributes meaning: color, state, copy, amounts and how Clara shows doubt. iOS keeps behavior: navigation,
           forms, keyboards, document preview and text scaling.
         </p>
       </header>

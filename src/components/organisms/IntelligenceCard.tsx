@@ -5,9 +5,15 @@ import { Icon } from "../atoms/Icon";
 import { Card, type InsightSparkle } from "../atoms/Card";
 import "./IntelligenceCard.css";
 
+export type Insight = {
+  /** What Clara noticed. One short sentence, no final period. */
+  title: string;
+  /** Why it matters or what to do about it. One sentence. */
+  description: string;
+};
+
 type IntelligenceCardProps = {
-  /** One sentence each: what Clara noticed and why it matters. */
-  insights: string[];
+  insights: Insight[];
   /** Medium action in the cut-out corner, with an arrow: where the insight leads. Default "Revisar". */
   actionLabel?: string;
   onAction?: () => void;
@@ -22,7 +28,7 @@ const sparkles: InsightSparkle[] = [
 
 /**
  * Organism, new in Prism (design/handoff/cards-sparkle). Clara Intelligence's insight card: the
- * sparkle chip says the AI wrote it, the insight reads as one sentence, the dots move between insights
+ * sparkle chip says the AI wrote it, each insight is a title with a short paragraph, the dots move between insights
  * (each a 24px target, the current one marked aria-current) and the cut-out corner leads to the detail.
  * Insights rotate on their own (every 6s) and pause on hover, on focus, with the pause button
  * (WCAG 2.2.2) and with reduced motion. While rotating the text isn't announced; when the user picks
@@ -47,7 +53,7 @@ export function IntelligenceCard({ insights, actionLabel = "Revisar", onAction, 
     <Card
       as="section"
       variant="insight"
-      aria-label="Clara Intelligence"
+      aria-label="Clara"
       className={cx("intelligence-card", className)}
       onMouseEnter={() => setHeld(true)}
       onMouseLeave={() => setHeld(false)}
@@ -74,10 +80,16 @@ export function IntelligenceCard({ insights, actionLabel = "Revisar", onAction, 
           {/* In the logo's style (a concave four-point star cut out of a circle) but not the logo: the
               circle is the Intelligence gradient and has no notch. */}
           <span className="intelligence-card__mark" aria-hidden="true" />
-          Clara Intelligence
+          Clara
         </span>
       </div>
       <div className="intelligence-card__body">
+        <div id={textId} className="intelligence-card__text" aria-live={picked && !rotating ? "polite" : "off"} aria-atomic="true">
+          <div key={current} className="intelligence-card__line">
+            <p className="intelligence-card__title">{insights[current].title}</p>
+            <p className="intelligence-card__description">{insights[current].description}</p>
+          </div>
+        </div>
         {insights.length > 1 && (
           <div className="intelligence-card__dots" role="group" aria-label="Insights">
             {insights.map((_, i) => (
@@ -106,11 +118,6 @@ export function IntelligenceCard({ insights, actionLabel = "Revisar", onAction, 
             </button>
           </div>
         )}
-        <p id={textId} className="intelligence-card__text" aria-live={picked && !rotating ? "polite" : "off"}>
-          <span key={current} className="intelligence-card__line">
-            {insights[current]}
-          </span>
-        </p>
       </div>
     </Card>
   );

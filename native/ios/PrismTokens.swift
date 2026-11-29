@@ -75,6 +75,7 @@ enum Prism {
         static let intelligenceOnSurfaceLow = Color(light: (0x5F646B, 1), dark: (0xCFD0D3, 1))
         static let intelligenceOnGradient = Color(light: (0x011131, 1), dark: (0x011131, 1))
         static let intelligenceGlint = Color(light: (0xFFFFFF, 1), dark: (0xFFFFFF, 1))
+        static let intelligenceDot = Color(light: (0x858A91, 1), dark: (0x8A919E, 1))
         static let intelligenceTrack = Color(light: (0xE6EAF0, 1), dark: (0xFFFFFF, 0.1))
         static let intelligenceRaised = Color(light: (0xF9FAFC, 1), dark: (0x011131, 1))
         static let fieldOutline = Color(light: (0x858A91, 1), dark: (0x8A919E, 1))

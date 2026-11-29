@@ -172,6 +172,7 @@
   --color-intelligence-surface: #FFFFFF;
   --color-intelligence-on-surface: #011131;
   --color-intelligence-on-surface-low: #5F646B;
+  --color-intelligence-dot: #858A91;
   --color-intelligence-track: #E6EAF0;
   --color-intelligence-raised: #F9FAFC;
   --color-field-outline: #858A91;
@@ -265,6 +266,7 @@
     --color-intelligence-surface: #02050B;
     --color-intelligence-on-surface: #FFFFFF;
     --color-intelligence-on-surface-low: #CFD0D3;
+    --color-intelligence-dot: #8A919E;
     --color-intelligence-track: rgba(255, 255, 255, 0.10);
     --color-intelligence-raised: #011131;
     --color-field-outline: #8A919E;
@@ -359,6 +361,7 @@
   --color-intelligence-surface: #02050B;
   --color-intelligence-on-surface: #FFFFFF;
   --color-intelligence-on-surface-low: #CFD0D3;
+  --color-intelligence-dot: #8A919E;
   --color-intelligence-track: rgba(255, 255, 255, 0.10);
   --color-intelligence-raised: #011131;
   --color-field-outline: #8A919E;
@@ -451,6 +454,7 @@
   --color-intelligence-surface: #FFFFFF;
   --color-intelligence-on-surface: #011131;
   --color-intelligence-on-surface-low: #5F646B;
+  --color-intelligence-dot: #858A91;
   --color-intelligence-track: #E6EAF0;
   --color-intelligence-raised: #F9FAFC;
   --color-field-outline: #858A91;

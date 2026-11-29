@@ -511,11 +511,14 @@ export function Catalog() {
         <Specimen title="Banner · intelligence" note="The light sweeps the edge once when it arrives.">
           <Duo>{(tone) => <BannerSpecimen tone={tone} />}</Duo>
         </Specimen>
-        <Specimen title="IntelligenceCard · New" note="Clara's insight card: sparkle chip, one sentence per insight, dots to move between them (no autoplay) and a cut-out corner action.">
+        <Specimen title="IntelligenceCard · New" note="Clara's insight card: sparkle chip, a title and a short paragraph per insight, dots and a pause button and a cut-out corner action.">
           <Duo>
             {() => (
               <IntelligenceCard
-                insights={["Clara clasificó 128 gastos esta semana. 6 sugerencias esperan tu confirmación.", "El gasto de noviembre va 12% arriba de octubre."]}
+                insights={[
+                  { title: "Clara clasificó 128 gastos esta semana", description: "Revisa las 6 sugerencias que necesitan tu confirmación." },
+                  { title: "El cierre de octubre está en curso", description: "Llevas 12 de 14 tareas listas." },
+                ]}
               />
             )}
           </Duo>
