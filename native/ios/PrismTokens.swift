@@ -67,6 +67,8 @@ enum Prism {
         static let navFgLow = Color(light: (0x5F646B, 1), dark: (0x8A919E, 1))
         static let navItemActive = Color(light: (0xEEF4FF, 1), dark: (0xFFFFFF, 0.1))
         static let navActiveAccent = Color(light: (0x2E6B12, 1), dark: (0xA4EB71, 1))
+        static let demoDivider = Color(light: (0x19253E, 1), dark: (0x19253E, 1))
+        static let demoOnDivider = Color(light: (0xFFFFFF, 1), dark: (0xFFFFFF, 1))
         static let intelligenceFg = Color(light: (0x2E6B12, 1), dark: (0x86EA63, 1))
         static let intelligenceBg = Color(light: (0xF4FCEF, 1), dark: (0x16260F, 1))
         static let intelligenceBorder = Color(light: (0x2E6B12, 1), dark: (0x86EA63, 1))

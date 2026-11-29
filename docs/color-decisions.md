@@ -47,3 +47,10 @@ WCAG 2.2 AA sets the rules by use, not by hue. The yellow passes because of how 
 ### Known tension to document
 
 - In **dark mode**, the warning status uses `amber.300` for text and borders, the same value as the glow. They are now separate tokens (`brand.intelligenceGlowBeta` for the AI, `amber.300` for warnings), so changing one doesn't change the other. The status is also never shown by color alone (`CLAUDE.md`: every status has text or an icon with a label).
+
+## Demo chrome: the comparison divider
+
+- **Tokens:** `demo.divider` (`navy.700`, both modes) and `demo.onDivider` (white, both modes). They are for the Before and after divider and its knob only.
+- **Why not a system token:** the divider is part of the demo, not Clara's UI. Keeping it out of the system stops the demo's look from changing product components.
+- **Why the same in both modes:** the divider sits over a screenshot and a live page. A fixed dark gray with white arrows reads the same on either.
+- **Accessibility:** the knob's arrows are white on `navy.700` (high contrast). The line is decorative divider, and the knob is operable with pointer and keys. In dark mode the line is about 1.2:1 against the surface. It is excluded from the contrast gate on purpose and is not a system component; it is recorded here as a known exception.

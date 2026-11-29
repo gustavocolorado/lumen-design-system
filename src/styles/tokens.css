@@ -166,6 +166,8 @@
   --color-nav-item-active: #EEF4FF;
   --color-nav-active-accent: #2E6B12;
   --color-gradient-intelligence: linear-gradient(90deg, #FFD54A, #86EA63 30%, #AAC2FE 62%, #0853B6);
+  --color-demo-divider: #19253E;
+  --color-demo-on-divider: #FFFFFF;
   --color-intelligence-fg: #2E6B12;
   --color-intelligence-bg: #F4FCEF;
   --color-intelligence-border: #2E6B12;
@@ -260,6 +262,8 @@
     --color-nav-item-active: rgba(255, 255, 255, 0.10);
     --color-nav-active-accent: #A4EB71;
     --color-gradient-intelligence: linear-gradient(90deg, #FFD54A, #86EA63 30%, #AAC2FE 62%, #5C98F4);
+    --color-demo-divider: #19253E;
+    --color-demo-on-divider: #FFFFFF;
     --color-intelligence-fg: #86EA63;
     --color-intelligence-bg: #16260F;
     --color-intelligence-border: #86EA63;
@@ -355,6 +359,8 @@
   --color-nav-item-active: rgba(255, 255, 255, 0.10);
   --color-nav-active-accent: #A4EB71;
   --color-gradient-intelligence: linear-gradient(90deg, #FFD54A, #86EA63 30%, #AAC2FE 62%, #5C98F4);
+  --color-demo-divider: #19253E;
+  --color-demo-on-divider: #FFFFFF;
   --color-intelligence-fg: #86EA63;
   --color-intelligence-bg: #16260F;
   --color-intelligence-border: #86EA63;
@@ -448,6 +454,8 @@
   --color-nav-item-active: #EEF4FF;
   --color-nav-active-accent: #2E6B12;
   --color-gradient-intelligence: linear-gradient(90deg, #FFD54A, #86EA63 30%, #AAC2FE 62%, #0853B6);
+  --color-demo-divider: #19253E;
+  --color-demo-on-divider: #FFFFFF;
   --color-intelligence-fg: #2E6B12;
   --color-intelligence-bg: #F4FCEF;
   --color-intelligence-border: #2E6B12;

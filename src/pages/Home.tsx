@@ -46,6 +46,7 @@ const tasks: Task[] = [
   { id: "t1", title: "Aprobar pago a Papelería Lumbre", detail: `${formatMoney(6214.5)} · vence 08 nov`, status: "Por aprobar", tone: "warning", href: "#/home" },
   { id: "t2", title: "3 gastos sin comprobante", detail: "Equipo de Ventas", status: "Vencido", tone: "critical", href: "#/home" },
   { id: "t3", title: "Cierre de octubre", detail: "12 de 14 tareas listas", status: "En curso", tone: "info", href: "#/home" },
+  { id: "t4", title: "Revisar 6 sugerencias de Clara", detail: "Clasificadas esta semana", status: "Por revisar", tone: "warning", href: "#/home" },
 ];
 
 type Txn = { merchant: string; category: string; person: string; date: string; status: string; tone: TagStatus; amount: number };
