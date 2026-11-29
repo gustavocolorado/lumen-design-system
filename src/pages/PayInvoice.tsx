@@ -18,12 +18,12 @@ import {
   readingSteps,
   reducer,
   samples,
-  totalsCheck,
   type Action,
   type CaseId,
   type FieldKey,
   type FlowState,
 } from "../flow/invoice";
+import { fieldMessage, fieldSuggestion, summaryDetail } from "../flow/copy";
 import { formatDate, formatMoney } from "../lib/format";
 import { AppShell } from "../templates/AppShell";
 import "./PayInvoice.css";
@@ -184,8 +184,6 @@ function ReviewStep({ state, dispatch, onRetry }: { state: FlowState; dispatch: 
   const reading = state.phase === "reading";
   const failed = state.phase === "failed";
   const list = issues(state);
-  const supplier = matchedSupplier(state);
-  const totals = totalsCheck(state);
   const headingRef = useRef(false);
 
   const formRef = useRef<HTMLDivElement>(null);
@@ -214,14 +212,6 @@ function ReviewStep({ state, dispatch, onRetry }: { state: FlowState; dispatch: 
   }));
 
   const focusField = (key: string) => document.getElementById(fieldId(key as FieldKey))?.focus();
-
-  const detail = (key: FieldKey): string => {
-    const s = fieldStatus(state, key);
-    if (key === "total" && s === "mismatch") return `Subtotal más IVA da ${formatMoney(totals.expected ?? 0)}.`;
-    if (key === "supplier_rfc") return s === "mismatch" ? "Debe tener 12 caracteres." : "Está incompleto.";
-    if (key === "due_date") return "Clara no está segura de la fecha.";
-    return "Compáralo con la factura.";
-  };
 
   return (
     <div className="pay__review">
@@ -278,7 +268,7 @@ function ReviewStep({ state, dispatch, onRetry }: { state: FlowState; dispatch: 
         {state.phase === "review" && (
           <ValidationSummary
             headingId={SUMMARY_ID}
-            items={list.map((i) => ({ key: i.key, label: fieldLabels[i.key], detail: detail(i.key), severity: i.severity }))}
+            items={list.map((i) => ({ key: i.key, label: fieldLabels[i.key], detail: summaryDetail(state, i.key), severity: i.severity }))}
             confidentCount={fieldOrder.length - list.length}
             onSelect={focusField}
           />
@@ -292,9 +282,9 @@ function ReviewStep({ state, dispatch, onRetry }: { state: FlowState; dispatch: 
 
         {!failed && (
           <>
-            <FieldGroup title="Proveedor" keys={["supplier_name", "supplier_rfc"]} state={state} dispatch={dispatch} supplierRfc={supplier?.rfc} />
+            <FieldGroup title="Proveedor" keys={["supplier_name", "supplier_rfc"]} state={state} dispatch={dispatch} />
             <FieldGroup title="Factura" keys={["invoice_uuid", "issue_date", "due_date"]} state={state} dispatch={dispatch} />
-            <FieldGroup title="Montos" keys={moneyKeys} state={state} dispatch={dispatch} expectedTotal={totals.expected} />
+            <FieldGroup title="Montos" keys={moneyKeys} state={state} dispatch={dispatch} />
           </>
         )}
 
@@ -324,15 +314,11 @@ function FieldGroup({
   keys,
   state,
   dispatch,
-  supplierRfc,
-  expectedTotal,
 }: {
   title: string;
   keys: FieldKey[];
   state: FlowState;
   dispatch: (a: Action) => void;
-  supplierRfc?: string;
-  expectedTotal?: number | null;
 }) {
   return (
     <SectionCard title={title}>
@@ -350,70 +336,27 @@ function FieldGroup({
           const f = state.fields[key];
           const status = fieldStatus(state, key);
           const common = { id: fieldId(key), label: fieldLabels[key], provenance: status, revealIndex: index % 3, required: true };
+          const copy = fieldSuggestion(state, key);
+          const help = {
+            message: fieldMessage(state, key),
+            suggestion: copy && {
+              text: copy.text,
+              actionLabel: copy.actionLabel,
+              onAccept: () => dispatch(copy.value === undefined ? { type: "confirmField", key } : { type: "accept", key, value: copy.value }),
+            },
+          };
 
           if (key === "supplier_rfc") {
-            return (
-              <AIField
-                key={key}
-                {...common}
-                value={String(f.value ?? "")}
-                onChange={(v) => dispatch({ type: "edit", key, value: v.toUpperCase() })}
-                message={status === "review" ? "Leímos solo 8 de 12 caracteres. Complétalo con el RFC de la factura." : status === "mismatch" ? "El RFC de una empresa tiene 12 caracteres. Revisa que no falte ninguno." : undefined}
-                suggestion={
-                  status !== "suggested" && status !== "read" && supplierRfc
-                    ? {
-                        text: (
-                          <>
-                            Este proveedor ya está en tus proveedores con el RFC <strong>{supplierRfc}</strong>.
-                          </>
-                        ),
-                        actionLabel: "Usar este RFC",
-                        onAccept: () => dispatch({ type: "accept", key, value: supplierRfc }),
-                      }
-                    : undefined
-                }
-              />
-            );
+            return <AIField key={key} {...common} {...help} value={String(f.value ?? "")} onChange={(v) => dispatch({ type: "edit", key, value: v.toUpperCase() })} />;
           }
 
           if (key === "due_date" || key === "issue_date") {
-            return (
-              <AIField
-                key={key}
-                {...common}
-                kind="date"
-                value={String(f.value ?? "")}
-                onChange={(v) => dispatch({ type: "edit", key, value: v })}
-                message={status === "review" ? "La fecha se ve borrosa en el escaneo. Compárala con la factura." : undefined}
-                suggestion={
-                  status === "review"
-                    ? { text: <>Clara leyó {formatDate(String(f.value))}. Si coincide con la factura, confírmala.</>, actionLabel: "Es correcta", onAccept: () => dispatch({ type: "confirmField", key }) }
-                    : undefined
-                }
-              />
-            );
+            return <AIField key={key} {...common} {...help} kind="date" value={String(f.value ?? "")} onChange={(v) => dispatch({ type: "edit", key, value: v })} />;
           }
 
           if (moneyKeys.includes(key)) {
-            const mismatch = key === "total" && status === "mismatch" && expectedTotal != null;
             return (
-              <AIField
-                key={key}
-                {...common}
-                kind="money"
-                value={typeof f.value === "number" ? f.value : null}
-                onChange={(v) => dispatch({ type: "edit", key, value: v })}
-                message={mismatch ? `Subtotal más IVA da ${formatMoney(expectedTotal!)}, no ${formatMoney(Number(f.value ?? 0))}. Corrige el total.` : undefined}
-                suggestion={
-                  mismatch
-                    ? {
-                        text: <>Parece que falta un cero. El total que cuadra con el subtotal y el IVA es {formatMoney(expectedTotal!)}.</>,
-                        actionLabel: `Usar ${formatMoney(expectedTotal!)}`,
-                        onAccept: () => dispatch({ type: "accept", key, value: expectedTotal! }),
-                      }
-                    : undefined
-                }
-              />
+              <AIField key={key} {...common} {...help} kind="money" value={typeof f.value === "number" ? f.value : null} onChange={(v) => dispatch({ type: "edit", key, value: v })} />
             );
           }
 

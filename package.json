@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "tokens": "node scripts/build-tokens.mjs",
+    "tokens": "node scripts/build-tokens.mjs && node scripts/build-swift.mjs",
     "dev": "npm run tokens && vite",
     "build": "npm run tokens && node scripts/check-contrast.mjs --strict && tsc --noEmit && vitest run && vite build",
     "preview": "vite preview",

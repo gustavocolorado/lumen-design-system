@@ -22,6 +22,22 @@ type ValidationSummaryProps = {
   className?: string;
 };
 
+/* Title, meta line and order are the component's contract on every platform. */
+export function summaryTitle(count: number) {
+  if (count === 0) return "Clara leyó todo con confianza";
+  return count === 1 ? "1 dato necesita tu revisión" : `${count} datos necesitan tu revisión`;
+}
+
+export function summaryMeta(confidentCount: number, flagged: number) {
+  const read = `${confidentCount} ${confidentCount === 1 ? "dato leído" : "datos leídos"} con confianza alta.`;
+  return flagged > 0 ? `${read} Revisa el resto antes de pagar.` : read;
+}
+
+/** Mismatches go first: they're the ones that cost money. */
+export function sortBySeverity<T extends { severity: "review" | "mismatch" }>(items: T[]) {
+  return [...items].sort((a, b) => (a.severity === b.severity ? 0 : a.severity === "mismatch" ? -1 : 1));
+}
+
 /**
  * Organism, new in Prism. The review's table of contents: what Clara read well, what needs a look and
  * what doesn't add up. Each item jumps to its field. Mismatches go first: they're the ones that cost money.
@@ -29,13 +45,8 @@ type ValidationSummaryProps = {
 export function ValidationSummary({ items, confidentCount, onSelect, headingId, className }: ValidationSummaryProps) {
   const autoId = useId();
   const titleId = headingId ?? autoId;
-  const sorted = [...items].sort((a, b) => (a.severity === b.severity ? 0 : a.severity === "mismatch" ? -1 : 1));
-  const title =
-    items.length === 0
-      ? "Clara leyó todo con confianza"
-      : items.length === 1
-        ? "1 dato necesita tu revisión"
-        : `${items.length} datos necesitan tu revisión`;
+  const sorted = sortBySeverity(items);
+  const title = summaryTitle(items.length);
 
   return (
     <section className={cx("validation-summary", items.length === 0 && "validation-summary--clear", className)} aria-labelledby={titleId}>
@@ -45,10 +56,7 @@ export function ValidationSummary({ items, confidentCount, onSelect, headingId, 
           <h2 id={titleId} className="validation-summary__title" tabIndex={-1}>
             {title}
           </h2>
-          <p className="validation-summary__meta">
-            {confidentCount} {confidentCount === 1 ? "dato leído" : "datos leídos"} con confianza alta.
-            {items.length > 0 && " Revisa el resto antes de pagar."}
-          </p>
+          <p className="validation-summary__meta">{summaryMeta(confidentCount, items.length)}</p>
         </div>
       </header>
       {sorted.length > 0 && (

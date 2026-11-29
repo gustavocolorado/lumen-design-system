@@ -6,7 +6,8 @@ export default mergeConfig(
   defineConfig({
     test: {
       environment: "jsdom",
-      css: false,
+      // Only tokens.css is read, by the tokens page test, which compares names against it.
+      css: { include: [/tokens\.css/] },
     },
   }),
 );
