@@ -201,7 +201,7 @@ export function Home() {
               },
               { key: "person", header: "Persona", render: (r) => r.person },
               { key: "date", header: "Fecha", render: (r) => r.date },
-              { key: "status", header: "Estatus", render: (r) => <Tag status={r.tone}>{r.status}</Tag> },
+              { key: "status", header: "Estatus", render: (r) => <Tag status={r.tone} variant="glass-light">{r.status}</Tag> },
               { key: "amount", header: "Monto", align: "end", render: (r) => <span className="home__amount">{formatMoney(r.amount)}</span> },
             ]}
           />

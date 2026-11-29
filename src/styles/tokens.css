@@ -191,6 +191,13 @@
   --color-glass-critical: rgba(196, 3, 38, 0.08);
   --color-glass-advice: rgba(78, 47, 137, 0.10);
   --color-glass-intelligence: rgba(46, 107, 18, 0.10);
+  --color-glass-light-neutral: #E8EAEC;
+  --color-glass-light-info: #D0E5F5;
+  --color-glass-light-success: #D7EED5;
+  --color-glass-light-warning: #F5EDD0;
+  --color-glass-light-critical: #FFD9E0;
+  --color-glass-light-advice: #E8DFF5;
+  --color-glass-light-intelligence: #E0EED8;
   --color-overlay: rgba(113, 117, 122, 0.64);
 }
 
@@ -277,6 +284,13 @@
     --color-glass-critical: rgba(232, 131, 131, 0.16);
     --color-glass-advice: rgba(174, 161, 218, 0.16);
     --color-glass-intelligence: rgba(201, 162, 255, 0.16);
+    --color-glass-light-neutral: rgba(207, 208, 211, 0.12);
+    --color-glass-light-info: rgba(134, 177, 208, 0.16);
+    --color-glass-light-success: rgba(126, 186, 122, 0.16);
+    --color-glass-light-warning: rgba(255, 213, 74, 0.16);
+    --color-glass-light-critical: rgba(232, 131, 131, 0.16);
+    --color-glass-light-advice: rgba(174, 161, 218, 0.16);
+    --color-glass-light-intelligence: rgba(201, 162, 255, 0.16);
     --color-overlay: rgba(0, 13, 36, 0.80);
   }
 }
@@ -364,6 +378,13 @@
   --color-glass-critical: rgba(232, 131, 131, 0.16);
   --color-glass-advice: rgba(174, 161, 218, 0.16);
   --color-glass-intelligence: rgba(201, 162, 255, 0.16);
+  --color-glass-light-neutral: rgba(207, 208, 211, 0.12);
+  --color-glass-light-info: rgba(134, 177, 208, 0.16);
+  --color-glass-light-success: rgba(126, 186, 122, 0.16);
+  --color-glass-light-warning: rgba(255, 213, 74, 0.16);
+  --color-glass-light-critical: rgba(232, 131, 131, 0.16);
+  --color-glass-light-advice: rgba(174, 161, 218, 0.16);
+  --color-glass-light-intelligence: rgba(201, 162, 255, 0.16);
   --color-overlay: rgba(0, 13, 36, 0.80);
 }
 
@@ -449,5 +470,12 @@
   --color-glass-critical: rgba(196, 3, 38, 0.08);
   --color-glass-advice: rgba(78, 47, 137, 0.10);
   --color-glass-intelligence: rgba(46, 107, 18, 0.10);
+  --color-glass-light-neutral: #E8EAEC;
+  --color-glass-light-info: #D0E5F5;
+  --color-glass-light-success: #D7EED5;
+  --color-glass-light-warning: #F5EDD0;
+  --color-glass-light-critical: #FFD9E0;
+  --color-glass-light-advice: #E8DFF5;
+  --color-glass-light-intelligence: #E0EED8;
   --color-overlay: rgba(113, 117, 122, 0.64);
 }
