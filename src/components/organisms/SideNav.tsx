@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { ChevronDown } from "lucide-react";
 import { cx } from "../../lib/cx";
 import { Icon } from "../atoms/Icon";
+import { useReducedMotion } from "../../lib/motion";
 import logo from "../../../brand/logo.svg";
 import logoWhite from "../../../brand/logo-white.svg";
 import "./SideNav.css";
@@ -13,10 +14,24 @@ type SideNavProps = {
   companyMeta: string;
   items: NavItem[];
   footerItem?: NavItem;
+  /** Product screens only: the site's "reduce motion" switch sits above the footer item. */
+  motionSwitch?: boolean;
 };
 
+function MotionSwitch() {
+  const [reducedMotion, setReducedMotion] = useReducedMotion();
+  return (
+    <button type="button" role="switch" aria-checked={reducedMotion} className="side-nav__switch" onClick={() => setReducedMotion(!reducedMotion)}>
+      <span className="side-nav__switch-label">Reducir movimiento</span>
+      <span className="side-nav__switch-track" aria-hidden="true">
+        <span className="side-nav__switch-thumb" />
+      </span>
+    </button>
+  );
+}
+
 /** Organism, new in Prism's kit (it existed only as a screenshot). The product's navy navigation. */
-export function SideNav({ company, companyMeta, items, footerItem }: SideNavProps) {
+export function SideNav({ company, companyMeta, items, footerItem, motionSwitch }: SideNavProps) {
   const link = (item: NavItem) => (
     <a key={item.label} href={item.href} className={cx("side-nav__item", item.active && "side-nav__item--active")} aria-current={item.active ? "page" : undefined}>
       <Icon icon={item.icon} size="md" />
@@ -38,7 +53,12 @@ export function SideNav({ company, companyMeta, items, footerItem }: SideNavProp
       <nav aria-label="Principal" className="side-nav__nav">
         {items.map(link)}
       </nav>
-      {footerItem && <div className="side-nav__footer">{link(footerItem)}</div>}
+      {(footerItem || motionSwitch) && (
+        <div className="side-nav__footer">
+          {motionSwitch && <MotionSwitch />}
+          {footerItem && link(footerItem)}
+        </div>
+      )}
     </aside>
   );
 }

@@ -65,3 +65,13 @@
   background: var(--color-nav-active-accent);
 }
 .side-nav__footer { margin-top: auto; }
+
+/* Motion switch above Configuración: a labelled switch in the nav colors, keyboard operable, with a visible focus ring. */
+.side-nav__footer { display: flex; flex-direction: column; gap: var(--space-2); }
+.side-nav__switch { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%; min-height: var(--size-control-md); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-control); background: none; color: var(--color-nav-fg); font: var(--font-label-md); text-align: left; cursor: pointer; }
+.side-nav__switch:hover { background: var(--color-nav-item-hover); }
+.side-nav__switch:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }
+.side-nav__switch-track { position: relative; flex: none; width: var(--space-8); height: var(--space-4); border-radius: var(--radius-pill); background: var(--color-nav-fg-low); transition: background-color var(--motion-duration-fast) var(--motion-easing-standard); }
+.side-nav__switch[aria-checked="true"] .side-nav__switch-track { background: var(--color-nav-active-accent); }
+.side-nav__switch-thumb { position: absolute; top: 2px; left: 2px; width: calc(var(--space-4) - 4px); height: calc(var(--space-4) - 4px); border-radius: var(--radius-pill); background: var(--color-nav-bg); transition: transform var(--motion-duration-fast) var(--motion-easing-standard); }
+.side-nav__switch[aria-checked="true"] .side-nav__switch-thumb { transform: translateX(calc(var(--space-8) - var(--space-4))); }

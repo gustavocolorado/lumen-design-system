@@ -29,7 +29,7 @@ Checked on 2026-11-29, in the local dev build (`npm run dev`), in Chrome, deskto
 ## Motion
 
 - Reduced motion is an instant change with no delay (CLAUDE.md allows an instant change or a fade). The five components with their own keyframes (Sequence, AIField, Toast, BarChart, StoryTimeline) rely on the shared rule, not a fade.
-- The site switch sits in the project bar and overrides the system setting in both directions.
+- The site switch sits in the product side navigation, above Configuración (Home and Pagar factura). It overrides the system setting in both directions.
 
 ## Known limits
 
