@@ -14,10 +14,10 @@ const CHROME = 380;
 
 type CaseId = "a" | "b" | "c" | "unreadable";
 const cases: Array<Segment & { value: CaseId; note: string }> = [
-  { value: "a", label: "Todo en orden", tone: "success", note: "PDF digital. Clara lee los 8 datos con confianza alta y cuadra las cuentas." },
-  { value: "b", label: "Dato dudoso", tone: "warning", note: "Escaneo chueco. El RFC llega incompleto y la fecha borrosa: Clara lo marca y propone el RFC de tus proveedores." },
-  { value: "c", label: "Dato mal leído", tone: "critical", note: "Clara leyó $2,900.00 con seguridad, pero subtotal más IVA da $29,000.00. La revisión de cuentas lo atrapa." },
-  { value: "unreadable", label: "No se pudo leer", tone: "neutral", note: "Una foto borrosa. Clara se detiene, explica por qué y te dice qué hacer." },
+  { value: "a", label: "Correcto", tone: "success", note: "PDF digital. Clara lee los 8 datos con confianza alta y cuadra las cuentas." },
+  { value: "b", label: "Dudoso", tone: "warning", note: "Escaneo chueco. El RFC llega incompleto y la fecha borrosa: Clara lo marca y propone el RFC de tus proveedores." },
+  { value: "c", label: "Mala lectura", tone: "critical", note: "Clara leyó $2,900.00 con seguridad, pero subtotal más IVA da $29,000.00. La revisión de cuentas lo atrapa." },
+  { value: "unreadable", label: "Sin lectura", tone: "neutral", note: "Una foto borrosa. Clara se detiene, explica por qué y te dice qué hacer." },
 ];
 
 type FlowMessage = { source: "prism-flow"; phase: string; stepIndex: number; issues: number };
@@ -62,16 +62,15 @@ export function FlowStage() {
 
   return (
     // The stage is always dark: a theme scope keeps its text and controls right in light mode too.
-    <div className="flow-stage" data-theme="dark">
+    <div className="flow-stage">
       <header className="flow-stage__header">
         <div>
-          <p className="flow-stage__eyebrow">Prism · Pagar a proveedor</p>
-          <h1 className="flow-stage__title">De la factura al pago, con Clara</h1>
+          <h1 className="flow-stage__title">Flujos escaneo</h1>
           <p className="flow-stage__note" aria-live="polite">
             {current.note}
           </p>
         </div>
-        <SegmentedControl tone="inverse" legend="Caso de la factura" value={caseId} onChange={(v) => setCaseId(v as CaseId)} segments={cases} />
+        <SegmentedControl tone="inverse" className="flow-stage__cases" legend="Caso de la factura" value={caseId} onChange={(v) => setCaseId(v as CaseId)} segments={cases} />
       </header>
 
       <div className="flow-stage__frame" ref={stageRef}>

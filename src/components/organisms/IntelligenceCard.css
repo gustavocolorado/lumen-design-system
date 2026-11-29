@@ -39,8 +39,9 @@
 /* Narrower, a title or paragraph can take two lines: reserve both so rotating never moves the page. */
 @media (max-width: 1023px) { .intelligence-card__title, .intelligence-card__description { min-height: 2lh; } }
 .intelligence-card__toggle { justify-content: center; padding: 0; margin-left: var(--space-1); color: var(--color-fg-medium-emphasis); }
-/* Small glyph, so it's solid: it stays legible at 12px. The target is still 24px. */
-.intelligence-card__toggle svg { width: var(--space-3); height: var(--space-3); fill: currentColor; stroke-width: 1.5; }
+/* Rule: 12px (size.icon.xs) is only for these small controls, and they use filled glyphs, not line icons.
+   The glyph is solid with no stroke, so it stays legible at 12px. The target is still 24px. */
+.intelligence-card__toggle svg { width: var(--size-icon-xs); height: var(--size-icon-xs); fill: currentColor; stroke: none; }
 .intelligence-card__toggle:hover { color: var(--color-fg-high-emphasis); }
 .intelligence-card__line { display: block; animation: insight-in var(--motion-duration-slow) var(--motion-easing-standard); }
 @keyframes insight-in { from { opacity: 0; } }

@@ -11,7 +11,6 @@ export function IntelligenceLab() {
   return (
     <div className="lab">
       <header className="lab__header">
-        <p className="lab__eyebrow">Exploración · Clara Intelligence</p>
         <h1 className="lab__title">Una sola luz</h1>
         <p className="lab__lede">
           La chispa dice que fue Clara Intelligence; la luz dice qué está haciendo. Un barrido cuando termina algo, una órbita en loop en los

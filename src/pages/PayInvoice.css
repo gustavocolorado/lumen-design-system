@@ -2,7 +2,12 @@
 .pay { display: flex; flex-direction: column; gap: var(--space-6); }
 
 .pay__upload { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-4); align-items: start; }
-.pay__samples { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.pay__samples { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2); margin: 0; padding: 0; list-style: none; min-width: 0; }
+/* Long sample names wrap inside the card instead of running past its edge. */
+.pay__samples .button { width: 100%; height: auto; min-height: var(--size-control-md); justify-content: flex-start; text-align: left; white-space: normal; }
+.pay__samples .button__content { text-align: left; align-items: flex-start; }
+/* The file icon keeps its 16px size and sits on the first line when the name wraps. */
+.pay__samples .button svg { flex: none; }
 
 .pay__review { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
 /* The document stays in view while the user checks fields against it. Explicit height so the PDF fills it. */
@@ -13,7 +18,7 @@
 .pay__pending { display: flex; flex-direction: column; gap: var(--space-2); }
 
 .pay__actions { display: flex; justify-content: flex-end; gap: var(--space-3); padding-top: var(--space-2); }
-.pay__row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pay__row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
 
 .pay__confirm { display: flex; flex-direction: column; gap: var(--space-4); max-width: 720px; }
 

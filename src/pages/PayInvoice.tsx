@@ -290,7 +290,7 @@ function ReviewStep({ state, dispatch, onRetry }: { state: FlowState; dispatch: 
 
         {state.phase === "review" && (
           <div className="pay__actions">
-            <Button variant="ghost" onClick={() => dispatch({ type: "reset" })}>
+            <Button variant="secondary" size="lg" onClick={() => dispatch({ type: "reset" })}>
               Cancelar
             </Button>
             <Button
@@ -409,7 +409,7 @@ function ConfirmStep({ state, dispatch }: { state: FlowState; dispatch: (a: Acti
         />
       </SectionCard>
       <div className="pay__actions">
-        <Button variant="ghost" onClick={() => dispatch({ type: "back" })}>
+        <Button variant="secondary" size="lg" onClick={() => dispatch({ type: "back" })}>
           Regresar
         </Button>
         <Button size="lg" onClick={() => dispatch({ type: "pay" })}>
@@ -438,11 +438,11 @@ function PaidStep({ state, dispatch }: { state: FlowState; dispatch: (a: Action)
         Enviamos {formatMoney(Number(f.total.value))} a {String(f.supplier_name.value)} por {paymentRules.payment_rail}. Te avisamos cuando llegue.
       </p>
       <div className="pay__row">
-        {/* The task is done: no high-emphasis action. The likely next step is medium, leaving is low. */}
-        <Button variant="tonal" onClick={() => dispatch({ type: "reset" })}>
+        {/* Interaction rule for the whole flow: secondary on the left, primary on the right, same size. */}
+        <Button variant="secondary" size="lg" onClick={() => dispatch({ type: "reset" })}>
           Pagar otra factura
         </Button>
-        <Button variant="ghost" onClick={() => (window.location.hash = "#/home")}>
+        <Button size="lg" onClick={() => (window.location.hash = "#/home")}>
           Ir a inicio
         </Button>
       </div>

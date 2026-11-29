@@ -1,10 +1,11 @@
-import { useState, type ReactNode } from "react";
-import { ArrowRight, BarChart3, CreditCard, Home, Maximize2, Minimize2, MoreHorizontal, Plus, Receipt, Settings, Users, Wallet } from "lucide-react";
-import { Button, Card, ConfidenceMarker, Halo, IconButton, Input, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
+import { useEffect, useState, type ReactNode } from "react";
+import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, Minimize2, MoreHorizontal, Pause, Plus, Receipt, Settings, Users, Wallet } from "lucide-react";
+import { Button, Card, ConfidenceMarker, Halo, Icon, IconButton, Input, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
 import { AIField, Alert, CurrencyInput, Field, FileItem, RadioCardGroup, StatCard, useToast } from "../components/molecules";
 import { Banner, BarChart, IntelligenceCard, FileUpload, FileViewer, ReadingProgress, SideNav, Stepper, Table, TopBar, ValidationSummary, type BarDatum } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, FieldSpecimen, ReadingSpecimen, type Tone } from "../demos/IntelligenceSpecimens";
 import { formatMoney } from "../lib/format";
+import { interactionGroups, statusLabel } from "./interactionRules";
 import "./Catalog.css";
 
 /** The same demo on a light and a dark Intelligence surface, side by side (theme scopes). */
@@ -70,6 +71,25 @@ function IntelligenceFields() {
   );
 }
 
+/** Filled document at xs: same silhouette as FileText, with its text lines cut out of the page (evenodd). */
+function FilledFileText() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="icon-scale__filled"
+      style={{ width: "var(--size-icon-xs)", height: "var(--size-icon-xs)", flex: "none" }}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        fillRule="evenodd"
+        fill="currentColor"
+        d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2zM8 8h2v2H8zM8 12h8v2H8zM8 16h8v2H8z"
+      />
+    </svg>
+  );
+}
+
 function Specimen({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   return (
     <section className="specimen" aria-labelledby={`sp-${title}`}>
@@ -94,8 +114,23 @@ function Level({ id, title, intro, children }: { id: string; title: string; intr
   );
 }
 
+const levelIds = ["foundations", "atoms", "molecules", "organisms", "intelligence"] as const;
+type LevelId = (typeof levelIds)[number];
+
+/** The level named in the hash, or Foundations. Plain anchors only: the app's own #/ routes are ignored here. */
+function levelFromHash(): LevelId {
+  const h = window.location.hash.slice(1);
+  return (levelIds as readonly string[]).includes(h) ? (h as LevelId) : "foundations";
+}
+
 export function Catalog() {
   const toast = useToast();
+  const [current, setCurrent] = useState<LevelId>(levelFromHash);
+  useEffect(() => {
+    const onHash = () => setCurrent(levelFromHash());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
   const [rfc, setRfc] = useState("TCA21040");
   const [rfcProvenance, setRfcProvenance] = useState<"review" | "suggested" | "edited">("review");
   const [total, setTotal] = useState<number | null>(2900);
@@ -103,7 +138,7 @@ export function Catalog() {
   const [source, setSource] = useState("src_01");
 
   return (
-    <div className="catalog">
+    <div className="catalog" data-level={current}>
       <header className="catalog__header">
         <h1 className="catalog__title">Prism components</h1>
         <p className="catalog__lede">
@@ -111,12 +146,83 @@ export function Catalog() {
           <strong>New</strong> marks components the invoice flow asked for.
         </p>
         <nav aria-label="Niveles" className="catalog__toc">
-          <a href="#atoms">Atoms</a>
-          <a href="#molecules">Molecules</a>
-          <a href="#organisms">Organisms</a>
-          <a href="#intelligence">Clara Intelligence</a>
+          {(
+            [
+              ["foundations", "Foundations"],
+              ["atoms", "Atoms"],
+              ["molecules", "Molecules"],
+              ["organisms", "Organisms"],
+              ["intelligence", "Clara Intelligence"],
+            ] as const
+          ).map(([id, label]) => (
+            <a key={id} href={`#${id}`} aria-current={current === id ? "true" : undefined} className="catalog__tab">
+              {label}
+            </a>
+          ))}
         </nav>
       </header>
+
+      <Level id="foundations" title="Foundations" intro="The raw decisions every atom reads: sizes come from tokens, never from pixel values.">
+        <Specimen title="Icon sizes" note="Four steps from size.icon. Line icons at sm, md and lg. xs is for small control glyphs and is always filled.">
+          <div className="icon-scale">
+            <figure className="icon-scale__cell">
+              <div className="icon-scale__glyphs">
+                <Icon icon={Pause} size="xs" className="icon-scale__filled" />
+                <FilledFileText />
+              </div>
+              <figcaption className="icon-scale__token">xs · 12 px</figcaption>
+              <span className="icon-scale__note">Relleno. Solo controles pequeños.</span>
+            </figure>
+            <figure className="icon-scale__cell">
+              <div className="icon-scale__glyphs">
+                <Icon icon={Pause} size="sm" />
+                <Icon icon={FileText} size="sm" />
+              </div>
+              <figcaption className="icon-scale__token">sm · 16 px</figcaption>
+              <span className="icon-scale__note">Línea. Texto y controles compactos.</span>
+            </figure>
+            <figure className="icon-scale__cell">
+              <div className="icon-scale__glyphs">
+                <Icon icon={Pause} size="md" />
+                <Icon icon={FileText} size="md" />
+              </div>
+              <figcaption className="icon-scale__token">md · 20 px</figcaption>
+              <span className="icon-scale__note">Línea. Acciones por defecto.</span>
+            </figure>
+            <figure className="icon-scale__cell">
+              <div className="icon-scale__glyphs">
+                <Icon icon={Pause} size="lg" />
+                <Icon icon={FileText} size="lg" />
+              </div>
+              <figcaption className="icon-scale__token">lg · 24 px</figcaption>
+              <span className="icon-scale__note">Línea. Encabezados y estados vacíos.</span>
+            </figure>
+          </div>
+        </Specimen>
+        <Specimen title="Interaction rules" note="How components behave and how screens arrange them. Source: docs/interaction-rules.md.">
+          <div className="rules">
+            {interactionGroups.map((group) => (
+              <section key={group.title} className="rules__group" aria-labelledby={`rules-${group.title}`}>
+                <h4 id={`rules-${group.title}`} className="rules__title">
+                  {group.title}
+                </h4>
+                <dl className="rules__list">
+                  {group.rules.map((r) => (
+                    <div key={r.id} className="rules__item">
+                      <dt className="rules__name">
+                        <span className="rules__id">{r.id}</span> {r.title}
+                      </dt>
+                      <dd className="rules__text">
+                        {r.rule} <Tag status={r.status === "enforced" ? "success" : r.status === "verify" ? "warning" : "neutral"}>{statusLabel[r.status]}</Tag>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ))}
+          </div>
+        </Specimen>
+      </Level>
 
       <Level id="atoms" title="Atoms" intro="The smallest pieces that still do a job.">
         <Specimen title="Button" note="Emphasis pyramid: one high (primary) per view, a few medium (tonal, secondary), the rest low (ghost).">
@@ -365,22 +471,7 @@ export function Catalog() {
             return (
               <div className="stack">
                 <div>
-                  <h4 style={{ marginTop: 0, marginBottom: "var(--space-3)" }}>Fade look + dashed guides + tooltip</h4>
-                  <BarChart
-                    title="Gasto por mes, últimos 12 meses"
-                    data={months}
-                    activeIndex={months.length - 1}
-                    format={(v) => `$${(v / 1e6).toFixed(1)}M`}
-                    look="fade"
-                    dashed
-                    tooltip
-                    max={2000000}
-                    ticks={["$0", "$500K", "$1M", "$1.5M", "$2M"]}
-                    size="md"
-                  />
-                </div>
-                <div>
-                  <h4 style={{ marginTop: "var(--space-6)", marginBottom: "var(--space-3)" }}>With keyboard explore (Tab + arrow keys)</h4>
+                  <h4 style={{ marginTop: 0, marginBottom: "var(--space-3)" }}>Fade look + dashed guides + tooltip, explorable (Tab + arrow keys)</h4>
                   <BarChart
                     title="Gasto por mes, últimos 12 meses (explorable)"
                     data={months}

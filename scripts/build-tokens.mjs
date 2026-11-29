@@ -63,7 +63,8 @@ for (const [k, t] of Object.entries(semantic.typography ?? {})) {
 
 // Sizes
 for (const [group, sizes] of Object.entries(semantic.size ?? {}))
-  for (const [k, v] of Object.entries(sizes)) fixed.push([`--size-${kebab(group)}-${kebab(k)}`, px(v)]);
+  // Keys starting with "$" are notes (e.g. $description), not tokens.
+  for (const [k, v] of Object.entries(sizes)) if (!k.startsWith("$")) fixed.push([`--size-${kebab(group)}-${kebab(k)}`, px(v)]);
 
 // Motion
 for (const [group, values] of Object.entries(semantic.motion ?? {}))

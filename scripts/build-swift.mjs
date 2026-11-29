@@ -85,7 +85,8 @@ const numbers = (entries) => entries.map(([k, v]) => `        static let ${k}: C
 const spacing = numbers(Object.entries(primitive.spacing).map(([k, v]) => [`s${k.replace(".", "_")}`, v]));
 const radius = numbers(Object.entries(semantic.radius).map(([k, v]) => [camel([k]), Number(resolve(v))]));
 const size = numbers([
-  ...Object.entries(semantic.size).flatMap(([group, values]) => Object.entries(values).map(([k, v]) => [camel([group, k]), v])),
+  // Keys starting with "$" are notes, not tokens.
+  ...Object.entries(semantic.size).flatMap(([group, values]) => Object.entries(values).filter(([k]) => !k.startsWith("$")).map(([k, v]) => [camel([group, k]), v])),
   ["targetMin", added["size.target.min"].value],
 ]);
 
