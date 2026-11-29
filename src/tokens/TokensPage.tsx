@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Input, Select, Tag, type TagStatus } from "../components/atoms";
 import { Field, SegmentedControl } from "../components/molecules";
 import { Table, type Column } from "../components/organisms";
+import { iosComponents, matchesComponent, type IosComponent } from "./components";
 import {
   colorScales,
   fontFamilies,
@@ -108,20 +109,69 @@ function matches(row: TokenRow, query: string) {
   return text.includes(query.trim().toLowerCase());
 }
 
+/** Notes are Markdown table cells: only their `code` spans need rendering. */
+const withCode = (text: string): ReactNode => text.split("`").map((part, i) => (i % 2 ? <code key={i} className="tk__name">{part}</code> : part));
+
+const componentColumns: Column<IosComponent>[] = [
+  {
+    key: "component",
+    header: "Component",
+    render: (c) => (
+      <div className="tk__token">
+        <strong className="tk__component">{c.name}</strong>
+        <span className="tk__meta">
+          {c.level} · {c.parity} on iOS · {c.version} {c.status}
+        </span>
+        <span className="tk__meta">Built from: {c.builtFrom.replace(/`/g, "")}</span>
+        <code className="tk__code">{c.file}</code>
+      </div>
+    ),
+  },
+  {
+    key: "notes",
+    header: "What differs on iOS",
+    render: (c) => (
+      <details className="tk__note tk__note--wide">
+        <summary>
+          {c.notes.length} iOS {c.notes.length === 1 ? "note" : "notes"}
+          <span className="visually-hidden"> for {c.name}</span>
+        </summary>
+        <ul>
+          {c.notes.map((n) => (
+            <li key={n.use}>
+              <strong>{n.use}:</strong> {withCode(n.note)}
+            </li>
+          ))}
+        </ul>
+      </details>
+    ),
+  },
+  { key: "ios", header: "iOS", render: () => <Tag status="info">Has iOS notes</Tag> },
+];
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+type CategoryFilter = Category | "all" | "components";
+
 function SemanticView() {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<Category | "all">("color");
+  const [category, setCategory] = useState<CategoryFilter>("color");
   const [ios, setIos] = useState<IosStatus | "all">("all");
   const found = rows.filter((r) => (category === "all" || r.category === category) && (ios === "all" || r.ios === ios) && matches(r, query));
+  // Components show up in any search. The "On iOS" filter is a token status, so it hides them.
+  const searching = query.trim() !== "";
+  const components = ios === "all" && (searching || category === "all" || category === "components") ? iosComponents.filter((c) => matchesComponent(c, query)) : [];
+  const summary = [components.length > 0 && plural(components.length, "component"), found.length > 0 && plural(found.length, "token")].filter(Boolean).join(" · ");
 
   return (
     <>
       <div className="tk__filters">
-        <Field label="Search by name or value">{(control) => <Input {...control} type="search" value={query} onChange={(e) => setQuery(e.target.value)} />}</Field>
+        <Field label="Search tokens and components">{(control) => <Input {...control} type="search" value={query} onChange={(e) => setQuery(e.target.value)} />}</Field>
         <Field label="Category">
           {(control) => (
-            <Select {...control} value={category} onChange={(e) => setCategory(e.target.value as Category | "all")}>
+            <Select {...control} value={category} onChange={(e) => setCategory(e.target.value as CategoryFilter)}>
               <option value="all">All categories</option>
+              <option value="components">Components with iOS notes</option>
               {Object.entries(categories).map(([key, label]) => (
                 <option key={key} value={key}>
                   {label}
@@ -144,8 +194,13 @@ function SemanticView() {
         </Field>
       </div>
       <p className="tk__count" role="status">
-        {found.length === 0 ? "No tokens match. Clear the search or change a filter." : `${found.length} ${found.length === 1 ? "token" : "tokens"}`}
+        {summary || "Nothing matches. Clear the search or change a filter."}
       </p>
+      {components.length > 0 && (
+        <section className="tk__panel">
+          <Table caption="Components with iOS notes" columns={componentColumns} rows={components} rowKey={(c) => c.name} className="tk__table" />
+        </section>
+      )}
       {(Object.keys(categories) as Category[]).map((key) => {
         const group = found.filter((r) => r.category === key);
         if (!group.length) return null;

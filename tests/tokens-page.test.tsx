@@ -6,6 +6,7 @@ import { TokensPage } from "../src/tokens/TokensPage";
 import { handWrittenColors, iosNotes, rows } from "../src/tokens/model";
 import css from "../src/styles/tokens.css?raw";
 import swift from "../native/ios/PrismTokens.swift?raw";
+import { iosComponents } from "../src/tokens/components";
 
 afterEach(cleanup);
 
@@ -54,8 +55,28 @@ describe("tokens page", () => {
     render(<TokensPage />);
     const search = screen.getByRole("searchbox", { name: /search/i });
     fireEvent.change(search, { target: { value: "fg.link" } });
-    expect(screen.getByRole("status").textContent).toBe("1 token");
+    expect(screen.getByRole("status").textContent).toMatch(/^\d+ components? · 1 token$/);
     fireEvent.change(search, { target: { value: "zzz" } });
-    expect(screen.getByRole("status").textContent).toContain("No tokens match");
+    expect(screen.getByRole("status").textContent).toContain("Nothing matches");
   });
+
+  it("finds a component by name and shows its iOS notes", () => {
+    render(<TokensPage />);
+    fireEvent.change(screen.getByRole("searchbox", { name: /search/i }), { target: { value: "AIField" } });
+    expect(screen.getByRole("table", { name: "Components with iOS notes" }).textContent).toContain("AIField");
+    expect(screen.getByText(/iOS notes?$/, { selector: "summary" })).toBeTruthy();
+  });
+
+  it("lists every component file from the category filter, with axe passing", async () => {
+    const { container } = render(
+      <main>
+        <TokensPage />
+      </main>,
+    );
+    fireEvent.change(screen.getByRole("combobox", { name: /category/i }), { target: { value: "components" } });
+    expect(screen.getByRole("status").textContent).toBe(`${iosComponents.length} components`);
+    expect(iosComponents.length).toBe(10);
+    const result = await axe.run(container, { rules: { "color-contrast": { enabled: false } } });
+    expect(result.violations.map((v) => v.id)).toEqual([]);
+  }, 60000);
 });
