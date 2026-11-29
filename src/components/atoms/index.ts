@@ -13,3 +13,4 @@ export { Halo, type HaloMode } from "./Halo";
 export { ThemeScope } from "./ThemeScope";
 export { ProgressBar } from "./ProgressBar";
 export { IconButton } from "./IconButton";
+export { IntelligenceChip } from "./IntelligenceChip";

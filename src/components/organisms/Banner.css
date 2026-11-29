@@ -44,6 +44,9 @@
 /* intelligence: the Intelligence surface (white in light, near-black in dark) lit by a Halo ring; the sparkle sits on the gradient tile. */
 .banner--intelligence { background: var(--color-intelligence-surface); color: var(--color-intelligence-on-surface); overflow: visible; }
 .banner--intelligence .banner__mark { background: var(--color-gradient-intelligence-mark); color: var(--color-intelligence-on-gradient); }
+/* The chip mark at banner size: the same mark as the card, at the control size. */
+.banner__chip { flex: none; }
+.banner__chip .intelligence-chip__mark { width: var(--size-control-lg); height: var(--size-control-lg); }
 .banner--intelligence .banner__eyebrow,
 .banner--intelligence .banner__description { color: var(--color-intelligence-on-surface-low); }
 .banner--intelligence .banner__body,
