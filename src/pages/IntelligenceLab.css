@@ -1,14 +1,14 @@
 /* Exploration page. Layout only; every visual comes from Halo, ReadingRing, Banner, Button and Input. */
 .lab {
   min-height: 100vh;
-  padding: var(--space-12) var(--space-8) var(--space-16);
+  padding: var(--space-10) max(var(--space-6), calc((100% - 1120px) / 2 + var(--space-6))) var(--space-16);
   background: var(--color-intelligence-surface);
   color: var(--color-intelligence-on-surface);
 }
-.lab__header { max-width: 72ch; margin: 0 auto var(--space-12); text-align: center; }
+.lab__header { max-width: 800px; margin: 0 auto var(--space-12); text-align: center; }
 .lab__eyebrow { margin: 0 0 var(--space-2); font: var(--font-caption-lg); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-intelligence-on-surface-low); }
 .lab__title { margin: 0; font: var(--font-display-lg); letter-spacing: var(--tracking-display-lg); }
-.lab__lede { margin: var(--space-3) 0 0; font: var(--font-body-lg); color: var(--color-intelligence-on-surface-low); }
+.lab__lede { margin: var(--space-3) 0 var(--space-4); font: var(--font-body-lg); color: var(--color-intelligence-on-surface-low); }
 
 .lab__grid {
   display: grid;

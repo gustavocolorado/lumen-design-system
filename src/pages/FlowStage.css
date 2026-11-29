@@ -3,13 +3,13 @@
   display: flex;
   flex-direction: column;
   min-height: calc(100vh - var(--size-control-lg));
-  padding: var(--space-8) var(--space-12);
-  background: var(--color-gradient-stage);
-  color: var(--color-intelligence-on-surface);
+  padding: var(--space-10) max(var(--space-6), calc((100% - 1120px) / 2 + var(--space-6)));
+  background: var(--color-bg-base);
+  color: var(--color-fg-high-emphasis);
 }
-.flow-stage__header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; margin-bottom: var(--space-6); }
+.flow-stage__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-6); flex-wrap: nowrap; margin-bottom: var(--space-6); }
 .flow-stage__eyebrow { margin: 0 0 var(--space-2); font: var(--font-caption-lg); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-intelligence-on-surface-low); }
-.flow-stage__title { margin: 0; font: var(--font-heading-lg); letter-spacing: var(--tracking-heading-lg); }
+.flow-stage__title { margin: 0; font: var(--font-display-lg); letter-spacing: var(--tracking-display-lg); }
 .flow-stage__note { max-width: 64ch; margin: var(--space-2) 0 0; min-height: 2lh; font: var(--font-body-md); color: var(--color-intelligence-on-surface-low); }
 
 /* stageshow: the window keeps its device shape and runs past its own foot, which fades into the stage. */
@@ -27,3 +27,10 @@
 
 .flow-stage__footer { display: flex; align-items: flex-end; gap: var(--space-8); margin-top: var(--space-6); }
 .flow-stage__footer .story { flex: 1; }
+
+/* Case tabs: top right, flat, 14px. No pill or border; the selected case carries an underline. */
+.flow-stage__cases { border: 0; border-radius: 0; background: none; padding: 0; gap: var(--space-2); }
+.flow-stage__cases .segmented__option { min-height: var(--size-control-md); padding: 0 var(--space-3); border-radius: 0; background: none; font: var(--font-label-md); color: var(--color-intelligence-on-surface); box-shadow: inset 0 -2px 0 transparent; }
+.flow-stage__cases .segmented__option:hover { background: none; color: var(--color-fg-high-emphasis); }
+.flow-stage__cases .segmented__option--selected { background: none; color: var(--color-fg-high-emphasis); box-shadow: inset 0 -2px 0 var(--color-border-focus); }
+.flow-stage__header > div:first-child { flex: 1 1 auto; min-width: 0; }
