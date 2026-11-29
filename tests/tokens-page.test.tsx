@@ -45,7 +45,7 @@ describe("tokens page", () => {
           <TokensPage />
         </main>,
       );
-      fireEvent.click(screen.getByRole("radio", { name: view }));
+      fireEvent.click(screen.getByRole("tab", { name: view }));
       const result = await axe.run(container, { rules: { "color-contrast": { enabled: false } } });
       expect(result.violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);
     }, 60000);

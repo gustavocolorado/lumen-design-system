@@ -10,7 +10,7 @@ const items: Array<NavItem & { id: Section }> = [
   { id: "inicio", label: "Inicio", icon: Home, href: "#/home" },
   { id: "tarjetas", label: "Tarjetas", icon: CreditCard, href: "#/home" },
   { id: "gastos", label: "Gastos", icon: Receipt, href: "#/home" },
-  { id: "pagos", label: "Pagos", icon: Wallet, href: "#/home" },
+  { id: "pagos", label: "Pagos", icon: Wallet, href: "#/pagar" },
   { id: "proveedores", label: "Proveedores", icon: Users, href: "#/home" },
   { id: "reportes", label: "Reportes", icon: BarChart3, href: "#/home" },
 ];
@@ -31,6 +31,7 @@ export function AppShell({ active, children }: AppShellProps) {
         companyMeta="México · MXN"
         items={items.map((i) => ({ ...i, active: i.id === active }))}
         footerItem={{ label: "Configuración", icon: Settings, href: "#/home" }}
+        motionSwitch
       />
       <div className="app-shell__main">
         <TopBar

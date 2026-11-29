@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
-import { ThemeProvider, resolvedTheme, useTheme } from "./lib/theme";
+import { ThemeProvider } from "./lib/theme";
 import { Catalog } from "./catalog/Catalog";
 import { ToastProvider } from "./components/molecules";
-import { Icon } from "./components/atoms";
-import { Moon, Sun } from "lucide-react";
 import { BeforeAfter } from "./pages/BeforeAfter";
 import { Home } from "./pages/Home";
 import { IOSReview } from "./pages/IOSReview";
@@ -46,15 +44,9 @@ export function App() {
   );
 }
 
-function Pages({ route }: { route: Route }) {
-  const { theme, setTheme } = useTheme();
-
-  // Product screens render full-bleed, without the project bar, so they match the screenshots.
-  if (route === "home") return <Home />;
-  if (route === "pay") return <PayInvoice />;
-
+/** The project bar: the page tabs and the theme toggle. Shown above every screen. */
+function DevBar({ route }: { route: Route }) {
   return (
-    <>
       <div className="dev-bar">
         <nav aria-label="Páginas del proyecto" className="dev-bar__nav">
           <a href="#/components" aria-current={route === "components" ? "page" : undefined}>
@@ -69,30 +61,34 @@ function Pages({ route }: { route: Route }) {
           <a href="#/ios" aria-current={route === "ios" ? "page" : undefined}>
             iOS nativo
           </a>
-          <a href="#/home">Home</a>
-          <a href="#/pagar">Pagar factura</a>
+          <a href="#/home" aria-current={route === "home" ? "page" : undefined}>Home</a>
+          <a href="#/pagar" aria-current={route === "pay" ? "page" : undefined}>Pagar factura</a>
           <a href="#/flujo" aria-current={route === "stage" ? "page" : undefined}>
             Flujo en escena
           </a>
         </nav>
-        <button
-          type="button"
-          className="dev-bar__mode"
-          onClick={() => setTheme(resolvedTheme(theme) === "dark" ? "light" : "dark")}
-          aria-label={resolvedTheme(theme) === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-          title={resolvedTheme(theme) === "dark" ? "Modo claro" : "Modo oscuro"}
-        >
-          <Icon icon={resolvedTheme(theme) === "dark" ? Sun : Moon} size="sm" />
-        </button>
       </div>
-      <main>
+  );
+}
+
+function Pages({ route }: { route: Route }) {
+
+  // The project bar sits on every screen, product screens included, so the tabs read the same everywhere.
+  return (
+    <>
+      <DevBar route={route} />
+      {route === "home" && <Home />}
+      {route === "pay" && <PayInvoice />}
+      {route !== "home" && route !== "pay" && (
+        <main>
         {route === "components" && <Catalog />}
         {route === "before-after" && <BeforeAfter />}
         {route === "intelligence" && <IntelligenceLab />}
         {route === "stage" && <FlowStage />}
         {route === "ios" && <IOSReview />}
         {route === "tokens" && <TokensPage />}
-      </main>
+        </main>
+      )}
     </>
   );
 }

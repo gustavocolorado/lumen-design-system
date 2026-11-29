@@ -65,3 +65,40 @@
   background: var(--color-nav-active-accent);
 }
 .side-nav__footer { margin-top: auto; }
+
+/* Motion switch above Configuración: a labelled switch in the nav colors, keyboard operable, with a visible focus ring. */
+.side-nav__footer { display: flex; flex-direction: column; gap: var(--space-2); }
+
+/* Configuración: a nav item that opens a panel. Open, it takes the active look, so it's clear the panel is open. */
+.side-nav__item.side-nav__group { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; }
+/* Open Configuración is a secondary active state: neutral, no accent bar, so the page's own item keeps the primary one. */
+.side-nav__item.side-nav__group.side-nav__item--active { background: var(--color-nav-item-hover); }
+.side-nav__item.side-nav__group.side-nav__item--active::before { content: none; }
+.side-nav__item.side-nav__group.side-nav__item--active svg { color: var(--color-nav-fg); }
+.side-nav__group-label { flex: 1; min-width: 0; }
+/* The panel sits at the same margin as the nav items, not indented under them. */
+.side-nav__group-items { display: flex; flex-direction: column; padding-top: var(--space-1); }
+/* Configuración sections: same look as the nav items, one level in (the same as their label), with a visible focus ring. */
+.side-nav__sub { display: flex; align-items: center; height: var(--size-control-md); padding: 0 var(--space-3); border-radius: var(--radius-control); color: var(--color-nav-fg); font: var(--font-label-md); text-decoration: none; }
+.side-nav__sub:hover { background: var(--color-nav-item-hover); }
+.side-nav__sub:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }
+/* Subtitles inside the Configuración panel: the sections are named, so accessibility settings read apart from account links. */
+.side-nav__section { display: flex; flex-direction: column; gap: var(--space-1); }
+.side-nav__section + .side-nav__section { margin-top: var(--space-3); }
+.side-nav__section-title { margin: 0; padding: 0 var(--space-3); font: var(--font-label-sm); color: var(--color-nav-fg-low); }
+
+/* Short windows: the sidebar keeps its full height. Logo, company and footer stay in place; the navigation
+   in the middle scrolls, so Configuración is always on screen. */
+.side-nav { overflow: hidden; }
+.side-nav > * { flex: none; }
+.side-nav__nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+/* The Configuración panel can't push the trigger off screen: on short windows the panel scrolls inside its own limit. */
+.side-nav__group-items { max-height: 50vh; overflow-y: auto; }
+
+/* The theme switch in page content: top right of its page, same control as the sidebar's. */
+/* Same inset as the page content (the Componentes column), so the switch lines up with the content on every page. */
+.page-theme { position: absolute; top: var(--space-6); right: max(var(--space-6), calc((100% - 1120px) / 2 + var(--space-6))); width: auto; }
+
+
+/* Switches in the sidebar fill the panel width; their look comes from the Switch atom (tone nav). */
+.side-nav__footer .switch { width: 100%; }

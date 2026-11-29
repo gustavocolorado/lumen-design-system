@@ -2,3 +2,8 @@
 .page-header__title { margin: 0; font: var(--font-heading-lg); letter-spacing: var(--tracking-heading-lg); color: var(--color-fg-high-emphasis); }
 .page-header__description { margin: var(--space-1) 0 0; font: var(--font-body-lg); color: var(--color-fg-medium-emphasis); }
 .page-header__actions { display: flex; gap: var(--space-3); }
+
+/* Narrow screens: the actions wrap under the title instead of running past the edge. */
+@media (max-width: 720px) {
+  .page-header__actions { flex-wrap: wrap; max-width: 100%; }
+}

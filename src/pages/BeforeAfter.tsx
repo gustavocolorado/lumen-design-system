@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Icon } from "../components/atoms";
+import { SegmentedControl } from "../components/molecules";
+import { ThemeSwitch } from "../components/organisms";
 import before from "../../screens/home.png";
 import "./BeforeAfter.css";
 
@@ -72,21 +74,18 @@ export function BeforeAfter() {
           </p>
         </div>
         <div className="ba__controls">
-        <div className="ba__modes" role="group" aria-label="Tema del después">
-          <button type="button" className="ba__mode" aria-pressed={afterTheme === "light"} onClick={() => setAfterTheme("light")}>
-            Claro
-          </button>
-          <button type="button" className="ba__mode" aria-pressed={afterTheme === "dark"} onClick={() => setAfterTheme("dark")}>
-            Oscuro
-          </button>
-        </div>
-        <div className="ba__modes" role="group" aria-label="Modo de comparación">
-          <button type="button" className="ba__mode" aria-pressed={mode === "slider"} onClick={() => setMode("slider")}>
-            Deslizador
-          </button>
-          <button type="button" className="ba__mode" aria-pressed={mode === "side"} onClick={() => setMode("side")}>
-            Lado a lado
-          </button>
+        <div className="ba__switches">
+          <ThemeSwitch checked={afterTheme === "dark"} onToggle={() => setAfterTheme(afterTheme === "dark" ? "light" : "dark")} />
+          <SegmentedControl
+            size="sm"
+            legend="Modo de comparación"
+            value={mode === "side" ? "side" : "slider"}
+            onChange={(v) => setMode(v as Mode)}
+            segments={[
+              { value: "slider", label: "Dividido" },
+              { value: "side", label: "Comparar" },
+            ]}
+          />
         </div>
         </div>
       </header>

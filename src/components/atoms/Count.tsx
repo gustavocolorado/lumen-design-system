@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { cx } from "../../lib/cx";
+import { prefersReducedMotion } from "../../lib/motion";
 import "./Count.css";
 
 type CountProps = {
@@ -17,11 +18,13 @@ const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
  * With reduced motion the global rule makes the roll instant, so the number simply appears.
  */
 export function Count({ value, className }: CountProps) {
-  const [rolled, setRolled] = useState(false);
+  // With reduced motion the number is already at its value on first paint: no roll, not even a 0.01ms one.
+  const [rolled, setRolled] = useState(prefersReducedMotion);
   useEffect(() => {
+    if (rolled) return;
     const id = requestAnimationFrame(() => setRolled(true));
     return () => cancelAnimationFrame(id);
-  }, []);
+  }, [rolled]);
 
   const chars = [...value];
   const digitCount = chars.filter((c) => DIGITS.includes(c)).length;

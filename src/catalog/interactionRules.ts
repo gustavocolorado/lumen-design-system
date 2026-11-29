@@ -38,7 +38,7 @@ export const interactionGroups: Array<{ title: string; rules: InteractionRule[] 
   {
     title: "Motion and Intelligence",
     rules: [
-      { id: "R16", title: "Reduced motion", rule: "With reduced motion, movement becomes an instant change or a fade, and delays are removed.", status: "verify" },
+            { id: "R16", title: "Reduced motion, and a site switch", rule: "Reduced motion is an instant change with no delay. It follows the system setting, or the site's own switch.", status: "enforced" },
       { id: "R17", title: "One meaning per light", rule: "A beam marks a value Clara read. A lit ring marks a suggestion waiting for confirmation.", status: "enforced" },
       { id: "R18", title: "Motion explains the AI", rule: "Reading motion shows the step Clara is on, in reading order.", status: "convention" },
     ],

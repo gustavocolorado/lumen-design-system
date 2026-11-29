@@ -1,7 +1,10 @@
 .ba { margin: 0; padding: var(--space-10) max(var(--space-6), calc((100% - 1120px) / 2 + var(--space-6))) var(--space-16); }
-.ba__header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; margin-bottom: var(--space-6); }
+.ba__header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); flex-wrap: nowrap; margin-bottom: var(--space-6); }
+/* The text takes the room the controls leave; the controls keep their place on the right. */
+.ba__header > div:first-child { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 720px) { .ba__header { flex-wrap: wrap; } }
 .ba__title { margin: 0; font: var(--font-display-lg); letter-spacing: var(--tracking-display-lg); }
-.ba__lede { max-width: 800px; margin: var(--space-3) 0 var(--space-4); font: var(--font-body-lg); color: var(--color-fg-medium-emphasis); }
+.ba__lede { max-width: 600px; margin: var(--space-3) 0 var(--space-4); font: var(--font-body-md); color: var(--color-fg-medium-emphasis); }
 .ba__modes { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-pill); background: var(--color-bg-surface); }
 .ba__mode { min-height: var(--size-control-sm); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); background: none; font: var(--font-label-md); color: var(--color-fg-medium-emphasis); cursor: pointer; }
 .ba__mode:hover { background: var(--color-bg-hover); color: var(--color-fg-high-emphasis); }
@@ -66,3 +69,19 @@
 
 /* Two groups in the header: the theme of the live page, then the comparison mode. */
 .ba__controls { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-start; }
+
+/* Narrow screens: the frame takes the full width and the labels sit above it, not in the gutters. */
+@media (max-width: 720px) {
+  .ba__stage--slider { margin: 0; }
+  .ba__stage--slider .ba__viewport { margin: 0; }
+  .ba__chip, .ba__chip--after { position: static; transform: none; margin-bottom: var(--space-2); }
+  .ba__chip--after { display: block; width: max-content; margin-left: auto; }
+  .ba__stage--slider { display: flex; flex-direction: column; }
+}
+
+/* Two switches for comparison, side by side. */
+.ba__switches { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+
+/* The two controls stay on one row, on the same line as the title. */
+.ba__controls { flex: none; }
+.ba__switches { flex-wrap: nowrap; }

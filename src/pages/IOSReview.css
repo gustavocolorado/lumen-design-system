@@ -1,4 +1,4 @@
-.ios { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-10) max(var(--space-6), calc((100% - 1120px) / 2 + var(--space-6))); color: var(--color-fg-high-emphasis); }
+.ios { position: relative; display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-10) max(var(--space-6), calc((100% - 1120px) / 2 + var(--space-6))); color: var(--color-fg-high-emphasis); }
 .ios__intro { max-width: none; }
 .ios__heading { margin: 0; font: var(--font-display-lg); letter-spacing: var(--tracking-display-lg); }
 .ios__lead { max-width: 800px; margin: var(--space-3) 0 var(--space-4); font: var(--font-body-lg); color: var(--color-fg-medium-emphasis); }
@@ -77,3 +77,10 @@
 .ios__note-body { display: grid; justify-items: start; gap: var(--space-2); }
 .ios__note-title { margin: 0; font: var(--font-subheading-md); }
 .ios__note-text { margin: 0; font: var(--font-body-md); color: var(--color-fg-medium-emphasis); }
+
+/* Narrow screens: the phone mockups shrink to the screen instead of overflowing it. */
+@media (max-width: 720px) {
+  .ios__layout, .ios__phones { min-width: 0; width: 100%; }
+  .ios__phones { flex-wrap: nowrap; flex-direction: column; align-items: center; }
+  .ios__phone { max-width: 100%; }
+}

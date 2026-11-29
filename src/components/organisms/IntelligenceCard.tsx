@@ -5,6 +5,7 @@ import { Icon } from "../atoms/Icon";
 import { IntelligenceChip } from "../atoms/IntelligenceChip";
 import { Card, type InsightSparkle } from "../atoms/Card";
 import "./IntelligenceCard.css";
+import { prefersReducedMotion } from "../../lib/motion";
 
 export type Insight = {
   /** What Clara noticed. One short sentence, no final period. */
@@ -42,7 +43,7 @@ export function IntelligenceCard({ insights, actionLabel = "Revisar", onAction, 
   const [held, setHeld] = useState(false);
   const [picked, setPicked] = useState(false);
   const textId = useId();
-  const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const reduced = prefersReducedMotion();
   const rotating = insights.length > 1 && !paused && !held && !reduced;
 
   useEffect(() => {
