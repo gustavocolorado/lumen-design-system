@@ -1,0 +1,74 @@
+.ios { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-8) var(--space-6); color: var(--color-fg-high-emphasis); }
+.ios__intro { max-width: 68ch; }
+.ios__heading { margin: 0 0 var(--space-2); font: var(--font-heading-lg); letter-spacing: var(--tracking-heading-lg); }
+.ios__lead { margin: 0; font: var(--font-body-lg); color: var(--color-fg-medium-emphasis); }
+
+.ios__layout { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-10); }
+.ios__phones { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.ios__figure { margin: 0; width: calc(var(--space-24) * 4); max-width: 100%; }
+.ios__caption { margin-bottom: var(--space-3); font: var(--font-label-md); color: var(--color-fg-medium-emphasis); }
+
+/* The phone. SF is the platform font: the native screen doesn't ship Prism's web families. */
+.ios__phone {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--space-2) solid var(--color-bg-inverse);
+  border-radius: var(--space-12);
+  background: var(--color-bg-base);
+}
+.ios__phone * { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+
+.ios__status { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-6) 0; font: var(--font-label-md); }
+.ios__island { width: var(--space-24); height: var(--space-6); border-radius: var(--radius-pill); background: var(--color-bg-inverse); }
+
+.ios__nav { position: relative; display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+.ios__nav > .ios__pin { position: absolute; top: var(--space-3); right: var(--space-4); }
+.ios__back { display: inline-flex; align-items: center; justify-self: start; min-height: var(--size-control-lg); font: var(--font-body-lg); color: var(--color-fg-link); }
+.ios__title { display: grid; font: var(--font-heading-md); }
+.ios__subtitle { display: flex; align-items: center; gap: var(--space-2); font: var(--font-body-sm); color: var(--color-fg-low-emphasis); overflow-wrap: anywhere; }
+
+.ios__content { display: flex; flex-direction: column; gap: var(--space-3); padding: 0 var(--space-4) var(--space-4); }
+.ios__group { margin: 0; border-radius: var(--radius-control); background: var(--color-bg-surface); }
+.ios__link { display: flex; align-items: center; gap: var(--space-3); min-height: var(--size-field-md); padding: var(--space-2) var(--space-4); }
+.ios__file { display: grid; flex: 1; min-width: 0; font: var(--font-body-lg); }
+
+.ios__summary { padding: var(--space-4); border: 1px solid var(--color-intelligence-border); border-radius: var(--radius-card); background: var(--color-bg-surface); }
+.ios__chip { display: flex; align-items: center; gap: var(--space-2); margin: 0; font: var(--font-label-md); color: var(--color-intelligence-fg); }
+.ios__chip .ios__pin { margin-left: auto; }
+.ios__summary-title { margin: var(--space-2) 0 0; font: var(--font-heading-sm); }
+.ios__issues { margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.ios__issue { display: flex; align-items: center; gap: var(--space-3); min-height: var(--size-control-lg); padding: var(--space-2) 0; border-top: 1px solid var(--color-border-subtle); }
+.ios__issue-icon { display: inline-flex; }
+.ios__issue-icon--review, .ios__row--review .ios__reason { color: var(--color-fg-warning); }
+.ios__issue-icon--mismatch, .ios__row--mismatch .ios__reason { color: var(--color-fg-critical); }
+
+.ios__marker { display: flex; justify-content: flex-end; gap: var(--space-1); height: 0; }
+.ios__marker .ios__pin { translate: 0 var(--space-1); }
+.ios__section { margin: var(--space-2) var(--space-4) 0; font: var(--font-label-sm); color: var(--color-fg-low-emphasis); }
+.ios__row { display: grid; gap: var(--space-0_5); padding: var(--space-3) var(--space-4); }
+.ios__row + .ios__row { border-top: 1px solid var(--color-border-subtle); }
+.ios__row--review { box-shadow: inset var(--space-1) 0 0 var(--color-border-warning); }
+.ios__row--mismatch { box-shadow: inset var(--space-1) 0 0 var(--color-border-critical); }
+.ios__label { font: var(--font-body-sm); color: var(--color-fg-low-emphasis); }
+.ios__value { margin: 0; font: var(--font-body-lg); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ios__help { display: grid; justify-items: start; gap: var(--space-2); margin: var(--space-2) 0 0; }
+.ios__reason { display: flex; gap: var(--space-2); font: var(--font-body-md); }
+.ios__suggest { display: inline-flex; align-items: center; min-height: var(--size-control-lg); padding: 0 var(--space-4); border-radius: var(--radius-pill); background: var(--color-tonal-bg); font: var(--font-label-md); color: var(--color-tonal-fg); }
+
+.ios__bar { position: relative; display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-2); border-top: 1px solid var(--color-border-subtle); background: var(--color-bg-surface); }
+.ios__bar > .ios__pin { position: absolute; top: calc(var(--space-3) * -1); right: var(--space-4); }
+.ios__cta { display: flex; align-items: center; justify-content: center; min-height: var(--size-control-lg); border-radius: var(--radius-pill); background: var(--color-primary-base); font: var(--font-label-lg); color: var(--color-fg-on-primary); }
+.ios__home { justify-self: center; width: calc(var(--space-24) + var(--space-8)); height: var(--space-1); border-radius: var(--radius-pill); background: var(--color-bg-inverse); }
+
+/* Annotation pins: document chrome, not part of the iOS design. */
+.ios__pin { display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--space-6); height: var(--space-6); border-radius: var(--radius-pill); background: var(--color-selection-base); font: var(--font-caption-lg); color: var(--color-selection-fg); }
+.ios__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.ios__notes { flex: 1; min-width: min(100%, calc(var(--space-24) * 3)); max-width: 56ch; }
+.ios__notes-title { margin: 0 0 var(--space-4); font: var(--font-heading-sm); }
+.ios__list { display: flex; flex-direction: column; gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
+.ios__note { display: flex; gap: var(--space-3); }
+.ios__note-body { display: grid; justify-items: start; gap: var(--space-2); }
+.ios__note-title { margin: 0; font: var(--font-subheading-md); }
+.ios__note-text { margin: 0; font: var(--font-body-md); color: var(--color-fg-medium-emphasis); }

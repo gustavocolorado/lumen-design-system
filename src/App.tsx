@@ -4,16 +4,18 @@ import { Catalog } from "./catalog/Catalog";
 import { ToastProvider } from "./components/molecules";
 import { BeforeAfter } from "./pages/BeforeAfter";
 import { Home } from "./pages/Home";
+import { IOSReview } from "./pages/IOSReview";
 import { IntelligenceLab } from "./pages/IntelligenceLab";
 import { PayInvoice } from "./pages/PayInvoice";
 import { FlowStage } from "./pages/FlowStage";
 import { TokenPreview } from "./TokenPreview";
 
-type Route = "components" | "tokens" | "home" | "before-after" | "intelligence" | "pay" | "stage";
+type Route = "components" | "tokens" | "home" | "before-after" | "intelligence" | "pay" | "stage" | "ios";
 
 // Hash routes that start with "#/" are pages; plain anchors (#atoms) stay on the current page.
 const readRoute = (): Route => {
   const hash = window.location.hash;
+  if (hash.startsWith("#/ios")) return "ios";
   if (hash.startsWith("#/tokens")) return "tokens";
   if (hash.startsWith("#/home")) return "home";
   if (hash.startsWith("#/before-after")) return "before-after";
@@ -65,6 +67,9 @@ function Pages({ route }: { route: Route }) {
           <a href="#/intelligence" aria-current={route === "intelligence" ? "page" : undefined}>
             Luz de IA
           </a>
+          <a href="#/ios" aria-current={route === "ios" ? "page" : undefined}>
+            iOS nativo
+          </a>
           <a href="#/home">Home</a>
           <a href="#/pagar">Pagar factura</a>
           <a href="#/flujo" aria-current={route === "stage" ? "page" : undefined}>
@@ -85,6 +90,7 @@ function Pages({ route }: { route: Route }) {
         {route === "before-after" && <BeforeAfter />}
         {route === "intelligence" && <IntelligenceLab />}
         {route === "stage" && <FlowStage />}
+        {route === "ios" && <IOSReview />}
         {route === "tokens" && (
           <div className="app">
             <h1 className="app-title">Prism tokens</h1>
