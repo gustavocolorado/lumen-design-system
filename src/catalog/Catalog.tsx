@@ -141,6 +141,7 @@ export function Catalog() {
   const [segA, setSegA] = useState("one");
   const [tabA, setTabA] = useState("one");
   const [tabB, setTabB] = useState("one");
+  const [tabC, setTabC] = useState("ok");
 
   return (
     <div className="catalog" data-level={current}>
@@ -304,7 +305,8 @@ export function Catalog() {
           </ThemeScope>
         </Specimen>
         <Specimen title="Tag · glass-light" note="Light variant: saturated solid colors for tables and lists. Text keeps status color (5.3:1+ contrast).">
-          <div className="row" style={{ background: "#FFFFFF", padding: "var(--space-3)", borderRadius: "var(--radius-md)" }}>
+          <ThemeScope theme="light">
+          <div className="row" style={{ background: "var(--color-bg-surface)", padding: "var(--space-3)", borderRadius: "var(--radius-md)" }}>
             <Tag variant="glass-light">Programado</Tag>
             <Tag status="info" variant="glass-light">En proceso</Tag>
             <Tag status="success" variant="glass-light">Pagado</Tag>
@@ -313,6 +315,7 @@ export function Catalog() {
             <Tag status="advice" variant="glass-light">Sugerencia</Tag>
             <Tag status="intelligence" variant="glass-light">Leída por Clara</Tag>
           </div>
+          </ThemeScope>
         </Specimen>
         <Specimen title="ConfidenceMarker · New" note="Where a value came from, in words and an icon.">
           <div className="row">
@@ -354,6 +357,11 @@ export function Catalog() {
         <Specimen title="Tabs · ajustado" note="Hug: each tab is as wide as its label. Use it when the sections have different names and lengths, such as the five levels of this catalog. Source: components/tabs.md.">
           <div className="stack">
             <Tabs width="hug" label="Ejemplo ajustado" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value={tabA} onChange={setTabA} />
+          </div>
+        </Specimen>
+        <Specimen title="Tabs · con estado" note="Hug tabs with a status dot in a semantic color. The dot is decoration: the label carries the meaning. Used for the invoice cases on Flujos escaneo.">
+          <div className="stack">
+            <Tabs width="hug" label="Estado de la factura" items={[{ id: "ok", label: "Correcto", tone: "success" }, { id: "doubt", label: "Dudoso", tone: "warning" }, { id: "bad", label: "Mala lectura", tone: "critical" }, { id: "none", label: "Sin lectura", tone: "neutral" }]} value={tabC} onChange={setTabC} />
           </div>
         </Specimen>
         <Specimen title="Tabs · ancho completo" note="Fill: the tabs share the row width equally, with the label centred. Use it for two to four views of the same kind, such as the views of the tokens page. Source: components/tabs.md.">

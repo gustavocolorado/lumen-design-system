@@ -48,7 +48,18 @@ function walkColors(node, path) {
 walkColors(semantic.color, []);
 
 // Shadows
-for (const [k, v] of Object.entries(semantic.shadow ?? {})) fixed.push([`--shadow-${kebab(k)}`, resolve(v)]);
+// A shadow written as a drop (base color + configuration) is built here: the colour is a primitive,
+// its alpha and geometry are the variant. Drops are filter values, so they carry no spread.
+const hexToRgb = (hex) => {
+  const h = hex.replace("#", "");
+  const n = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  return [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16)).join(", ");
+};
+const dropValue = (d) => `drop-shadow(${d.x}px ${d.y}px ${d.blur}px rgba(${hexToRgb(resolve(d.color))}, ${d.alpha}))`;
+for (const [k, v] of Object.entries(semantic.shadow ?? {})) {
+  const value = Array.isArray(v) ? v.map(dropValue).join(" ") : typeof v === "object" ? dropValue(v) : resolve(v);
+  fixed.push([`--shadow-${kebab(k)}`, value]);
+}
 
 // Typography: one shorthand per style plus the family primitives.
 for (const [k, v] of Object.entries(primitive.fontFamily ?? {})) fixed.push([`--font-family-${kebab(k)}`, `"${v}"`]);

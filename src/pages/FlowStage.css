@@ -20,23 +20,18 @@
   border-radius: var(--radius-overlay) var(--radius-overlay) 0 0;
   background: var(--color-bg-base);
   box-shadow: var(--shadow-hero);
-  -webkit-mask: linear-gradient(to bottom, #000 calc(100% - var(--space-16)), transparent);
-  mask: linear-gradient(to bottom, #000 calc(100% - var(--space-16)), transparent);
+  -webkit-mask: linear-gradient(to bottom, currentColor calc(100% - var(--space-16)), transparent);
+  mask: linear-gradient(to bottom, currentColor calc(100% - var(--space-16)), transparent);
 }
 .flow-stage__window iframe { display: block; border: 0; transform-origin: 0 0; }
 
 .flow-stage__footer { display: flex; align-items: flex-end; gap: var(--space-8); margin-top: var(--space-6); }
 .flow-stage__footer .story { flex: 1; }
 
-/* Case tabs: top right, flat, 14px. No pill or border; the selected case carries an underline. */
-.flow-stage__cases { border: 0; border-radius: 0; background: none; padding: 0; gap: var(--space-2); }
-.flow-stage__cases .segmented__option { min-height: var(--size-control-md); padding: 0 var(--space-3); border-radius: 0; background: none; font: var(--font-label-md); color: var(--color-intelligence-on-surface); box-shadow: inset 0 -2px 0 transparent; }
-.flow-stage__cases .segmented__option:hover { background: none; color: var(--color-fg-high-emphasis); }
-.flow-stage__cases .segmented__option--selected { background: none; color: var(--color-fg-high-emphasis); box-shadow: inset 0 -2px 0 var(--color-border-focus); }
 .flow-stage__header > div:first-child { flex: 1 1 auto; min-width: 0; }
 
 /* Narrow screens: the header stacks, and the case tabs wrap onto more than one line. */
 @media (max-width: 720px) {
   .flow-stage__header { flex-wrap: wrap; }
-  .flow-stage__cases { flex-wrap: wrap; max-width: 100%; }
+  .flow-stage__header > div:last-child { max-width: 100%; }
 }

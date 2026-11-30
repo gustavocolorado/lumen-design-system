@@ -16,6 +16,8 @@ Everything not listed here means the same on web and iOS.
 
 | Token | Why, and what iOS does |
 |---|---|
+| `shadow.dropElevation` | Web filter (drop-shadow). SwiftUI has shadow(), not a filter with a cut-out shape; the native card uses its own elevation. |
+| `shadow.dropGlow` | Web filter (drop-shadow) for the orbit glow. Native glow is built with shadow() on the shape; no token export. |
 | `color.gradient.intelligence` | CSS gradient string. SwiftUI needs angle and color stops as data. Until then, iOS shows reading progress with intelligence.fg. |
 | `color.gradient.intelligenceMark` | CSS gradient string. SwiftUI needs angle and color stops as data. The AI mark ships as an image asset or an SF Symbol. |
 | `color.gradient.halo` | CSS conic gradient animated through a mask (Halo). Not ported: a static intelligence.border stroke carries the same meaning. |

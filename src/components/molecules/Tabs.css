@@ -11,3 +11,11 @@
 .tabs--fill { display: flex; }
 /* A tab never wraps its label: it grows to share the row, but never gets narrower than its copy. */
 .tabs--fill .tabs__tab { flex: 1 1 auto; justify-content: center; text-align: center; }
+
+/* Status dots, in the same semantic colors as SegmentedControl's dots. */
+.tabs__tab { gap: var(--space-2); }
+.tabs__dot { width: var(--space-2); height: var(--space-2); border-radius: var(--radius-pill); flex: none; }
+.tabs__dot--success { background: var(--color-border-success); }
+.tabs__dot--warning { background: var(--color-border-warning); }
+.tabs__dot--critical { background: var(--color-border-critical); }
+.tabs__dot--neutral { background: var(--color-border-control); }

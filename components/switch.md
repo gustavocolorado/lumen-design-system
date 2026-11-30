@@ -34,7 +34,7 @@ A labelled on/off setting. The label names the setting, the track shows the stat
 
 - **Sidebar, Configuración:** "Tema" (icon: sun or moon) and "Reducir movimiento" (no icon), `tone="nav"`.
 - **Antes y después:** "Tema" (sun or moon) and "VS" (lado a lado or deslizador), `tone="page"`.
-- **Page header (Componentes, Tokens, iOS nativo):** "Tema", `tone="page"`.
+- **Page header (Componentes, Tokens, Mobile iOS):** "Tema", `tone="page"`.
 
 ## Accessibility
 
