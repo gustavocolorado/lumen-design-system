@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { Button } from "../components/atoms";
-import { SegmentedControl, type Segment } from "../components/molecules";
+import { Tabs, type Segment } from "../components/molecules";
 import { StoryTimeline, type Beat } from "../components/organisms";
 import "./FlowStage.css";
 
@@ -70,7 +70,13 @@ export function FlowStage() {
             {current.note}
           </p>
         </div>
-        <SegmentedControl tone="inverse" className="flow-stage__cases" legend="Caso de la factura" value={caseId} onChange={(v) => setCaseId(v as CaseId)} segments={cases} />
+        <Tabs
+          width="hug"
+          label="Caso de la factura"
+          items={cases.map((c) => ({ id: c.value, label: c.label, tone: c.tone }))}
+          value={caseId}
+          onChange={(id) => setCaseId(id as CaseId)}
+        />
       </header>
 
       <div className="flow-stage__frame" ref={stageRef}>

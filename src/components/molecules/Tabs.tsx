@@ -2,7 +2,12 @@ import { useRef, type KeyboardEvent } from "react";
 import { cx } from "../../lib/cx";
 import "./Tabs.css";
 
-export type TabItem = { id: string; label: string };
+export type TabItem = {
+  id: string;
+  label: string;
+  /** Optional status dot in a semantic color. Decoration only: the label carries the meaning. */
+  tone?: "success" | "warning" | "critical" | "neutral";
+};
 
 export type TabsProps = {
   /** Names the group for screen readers, e.g. "Niveles del catálogo". */
@@ -58,6 +63,7 @@ export function Tabs({ label, items, value, onChange, width = "hug", className }
             onClick={() => onChange(item.id)}
             onKeyDown={(e) => onKeyDown(e, i)}
           >
+            {item.tone && <span className={cx("tabs__dot", `tabs__dot--${item.tone}`)} aria-hidden="true" />}
             {item.label}
           </button>
         );

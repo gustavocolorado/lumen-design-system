@@ -2,6 +2,10 @@
 
 Switches between views. Each tab stands for a section of the page, and the selected tab shows its section. For choosing one value among options on the same screen, use [SegmentedControl](segmented-control.md) instead.
 
+## Status dots
+
+A tab can carry a status dot in a semantic color: `success`, `warning`, `critical` or `neutral`. The dot is decoration; the label carries the meaning (R12). Used by the invoice cases on Flujos escaneo.
+
 ## Widths
 
 - **Hug (default):** each tab is as wide as its label. Use it when the sections have different names and lengths.

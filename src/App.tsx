@@ -59,12 +59,12 @@ function DevBar({ route }: { route: Route }) {
             Antes y después
           </a>
           <a href="#/ios" aria-current={route === "ios" ? "page" : undefined}>
-            iOS nativo
+            Mobile iOS
           </a>
           <a href="#/home" aria-current={route === "home" ? "page" : undefined}>Home</a>
           <a href="#/pagar" aria-current={route === "pay" ? "page" : undefined}>Pagar factura</a>
           <a href="#/flujo" aria-current={route === "stage" ? "page" : undefined}>
-            Flujo en escena
+            Flujos escaneo
           </a>
         </nav>
       </div>
