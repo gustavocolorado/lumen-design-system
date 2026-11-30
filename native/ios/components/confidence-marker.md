@@ -9,7 +9,7 @@
 | Use | Tokens on iOS | Difference from web, and why |
 |---|---|---|
 | State color | `intelligence.fg`, `fg.warning`, `fg.critical`, `fg.success`, `fg.lowEmphasis` | Same |
-| Text | `label.sm` → Footnote | Dynamic Type instead of a fixed 12 px |
+| Text | `label.sm` → Footnote | Inter, scaling with Dynamic Type instead of a fixed 12 px |
 
 ## Contract (same as web)
 

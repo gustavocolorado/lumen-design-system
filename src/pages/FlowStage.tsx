@@ -14,10 +14,10 @@ const CHROME = 380;
 
 type CaseId = "a" | "b" | "c" | "unreadable";
 const cases: Array<Segment & { value: CaseId; note: string }> = [
-  { value: "a", label: "Correcto", tone: "success", note: "PDF digital. Clara lee los 8 datos con confianza alta y cuadra las cuentas." },
-  { value: "b", label: "Dudoso", tone: "warning", note: "Escaneo chueco. El RFC llega incompleto y la fecha borrosa: Clara lo marca y propone el RFC de tus proveedores." },
-  { value: "c", label: "Mala lectura", tone: "critical", note: "Clara leyó $2,900.00 con seguridad, pero subtotal más IVA da $29,000.00. La revisión de cuentas lo atrapa." },
-  { value: "unreadable", label: "Sin lectura", tone: "neutral", note: "Una foto borrosa. Clara se detiene, explica por qué y te dice qué hacer." },
+  { value: "a", label: "Correct", tone: "success", note: "Digital PDF. Clara reads all 8 fields with high confidence and the totals add up." },
+  { value: "b", label: "Unsure", tone: "warning", note: "A crooked scan. The tax ID comes in incomplete and the date is blurry: Clara flags both and suggests the tax ID saved for this supplier." },
+  { value: "c", label: "Misread", tone: "critical", note: "Clara read $2,900.00 with confidence, but subtotal plus VAT is $29,000.00. The totals check catches it." },
+  { value: "unreadable", label: "Unreadable", tone: "neutral", note: "A blurry photo. Clara stops, explains why and says what to do." },
 ];
 
 type FlowMessage = { source: "prism-flow"; phase: string; stepIndex: number; issues: number };
@@ -61,18 +61,17 @@ export function FlowStage() {
   const current = cases.find((c) => c.value === caseId)!;
 
   return (
-    // The stage is always dark: a theme scope keeps its text and controls right in light mode too.
-    <div className="flow-stage">
+    <div className="flow-stage" lang="en">
       <header className="flow-stage__header">
         <div>
-          <h1 className="flow-stage__title">Flujos escaneo</h1>
+          <h1 className="flow-stage__title">Scan flows</h1>
           <p className="flow-stage__note" aria-live="polite">
             {current.note}
           </p>
         </div>
         <Tabs
           width="hug"
-          label="Caso de la factura"
+          label="Invoice case"
           items={cases.map((c) => ({ id: c.value, label: c.label, tone: c.tone }))}
           value={caseId}
           onChange={(id) => setCaseId(id as CaseId)}
@@ -84,7 +83,7 @@ export function FlowStage() {
           <iframe
             key={`${caseId}-${run}`}
             src={`/#/pagar?case=${caseId}&autoplay=1&theme=light`}
-            title={`Flujo de pago, caso: ${current.label}`}
+            title={`Payment flow, case: ${current.label}`}
             width={W}
             height={H}
             style={{ transform: `scale(${scale})` }}
@@ -93,9 +92,9 @@ export function FlowStage() {
       </div>
 
       <footer className="flow-stage__footer">
-        <StoryTimeline label="Qué está pasando" beats={beats} />
+        <StoryTimeline label="What's happening" beats={beats} />
         <Button variant="inverseGhost" size="sm" iconStart={RotateCcw} onClick={() => setRun((r) => r + 1)}>
-          Repetir
+          Replay
         </Button>
       </footer>
     </div>
@@ -107,7 +106,7 @@ function toBeats(msg: FlowMessage | null): Beat[] {
   const b = (title: string, actor: Beat["actor"], state: Beat["state"]): Beat => ({
     title,
     actor,
-    actorLabel: actor === "user" ? "Tú" : "Clara",
+    actorLabel: actor === "user" ? "You" : "Clara",
     state,
   });
   const phase = msg?.phase ?? "upload";
@@ -121,11 +120,11 @@ function toBeats(msg: FlowMessage | null): Beat[] {
   const check = failed ? "upcoming" : reading && step >= 3 ? "active" : reviewed ? "done" : "upcoming";
   const decide = phase === "paid" ? "done" : phase === "review" || phase === "confirm" ? "active" : "upcoming";
 
-  const decideTitle = phase === "paid" ? "Pagaste" : phase === "review" && msg?.issues ? `Revisas ${msg.issues === 1 ? "1 dato" : `${msg.issues} datos`}` : "Confirmas el pago";
+  const decideTitle = phase === "paid" ? "You paid" : phase === "review" && msg?.issues ? `You review ${msg.issues === 1 ? "1 field" : `${msg.issues} fields`}` : "You confirm the payment";
   return [
-    b("Subes la factura", "user", upload),
-    b(failed ? "No se pudo leer" : "Clara la lee", "intelligence", read),
-    b("Clara valida con el SAT", "intelligence", check),
+    b("You upload the invoice", "user", upload),
+    b(failed ? "Couldn't be read" : "Clara reads it", "intelligence", read),
+    b("Clara checks it with SAT", "intelligence", check),
     b(decideTitle, "user", decide),
   ];
 }

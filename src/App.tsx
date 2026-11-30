@@ -47,24 +47,24 @@ export function App() {
 /** The project bar: the page tabs and the theme toggle. Shown above every screen. */
 function DevBar({ route }: { route: Route }) {
   return (
-      <div className="dev-bar">
-        <nav aria-label="Páginas del proyecto" className="dev-bar__nav">
+      <div className="dev-bar" lang="en">
+        <nav aria-label="Project pages" className="dev-bar__nav">
           <a href="#/components" aria-current={route === "components" ? "page" : undefined}>
-            Componentes
+            Components
           </a>
           <a href="#/tokens" aria-current={route === "tokens" ? "page" : undefined}>
             Tokens
           </a>
           <a href="#/before-after" aria-current={route === "before-after" ? "page" : undefined}>
-            Antes y después
+            Before and after
+          </a>
+          <a href="#/home" aria-current={route === "home" ? "page" : undefined}>Home</a>
+          <a href="#/pagar" aria-current={route === "pay" ? "page" : undefined}>Pay invoice</a>
+          <a href="#/flujo" aria-current={route === "stage" ? "page" : undefined}>
+            Scan flows
           </a>
           <a href="#/ios" aria-current={route === "ios" ? "page" : undefined}>
             Mobile iOS
-          </a>
-          <a href="#/home" aria-current={route === "home" ? "page" : undefined}>Home</a>
-          <a href="#/pagar" aria-current={route === "pay" ? "page" : undefined}>Pagar factura</a>
-          <a href="#/flujo" aria-current={route === "stage" ? "page" : undefined}>
-            Flujos escaneo
           </a>
         </nav>
       </div>

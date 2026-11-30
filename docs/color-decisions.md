@@ -48,13 +48,10 @@ WCAG 2.2 AA sets the rules by use, not by hue. The yellow passes because of how 
 
 - In **dark mode**, the warning status uses `amber.300` for text and borders, the same value as the glow. They are now separate tokens (`brand.intelligenceGlowBeta` for the AI, `amber.300` for warnings), so changing one doesn't change the other. The status is also never shown by color alone (`CLAUDE.md`: every status has text or an icon with a label).
 
-## Decorative sparkle in validation summary (light mode)
+## Validation summary sparkle: no longer an exception
 
-- **What:** the sparkle icon in `ValidationSummary` uses `color.accent.highlight` (`springGreen` `#86EA63`). In light mode it sits on white at about 1.5:1.
-- **Decision:** kept, and documented as decorative. No token change.
-- **Why it passes the intent of 1.4.11:** the icon is decoration. It never carries information: the summary's status and its text say the same thing without the icon. Nothing is announced or acted on through the icon's color or shape.
-- **Not used for:** status, text, focus or any control. If it ever has to carry meaning, it needs a label or a darker token, and this decision is revisited.
-- **Status:** accepted below the 3:1 non-text ratio, as decorative. The team decided to keep the brand green for this icon.
+- **Was:** the sparkle in `ValidationSummary` used `color.accent.highlight` (`#86EA63`), about 1.5:1 on white in light mode, kept as a decorative exception.
+- **Now:** it uses `color.intelligence.fg`, the same color as the sparkle on suggestion fields (`AIField`, `ConfidenceMarker`). The exception is removed.
 
 ## Demo chrome: the comparison divider
 

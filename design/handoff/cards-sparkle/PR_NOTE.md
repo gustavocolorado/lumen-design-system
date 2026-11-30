@@ -1,45 +1,47 @@
-## Qué cambia
-- Variante `insight` en Card: rejilla, halo, destellos y una acción en la esquina, recortada de verdad (`clip-path`).
-- `IntelligenceCard` (nuevo organismo): chip de Clara Intelligence, carrusel de insights sin autoplay y acción de esquina.
-- `StatCard` acepta `insight`, `aside`, `footer`, `actions` y `valueSuffix`.
-- `Tag variant="glass"`: el tag rojo translúcido "+12% vs. octubre".
-- `ProgressBar` (nuevo átomo).
-- Home, opción A: se conserva el layout de `home.png`. El aviso de IA pasa a ser la card insight y las 3 cifras toman la variante insight, en una zona oscura (`ThemeScope`) en ambos modos.
-- Spec nueva en `components/card.md`.
+PR note for the insight cards. A record of that change; later decisions may differ (see `docs/`). Originally written in Spanish; translated to English.
 
-## Tokens nuevos
-| Token | Light | Dark | Justificación | Contraste |
+## What changes
+- `insight` variant in Card: grid, halo, sparkles and an action in a corner, really cut out (`clip-path`).
+- `IntelligenceCard` (new organism): Clara Intelligence chip, insight carousel without autoplay and a corner action.
+- `StatCard` accepts `insight`, `aside`, `footer`, `actions` and `valueSuffix`.
+- `Tag variant="glass"`: the translucent red tag "+12% vs. octubre".
+- `ProgressBar` (new atom).
+- Home, option A: the layout of `home.png` stays. The AI notice becomes the insight card and the 3 figures take the insight variant, in a dark area (`ThemeScope`) in both modes.
+- New spec in `components/card.md`.
+
+## New tokens
+| Token | Light | Dark | Justification | Contrast |
 |---|---|---|---|---|
-| `effect.gridLine` | claraBlue.500 al 6% | skyBlue al 10% | Textura de la variante insight, en celdas de 32px (`space.8`) | decorativo, `aria-hidden` |
-| `effect.glowStrong` | claraBlue.200 al 45% | claraBlue.450 al 75% | Halo de marca, sin degradados sueltos | decorativo |
-| `effect.glowSoft` | claraBlue.200 al 18% | claraBlue.450 al 32% | Halo de las cards secundarias | decorativo |
-| `effect.sparkle` | claraBlue.300 | claraBlue.100 | Destellos sin información | 14.4:1 (dark), `aria-hidden` |
-| `motion.effect.sparkle` | 4800 ms | igual | Parpadeo lento; se apaga con movimiento reducido | — |
-| `motion.effect.drift` | 14000 ms | igual | Deriva del halo; mismo criterio | — |
-| `glass.critical` | red.500 al 8% | red.400 al 16% | El tag rojo sobre la card insight | `fg.critical` 5.32:1 |
-| `glass.success` | green.500 al 10% | green.400 al 16% | Igual, éxito | 5.84:1 |
-| `glass.info` | cyan.500 al 12% | cyan.400 al 16% | Igual, info | 5.85:1 |
-| `glass.neutral` | neutral al 10% | navy.100 al 12% | Igual, neutral | — |
+| `effect.gridLine` | claraBlue.500 at 6% | skyBlue at 10% | Texture of the insight variant, 32px cells (`space.8`) | decorative, `aria-hidden` |
+| `effect.glowStrong` | claraBlue.200 at 45% | claraBlue.450 at 75% | Brand halo, no loose gradients | decorative |
+| `effect.glowSoft` | claraBlue.200 at 18% | claraBlue.450 at 32% | Halo of the secondary cards | decorative |
+| `effect.sparkle` | claraBlue.300 | claraBlue.100 | Sparkles with no information | 14.4:1 (dark), `aria-hidden` |
+| `motion.effect.sparkle` | 4800 ms | same | Slow twinkle; off with reduced motion | — |
+| `motion.effect.drift` | 14000 ms | same | Halo drift; same rule | — |
+| `glass.critical` | red.500 at 8% | red.400 at 16% | The red tag on the insight card | `fg.critical` 5.32:1 |
+| `glass.success` | green.500 at 10% | green.400 at 16% | Same, success | 5.84:1 |
+| `glass.info` | cyan.500 at 12% | cyan.400 at 16% | Same, info | 5.85:1 |
+| `glass.neutral` | neutral at 10% | navy.100 at 12% | Same, neutral | — |
 
-En el mismo PR: el modo oscuro pasa de la familia neutral a la navy, para combinar con la barra lateral (commit aparte).
+In the same PR: dark mode moves from the neutral family to navy, to match the side bar (separate commit).
 
-## Tokens reutilizados
-- `bg.base` (claraBlue.950) y `bg.surface` (navy.800) en lugar de `#070B1F` y `#0C1230`.
-- `fg.highEmphasis`, `fg.mediumEmphasis` (`#A9B4D6` → navy.100, 11.5:1) y `fg.lowEmphasis` para los puntos (5.6:1).
-- `border.focus` (claraBlue.400, 6.1:1) en lugar del foco lila.
-- `radius.card` (24), `radius.control` (12) y `radius.xl` (16, botón de esquina).
-- `intelligence.border` y `intelligence.fg` (verde spring) para el chip, en lugar del lila.
-- `selection.base` para la barra de progreso (par nuevo contra `bg.highlight`).
+## Reused tokens
+- `bg.base` (claraBlue.950) and `bg.surface` (navy.800) instead of `#070B1F` and `#0C1230`.
+- `fg.highEmphasis`, `fg.mediumEmphasis` (`#A9B4D6` → navy.100, 11.5:1) and `fg.lowEmphasis` for the dots (5.6:1).
+- `border.focus` (claraBlue.400, 6.1:1) instead of the lilac focus.
+- `radius.card` (24), `radius.control` (12) and `radius.xl` (16, corner button).
+- `intelligence.border` and `intelligence.fg` (spring green) for the chip, instead of lilac.
+- `selection.base` for the progress bar (new pair against `bg.highlight`).
 
-## Accesibilidad
-- Contraste comprobado con `scripts/check-contrast.mjs`: 164/164, más los cálculos de la tabla para los valores translúcidos.
-- Teclado: puntos del carrusel (24 × 24) y acción de esquina (60 × 60) navegables con Tab, con foco visible, `aria-current` en el insight actual y `aria-live` cortés en el texto.
-- Movimiento: halo y destellos se apagan con `prefers-reduced-motion`.
-- axe pasa en el catálogo, que incluye las nuevas piezas.
+## Accessibility
+- Contrast checked with `scripts/check-contrast.mjs`: 164/164, plus the table's calculations for the translucent values.
+- Keyboard: carousel dots (24 × 24) and corner action (60 × 60) reachable with Tab, with visible focus, `aria-current` on the current insight and a polite `aria-live` on the text.
+- Motion: halo and sparkles turn off with `prefers-reduced-motion`.
+- axe passes on the catalog, which includes the new pieces.
 
-## Qué recorté / pendientes
-- **"Pagar" en azul (#1F76FF) con texto blanco** da 4.12:1 y falla AA, además de duplicar la acción alta de la página. Las acciones de la card quedaron en énfasis medio y bajo ("Agregar fondos", "Ver movimientos").
-- **La estrella de cuatro puntas del logo** se cambió por un destello genérico, para no redibujar el logo como decoración.
-- **El acento lila** se cambió por los tokens actuales de Clara Intelligence.
-- **El borde de 8% de la card** se quitó: con el recorte real de la esquina no sigue el contorno, y la card se distingue por tono.
-- **La opción B** (cambiar el layout de Home como en la referencia) se descartó porque rompe el antes/después del brief.
+## What I cut / open items
+- **"Pagar" in blue (#1F76FF) with white text** gives 4.12:1 and fails AA, and it also duplicates the page's high-emphasis action. The card's actions stayed at medium and low emphasis ("Agregar fondos", "Ver movimientos").
+- **The logo's four-point star** was swapped for a generic sparkle, so the logo isn't redrawn as decoration.
+- **The lilac accent** was swapped for the current Clara Intelligence tokens.
+- **The card's 8% border** was removed: with the real corner cut it doesn't follow the outline, and the card is set apart by tone.
+- **Option B** (changing Home's layout as in the reference) was dropped because it breaks the brief's before and after.

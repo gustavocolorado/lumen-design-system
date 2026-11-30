@@ -1,53 +1,53 @@
-# Cards con destellos → Prism · Paso 1: mapeo de tokens
+# Sparkle cards → Prism · Step 1: token mapping
 
-Estado: **esperando validación**. No se ha tocado `tokens.json` ni ningún componente para esta propuesta.
-Contraste calculado con la fórmula de WCAG 2.2 sobre los valores dark actuales de Prism (ya en navy, commit `b189fbf`).
+Status when written: **waiting for validation**. Neither `tokens.json` nor any component had been touched for this proposal. Originally written in Spanish; translated to English.
+Contrast computed with the WCAG 2.2 formula on Prism's dark values at that time (already navy, commit `b189fbf`).
 
-## 1. Valores de la referencia → tokens existentes
+## 1. Reference values → existing tokens
 
-| Uso | Referencia | Token Prism (dark) | Valor | Contraste |
+| Use | Reference | Prism token (dark) | Value | Contrast |
 |---|---|---|---|---|
-| Fondo de página | `#070B1F` | `bg.base` | `claraBlue.950` #000D24 | — |
-| Superficie de card | `#0C1230` | `bg.surface` | `navy.800` #0D182D | — |
-| Borde de card | `rgba(201,212,255,.08)` | `border.subtle` | `navy.700` #19253E | decorativo |
-| Texto principal | `#FFFFFF` | `fg.highEmphasis` | white | 17.71:1 |
-| Texto secundario | `#A9B4D6` | `fg.mediumEmphasis` | `navy.100` #CFD0D3 | 11.48:1 |
-| Puntos inactivos del carrusel | `#7C86AD` | `fg.lowEmphasis` | `navy.300` #8A919E | 5.59:1 (≥3:1 UI) |
-| Acción primaria "Pagar" | `#1F76FF` + texto blanco | `primary.base` + `fg.onPrimary` | verde spring + navy | 12.4:1 (la referencia da **4.12:1 y falla AA**) |
-| Acción secundaria "Movimientos" | borde blanco 18% | `Button variant="secondary"` | `border.control` navy.300 | 5.59:1 |
-| Acento IA (chip, estrella) | `#9B8CFF` / `#542FF5` | `intelligence.border` / `intelligence.fg` | verde spring #86EA63 | 11.78:1 |
-| Foco | `#9B8CFF`, 2px, offset 3px | `border.focus` | `claraBlue.400` #5C98F4, 2px | 6.12:1 |
-| Radio de card | 24px | `radius.card` | 24 | — |
-| Radio de chip | 12px | `radius.control` | 12 | — |
-| Radio del botón de esquina | 16px | `radius.xl` (escala) | 16 | — |
-| Barra de progreso | `#1F76FF → #9B8CFF` | `gradient.intelligence`, o `chart.bar` si no es IA | — | decorativo; el monto va en texto |
-| Tag verde "[N] activas" | tinte 14% + `#7FE3AE` | ver tag nuevo abajo | — | 5.84:1 |
+| Page background | `#070B1F` | `bg.base` | `claraBlue.950` #000D24 | — |
+| Card surface | `#0C1230` | `bg.surface` | `navy.800` #0D182D | — |
+| Card border | `rgba(201,212,255,.08)` | `border.subtle` | `navy.700` #19253E | decorative |
+| Main text | `#FFFFFF` | `fg.highEmphasis` | white | 17.71:1 |
+| Secondary text | `#A9B4D6` | `fg.mediumEmphasis` | `navy.100` #CFD0D3 | 11.48:1 |
+| Inactive carousel dots | `#7C86AD` | `fg.lowEmphasis` | `navy.300` #8A919E | 5.59:1 (≥3:1 UI) |
+| Primary action "Pagar" | `#1F76FF` + white text | `primary.base` + `fg.onPrimary` | spring green + navy | 12.4:1 (the reference gives **4.12:1 and fails AA**) |
+| Secondary action "Movimientos" | white border 18% | `Button variant="secondary"` | `border.control` navy.300 | 5.59:1 |
+| AI accent (chip, star) | `#9B8CFF` / `#542FF5` | `intelligence.border` / `intelligence.fg` | spring green #86EA63 | 11.78:1 |
+| Focus | `#9B8CFF`, 2px, offset 3px | `border.focus` | `claraBlue.400` #5C98F4, 2px | 6.12:1 |
+| Card radius | 24px | `radius.card` | 24 | — |
+| Chip radius | 12px | `radius.control` | 12 | — |
+| Corner button radius | 16px | `radius.xl` (scale) | 16 | — |
+| Progress bar | `#1F76FF → #9B8CFF` | `gradient.intelligence`, or `chart.bar` if it isn't AI | — | decorative; the amount is in text |
+| Green tag "[N] activas" | 14% tint + `#7FE3AE` | see the new tag below | — | 5.84:1 |
 
-## 2. Tokens nuevos propuestos
+## 2. Proposed new tokens
 
-| Token | Light | Dark | Por qué | Contraste |
+| Token | Light | Dark | Why | Contrast |
 |---|---|---|---|---|
-| `effect.grid.line` | `claraBlue.500` al 6% | `brand.skyBlue` al 10% | Textura de la variante insight, en celda de 32px (`space.8`, múltiplo de 4). En azul de marca, no en lila | decorativo (1.22:1), `aria-hidden` |
-| `effect.glow.strong` / `.soft` | `claraBlue.200` al 45% / 18% | `claraBlue.450` al 75% / 32% | Halo de marca; un solo token en lugar de degradados sueltos. En la referencia es `#3D4BFF`, cercano al azul de Clara | decorativo |
-| `effect.sparkle` | `claraBlue.300` | `claraBlue.100` #DBE9FE | Destellos decorativos, sin información | 14.42:1, `aria-hidden` |
-| `motion.effect.sparkle` | 4800 ms ease-in-out, infinito | igual | Parpadeo lento; apagado con `prefers-reduced-motion` | — |
-| `motion.effect.drift` | 14000 ms ease-in-out, alterno | igual | Deriva del halo; mismo criterio | — |
-| `tag.glass.{critical,success,info,neutral}` (fondo) | — (en claro se usa el Tag actual) | color 400 del estado al 16% sobre la card | **El tag rojo que pediste:** un tag translúcido que se funde con la card oscura, como el verde de la referencia | crítico `red.400` 5.32:1 · éxito `green.400` 5.84:1 · info `cyan.400` 5.85:1 |
+| `effect.grid.line` | `claraBlue.500` at 6% | `brand.skyBlue` at 10% | Texture of the insight variant, 32px cell (`space.8`, a multiple of 4). In brand blue, not lilac | decorative (1.22:1), `aria-hidden` |
+| `effect.glow.strong` / `.soft` | `claraBlue.200` at 45% / 18% | `claraBlue.450` at 75% / 32% | Brand halo; one token instead of loose gradients. The reference uses `#3D4BFF`, close to Clara's blue | decorative |
+| `effect.sparkle` | `claraBlue.300` | `claraBlue.100` #DBE9FE | Decorative sparkles, no information | 14.42:1, `aria-hidden` |
+| `motion.effect.sparkle` | 4800 ms ease-in-out, infinite | same | Slow twinkle; off with `prefers-reduced-motion` | — |
+| `motion.effect.drift` | 14000 ms ease-in-out, alternate | same | Halo drift; same rule | — |
+| `tag.glass.{critical,success,info,neutral}` (background) | — (light uses the current Tag) | the status's 400 color at 16% on the card | **The red tag you asked for:** a translucent tag that blends into the dark card, like the green one in the reference | critical `red.400` 5.32:1 · success `green.400` 5.84:1 · info `cyan.400` 5.85:1 |
 
-## 3. Choques con la marca y con decisiones ya tomadas
+## 3. Clashes with the brand and with earlier decisions
 
-1. **La estrella de cuatro puntas.** El path de la referencia es la estrella del logo de Clara. `brand.md` dice que el logo no se redibuja. Usarla como destello decorativo, repetida y animando su escala, se lee como redibujar o fragmentar el logo. **Propuesta:** usar un destello genérico (`Sparkle` de lucide, de una sola estrella) y dejar la chispa de IA solo en el chip "Clara Intelligence".
-2. **"Pagar" en azul.** Choca con la pirámide de énfasis (la única acción alta es verde) y además falla AA (4.12:1). **Propuesta:** `primary`.
-3. **Acento IA lila.** Ya movimos Clara Intelligence a la luz amarillo → azul y al verde spring. **Propuesta:** chip y estrella con los tokens `intelligence.*` actuales.
-4. **Esquina recortada.** La referencia la simula pintando un cuadro del color de la página encima de la card. Eso se rompe sobre cualquier otro fondo, por ejemplo en modo claro. **Propuesta:** recortar de verdad con `mask` en la card, para que se vea lo que hay detrás.
-5. **Layout de Home.** El brief pide el antes/después de `home.png` **sin cambiar el layout**. La referencia propone otra fila (una card ancha de IA y dos cards). Ver opciones abajo.
-6. **Modo claro.** La referencia solo existe en oscuro.
+1. **The four-point star.** The reference's path is the star in Clara's logo. `brand.md` says the logo isn't redrawn. Using it as a decorative sparkle, repeated and scaling, reads as redrawing or breaking up the logo. **Proposal:** use a generic sparkle (lucide's `Sparkle`, a single star) and keep the AI spark only in the "Clara Intelligence" chip.
+2. **"Pagar" in blue.** It clashes with the emphasis pyramid (the only high-emphasis action is green) and it also fails AA (4.12:1). **Proposal:** `primary`.
+3. **Lilac AI accent.** We had already moved Clara Intelligence to the yellow → blue light and spring green. **Proposal:** chip and star with the current `intelligence.*` tokens.
+4. **Cut-out corner.** The reference fakes it by painting a square in the page color over the card. That breaks on any other background, for example in light mode. **Proposal:** cut it for real with a `mask` on the card, so what's behind shows through.
+5. **Home layout.** The brief asks for the before and after of `home.png` **without changing the layout**. The reference proposes a different row (a wide AI card and two cards). See the options below.
+6. **Light mode.** The reference only exists in dark.
 
-## 4. Cómo entraría en Home (decisión pendiente)
+## 4. How it would fit in Home (decision pending at the time)
 
-- **Opción A (recomendada, respeta el brief):** el layout no cambia. El aviso de IA pasa a ser la card **insight** (ancho completo, con carrusel: "clasificó 128 gastos", "6 sugerencias por confirmar", "gasto +12% vs. octubre", "Papelería Lumbre vence 08 nov"). Las 3 StatCard toman la variante insight:
-  - **Saldo disponible:** `$485,320.18`, "Cuenta Clara •• 4417", con "Pagar" y "Movimientos".
-  - **Gasto de noviembre:** `$1,284,560.40` y el **tag rojo glass "+12% vs. octubre"** arriba a la derecha.
-  - **Línea de crédito:** `$380,000.00` usados de `$500,000.00`, con barra de progreso (76%) y `$120,000.00` disponibles.
-- **Opción B (igual a la referencia):** card insight de IA ancha + Saldo + Línea de crédito en una sola fila. Cambia el layout de Home y rompe el antes/después del brief.
-- **Modo claro:** las cards insight se quedan en una zona oscura (`ThemeScope`), igual que hoy el aviso de IA. Así son el "30% navy" de la página. Alternativa: que sigan el tema y en claro bajen la rejilla y el halo, con los valores light de la tabla.
+- **Option A (recommended, follows the brief):** the layout doesn't change. The AI notice becomes the **insight** card (full width, with a carousel: "clasificó 128 gastos", "6 sugerencias por confirmar", "gasto +12% vs. octubre", "Papelería Lumbre vence 08 nov"). The 3 StatCards take the insight variant:
+  - **Saldo disponible:** `$485,320.18`, "Cuenta Clara •• 4417", with "Pagar" and "Movimientos".
+  - **Gasto de noviembre:** `$1,284,560.40` and the **red glass tag "+12% vs. octubre"** at the top right.
+  - **Línea de crédito:** `$380,000.00` used of `$500,000.00`, with a progress bar (76%) and `$120,000.00` available.
+- **Option B (same as the reference):** a wide AI insight card + balance + credit line in one row. It changes Home's layout and breaks the brief's before and after.
+- **Light mode:** the insight cards stay in a dark area (`ThemeScope`), like the AI notice does today. That makes them the page's "30% navy". Alternative: they follow the theme and in light the grid and halo are lowered, with the light values in the table.

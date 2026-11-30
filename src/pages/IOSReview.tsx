@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, CircleAlert, FileText, Sparkles, TriangleAlert } from "lucide-react";
-import { ConfidenceMarker, Icon, Tag, type TagStatus } from "../components/atoms";
-import { ThemeSwitch } from "../components/organisms";
+import { useState } from "react";
+import { ConfidenceMarker, Icon, Switch, Tag, type TagStatus } from "../components/atoms";
+import { StoryTimeline, ThemeSwitch, type Beat } from "../components/organisms";
 import { sortBySeverity, summaryMeta, summaryTitle } from "../components/organisms/ValidationSummary";
 import { fieldMessage, fieldSuggestion, summaryDetail } from "../flow/copy";
 import { fieldLabels, fieldOrder, fieldStatus, initialState, issues, reducer, samples, type CaseId, type FieldKey, type FlowState } from "../flow/invoice";
@@ -36,7 +37,7 @@ const notes: { origin: Origin; title: string; text: string }[] = [
 function Pin({ n }: { n: number }) {
   return (
     <span className="ios__pin">
-      <span className="ios__sr">Nota </span>
+      <span className="ios__sr" lang="en">Note </span>
       {n}
     </span>
   );
@@ -90,7 +91,7 @@ function Phone({ caseId, caption }: { caseId: "b" | "c"; caption: string }) {
 
   return (
     <figure className="ios__figure">
-      <figcaption className="ios__caption">{caption}</figcaption>
+      <figcaption className="ios__caption" lang="en">{caption}</figcaption>
       <div className="ios__phone" lang="es-MX">
         <div className="ios__status" aria-hidden="true">
           <span>9:41</span>
@@ -134,7 +135,7 @@ function Phone({ caseId, caption }: { caseId: "b" | "c"; caption: string }) {
             <p className="ios__summary-meta">{summaryMeta(fieldOrder.length - list.length, list.length)}</p>
             <ul className="ios__issues">
               {list.map((i) => (
-                <li key={i.key} className="ios__issue">
+                <li key={i.key} className={`ios__issue ios__issue--${i.severity}`}>
                   <span className={`ios__issue-icon ios__issue-icon--${i.severity}`}>
                     <Icon icon={i.severity === "mismatch" ? CircleAlert : TriangleAlert} size="sm" />
                   </span>
@@ -170,16 +171,76 @@ function Phone({ caseId, caption }: { caseId: "b" | "c"; caption: string }) {
   );
 }
 
-export function IOSReview() {
+/*
+ * How the app tells each moment of the flow, with the app's own channels. Only the review screen is
+ * designed in full; the other moments are a proposal for what the person reads and where.
+ */
+const beats: Beat[] = (
+  [
+    ["You upload the invoice", "user"],
+    ["Clara reads it", "intelligence"],
+    ["Clara notifies you", "intelligence"],
+    ["You review the data", "user"],
+    ["You confirm the payment", "user"],
+  ] as const
+).map(([title, actor]) => ({ title, actor, actorLabel: actor === "user" ? "You" : "Clara", state: "done" }));
+
+function Moments() {
+  const fields = reviewState("b").fields!;
+  const total = formatMoney(Number(fields.total.value));
+  const moments = [
+    { channel: "In app · Pagos", title: "Sube la factura", text: "Toma una foto o elige un PDF o XML.", action: "Subir factura" },
+    { channel: "In app · Progress", title: "Clara está leyendo tu factura", text: "Puedes salir. Te avisamos cuando esté lista." },
+    { channel: "Push · also in Task tab", title: "Tu factura está lista", text: "2 datos necesitan tu revisión." },
+    { channel: "Review screen", title: "2 datos necesitan tu revisión", text: "Toca un dato para ir a su campo.", action: "Continuar al pago" },
+    { channel: "Confirm, then push", title: "Pago programado", text: `Enviamos ${total} a ${String(fields.supplier_name.value)}. Te avisamos cuando llegue.`, action: "Ver pago" },
+  ];
   return (
-    <div className="ios">
-      <header className="ios__intro">
-        <h1 className="ios__heading">Review screen, iOS</h1>
-        <p className="ios__lead">
+    <section className="ios__flow" aria-labelledby="ios-flow">
+      <h2 id="ios-flow" className="ios__notes-title" lang="en">
+        How the app tells the story
+      </h2>
+      <p className="ios__flow-lead" lang="en">
+        A native app has no chat thread, so each moment uses the app's own channels: the screen the person is on, a push notification and the Task tab. Only the review screen above is
+        designed in full; the other moments are a proposal.
+      </p>
+      <div lang="en">
+        <StoryTimeline label="Who does each step" beats={beats} />
+      </div>
+      <ol className="ios__moments">
+        {moments.map((m, i) => (
+          <li key={m.channel} className="ios__moment">
+            <p className="ios__channel" lang="en">
+              <span className="ios__sr">Moment {i + 1}: </span>
+              {m.channel}
+            </p>
+            <p className="ios__moment-title">{m.title}</p>
+            <p className="ios__moment-text">{m.text}</p>
+            {m.action && <span className="ios__moment-action">{m.action}</span>}
+          </li>
+        ))}
+      </ol>
+      <p className="ios__flow-lead" lang="en">
+        <strong>If Clara can't read it:</strong> same channels, with what happened and what to do: <span lang="es-MX">"No pudimos leer la foto. Toma otra con buena luz o sube el PDF."</span>{" "}
+        <strong>Without notification permission,</strong> the Task tab holds the same item. <strong>On the lock screen,</strong> no amount or supplier name.
+      </p>
+    </section>
+  );
+}
+
+export function IOSReview() {
+  // The numbered pins on the screens can be hidden to see the design clean. The notes list stays.
+  const [pins, setPins] = useState(true);
+  return (
+    <div className={cx("ios", !pins && "ios--no-pins")}>
+      <header className="ios__intro" lang="en">
+        <h1 className="ios__heading" lang="en">Review screen, Mobile iOS</h1>
+        <p className="ios__lead" lang="en">
           The same review as web, built on native components. Prism contributes meaning: color, state, copy, amounts and how Clara shows doubt. iOS keeps behavior: navigation,
           forms, keyboards, document preview and text scaling.
         </p>
-        <ThemeSwitch className="page-theme" />
+        <ThemeSwitch className="page-theme" locale="en" />
+        <Switch className="page-theme ios__toggle" label="Annotations" checked={pins} onToggle={() => setPins((v) => !v)} stateText={pins ? "Visible" : "Hidden"} />
       </header>
 
       <div className="ios__layout">
@@ -188,7 +249,7 @@ export function IOSReview() {
           <Phone caseId="c" caption="Case C: a total read wrong with high confidence" />
         </div>
 
-        <section className="ios__notes" aria-labelledby="ios-notes">
+        <section className="ios__notes" aria-labelledby="ios-notes" lang="en">
           <h2 id="ios-notes" className="ios__notes-title">
             Annotations
           </h2>
@@ -208,6 +269,8 @@ export function IOSReview() {
           </ol>
         </section>
       </div>
+
+      <Moments />
     </div>
   );
 }

@@ -18,8 +18,8 @@ What `tokens/tokens.json` needs so one source can serve web and iOS. Differences
 | 1 | Green can't be the app tint | `primary.base` on white: 1.50:1 | Recorded: `color.tint` added for iOS |
 | 2 | No touch target token | Control sizes are 32 and 40; Apple recommends 44 pt | Recorded: `size.target.min` added for iOS |
 | 3 | No pressed color | `primary.active` equals `primary.base` | Recorded: `motion.press.scale`. A pressed color is still open |
-| 4 | Type styles collapsed | The generator guessed from size, so four large styles became Large Title | Recorded: each style names its Dynamic Type style. Some still share one. Custom sizes with `UIFontMetrics` are open |
-| 5 | Letter spacing is dropped | SF has its own tracking | Recorded as a decision |
+| 4 | Type styles collapsed | The generator guessed from size, so four large styles became Large Title | Done: brand families, sizes and weights with `Font.custom(relativeTo:)`. Bundling the font files in the app is open |
+| 5 | Letter spacing is dropped | SF has its own tracking | Open: tracking was tuned for web and isn't exported |
 | 6 | Gradients are CSS strings | 5 aren't exported | Noted one by one. Storing them as angle and stops is open |
 | 7 | Shadows are CSS strings | 7 aren't exported | Noted one by one. Storing them as data is open |
 | 8 | Easing is a CSS string | The generator parses it | Open: store four numbers |

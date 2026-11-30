@@ -4,7 +4,7 @@ Switches between views. Each tab stands for a section of the page, and the selec
 
 ## Status dots
 
-A tab can carry a status dot in a semantic color: `success`, `warning`, `critical` or `neutral`. The dot is decoration; the label carries the meaning (R12). Used by the invoice cases on Flujos escaneo.
+A tab can carry a status dot in a semantic color: `success`, `warning`, `critical` or `neutral`. The dot is decoration; the label carries the meaning (R12). Used by the invoice cases on Scan flows.
 
 ## Widths
 
@@ -35,5 +35,5 @@ Don't mix the two in one row.
 
 ## Where it is used
 
-- Componentes: the five levels (Foundations, Atoms, Molecules, Organisms, Clara Intelligence).
+- Components: the five levels (Foundations, Atoms, Molecules, Organisms, Clara Intelligence).
 - Tokens: the four views (Semantic, Primitives, iOS differences, Governance).

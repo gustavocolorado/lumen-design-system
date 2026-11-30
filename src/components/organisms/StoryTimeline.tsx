@@ -15,7 +15,7 @@ export type Beat = {
  * bar fills as it plays; state is also in words for screen readers (ordered list + aria-current).
  */
 export function StoryTimeline({ beats, label, className }: { beats: Beat[]; label: string; className?: string }) {
-  const stateWord = { done: "hecho", active: "en curso", upcoming: "pendiente", error: "se detuvo" } as const;
+  const stateWord = { done: "done", active: "in progress", upcoming: "upcoming", error: "stopped" } as const;
   return (
     <ol className={cx("story", className)} aria-label={label}>
       {beats.map((b) => (

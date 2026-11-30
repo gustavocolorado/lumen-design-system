@@ -85,11 +85,12 @@ function MotionSwitch() {
  */
 export function ThemeSwitch({
   className,
-  label = "Tema",
+  label,
   checked,
   onToggle,
   stateText,
   tone = "page",
+  locale = "es",
 }: {
   className?: string;
   label?: string;
@@ -97,6 +98,8 @@ export function ThemeSwitch({
   onToggle?: () => void;
   stateText?: string;
   tone?: "page" | "nav";
+  /** Language of the label and state: "es" in the product, "en" on the case's presentation pages. */
+  locale?: "es" | "en";
 }) {
   const { theme, setTheme } = useTheme();
   const siteDark = resolvedTheme(theme) === "dark";
@@ -104,11 +107,11 @@ export function ThemeSwitch({
   return (
     <Switch
       className={className}
-      label={label}
+      label={label ?? (locale === "en" ? "Theme" : "Tema")}
       checked={dark}
       tone={tone}
       icon={<Icon icon={dark ? Moon : Sun} size="sm" />}
-      stateText={stateText ?? (dark ? "Modo oscuro" : "Modo claro")}
+      stateText={stateText ?? (locale === "en" ? (dark ? "Dark mode" : "Light mode") : dark ? "Modo oscuro" : "Modo claro")}
       onToggle={onToggle ?? (() => setTheme(siteDark ? "light" : "dark"))}
     />
   );

@@ -17,7 +17,7 @@ function Duo({ children }: { children: (tone: Tone) => ReactNode }) {
           <ThemeScope theme={tone} className="duo__panel">
             {children(tone)}
           </ThemeScope>
-          <figcaption className="duo__caption">{tone === "light" ? "Fondo claro" : "Fondo oscuro"}</figcaption>
+          <figcaption className="duo__caption">{tone === "light" ? "Light surface" : "Dark surface"}</figcaption>
         </figure>
       ))}
     </div>
@@ -29,9 +29,9 @@ function Duo({ children }: { children: (tone: Tone) => ReactNode }) {
 function HaloModes() {
   const [cue, setCue] = useState(0);
   const modes: Array<[HaloMode, string]> = [
-    ["rest", "Reposo"],
-    ["sweep", "Barrido"],
-    ["orbit", "Órbita"],
+    ["rest", "Rest"],
+    ["sweep", "Sweep"],
+    ["orbit", "Orbit"],
   ];
   return (
     <div className="duo__halos">
@@ -40,7 +40,7 @@ function HaloModes() {
           {mode === "sweep" ? (
             <button type="button" className="duo__halo-box duo__halo-box--action" onClick={() => setCue((c) => c + 1)}>
               {label}
-              <span className="visually-hidden">, repetir</span>
+              <span className="visually-hidden">, replay</span>
             </button>
           ) : (
             <span className="duo__halo-box">{label}</span>
@@ -66,7 +66,7 @@ function IntelligenceFields() {
       </div>
       <div className="row">
         <Button variant="ghost" size="sm" onClick={() => setRun((r) => r + 1)}>
-          Repetir la luz
+          Replay the light
         </Button>
       </div>
     </div>
@@ -99,7 +99,7 @@ function Specimen({ title, note, children }: { title: string; note?: string; chi
         {title}
       </h3>
       {note && <p className="specimen__note">{note}</p>}
-      <div className="specimen__stage">{children}</div>
+      <div className="specimen__stage" lang="es-MX">{children}</div>
     </section>
   );
 }
@@ -144,18 +144,18 @@ export function Catalog() {
   const [tabC, setTabC] = useState("ok");
 
   return (
-    <div className="catalog" data-level={current}>
+    <div className="catalog" lang="en" data-level={current}>
       <header className="catalog__header">
         <h1 className="catalog__title">Prism components</h1>
         <p className="catalog__lede">
           Organized with atomic design: atoms combine into molecules, molecules into organisms. Every piece reads semantic tokens only.{" "}
           <strong>New</strong> marks components the invoice flow asked for.
         </p>
-        <ThemeSwitch className="page-theme" />
+        <ThemeSwitch className="page-theme" locale="en" />
         <div className="catalog__toc">
           <Tabs
             width="hug"
-            label="Niveles"
+            label="Levels"
             items={[
               { id: "foundations", label: "Foundations" },
               { id: "atoms", label: "Atoms" },
@@ -354,17 +354,17 @@ export function Catalog() {
       </Level>
 
       <Level id="molecules" title="Molecules" intro="Atoms working as a unit with one responsibility.">
-        <Specimen title="Tabs · ajustado" note="Hug: each tab is as wide as its label. Use it when the sections have different names and lengths, such as the five levels of this catalog. Source: components/tabs.md.">
+        <Specimen title="Tabs · hug" note="Hug: each tab is as wide as its label. Use it when the sections have different names and lengths, such as the five levels of this catalog. Source: components/tabs.md.">
           <div className="stack">
             <Tabs width="hug" label="Ejemplo ajustado" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value={tabA} onChange={setTabA} />
           </div>
         </Specimen>
-        <Specimen title="Tabs · con estado" note="Hug tabs with a status dot in a semantic color. The dot is decoration: the label carries the meaning. Used for the invoice cases on Flujos escaneo.">
+        <Specimen title="Tabs · with status" note="Hug tabs with a status dot in a semantic color. The dot is decoration: the label carries the meaning. Used for the invoice cases on Scan flows.">
           <div className="stack">
             <Tabs width="hug" label="Estado de la factura" items={[{ id: "ok", label: "Correcto", tone: "success" }, { id: "doubt", label: "Dudoso", tone: "warning" }, { id: "bad", label: "Mala lectura", tone: "critical" }, { id: "none", label: "Sin lectura", tone: "neutral" }]} value={tabC} onChange={setTabC} />
           </div>
         </Specimen>
-        <Specimen title="Tabs · ancho completo" note="Fill: the tabs share the row width equally, with the label centred. Use it for two to four views of the same kind, such as the views of the tokens page. Source: components/tabs.md.">
+        <Specimen title="Tabs · fill" note="Fill: the tabs share the row width equally, with the label centred. Use it for two to four views of the same kind, such as the views of the tokens page. Source: components/tabs.md.">
           <div className="stack">
             <Tabs width="fill" label="Ejemplo ancho completo" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value={tabB} onChange={setTabB} />
           </div>
