@@ -304,7 +304,8 @@ export function Catalog() {
           </ThemeScope>
         </Specimen>
         <Specimen title="Tag · glass-light" note="Light variant: saturated solid colors for tables and lists. Text keeps status color (5.3:1+ contrast).">
-          <div className="row" style={{ background: "#FFFFFF", padding: "var(--space-3)", borderRadius: "var(--radius-md)" }}>
+          <ThemeScope theme="light">
+          <div className="row" style={{ background: "var(--color-bg-surface)", padding: "var(--space-3)", borderRadius: "var(--radius-md)" }}>
             <Tag variant="glass-light">Programado</Tag>
             <Tag status="info" variant="glass-light">En proceso</Tag>
             <Tag status="success" variant="glass-light">Pagado</Tag>
@@ -313,6 +314,7 @@ export function Catalog() {
             <Tag status="advice" variant="glass-light">Sugerencia</Tag>
             <Tag status="intelligence" variant="glass-light">Leída por Clara</Tag>
           </div>
+          </ThemeScope>
         </Specimen>
         <Specimen title="ConfidenceMarker · New" note="Where a value came from, in words and an icon.">
           <div className="row">

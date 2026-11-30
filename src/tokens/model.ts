@@ -109,7 +109,24 @@ function colorRows(node: Tree, path: string[] = []): TokenRow[] {
   });
 }
 
-const shadows = Object.entries(semantic.shadow).map(([k, v]) => row({ id: `shadow.${k}`, category: "shadow", light: value(v), web: `--shadow-${kebab(k)}` }));
+type DropSpec = { color: string; alpha: number; x: number; y: number; blur: number };
+
+/** A drop (base color plus configuration) written as the CSS the generator emits, with its color resolved. */
+function dropCss(d: DropSpec): string {
+  const hex = lookup(d.color.replace(/[{}]/g, ""));
+  const h = hex.replace("#", "");
+  const n = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  const rgb = [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16)).join(", ");
+  return `drop-shadow(${d.x}px ${d.y}px ${d.blur}px rgba(${rgb}, ${d.alpha}))`;
+}
+
+function shadowValue(raw: unknown): Value {
+  if (typeof raw === "string") return value(raw);
+  const list = (Array.isArray(raw) ? raw : [raw]) as DropSpec[];
+  return { origin: list.map((d) => d.color).join(" · "), css: list.map(dropCss).join(" ") };
+}
+
+const shadows = Object.entries(semantic.shadow).map(([k, v]) => row({ id: `shadow.${k}`, category: "shadow", light: shadowValue(v), web: `--shadow-${kebab(k)}` }));
 
 type TypeStyle = { family: string; size: number; lineHeight: number; weight: number };
 const textStyle: Record<string, string> = ios.textStyle;

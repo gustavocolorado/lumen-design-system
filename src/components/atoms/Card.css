@@ -42,8 +42,8 @@
     linear-gradient(90deg, var(--color-effect-grid-line) 1px, transparent 1px);
   background-size: var(--space-8) var(--space-8);
   background-position: -1px -1px;
-  -webkit-mask-image: radial-gradient(ellipse 75% 85% at var(--insight-x) var(--insight-y), #000 20%, transparent 75%);
-  mask-image: radial-gradient(ellipse 75% 85% at var(--insight-x) var(--insight-y), #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 85% at var(--insight-x) var(--insight-y), currentColor 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 75% 85% at var(--insight-x) var(--insight-y), currentColor 20%, transparent 75%);
 }
 
 /* Halo: brand blue light that drifts slowly around the focus point. */
@@ -110,8 +110,8 @@
 }
 /* Beats the dark-mode hairline rules above, whatever mode the page is in. */
 :root .card.card--insight { background: none; box-shadow: none; }
-/* PLAYGROUND: elevation that follows the cut-out shape (drop-shadow, not box-shadow). Tokenize before promoting. */
-.card--insight { filter: drop-shadow(0 2px 8px rgba(1, 17, 49, 0.06)); }
+/* Elevation that follows the cut-out shape: a filter token (drop-shadow, not box-shadow). Used by insight cards. */
+.card--insight { filter: var(--shadow-drop-elevation); }
 
 /* Orbit: Clara Intelligence's light travelling the card's outline (a ring clipped to the cut-out shape).
    Same light as Halo: the quiet ring, a rotating beam and the halo glow. */
@@ -133,8 +133,8 @@
   from { transform: translate(-50%, -50%) rotate(0deg); }
   to { transform: translate(-50%, -50%) rotate(360deg); }
 }
-/* PLAYGROUND: shadow.halo as a drop-shadow so the glow follows the cut-out. Tokenize before promoting. */
-.card--insight.card--orbit { filter: drop-shadow(0 0 16px rgba(8, 83, 182, 0.22)) drop-shadow(0 0 40px rgba(134, 234, 99, 0.18)); }
+/* The orbit glow as a filter token, so it follows the cut-out. Used by the Intelligence card while it reads. */
+.card--insight.card--orbit { filter: var(--shadow-drop-glow); }
 @media (prefers-reduced-motion: reduce) {
   .card__orbit-beam { animation: none; }
   .card__orbit-trail { opacity: 0; }

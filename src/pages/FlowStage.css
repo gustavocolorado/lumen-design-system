@@ -20,8 +20,8 @@
   border-radius: var(--radius-overlay) var(--radius-overlay) 0 0;
   background: var(--color-bg-base);
   box-shadow: var(--shadow-hero);
-  -webkit-mask: linear-gradient(to bottom, #000 calc(100% - var(--space-16)), transparent);
-  mask: linear-gradient(to bottom, #000 calc(100% - var(--space-16)), transparent);
+  -webkit-mask: linear-gradient(to bottom, currentColor calc(100% - var(--space-16)), transparent);
+  mask: linear-gradient(to bottom, currentColor calc(100% - var(--space-16)), transparent);
 }
 .flow-stage__window iframe { display: block; border: 0; transform-origin: 0 0; }
 

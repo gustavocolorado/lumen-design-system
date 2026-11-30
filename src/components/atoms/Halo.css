@@ -18,9 +18,9 @@
   padding: var(--halo-stroke);
   border-radius: inherit;
   pointer-events: none;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(currentColor 0 0) content-box, linear-gradient(currentColor 0 0);
   -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(currentColor 0 0) content-box exclude, linear-gradient(currentColor 0 0);
 }
 .halo__ring { padding: 1px; background: var(--color-gradient-halo-ring); opacity: 0.56; }
 

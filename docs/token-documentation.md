@@ -29,3 +29,15 @@ The kit is confidential. Syncing it to a third-party service needs Clara's appro
 - **Where it is allowed:** only the small control glyphs, such as the pause toggle in `IntelligenceCard`. Do not use it for content icons, status icons or buttons with labels.
 - **Glyph style:** at 12px the glyph is filled (`fill: currentColor`, `stroke: none`), not a line icon. Line icons at 12px lose their detail.
 - **Target size:** the control keeps a 24 × 24 px target, so the smaller glyph does not shrink the hit area.
+
+## Drop shadows: base color plus configuration
+
+Shadows that follow a cut-out shape are filter values (`drop-shadow`). They are written in `tokens/tokens.json` as a base color plus a configuration, not as a string:
+
+- `color`: a primitive reference (for example `{navy.900}` or `{brand.springGreen}`).
+- `alpha`: the opacity of that color.
+- `x`, `y`, `blur`: the offset and blur in px. No spread: filters don't take one.
+
+A value can be a list, to stack several drops (for example the orbit glow). `scripts/build-tokens.mjs` builds the CSS string from these parts, so changing the base color or the alpha happens in one place.
+
+Current drops: `shadow.dropElevation` (insight card elevation, used by `StatCard` and `IntelligenceCard`) and `shadow.dropGlow` (the Intelligence orbit glow). Both are reusable by any shape that is cut out.

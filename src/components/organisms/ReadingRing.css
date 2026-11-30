@@ -21,8 +21,8 @@
   position: absolute;
   inset: var(--space-3);
   border-radius: var(--radius-pill);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-width)), #000 calc(100% - var(--ring-width) + 1px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-width)), #000 calc(100% - var(--ring-width) + 1px));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-width)), currentColor calc(100% - var(--ring-width) + 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-width)), currentColor calc(100% - var(--ring-width) + 1px));
 }
 .reading-ring__track { background: var(--color-intelligence-track); }
 /* The fill is the brand gradient revealed clockwise; the angle eases toward each new value. */
@@ -30,12 +30,12 @@
   --reading-angle: calc(var(--reading-percent, 0) * 3.6deg);
   background: var(--color-gradient-halo-ring);
   -webkit-mask:
-    conic-gradient(#000 var(--reading-angle), transparent 0),
-    radial-gradient(farthest-side, transparent calc(100% - var(--ring-width)), #000 calc(100% - var(--ring-width) + 1px));
+    conic-gradient(currentColor var(--reading-angle), transparent 0),
+    radial-gradient(farthest-side, transparent calc(100% - var(--ring-width)), currentColor calc(100% - var(--ring-width) + 1px));
   -webkit-mask-composite: source-in;
   mask:
-    conic-gradient(#000 var(--reading-angle), transparent 0) intersect,
-    radial-gradient(farthest-side, transparent calc(100% - var(--ring-width)), #000 calc(100% - var(--ring-width) + 1px));
+    conic-gradient(currentColor var(--reading-angle), transparent 0) intersect,
+    radial-gradient(farthest-side, transparent calc(100% - var(--ring-width)), currentColor calc(100% - var(--ring-width) + 1px));
   transition: --reading-angle var(--motion-duration-deliberate) var(--motion-easing-standard);
 }
 .reading-ring__value {
