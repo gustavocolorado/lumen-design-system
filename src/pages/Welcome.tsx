@@ -306,8 +306,8 @@ export function Welcome() {
 
           <Section id="w-hands" lead="This was an orchestration that took shape as I went: reading the foundations, understanding them, then using my own knowledge and references to turn them into something more complex and scalable.">
             <p>
-              I brought information-architecture references for tokens, components and interactions. I proved concepts in Claude artifacts before moving them into the code, which was key to
-              working faster and using the tools better. I opened Figma only a few times, to edit an image I couldn't get right with instructions or web references. And a lot of the quality
+              I brought information-architecture references for tokens, components and interactions. I also tried the emilkowalski skill, but it didn't work as I expected, so I discarded it
+              and built the sample as a proof of concept in Claude artifacts. Proving concepts there before moving them into the code was key to working faster and using the tools better. I opened Figma only a few times, to edit an image I couldn't get right with instructions or web references. And a lot of the quality
               came from looking: reviewing on screen and not taking “it works” for an answer.
             </p>
             <Card padding="none">
