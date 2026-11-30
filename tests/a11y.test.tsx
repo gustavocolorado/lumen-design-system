@@ -1,6 +1,7 @@
 // Accessibility smoke test: renders the component catalog and runs axe-core on it.
 // jsdom has no layout, so color contrast is checked by scripts/check-contrast.mjs instead;
 // this catches structure: names, roles, labels, ids, ARIA, landmarks inside components.
+import { Welcome } from "../src/pages/Welcome";
 import { cleanup, render } from "@testing-library/react";
 import axe from "axe-core";
 import { afterEach, describe, expect, it } from "vitest";
@@ -39,6 +40,7 @@ describe("invoice flow pages", () => {
   it.each([
     ["upload step", <PayInvoice key="pay" />],
     ["presentation stage", <FlowStage key="stage" />],
+    ["welcome case study", <Welcome key="welcome" />],
   ])("%s has no axe violations", async (_name, page) => {
     const { container } = render(<ToastProvider>{page}</ToastProvider>);
     const results = await axe.run(container, { iframes: false, rules: { "color-contrast": { enabled: false } } });
