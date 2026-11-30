@@ -40,7 +40,7 @@ Everything not listed here means the same on web and iOS.
 | `color.nav.itemHover` | Hover only. Touch has no hover; see motion.press.scale for the press. |
 | `color.field.outlineHover` | Hover only. Touch has no hover; see motion.press.scale for the press. |
 | `typography.letterSpacing` | SF sets its own tracking for each size. Web values were drawn for DM Sans. |
-| `primitive.fontFamily` | iOS uses SF so text follows Dynamic Type. DM Sans and Inter stay on web. |
+| `primitive.fontFamily` | Not exported as a constant: each Typography style already names its brand family (Font.custom). The app bundles DM Sans and Inter; system chrome stays in SF. |
 
 ## Exported, but used differently
 
@@ -61,7 +61,7 @@ Everything not listed here means the same on web and iOS.
 
 ## Type
 
-Web sets a family and a fixed size. iOS uses SF with a Dynamic Type style; the weight is shared. There are fewer system styles than Prism styles, so some share one.
+iOS keeps the brand families, size and weight. Each style scales with the Dynamic Type style below (relativeTo). There are fewer system styles than Prism styles, so some share one. The app must bundle the font files (UIAppFonts).
 
 | Prism style | Web size | Weight | Dynamic Type |
 |---|---|---|---|

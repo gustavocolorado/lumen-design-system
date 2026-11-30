@@ -8,12 +8,12 @@ Checked on 2026-11-29, in the local dev build (`npm run dev`), in Chrome, deskto
 
 - **Reflow, 2026-11-29:** eight pages at 320 px. Fixes made: the product top bar shrinks its search, the side navigation stacks above content on narrow screens, the flow case tabs wrap, the comparison frame takes the full width with its labels above it, the iOS phone mockups fill the screen, and page header actions wrap.
 
-- **Contrast of new and changed color tokens:** 165 of 165 pairs pass the gate in `scripts/check-contrast.mjs` (text 4.5:1, large text and non-text UI 3:1). Report: [contrast.md](contrast.md). Exceptions are recorded in [color-decisions.md](color-decisions.md): the decorative sparkle in light mode, and the comparison divider in demo chrome.
-- **Keyboard, comparison (Antes y después):**
-  - The theme switch (Claro / Oscuro) is outside the iframe, so it is reachable with Tab in both modes.
+- **Contrast of new and changed color tokens:** 165 of 165 pairs pass the gate in `scripts/check-contrast.mjs` (text 4.5:1, large text and non-text UI 3:1). Report: [contrast.md](contrast.md). Exceptions are recorded in [color-decisions.md](color-decisions.md): the comparison divider in demo chrome.
+- **Keyboard, comparison (Before and after):**
+  - The theme switch is outside the iframe, so it is reachable with Tab in both modes.
   - The divider knob moves with the arrow keys (±5), Shift + arrows (±10), Home (0) and End (100).
-  - The comparison mode switch (Deslizador / Lado a lado) is two buttons with `aria-pressed`.
-- **Keyboard, flow (Flujo):** the four case options are a radio group (arrow keys move between them), then the live page in the iframe, then "Repetir".
+  - The comparison mode (Split / Compare) is a `SegmentedControl` (native radios). It replaced two toggle buttons after this keyboard check, so it has not been rechecked by keyboard.
+- **Keyboard, flow (Scan flows):** the case options were a radio group when checked (arrow keys move between them), followed by the live page in the iframe and the replay button. The cases are now `Tabs` (arrow keys, Home, End), not rechecked on this page.
 - **Focus visibility, comparison and knob:** the knob and the comparison controls show a focus ring when focused (`border.focus`, 2 px). Only these were looked at.
 - **Target size:** the icon-only pause control has a 24 × 24 px target with a 12 px glyph (`size.icon.xs`).
 - **Status:** tags, alerts and progress steps carry text, not color alone (interaction rule R12).
@@ -29,9 +29,8 @@ Checked on 2026-11-29, in the local dev build (`npm run dev`), in Chrome, deskto
 ## Motion
 
 - Reduced motion is an instant change with no delay (CLAUDE.md allows an instant change or a fade). The five components with their own keyframes (Sequence, AIField, Toast, BarChart, StoryTimeline) rely on the shared rule, not a fade.
-- The site switch sits inside the product side navigation's Configuración group (Home and Pagar factura). It overrides the system setting in both directions.
+- The site switch sits inside the product side navigation's Configuración group (Home and Pay invoice). It overrides the system setting in both directions.
 
 ## Known limits
 
 - The iframe of the live page is not in the tab order in slider mode (`tabIndex -1`). The page's own controls inside it are reachable in side-by-side mode only. The theme switch is handled outside the iframe.
-- The sparkle in light mode is about 1.5:1 on white and is decorative. See color-decisions.md.

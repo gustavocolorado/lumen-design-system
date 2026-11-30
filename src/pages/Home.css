@@ -8,7 +8,7 @@
   font-family: var(--font-family-heading);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  /* Tipografía fluida: decremento más agresivo para caber siempre en la tarjeta */
+  /* Fluid type: it steps down more aggressively so it always fits the card. */
   font-size: clamp(0.875rem, 1.8vw - 0.3rem, 1.15rem);
   line-height: 1.4;
 }
@@ -32,7 +32,7 @@
   line-height: 1.4;
 }
 
-/* Media queries para cambio de layout */
+/* Media queries for the layout change. */
 @media (max-width: 1023px) {
   /* Tablet: stats en 2 columnas, figuras en 2 columnas */
   .home__stats { grid-template-columns: repeat(2, 1fr); }

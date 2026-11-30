@@ -96,7 +96,7 @@
 .side-nav__group-items { max-height: 50vh; overflow-y: auto; }
 
 /* The theme switch in page content: top right of its page, same control as the sidebar's. */
-/* Same inset as the page content (the Componentes column), so the switch lines up with the content on every page. */
+/* Same inset as the page content (the Components column), so the switch lines up with the content on every page. */
 .page-theme { position: absolute; top: var(--space-6); right: max(var(--space-6), calc((100% - 1120px) / 2 + var(--space-6))); width: auto; }
 
 

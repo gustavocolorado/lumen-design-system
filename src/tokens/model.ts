@@ -137,7 +137,7 @@ const typography: TokenRow[] = Object.entries(semantic.typography as Record<stri
   web: `--font-${kebab(k)}`,
   swift: `Prism.Typography.${camel([k])}`,
   ios: "differs",
-  note: `SF with the Dynamic Type style .${textStyle[k]}, so it scales with the user's setting. Same weight.`,
+  note: `Same family, size and weight as web. Scales with Dynamic Type relative to .${textStyle[k]}. The app bundles the font files.`,
 }));
 
 const sizes = Object.entries(semantic.size as Record<string, Record<string, number | string>>).flatMap(([group, values]) =>

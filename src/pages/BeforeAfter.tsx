@@ -59,31 +59,31 @@ export function BeforeAfter() {
 
   const frame = (kind: "before" | "after") =>
     kind === "before" ? (
-      <img src={before} alt="Home de Prism hoy, captura original del kit" width={W} height={H} className="ba__img" />
+      <img src={before} alt="Prism Home today, the original screenshot from the kit" width={W} height={H} className="ba__img" />
     ) : (
-      <iframe key={afterTheme} src={`/#/home?theme=${afterTheme}`} title="Home con el Prism evolucionado, en vivo" width={W} height={H} className="ba__iframe" tabIndex={mode === "slider" ? -1 : 0} />
+      <iframe key={afterTheme} src={`/#/home?theme=${afterTheme}`} title="Home with the evolved Prism, live" width={W} height={H} className="ba__iframe" tabIndex={mode === "slider" ? -1 : 0} />
     );
 
   return (
-    <div className="ba">
+    <div className="ba" lang="en">
       <header className="ba__header">
         <div>
-          <h1 className="ba__title">Antes y después</h1>
+          <h1 className="ba__title">Before and after</h1>
           <p className="ba__lede">
-            Mismo layout. El contenido se transforma con datos del mismo periodo, y el cambio está en el core y en los nuevos componentes de Prism+
+            Same layout. The content is transformed with data from the same period, and the change is in the core and in Prism's new components.
           </p>
         </div>
         <div className="ba__controls">
         <div className="ba__switches">
-          <ThemeSwitch checked={afterTheme === "dark"} onToggle={() => setAfterTheme(afterTheme === "dark" ? "light" : "dark")} />
+          <ThemeSwitch locale="en" checked={afterTheme === "dark"} onToggle={() => setAfterTheme(afterTheme === "dark" ? "light" : "dark")} />
           <SegmentedControl
             size="sm"
-            legend="Modo de comparación"
+            legend="Comparison mode"
             value={mode === "side" ? "side" : "slider"}
             onChange={(v) => setMode(v as Mode)}
             segments={[
-              { value: "slider", label: "Dividido" },
-              { value: "side", label: "Comparar" },
+              { value: "slider", label: "Split" },
+              { value: "side", label: "Compare" },
             ]}
           />
         </div>
@@ -105,11 +105,11 @@ export function BeforeAfter() {
               className="ba__knob"
               role="slider"
               tabIndex={0}
-              aria-label="Mover la división"
+              aria-label="Move the divider"
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={split}
-              aria-valuetext={`${split}% antes`}
+              aria-valuetext={`${split}% before`}
               style={{ left: `${split}%` }}
               onPointerDown={(e: PointerEvent<HTMLDivElement>) => {
                 e.currentTarget.setPointerCapture(e.pointerId);
@@ -125,8 +125,8 @@ export function BeforeAfter() {
               <Icon icon={ChevronRight} size="sm" />
             </div>
           </div>
-            <span className="ba__chip ba__chip--before">Antes</span>
-            <span className="ba__chip ba__chip--after">Después</span>
+            <span className="ba__chip ba__chip--before">Before</span>
+            <span className="ba__chip ba__chip--after">After</span>
           </>
         ) : (
           <div className="ba__side">
@@ -137,7 +137,7 @@ export function BeforeAfter() {
                     {frame(k)}
                   </div>
                 </div>
-                <figcaption>{k === "before" ? "Antes" : "Después"}</figcaption>
+                <figcaption>{k === "before" ? "Before" : "After"}</figcaption>
               </figure>
             ))}
           </div>

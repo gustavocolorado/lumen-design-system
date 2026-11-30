@@ -33,8 +33,8 @@ A labelled on/off setting. The label names the setting, the track shows the stat
 ## Where it is used
 
 - **Sidebar, Configuración:** "Tema" (icon: sun or moon) and "Reducir movimiento" (no icon), `tone="nav"`.
-- **Antes y después:** "Tema" (sun or moon) and "VS" (lado a lado or deslizador), `tone="page"`.
-- **Page header (Componentes, Tokens, Mobile iOS):** "Tema", `tone="page"`.
+- **Before and after:** "Theme" (sun or moon), `tone="page"`. The comparison mode uses SegmentedControl.
+- **Page header (Components, Tokens, Mobile iOS):** "Theme", `tone="page"`. Mobile iOS adds "Annotations" under it.
 
 ## Accessibility
 

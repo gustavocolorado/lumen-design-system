@@ -1,88 +1,90 @@
-# Handoff: Cards principales con destellos Clara → Prism
+# Handoff: main cards with Clara sparkles → Prism
 
-Este archivo y `insight-cards-reference.html` son el punto de partida para integrar la propuesta visual en el repo de Prism con Claude Code.
+This file and `insight-cards-reference.html` are the starting point for bringing the visual proposal into the Prism repo with Claude Code. Originally written in Spanish; translated to English.
 
-## Cómo usarlo
+## How to use it
 
-1. Copia esta carpeta al repo del kit como `design/handoff/cards-sparkle/`.
-2. Crea una rama: `git checkout -b feat/card-insight-sparkle`.
-3. Abre Claude Code en la raíz del repo y pega el prompt de abajo.
-4. Revisa la propuesta de tokens **antes** de que escriba código: el prompt le pide detenerse ahí.
+1. Copy this folder into the kit repo as `design/handoff/cards-sparkle/`.
+2. Create a branch: `git checkout -b feat/card-insight-sparkle`.
+3. Open Claude Code at the repo root and paste the prompt below.
+4. Review the token proposal **before** it writes code: the prompt asks it to stop there.
 
-## Prompt para Claude Code
+## Prompt for Claude Code
+
+The prompt was given in Spanish. This is its translation.
 
 ```
-Lee README.md, KIT.md, brand/brand.md, tokens/tokens.json y components/ (sobre todo Banner y la variante Clara Intelligence).
-Luego lee design/handoff/cards-sparkle/HANDOFF.md y abre insight-cards-reference.html como referencia visual.
+Read README.md, KIT.md, brand/brand.md, tokens/tokens.json and components/ (especially Banner and the Clara Intelligence variant).
+Then read design/handoff/cards-sparkle/HANDOFF.md and open insight-cards-reference.html as the visual reference.
 
-Objetivo: llevar el look de esas cards a Prism a través de tokens y componentes, no con estilos sueltos.
+Goal: bring the look of those cards into Prism through tokens and components, not one-off styles.
 
-Paso 1 (detente al terminar y espera mi validación):
-- Mapea cada color, radio, espaciado y sombra de la referencia al token semántico existente más cercano en tokens.json.
-- Lista lo que NO tenga equivalente como "token nuevo propuesto", con valor light y dark, justificación y contraste WCAG 2.2 AA calculado.
-- No modifiques el logo ni la paleta de marca. Si la estrella de cuatro puntas choca con algo en brand/brand.md, dímelo.
+Step 1 (stop when you finish and wait for my validation):
+- Map every color, radius, spacing and shadow in the reference to the closest existing semantic token in tokens.json.
+- List what has NO equivalent as a "proposed new token", with light and dark values, a justification and the computed WCAG 2.2 AA contrast.
+- Don't modify the logo or the brand palette. If the four-point star clashes with something in brand/brand.md, tell me.
 
-Paso 2 (solo después de que yo apruebe):
-- Agrega los tokens aprobados a tokens/tokens.json siguiendo la estructura primitive → semantic.
-- Crea o extiende el componente Card con la variante "insight" (rejilla, halo, destellos, esquina recortada con acción) y documenta su spec en components/ como las demás.
-- Respeta prefers-reduced-motion, foco visible, áreas táctiles ≥ 24px y roles accesibles.
-- Escribe la nota de PR en design/handoff/cards-sparkle/PR_NOTE.md usando la plantilla de HANDOFF.md.
+Step 2 (only after I approve):
+- Add the approved tokens to tokens/tokens.json following the primitive → semantic structure.
+- Create or extend the Card component with the "insight" variant (grid, halo, sparkles, cut-out corner with an action) and document its spec in components/ like the others.
+- Respect prefers-reduced-motion, visible focus, touch targets ≥ 24px and accessible roles.
+- Write the PR note in design/handoff/cards-sparkle/PR_NOTE.md using the template in HANDOFF.md.
 ```
 
-## Qué contiene la referencia
+## What the reference contains
 
-| Card | Elementos |
+| Card | Elements |
 |---|---|
-| Clara Intelligence | Chip con estrella, carrusel de 4 insights, texto principal, esquina recortada con flecha |
-| Saldo disponible | Monto, metadato, botón primario "Pagar" y secundario "Movimientos" |
-| Tarjetas corporativas | Tag de estado, monto usado contra límite, barra de progreso |
+| Clara Intelligence | Chip with a star, carousel of 4 insights, main text, cut-out corner with an arrow |
+| Available balance | Amount, metadata, primary button "Pagar" and secondary "Movimientos" |
+| Corporate cards | Status tag, amount used against the limit, progress bar |
 
-Los montos son placeholders (`[SALDO]`, `[GASTO]`, `[LÍMITE]`, `[N]`): sustitúyelos con los datos ficticios de `data/`.
+The amounts are placeholders (`[SALDO]`, `[GASTO]`, `[LÍMITE]`, `[N]`): replace them with the sample data in `data/`.
 
-## Valores crudos en la referencia (para mapear a tokens)
+## Raw values in the reference (to map to tokens)
 
-| Uso | Valor | Candidato en Prism |
+| Use | Value | Candidate in Prism |
 |---|---|---|
-| Fondo de página | `#070B1F` | `bg.canvas` (dark) |
-| Superficie de card | `#0C1230` | `bg.surface` (dark) |
-| Borde de card | `rgba(201,212,255,.08)` | `border.subtle` |
-| Texto principal | `#FFFFFF` | `fg.highEmphasis` |
-| Texto secundario | `#A9B4D6` (~8.6:1 sobre la card, estimado a mano) | `fg.lowEmphasis` |
-| Acción primaria | `#1F76FF` | `claraBlue.500` (verificar) |
-| Acento IA | `#9B8CFF` / `#542FF5` | color de Clara Intelligence en Banner |
-| Foco | `#9B8CFF`, 2px, offset 3px | `border.focus` |
-| Radio de card | 24px | `radius.xl` o nuevo |
-| Radio de chip / botón | 12px / 16px | radios existentes |
+| Page background | `#070B1F` | `bg.canvas` (dark) |
+| Card surface | `#0C1230` | `bg.surface` (dark) |
+| Card border | `rgba(201,212,255,.08)` | `border.subtle` |
+| Main text | `#FFFFFF` | `fg.highEmphasis` |
+| Secondary text | `#A9B4D6` (~8.6:1 on the card, estimated by hand) | `fg.lowEmphasis` |
+| Primary action | `#1F76FF` | `claraBlue.500` (verify) |
+| AI accent | `#9B8CFF` / `#542FF5` | Clara Intelligence color in Banner |
+| Focus | `#9B8CFF`, 2px, offset 3px | `border.focus` |
+| Card radius | 24px | `radius.xl` or new |
+| Chip / button radius | 12px / 16px | existing radii |
 
-## Tokens nuevos probables (requieren validación)
+## Likely new tokens (need validation)
 
-| Token | Valor dark | Por qué |
+| Token | Dark value | Why |
 |---|---|---|
-| `effect.grid.line` | `rgba(155,140,255,.10)`, celda 32px | Textura de la variante insight; múltiplo de la rejilla de 4px |
-| `effect.glow.strong` / `.soft` | `#3D4BFF` al 75% / 32% | Halo de marca; un solo token evita degradados sueltos |
-| `effect.sparkle.color` | `#D6DEFF` | Destellos decorativos (`aria-hidden`), no portan información |
-| `motion.sparkle` | 4.8s ease-in-out, infinito | Parpadeo lento; se desactiva con `prefers-reduced-motion` |
-| `motion.glow` | 14s ease-in-out, alterno | Deriva del halo; mismo criterio de movimiento reducido |
+| `effect.grid.line` | `rgba(155,140,255,.10)`, 32px cell | Texture of the insight variant; a multiple of the 4px grid |
+| `effect.glow.strong` / `.soft` | `#3D4BFF` at 75% / 32% | Brand halo; a single token avoids loose gradients |
+| `effect.sparkle.color` | `#D6DEFF` | Decorative sparkles (`aria-hidden`), they carry no information |
+| `motion.sparkle` | 4.8s ease-in-out, infinite | Slow twinkle; off with `prefers-reduced-motion` |
+| `motion.glow` | 14s ease-in-out, alternate | Halo drift; same reduced-motion rule |
 
-Falta definir los valores light. Lo más probable es que la rejilla y el halo bajen de opacidad o desaparezcan en light.
+Light values are still to be defined. Most likely the grid and the halo lower their opacity or disappear in light.
 
-## Plantilla de nota de PR
+## PR note template
 
 ```
-## Qué cambia
-- Variante `insight` en Card: rejilla, halo, destellos y acción en esquina recortada.
+## What changes
+- `insight` variant in Card: grid, halo, sparkles and an action in a cut-out corner.
 
-## Tokens nuevos
-| Token | Light | Dark | Justificación | Contraste |
+## New tokens
+| Token | Light | Dark | Justification | Contrast |
 
-## Tokens reutilizados
+## Reused tokens
 - ...
 
-## Accesibilidad
-- Contraste comprobado con: ...
-- Teclado: carrusel y acción navegables con Tab, foco visible.
-- Movimiento: animaciones off con prefers-reduced-motion.
+## Accessibility
+- Contrast checked with: ...
+- Keyboard: carousel and action reachable with Tab, visible focus.
+- Motion: animations off with prefers-reduced-motion.
 
-## Qué recorté / pendientes
+## What I cut / open items
 - ...
 ```

@@ -95,7 +95,8 @@ const weights = { 400: "regular", 500: "medium", 600: "semibold", 700: "bold" };
 const type = Object.entries(semantic.typography).map(([k, t]) => {
   const style = ios.textStyle[k] ?? fail(`typography "${k}" has no textStyle`);
   const digits = t.numeric === "tabular-nums" ? ".monospacedDigit()" : "";
-  return `        static let ${camel([k])} = Font.system(.${style}, weight: .${weights[t.weight]})${digits}`;
+  // Brand families carry into iOS; relativeTo keeps each style scaling with Dynamic Type.
+  return `        static let ${camel([k])} = Font.custom("${tokens.primitive.fontFamily[t.family]}", size: ${t.size}, relativeTo: .${style}).weight(.${weights[t.weight]})${digits}`;
 });
 
 const seconds = (ms) => Number((ms / 1000).toFixed(3));
@@ -183,7 +184,7 @@ ${table(["Token", "Difference"], Object.entries(ios.differs).map(([k, n]) => [`\
 
 ## Type
 
-Web sets a family and a fixed size. iOS uses SF with a Dynamic Type style; the weight is shared. There are fewer system styles than Prism styles, so some share one.
+iOS keeps the brand families, size and weight. Each style scales with the Dynamic Type style below (relativeTo). There are fewer system styles than Prism styles, so some share one. The app must bundle the font files (UIAppFonts).
 
 ${table(["Prism style", "Web size", "Weight", "Dynamic Type"], Object.entries(semantic.typography).map(([k, t]) => [`\`${k}\``, `${t.size}/${t.lineHeight}`, t.weight, `\`.${ios.textStyle[k]}\``]))}
 `;

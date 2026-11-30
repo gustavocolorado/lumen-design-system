@@ -265,7 +265,7 @@ function IosView() {
   return (
     <>
       <p className="tk__intro">
-        Read from <code>semantic.platform.ios</code> in tokens.json. Anything not listed means the same on web and iOS. Typography always differs: SF with Dynamic Type, shown per style in the Semantic view.
+        Read from <code>semantic.platform.ios</code> in tokens.json. Anything not listed means the same on web and iOS. Typography keeps the brand families and differs only in how it scales: with Dynamic Type, shown per style in the Semantic view.
       </p>
       {(
         [
@@ -321,13 +321,13 @@ export function TokensPage() {
   const [view, setView] = useState<View>("semantic");
 
   return (
-    <div className="tk">
+    <div className="tk" lang="en">
       <header className="tk__header">
         <h1 className="tk__title">Prism tokens</h1>
         <p className="tk__intro">
           One source, <code>tokens/tokens.json</code>. A primitive holds a raw value, a semantic token gives it a meaning, and the build writes it for each platform.
         </p>
-        <ThemeSwitch className="page-theme" />
+        <ThemeSwitch className="page-theme" locale="en" />
         <ol className="tk__chain" aria-label="From primitive to platform, for example">
           <li>
             <span>Primitive</span>
