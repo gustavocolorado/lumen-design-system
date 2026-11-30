@@ -1,0 +1,57 @@
+/* The case study. Layout and type only: surfaces, chips and tables come from Prism components. */
+.welcome { position: relative; display: flex; flex-direction: column; gap: var(--space-10); padding: var(--space-10) max(var(--space-6), calc((100% - 1120px) / 2 + var(--space-6))) var(--space-24); color: var(--color-fg-high-emphasis); }
+.welcome p { margin: 0; }
+.welcome__eyebrow { font: var(--font-label-md); color: var(--color-fg-low-emphasis); }
+.welcome__title { max-width: 800px; margin: var(--space-3) 0 0; font: var(--font-display-lg); letter-spacing: var(--tracking-display-lg); }
+.welcome .welcome__intro { max-width: 800px; margin-top: var(--space-3); font: var(--font-body-lg); color: var(--color-fg-medium-emphasis); }
+
+.welcome__facts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin: 0; }
+.welcome__facts-wide { grid-column: 1 / -1; }
+.welcome__facts dt { font: var(--font-label-sm); color: var(--color-fg-low-emphasis); }
+.welcome__facts dd { margin: var(--space-2) 0 0; font: var(--font-body-lg); }
+.welcome__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+
+.welcome__body { display: grid; grid-template-columns: calc(var(--space-16) * 3.5) minmax(0, 1fr); gap: var(--space-12); align-items: start; }
+.welcome__index { position: sticky; top: calc(var(--dev-bar-height) + var(--space-6)); }
+.welcome__index ol { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.welcome__index a { display: flex; gap: var(--space-3); align-items: center; min-height: var(--size-control-sm); padding: var(--space-1) var(--space-3); border-radius: var(--radius-control); font: var(--font-label-md); color: var(--color-fg-medium-emphasis); text-decoration: none; }
+.welcome__index a:hover { background: var(--color-bg-hover); color: var(--color-fg-high-emphasis); }
+.welcome a:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+
+.welcome__content { display: flex; flex-direction: column; gap: var(--space-16); min-width: 0; font: var(--font-body-lg); }
+.welcome__section { display: flex; flex-direction: column; gap: var(--space-4); scroll-margin-top: calc(var(--dev-bar-height) + var(--space-6)); }
+.welcome__number { font: var(--font-label-sm); color: var(--color-fg-link); }
+.welcome__h2 { margin: calc(var(--space-2) * -1) 0 0; font: var(--font-heading-lg); letter-spacing: var(--tracking-heading-lg); }
+.welcome__h3 { margin: 0 0 var(--space-2); font: var(--font-subheading-md); }
+.welcome__swatch { height: var(--space-2); margin-bottom: var(--space-3); border-radius: var(--radius-pill); background: var(--color-gradient-intelligence); }
+.welcome__lead { font: var(--font-body-lg); color: var(--color-fg-medium-emphasis); }
+.welcome__content .card p { font: var(--font-body-md); color: var(--color-fg-medium-emphasis); }
+.welcome__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.welcome__list, .welcome__steps { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.welcome__steps { grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-24) * 2), 1fr)); }
+.welcome__steps li > .card { height: 100%; }
+.welcome__content .card .welcome__step-number { margin-bottom: var(--space-2); font: var(--font-label-sm); color: var(--color-fg-link); }
+.welcome__small { font: var(--font-body-sm); color: var(--color-fg-low-emphasis); }
+
+.welcome__tour { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.welcome__tour li { display: grid; grid-template-columns: calc(var(--space-16) * 3) minmax(0, 1fr); gap: var(--space-4); align-items: baseline; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border-subtle); font: var(--font-body-md); color: var(--color-fg-medium-emphasis); }
+.welcome a { color: var(--color-fg-link); }
+.welcome__index a { color: var(--color-fg-medium-emphasis); }
+/* Where you are: the current section is filled with the inverse surface, so it stands out in both themes. */
+.welcome .welcome__index a[aria-current="location"] { background: var(--color-bg-inverse); color: var(--color-fg-on-inverse); font-weight: 600; }
+.welcome__tour a { display: inline-flex; align-items: center; min-height: var(--size-control-sm); font: var(--font-label-lg); }
+.welcome__bullets { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding-left: var(--space-5); font: var(--font-body-md); color: var(--color-fg-medium-emphasis); }
+.welcome__content .welcome__closing p { margin-bottom: var(--space-4); font: var(--font-body-lg); color: var(--color-fg-high-emphasis); }
+.welcome__content .welcome__closing .welcome__thanks { font: var(--font-subheading-md); }
+/* The button keeps its own width instead of stretching across the card. */
+.welcome__closing .button { align-self: flex-start; }
+
+@media (max-width: 1099px) {
+  .welcome .page-theme { position: static; display: flex; width: fit-content; margin-top: var(--space-4); }
+  .welcome__body { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+  .welcome__index { position: static; }
+}
+@media (max-width: 720px) {
+  .welcome__grid, .welcome__facts-grid, .welcome__tour li { grid-template-columns: minmax(0, 1fr); }
+  .welcome__tour li { gap: var(--space-1); }
+}
