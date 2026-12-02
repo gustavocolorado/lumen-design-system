@@ -1,5 +1,6 @@
 import { useId } from "react";
-import { AlertTriangle, CheckCircle2, CircleAlert, Sparkles } from "lucide-react";
+import { AlertTriangle, CheckCircle2, CircleAlert } from "lucide-react";
+import { LumenMark } from "../atoms/LumenMark";
 import { cx } from "../../lib/cx";
 import { Icon } from "../atoms/Icon";
 import "./ValidationSummary.css";
@@ -14,7 +15,7 @@ export type ValidationItem = {
 
 type ValidationSummaryProps = {
   items: ValidationItem[];
-  /** Fields Clara read with high confidence, for the "all good" count. */
+  /** Fields Lumen read with high confidence, for the "all good" count. */
   confidentCount: number;
   onSelect: (key: string) => void;
   /** Id for the heading, so the screen can move focus to it when reading finishes. */
@@ -24,7 +25,7 @@ type ValidationSummaryProps = {
 
 /* Title, meta line and order are the component's contract on every platform. */
 export function summaryTitle(count: number) {
-  if (count === 0) return "Clara leyó todo con confianza";
+  if (count === 0) return "Lumen leyó todo con confianza";
   return count === 1 ? "1 dato necesita tu revisión" : `${count} datos necesitan tu revisión`;
 }
 
@@ -39,7 +40,7 @@ export function sortBySeverity<T extends { severity: "review" | "mismatch" }>(it
 }
 
 /**
- * Organism, new in Prism. The review's table of contents: what Clara read well, what needs a look and
+ * Organism, new in Prism. The review's table of contents: what Lumen read well, what needs a look and
  * what doesn't add up. Each item jumps to its field. Mismatches go first: they're the ones that cost money.
  */
 export function ValidationSummary({ items, confidentCount, onSelect, headingId, className }: ValidationSummaryProps) {
@@ -51,7 +52,7 @@ export function ValidationSummary({ items, confidentCount, onSelect, headingId, 
   return (
     <section className={cx("validation-summary", items.length === 0 && "validation-summary--clear", className)} aria-labelledby={titleId}>
       <header className="validation-summary__head">
-        <Icon icon={items.length === 0 ? CheckCircle2 : Sparkles} size="md" className="validation-summary__icon" />
+        <Icon icon={items.length === 0 ? CheckCircle2 : LumenMark} size="md" className="validation-summary__icon" />
         <div>
           <h2 id={titleId} className="validation-summary__title" tabIndex={-1}>
             {title}

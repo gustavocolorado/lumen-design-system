@@ -1,23 +1,23 @@
-import { AlertTriangle, CircleAlert, CircleCheck, PencilLine, Sparkles } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { AlertTriangle, CircleAlert, CircleCheck, PencilLine } from "lucide-react";
+import { LumenMark } from "./LumenMark";
 import { cx } from "../../lib/cx";
-import { Icon } from "./Icon";
+import { Icon, type IconComponent } from "./Icon";
 import "./ConfidenceMarker.css";
 
 /**
  * Where a value came from and how much to trust it.
- * - read: Clara Intelligence read it with high confidence.
- * - suggested: Clara filled it from another source (e.g. a saved supplier), not from the document.
+ * - read: Lumen read it with high confidence.
+ * - suggested: Lumen filled it from another source (e.g. a saved supplier), not from the document.
  * - review: low confidence or incomplete. The user should check it.
  * - mismatch: a check failed (e.g. totals don't add up). The user must fix or confirm it.
- * - edited: the user changed what Clara read. Clara steps back.
- * - confirmed: the user checked a value Clara flagged and kept it.
+ * - edited: the user changed what Lumen read. Lumen steps back.
+ * - confirmed: the user checked a value Lumen flagged and kept it.
  */
 export type Provenance = "read" | "suggested" | "review" | "mismatch" | "edited" | "confirmed";
 
-const config: Record<Provenance, { icon: LucideIcon; label: string }> = {
-  read: { icon: Sparkles, label: "Leído por Clara" },
-  suggested: { icon: Sparkles, label: "Sugerido por Clara" },
+const config: Record<Provenance, { icon: IconComponent; label: string }> = {
+  read: { icon: LumenMark, label: "Leído por Lumen" },
+  suggested: { icon: LumenMark, label: "Sugerido por Lumen" },
   review: { icon: AlertTriangle, label: "Revisa este dato" },
   mismatch: { icon: CircleAlert, label: "No cuadra" },
   edited: { icon: PencilLine, label: "Editado por ti" },

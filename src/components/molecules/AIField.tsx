@@ -1,5 +1,5 @@
 import { useRef, type CSSProperties, type ReactNode } from "react";
-import { Sparkles } from "lucide-react";
+import { LumenMark } from "../atoms/LumenMark";
 import { cx } from "../../lib/cx";
 import { Button } from "../atoms/Button";
 import { ConfidenceMarker, type Provenance } from "../atoms/ConfidenceMarker";
@@ -9,7 +9,7 @@ import { Field, type FieldStatus } from "./Field";
 import "./AIField.css";
 
 type Suggestion = {
-  /** What Clara proposes, in words: "Transportes Cerro Alto tiene el RFC TCA210407Q52 en tus proveedores." */
+  /** What Lumen proposes, in words: "Transportes Cerro Alto tiene el RFC TCA210407Q52 en tus proveedores." */
   text: ReactNode;
   actionLabel: string;
   onAccept: () => void;
@@ -25,7 +25,7 @@ type Common = {
   helper?: ReactNode;
   suggestion?: Suggestion;
   required?: boolean;
-  /** Plays the reveal when the field first appears while Clara reads. Index staggers fields. */
+  /** Plays the reveal when the field first appears while Lumen reads. Index staggers fields. */
   revealIndex?: number;
   inputMode?: "text" | "numeric";
   className?: string;
@@ -52,13 +52,13 @@ const fieldStatus: Record<Provenance, FieldStatus> = {
 };
 
 /**
- * Molecule, new in Prism. A Field whose value Clara Intelligence read.
+ * Molecule, new in Prism. A Field whose value Lumen read.
  * It shows where the value came from (ConfidenceMarker), tints values nobody has checked yet,
  * escalates to warning or error when confidence is low or a check fails, and can offer a fix.
  * Editing the value hands it to the user: provenance becomes "edited" (the screen decides that).
  *
- * Luz de IA, by emphasis: a value Clara reads (low) gets one beam of light along its outline as it
- * arrives, then nothing; a value Clara suggests (medium) keeps a lit ring until the user confirms or
+ * Luz de IA, by emphasis: a value Lumen reads (low) gets one beam of light along its outline as it
+ * arrives, then nothing; a value Lumen suggests (medium) keeps a lit ring until the user confirms or
  * edits it, and the light sweeps again when a suggestion is accepted. Review and mismatch carry no
  * light: the status color speaks. The light itself is Field's `intelligence` standard.
  */
@@ -89,7 +89,7 @@ export function AIField(props: TextField | MoneyField) {
       footer={
         suggestion && (
           <div className="ai-field__suggestion">
-            <Sparkles aria-hidden="true" width={16} height={16} className="ai-field__suggestion-icon" />
+            <LumenMark aria-hidden="true" width={16} height={16} className="ai-field__suggestion-icon" />
             <p className="ai-field__suggestion-text">{suggestion.text}</p>
             <Button
               size="sm"
