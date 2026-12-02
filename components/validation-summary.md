@@ -1,6 +1,6 @@
 # ValidationSummary
 
-The review's table of contents: what Clara read well, what needs a look and what doesn't add up. Organism.
+The review's table of contents: what Lumen read well, what needs a look and what doesn't add up. Organism.
 
 ## Anatomy
 
@@ -10,7 +10,7 @@ The review's table of contents: what Clara read well, what needs a look and what
 
 ## Contract (same on every platform)
 
-- Title: "Clara leyó todo con confianza", "1 dato necesita tu revisión" or "N datos necesitan tu revisión".
+- Title: "Lumen leyó todo con confianza", "1 dato necesita tu revisión" or "N datos necesitan tu revisión".
 - Meta: how many fields were read with high confidence, plus "Revisa el resto antes de pagar." when something is flagged.
 - Mismatches go first.
 - Selecting an item takes the person to the field and moves focus there.

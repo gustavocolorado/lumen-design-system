@@ -38,8 +38,8 @@ function readParams() {
 }
 
 /**
- * Page. Pay a supplier invoice: upload, Clara Intelligence reads it, the user reviews what it
- * found, confirms. Reading and review are the same screen, so fields stay put when Clara
+ * Page. Pay a supplier invoice: upload, Lumen reads it, the user reviews what it
+ * found, confirms. Reading and review are the same screen, so fields stay put when Lumen
  * finishes: nothing is swapped, the flags just settle.
  */
 export function PayInvoice() {
@@ -69,7 +69,7 @@ export function PayInvoice() {
   return (
     <AppShell active="pagos">
       <div className="pay">
-        <PageHeader title="Pagar a proveedor" description="Sube la factura y Clara llena los datos por ti." />
+        <PageHeader title="Pagar a proveedor" description="Sube la factura y Lumen llena los datos por ti." />
         <Stepper steps={steps} label="Pasos del pago" />
         {state.phase === "upload" && <UploadStep dispatch={dispatch} onSample={startSample} />}
         {(state.phase === "reading" || state.phase === "review" || state.phase === "failed") && (
@@ -187,7 +187,7 @@ function ReviewStep({ state, dispatch, onRetry }: { state: FlowState; dispatch: 
   const headingRef = useRef(false);
 
   const formRef = useRef<HTMLDivElement>(null);
-  // Focus follows the work: the reading heading when Clara starts (the sample button that had focus
+  // Focus follows the work: the reading heading when Lumen starts (the sample button that had focus
   // is gone), the summary when she finishes, the first action when she can't read the file.
   useEffect(() => {
     const form = formRef.current;
@@ -221,7 +221,7 @@ function ReviewStep({ state, dispatch, onRetry }: { state: FlowState; dispatch: 
           kind={state.fileKind}
           fileName={state.fileName}
           reading={reading}
-          readingLabel={`Clara está leyendo: ${state.percent}%`}
+          readingLabel={`Lumen está leyendo: ${state.percent}%`}
           header={
             <>
               <span>{state.fileName}</span>
@@ -236,7 +236,7 @@ function ReviewStep({ state, dispatch, onRetry }: { state: FlowState; dispatch: 
       <div className="pay__form" ref={formRef}>
         {reading && (
           <ReadingProgress
-            title="Clara está leyendo tu factura"
+            title="Lumen está leyendo tu factura"
             hint={state.caseId === "b" ? "Es un escaneo, puede tardar hasta 12 segundos." : "Suele tardar menos de 10 segundos."}
             steps={progressSteps}
             percent={state.percent}

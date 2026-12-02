@@ -18,7 +18,7 @@ All 7 statuses supported in both glass and glass-light:
 - **warning** — Needs approval, due soon
 - **critical** — Failed, rejected, errors
 - **advice** — Suggestions, recommendations
-- **intelligence** — AI-generated insights, Clara actions
+- **intelligence** — AI-generated insights, Lumen actions
 
 ## Specs
 
@@ -37,6 +37,6 @@ Height 24px, padding 0 8px, radius `radius.pill`, font `label.sm`. Optional 16px
 ## Accessibility
 
 - Text color always matches status (fg.critical, fg.success, etc.)
-- Both variants meet 5.3:1 contrast (exceeds Clara standards)
+- Both variants meet 5.3:1 contrast (exceeds Lumen standards)
 - Variants chosen by background context, not personal preference
 - Label is always required; never rely on color alone

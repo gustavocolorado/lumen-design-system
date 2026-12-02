@@ -10,7 +10,7 @@ import type { Provenance } from "../components/atoms";
 
 /*
  * The invoice payment flow as data. Every screen reads from this state; the OCR responses in
- * data/ocr are the single source for what Clara found. No screen keeps its own copy of a value.
+ * data/ocr are the single source for what Lumen found. No screen keeps its own copy of a value.
  */
 
 export type CaseId = "a" | "b" | "c" | "unreadable" | "invalid";
@@ -58,7 +58,7 @@ export type FieldState = {
   value: string | number | null;
   /** Where the value came from now. Changes as the user acts. */
   provenance: Provenance;
-  /** Clara's provenance when reading finished, to know what was flagged. */
+  /** Lumen's provenance when reading finished, to know what was flagged. */
   original: Provenance;
   confidence: number;
   issue?: string;
@@ -76,7 +76,7 @@ export type FlowState = {
   percent: number;
   /** Index into processing.steps. */
   stepIndex: number;
-  /** Keys Clara has found so far, in order. */
+  /** Keys Lumen has found so far, in order. */
   found: FieldKey[];
   fields: Record<FieldKey, FieldState> | null;
   error: OcrResponse["error"] | null;
@@ -115,7 +115,7 @@ export type Action =
   | { type: "pay" }
   | { type: "reset" };
 
-/** Clara's confidence threshold: below it, the user should check the value. */
+/** Lumen's confidence threshold: below it, the user should check the value. */
 const CONFIDENT = 0.85;
 
 function readFields(res: OcrResponse): Record<FieldKey, FieldState> {
@@ -132,7 +132,7 @@ function readFields(res: OcrResponse): Record<FieldKey, FieldState> {
 export function reducer(state: FlowState, action: Action): FlowState {
   switch (action.type) {
     case "start": {
-      // Clara's answer is known up front in the simulation; fields are revealed as "found" advances.
+      // Lumen's answer is known up front in the simulation; fields are revealed as "found" advances.
       const res = responses[action.caseId];
       const fields = res.status === "failed" ? null : readFields(res);
       return { ...initialState, phase: "reading", caseId: action.caseId, fileName: action.fileName, fileKind: action.fileKind, fileUrl: action.fileUrl, fields, sourceId: state.sourceId };
@@ -193,13 +193,13 @@ export function totalsCheck(state: FlowState) {
 
 const RFC = /^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$/;
 
-/** The supplier Clara matched by name, if it's saved. */
+/** The supplier Lumen matched by name, if it's saved. */
 export function matchedSupplier(state: FlowState) {
   const name = String(state.fields?.supplier_name.value ?? "").toLowerCase();
   return suppliers.find((s) => s.name.toLowerCase() === name) ?? null;
 }
 
-/** Live status of each field: what Clara flagged, updated by what the user did and by the checks. */
+/** Live status of each field: what Lumen flagged, updated by what the user did and by the checks. */
 export function fieldStatus(state: FlowState, key: FieldKey): Provenance {
   const f = state.fields![key];
   if (key === "total" && !totalsCheck(state).ok) return "mismatch";

@@ -9,7 +9,7 @@
 | Use | Tokens on iOS | Difference from web, and why |
 |---|---|---|
 | Row | `bg.surface`, edge `border.warning` or `border.critical` | A leading edge replaces web's outline |
-| Clara's values | `intelligence.bg`, `intelligence.border` | `gradient.halo` and `shadow.halo` aren't ported: a static stroke carries the meaning |
+| Lumen's values | `intelligence.bg`, `intelligence.border` | `gradient.halo` and `shadow.halo` aren't ported: a static stroke carries the meaning |
 | Suggestion | `intelligence.bg`, `intelligence.fg`, `fg.highEmphasis`, `radius.control` | Same |
 | Motion | `motion.intelligence.reveal` and `.stagger` | Skipped with Reduce Motion |
 
@@ -59,4 +59,4 @@ Label, value, state and message read as one element. The suggestion button is se
 
 ## Shared source
 
-Web and the mockup take each field's message and suggestion from `src/flow/copy.tsx`. The mockup shows the finished review, so it doesn't draw the tinted input on values Clara read, or the arrival sweep.
+Web and the mockup take each field's message and suggestion from `src/flow/copy.tsx`. The mockup shows the finished review, so it doesn't draw the tinted input on values Lumen read, or the arrival sweep.

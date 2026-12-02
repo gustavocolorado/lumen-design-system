@@ -2,7 +2,7 @@ PR note for the insight cards. A record of that change; later decisions may diff
 
 ## What changes
 - `insight` variant in Card: grid, halo, sparkles and an action in a corner, really cut out (`clip-path`).
-- `IntelligenceCard` (new organism): Clara Intelligence chip, insight carousel without autoplay and a corner action.
+- `IntelligenceCard` (new organism): Lumen chip, insight carousel without autoplay and a corner action.
 - `StatCard` accepts `insight`, `aside`, `footer`, `actions` and `valueSuffix`.
 - `Tag variant="glass"`: the translucent red tag "+12% vs. octubre".
 - `ProgressBar` (new atom).
@@ -12,10 +12,10 @@ PR note for the insight cards. A record of that change; later decisions may diff
 ## New tokens
 | Token | Light | Dark | Justification | Contrast |
 |---|---|---|---|---|
-| `effect.gridLine` | claraBlue.500 at 6% | skyBlue at 10% | Texture of the insight variant, 32px cells (`space.8`) | decorative, `aria-hidden` |
-| `effect.glowStrong` | claraBlue.200 at 45% | claraBlue.450 at 75% | Brand halo, no loose gradients | decorative |
-| `effect.glowSoft` | claraBlue.200 at 18% | claraBlue.450 at 32% | Halo of the secondary cards | decorative |
-| `effect.sparkle` | claraBlue.300 | claraBlue.100 | Sparkles with no information | 14.4:1 (dark), `aria-hidden` |
+| `effect.gridLine` | lumenBlue.500 at 6% | skyBlue at 10% | Texture of the insight variant, 32px cells (`space.8`) | decorative, `aria-hidden` |
+| `effect.glowStrong` | lumenBlue.200 at 45% | lumenBlue.450 at 75% | Brand halo, no loose gradients | decorative |
+| `effect.glowSoft` | lumenBlue.200 at 18% | lumenBlue.450 at 32% | Halo of the secondary cards | decorative |
+| `effect.sparkle` | lumenBlue.300 | lumenBlue.100 | Sparkles with no information | 14.4:1 (dark), `aria-hidden` |
 | `motion.effect.sparkle` | 4800 ms | same | Slow twinkle; off with reduced motion | — |
 | `motion.effect.drift` | 14000 ms | same | Halo drift; same rule | — |
 | `glass.critical` | red.500 at 8% | red.400 at 16% | The red tag on the insight card | `fg.critical` 5.32:1 |
@@ -26,9 +26,9 @@ PR note for the insight cards. A record of that change; later decisions may diff
 In the same PR: dark mode moves from the neutral family to navy, to match the side bar (separate commit).
 
 ## Reused tokens
-- `bg.base` (claraBlue.950) and `bg.surface` (navy.800) instead of `#070B1F` and `#0C1230`.
+- `bg.base` (lumenBlue.950) and `bg.surface` (navy.800) instead of `#070B1F` and `#0C1230`.
 - `fg.highEmphasis`, `fg.mediumEmphasis` (`#A9B4D6` → navy.100, 11.5:1) and `fg.lowEmphasis` for the dots (5.6:1).
-- `border.focus` (claraBlue.400, 6.1:1) instead of the lilac focus.
+- `border.focus` (lumenBlue.400, 6.1:1) instead of the lilac focus.
 - `radius.card` (24), `radius.control` (12) and `radius.xl` (16, corner button).
 - `intelligence.border` and `intelligence.fg` (spring green) for the chip, instead of lilac.
 - `selection.base` for the progress bar (new pair against `bg.highlight`).
@@ -42,6 +42,6 @@ In the same PR: dark mode moves from the neutral family to navy, to match the si
 ## What I cut / open items
 - **"Pagar" in blue (#1F76FF) with white text** gives 4.12:1 and fails AA, and it also duplicates the page's high-emphasis action. The card's actions stayed at medium and low emphasis ("Agregar fondos", "Ver movimientos").
 - **The logo's four-point star** was swapped for a generic sparkle, so the logo isn't redrawn as decoration.
-- **The lilac accent** was swapped for the current Clara Intelligence tokens.
+- **The lilac accent** was swapped for the current Lumen tokens.
 - **The card's 8% border** was removed: with the real corner cut it doesn't follow the outline, and the card is set apart by tone.
 - **Option B** (changing Home's layout as in the reference) was dropped because it breaks the brief's before and after.

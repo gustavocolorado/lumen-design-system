@@ -6,7 +6,7 @@ const KEY = "prism-theme";
 
 /**
  * Starting theme: a theme pinned in the hash (?theme=dark, used by embeds) wins, then the viewer's
- * saved choice, then light. Light is the default on purpose: it's the product Clara ships today.
+ * saved choice, then light. Light is the default on purpose: it's the product Lumen ships today.
  */
 export function initialTheme(): Theme {
   const pinned = window.location.hash.match(/theme=(light|dark)/);

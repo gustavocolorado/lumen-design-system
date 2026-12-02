@@ -12,8 +12,8 @@
   "funding_sources": [
     {
       "id": "src_01",
-      "type": "clara_account",
-      "label": "Cuenta Clara",
+      "type": "lumen_account",
+      "label": "Cuenta Lumen",
       "last4": "4417",
       "available_balance": 485320.18,
       "default": true
@@ -21,7 +21,7 @@
     {
       "id": "src_02",
       "type": "credit_line",
-      "label": "Línea de crédito Clara",
+      "label": "Línea de crédito Lumen",
       "available_balance": 120000.0,
       "default": false
     }

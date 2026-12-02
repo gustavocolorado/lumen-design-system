@@ -12,7 +12,7 @@ import "./Button.css";
 export type ButtonVariant =
   | "primary"
   | "tonal"
-  /** Medium, in the Intelligence color: the action on a Clara suggestion (accept, use this value). */
+  /** Medium, in the Intelligence color: the action on a Lumen suggestion (accept, use this value). */
   | "intelligenceSecondary"
   | "secondary"
   | "ghost"

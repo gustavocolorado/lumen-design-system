@@ -21,7 +21,7 @@ type RadioCardGroupProps = {
 };
 
 /**
- * Molecule. One choice that needs more than a label ("Cuenta Clara •• 4417, $485,320.18 disponibles").
+ * Molecule. One choice that needs more than a label ("Cuenta Lumen •• 4417, $485,320.18 disponibles").
  * Real radio inputs inside a fieldset: arrow keys move between options, the legend names the group.
  */
 export function RadioCardGroup({ legend, name, value, onChange, options, className }: RadioCardGroupProps) {

@@ -18,15 +18,15 @@ type HaloProps = {
   shape?: "card" | "control" | "pill";
   /** Soft colored light around the edge. */
   glow?: boolean;
-  /** The quiet gradient ring. Off for things that only flash once (a value Clara just read). */
+  /** The quiet gradient ring. Off for things that only flash once (a value Lumen just read). */
   ring?: boolean;
-  /** Wait before the sweep starts, e.g. to stagger fields as Clara finds them. */
+  /** Wait before the sweep starts, e.g. to stagger fields as Lumen finds them. */
   delay?: string;
   className?: string;
 };
 
 /**
- * Atom, new in Prism. Clara Intelligence as light: the brand gradient drawn as a ring around what
+ * Atom, new in Prism. Lumen as light: the brand gradient drawn as a ring around what
  * the AI made, and a beam of light that travels along that edge only when there's a reason
  * (working, just finished). The beam is a still conic gradient rotating behind a ring-shaped mask,
  * so the light follows the stroke of any shape. It's decoration: what the AI did is always said in

@@ -1,6 +1,6 @@
 # Native app
 
-Screenshots of Clara's mobile app today. It uses native components: Human Interface Guidelines on iOS and Material on Android.
+Screenshots of Lumen's mobile app today. It uses native components: Human Interface Guidelines on iOS and Material on Android.
 
 | File | What it shows |
 |---|---|

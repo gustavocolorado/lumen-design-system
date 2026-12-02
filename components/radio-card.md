@@ -18,7 +18,7 @@ A bordered card with a radio indicator, a title (`label.md`), a description (`bo
 
 ## Use for
 
-- Picking where the money comes from: "Cuenta Clara •• 4417, $485,320.18 disponibles"
+- Picking where the money comes from: "Cuenta Lumen •• 4417, $485,320.18 disponibles"
 - Picking a plan or a delivery option
 
 For 5 or more options, or when the options are just labels, use a Select or a Radio Group.

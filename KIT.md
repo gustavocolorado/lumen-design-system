@@ -19,9 +19,9 @@ This is a simplified version of Prism, prepared for this exercise. It gives you 
 
 ## Platforms
 
-Prism is web-only today. It's built in React, and every web app at Clara uses it.
+Prism is web-only today. It's built in React, and every web app at Lumen uses it.
 
-Clara's mobile app mostly uses native components: Apple's Human Interface Guidelines on iOS and Material on Android. It doesn't share tokens or components with Prism yet, so the native screen in the challenge is where you decide what should be shared and what should stay native.
+Lumen's mobile app mostly uses native components: Apple's Human Interface Guidelines on iOS and Material on Android. It doesn't share tokens or components with Prism yet, so the native screen in the challenge is where you decide what should be shared and what should stay native.
 
 ## Tokens
 
@@ -30,7 +30,7 @@ Prism uses two layers:
 - **Primitives** hold raw values: color scales, spacing, radius, fonts.
 - **Semantic tokens** give them a meaning (`bg.surface`, `fg.lowEmphasis`, `border.focus`), with a light and a dark value.
 
-A reference like `{claraBlue.500}` points to `primitive.color.claraBlue.500`. Product code only uses semantic tokens. Spacing is on a 4px grid, and controls come in 32, 40 and 48.
+A reference like `{lumenBlue.500}` points to `primitive.color.lumenBlue.500`. Product code only uses semantic tokens. Spacing is on a 4px grid, and controls come in 32, 40 and 48.
 
 ## Components
 
@@ -42,7 +42,7 @@ A reference like `{claraBlue.500}` points to `primitive.color.claraBlue.500`. Pr
 | Table | Records, with selection and pinned headers |
 | Tag | Status |
 | Alert | Messages about the current screen |
-| Banner | Announcements, including the Clara Intelligence variant |
+| Banner | Announcements, including the Lumen variant |
 | Side Sheet | The default overlay for details, forms and confirmations |
 | File Upload | Attaching files, with per-file status |
 | Empty State | Lists and sections with nothing to show |

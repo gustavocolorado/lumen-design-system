@@ -16,7 +16,7 @@ type CurrencyInputProps = Omit<ComponentProps<typeof Input>, "value" | "onChange
  * blocks negatives and stores the number, not the text.
  *
  * The draft remembers which value it was typed for. If the value changes from outside while
- * the field has focus (e.g. the user accepts Clara's suggested total), the field shows the new value
+ * the field has focus (e.g. the user accepts Lumen's suggested total), the field shows the new value
  * instead of keeping stale text.
  */
 export function CurrencyInput({ value, onValueChange, currency = "MXN", onFocus, onBlur, ...rest }: CurrencyInputProps) {

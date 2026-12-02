@@ -65,7 +65,7 @@ font-size: clamp(0.875rem, 1.6vw - 0.2rem, 1.15rem);
 
 **BarChart bars:**
 - Active: `chart.barActive` (navy 900 light, springGreen dark) — existing
-- Inactive: `chart.bar` (claraBlue 450 light, 400 dark) — existing
+- Inactive: `chart.bar` (lumenBlue 450 light, 400 dark) — existing
 - Cap line: solid color (same as bar color)
 
 **BarChart guides:**

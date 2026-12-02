@@ -11,11 +11,11 @@
 | Header | `intelligence.fg`, `fg.success`, `subheading.md` → Headline | `shadow.card` isn't exported |
 | Items | `fg.warning`, `fg.critical`, `fg.highEmphasis`, `label.md`, `body.sm` | Same as web: each row is tinted with `bg.warning` or `bg.critical`; the detail stays in `fg.highEmphasis` |
 
-Type uses the brand families (`Prism.Typography`). The header opens with the "Clara" chip and sparkle, reserved for Clara's suggestions; web shows the sparkle alone, in `intelligence.fg`.
+Type uses the brand families (`Prism.Typography`). The header opens with the "Lumen" chip and sparkle, reserved for Lumen's suggestions; web shows the sparkle alone, in `intelligence.fg`.
 
 ## Contract (same as web)
 
-1. Title: "Clara leyó todo con confianza", "1 dato necesita tu revisión" or "N datos necesitan tu revisión".
+1. Title: "Lumen leyó todo con confianza", "1 dato necesita tu revisión" or "N datos necesitan tu revisión".
 2. Meta line: how many fields were read with high confidence, plus "Revisa el resto antes de pagar." when something is flagged.
 3. One item per flagged field: symbol, label, detail. **Mismatches go first.**
 4. Selecting an item takes the user to the field.

@@ -8,7 +8,7 @@ Everything not listed here means the same on web and iOS.
 
 | Token | Value | Why |
 |---|---|---|
-| `color.tint` | light `{claraBlue.500}`, dark `{claraBlue.300}` | App accent for SwiftUI .tint. Web has no global accent. Green can't be it: primary.base on white is 1.50:1. Same values as fg.link, which is contrast checked on bg.base and bg.surface. |
+| `color.tint` | light `{lumenBlue.500}`, dark `{lumenBlue.300}` | App accent for SwiftUI .tint. Web has no global accent. Green can't be it: primary.base on white is 1.50:1. Same values as fg.link, which is contrast checked on bg.base and bg.surface. |
 | `size.target.min` | `44` | Minimum touch area from Apple's guidelines. Web keeps WCAG's 24 px and control sizes of 32 and 40. |
 | `motion.press.scale` | `0.98` | iOS has no hover and primary.active equals primary.base, so the press is a scale, as on web. With Reduce Motion use opacity. |
 

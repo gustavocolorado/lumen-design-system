@@ -12,7 +12,7 @@ export function summaryDetail(state: FlowState, key: FieldKey) {
   const status = fieldStatus(state, key);
   if (key === "total" && status === "mismatch") return `Subtotal más IVA da ${formatMoney(totalsCheck(state).expected ?? 0)}.`;
   if (key === "supplier_rfc") return status === "mismatch" ? "Debe tener 12 caracteres." : "Está incompleto.";
-  if (key === "due_date") return "Clara no está segura de la fecha.";
+  if (key === "due_date") return "Lumen no está segura de la fecha.";
   return "Compáralo con la factura.";
 }
 
@@ -35,7 +35,7 @@ export type SuggestionCopy = {
   /** Says where the suggestion comes from. */
   text: ReactNode;
   actionLabel: string;
-  /** The value to accept. Without it, the action confirms what Clara read. */
+  /** The value to accept. Without it, the action confirms what Lumen read. */
   value?: string | number;
 };
 
@@ -55,7 +55,7 @@ export function fieldSuggestion(state: FlowState, key: FieldKey): SuggestionCopy
     };
   }
   if ((key === "due_date" || key === "issue_date") && status === "review") {
-    return { text: <>Clara leyó {formatDate(String(state.fields![key].value))}. Si coincide con la factura, confírmala.</>, actionLabel: "Es correcta" };
+    return { text: <>Lumen leyó {formatDate(String(state.fields![key].value))}. Si coincide con la factura, confírmala.</>, actionLabel: "Es correcta" };
   }
   const { expected } = totalsCheck(state);
   if (key === "total" && status === "mismatch" && expected != null) {

@@ -1,6 +1,6 @@
 # AIField
 
-A Field whose value Clara read. Molecule: Field, input, ConfidenceMarker and Button.
+A Field whose value Lumen read. Molecule: Field, input, ConfidenceMarker and Button.
 
 ## Anatomy
 

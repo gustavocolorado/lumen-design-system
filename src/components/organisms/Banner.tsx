@@ -8,7 +8,7 @@ import "./Banner.css";
 
 type BannerProps = {
   variant?: "info" | "intelligence";
-  /** Small label above the title, e.g. "Clara Intelligence". */
+  /** Small label above the title, e.g. "Lumen". */
   eyebrow?: string;
   title: string;
   description?: ReactNode;
@@ -23,7 +23,7 @@ type BannerProps = {
  * The intelligence variant changed: navy surface with the gradient as a hairline and icon,
  * instead of text on the gradient (white on its magenta end is 3.65:1 and fails AA).
  * Since the visual pass it sits inside a Halo: the light sweeps the edge once when the banner arrives
- * (the AI just finished). The sparkle stays: it is Clara Intelligence's mark, drawn from the logo's star.
+ * (the AI just finished). The sparkle stays: it is Lumen's mark, drawn from the logo's star.
  * The "featured" (teal) variant is cut: nothing in Home or the invoice flow uses it.
  */
 export function Banner({ variant = "info", eyebrow, title, description, actions, onDismiss, className }: BannerProps) {

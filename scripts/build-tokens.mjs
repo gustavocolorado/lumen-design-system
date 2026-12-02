@@ -6,7 +6,7 @@
 // --scope lets the same pipeline emit a second token set under another selector
 // (e.g. the baseline tokens under [data-prism="baseline"] for the before/after).
 //
-// References like {claraBlue.500} resolve against primitive.color first, then
+// References like {lumenBlue.500} resolve against primitive.color first, then
 // against the other primitive groups ({spacing.4}, {radius.md}).
 // Semantic colors with { light, dark } emit light values on the scope and dark
 // values under prefers-color-scheme and [data-theme="dark"].
@@ -94,7 +94,7 @@ const block = (selector, entries) =>
 const darkSelector = SCOPE === ":root" ? ':root:not([data-theme="light"])' : `${SCOPE}:not([data-theme="light"])`;
 const forcedDark = SCOPE === ":root" ? ':root[data-theme="dark"]' : `${SCOPE}[data-theme="dark"]`;
 // Theme scopes: any element can set data-theme to flip the colors of its subtree, e.g. a dark
-// Clara Intelligence panel inside a light page. Only color and shadow values change by mode.
+// Lumen panel inside a light page. Only color and shadow values change by mode.
 const scopedDark = SCOPE === ":root" ? `${forcedDark},\n[data-theme="dark"]` : forcedDark;
 const scopedLight = SCOPE === ":root" ? '[data-theme="light"]' : `${SCOPE} [data-theme="light"]`;
 

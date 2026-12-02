@@ -35,5 +35,5 @@ Don't mix the two in one row.
 
 ## Where it is used
 
-- Components: the five levels (Foundations, Atoms, Molecules, Organisms, Clara Intelligence).
+- Components: the five levels (Foundations, Atoms, Molecules, Organisms, Lumen).
 - Tokens: the four views (Semantic, Primitives, iOS differences, Governance).

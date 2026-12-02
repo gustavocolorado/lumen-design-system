@@ -35,7 +35,7 @@
   background: var(--color-gradient-intelligence);
   transition: width var(--motion-duration-deliberate) var(--motion-easing-emphasized);
 }
-/* A glint of light runs along the filled part while Clara reads: the same light as the Halo. */
+/* A glint of light runs along the filled part while Lumen reads: the same light as the Halo. */
 .reading-progress__fill::after {
   content: "";
   position: absolute;

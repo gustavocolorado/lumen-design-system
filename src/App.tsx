@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ThemeProvider } from "./lib/theme";
 import { Catalog } from "./catalog/Catalog";
 import { ToastProvider } from "./components/molecules";
-import { ClaraSpark } from "./components/atoms";
+import { LumenSpark } from "./components/atoms";
 import { BeforeAfter } from "./pages/BeforeAfter";
 import { Home } from "./pages/Home";
 import { Welcome } from "./pages/Welcome";
@@ -67,8 +67,8 @@ function DevBar({ route }: { route: Route }) {
         <nav aria-label="Project pages" className="dev-bar__nav">
           {projectPages.map((page) => (
             <a key={page.href} href={page.href} aria-current={route === page.route ? "page" : undefined}>
-              {/* The selected page carries Clara's sparkle. Decorative: aria-current already says which page it is. */}
-              {route === page.route && <ClaraSpark />}
+              {/* The selected page carries Lumen's sparkle. Decorative: aria-current already says which page it is. */}
+              {route === page.route && <LumenSpark />}
               {page.label}
             </a>
           ))}
