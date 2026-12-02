@@ -1,6 +1,6 @@
 ---
 name: component-check-skill
-description: Component-Check-Skill. The checks every Prism component goes through before it lands (reuse, semantic tokens, spec, catalog specimen, accessibility, on-screen review, build). Use it whenever someone creates, changes or reviews a component in src/components, asks for a UI change that touches buttons, tabs, switches, cards, tables, fields or any other shared element, or asks whether a component is ready, even if they don't mention checks or accessibility.
+description: Component-Check-Skill. The checks every Lux component goes through before it lands (reuse, semantic tokens, spec, catalog specimen, accessibility, on-screen review, build). Use it whenever someone creates, changes or reviews a component in src/components, asks for a UI change that touches buttons, tabs, switches, cards, tables, fields or any other shared element, or asks whether a component is ready, even if they don't mention checks or accessibility.
 ---
 
 # Component-Check-Skill

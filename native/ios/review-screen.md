@@ -6,7 +6,7 @@ The web review screen (`#/pagar`) designed for iOS. The annotated mockup is at `
 
 **Component versions:** see [components/](components/README.md). **Token analysis:** see [tokens.md](tokens.md). The mockup takes its review copy and order from the same code as web.
 
-**The rule:** Prism owns meaning (color, state, copy, formats, how Lumen shows doubt). iOS owns behavior (navigation, forms, keyboards, previews, text scaling, haptics).
+**The rule:** Lux owns meaning (color, state, copy, formats, how Lumen shows doubt). iOS owns behavior (navigation, forms, keyboards, previews, text scaling, haptics).
 
 ## What comes from where
 
@@ -15,15 +15,15 @@ The web review screen (`#/pagar`) designed for iOS. The annotated mockup is at `
 | 1 | Navigation bar | Native | `NavigationStack`, inline title, "Cancelar"; tab bar hidden with `.toolbar(.hidden, for: .tabBar)` | Back, swipe back and focus order come free |
 | 2 | Stepper | Adapted | Subtitle in a `.principal` toolbar item: "Paso 2 de 3" | Three labeled steps don't fit a phone |
 | 3 | File viewer | Adapted | A row that opens `QLPreviewController` in a sheet | No room for side by side; Quick Look handles PDF and images with zoom and share |
-| 4 | Validation summary | Prism | A custom first `Section`: "Lumen" chip, count, one button per flagged field, each row tinted by severity as on web | This is the product's behavior, the same on every platform |
+| 4 | Validation summary | Lux | A custom first `Section`: "Lumen" chip, count, one button per flagged field, each row tinted by severity as on web | This is the product's behavior, the same on every platform |
 | 5 | Form | Native | `Form` with inset grouped `Section`s | Insets, separators, keyboard avoidance and scrolling |
-| 6 | AI field | Adapted | Custom row: label, `TextField` / `DatePicker` (`.compact`), state, reason, one suggestion (`.buttonStyle(.bordered)`) | Prism's anatomy around native inputs |
-| 7 | Review and mismatch states | Prism | `Prism.Colors.fgWarning` / `fgCritical`, a leading edge, symbol and text | One state language; never color alone |
+| 6 | AI field | Adapted | Custom row: label, `TextField` / `DatePicker` (`.compact`), state, reason, one suggestion (`.buttonStyle(.bordered)`) | Lux's anatomy around native inputs |
+| 7 | Review and mismatch states | Lux | `Lux.Colors.fgWarning` / `fgCritical`, a leading edge, symbol and text | One state language; never color alone |
 | 8 | Primary action | Adapted | `.safeAreaInset(edge: .bottom)`, `.borderedProminent`, `.controlSize(.large)`, capsule, tinted `primaryBase` with `fgOnPrimary` | Stays reachable while the form scrolls |
 
 Also native: date wheel and calendar, decimal pad (`.keyboardType(.decimalPad)`), RFC input (`.textInputAutocapitalization(.characters)`, `.autocorrectionDisabled()`), alerts, haptics.
 
-Also from Prism: Spanish (Mexico) copy, `$18,336.40` and `05 nov 2026` formats, the confidence threshold, and the totals check.
+Also from Lux: Spanish (Mexico) copy, `$18,336.40` and `05 nov 2026` formats, the confidence threshold, and the totals check.
 
 **Typography is brand.** DM Sans (titles) and Inter (text) carry into the native screen with web's sizes and weights, and scale with Dynamic Type. System chrome (status bar, keyboard, pickers, dialogs) stays in SF.
 
@@ -33,7 +33,7 @@ Also from Prism: Spanish (Mexico) copy, `$18,336.40` and `05 nov 2026` formats, 
 
 ## Icons
 
-SF Symbols replace Prism's web icons (the mockup uses the web ones as stand-ins).
+SF Symbols replace Lux's web icons (the mockup uses the web ones as stand-ins).
 
 | Meaning | SF Symbol |
 |---|---|
@@ -71,7 +71,7 @@ The reference was a chat flow (WhatsApp), where each message says who did what. 
 
 ## Accessibility
 
-- **Dynamic Type:** every `Prism.Typography` style scales relative to a system text style. At accessibility sizes, money rows and the summary rows stack vertically; nothing truncates, including the folio fiscal.
+- **Dynamic Type:** every `Lux.Typography` style scales relative to a system text style. At accessibility sizes, money rows and the summary rows stack vertically; nothing truncates, including the folio fiscal.
 - **VoiceOver:** each field is one element: label, value, state, reason. The suggestion is a separate button and also a custom action on the field.
 - **Targets:** at least 44 x 44 pt (Apple's guidance, above WCAG's 24 px).
 - **Color:** every state has a symbol and a word. Colors come from the same tokens checked in `docs/contrast.md`.
@@ -80,14 +80,14 @@ The reference was a chat flow (WhatsApp), where each message says who did what. 
 
 ## Tokens
 
-`native/ios/PrismTokens.swift` is generated from `tokens/tokens.json` by `scripts/build-swift.mjs` (`npm run tokens`), next to the web CSS. Change a token once and both platforms move.
+`native/ios/LuxTokens.swift` is generated from `tokens/tokens.json` by `scripts/build-swift.mjs` (`npm run tokens`), next to the web CSS. Change a token once and both platforms move.
 
 | Group | In Swift | Note |
 |---|---|---|
-| Color | `Prism.Colors` | Semantic only, light and dark in one value. Color primitives aren't exported |
-| Spacing, radius, size | `Prism.Spacing`, `.Radius`, `.Size` | Points. The grouped form keeps system insets and radius |
-| Typography | `Prism.Typography` | Brand families, sizes and weights (`Font.custom`), each scaling relative to a Dynamic Type style. The app bundles the font files (`UIAppFonts`) |
-| Motion | `Prism.Motion` | Durations in seconds, easing as `Animation.timingCurve` |
+| Color | `Lux.Colors` | Semantic only, light and dark in one value. Color primitives aren't exported |
+| Spacing, radius, size | `Lux.Spacing`, `.Radius`, `.Size` | Points. The grouped form keeps system insets and radius |
+| Typography | `Lux.Typography` | Brand families, sizes and weights (`Font.custom`), each scaling relative to a Dynamic Type style. The app bundles the font files (`UIAppFonts`) |
+| Motion | `Lux.Motion` | Durations in seconds, easing as `Animation.timingCurve` |
 | Gradients, shadows, hover | Not exported | Each has its reason in [token-differences.md](token-differences.md) |
 
 ## Checked and not checked

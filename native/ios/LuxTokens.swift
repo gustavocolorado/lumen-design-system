@@ -8,7 +8,7 @@ import UIKit
 import AppKit
 #endif
 
-enum Prism {
+enum Lux {
     enum Colors {
         static let bgBase = Color(light: (0xF3F5F8, 1), dark: (0x000D24, 1))
         static let bgSurface = Color(light: (0xFFFFFF, 1), dark: (0x0D182D, 1))

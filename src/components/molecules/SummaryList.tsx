@@ -5,7 +5,7 @@ import "./SummaryList.css";
 export type SummaryItem = { label: string; value: ReactNode; emphasis?: boolean };
 
 /**
- * Molecule, new in Prism. Label and value pairs read as a description list: what the user is
+ * Molecule, new in Lux. Label and value pairs read as a description list: what the user is
  * about to confirm. The emphasis row (the amount) uses amount.lg and sits last.
  */
 export function SummaryList({ items, className }: { items: SummaryItem[]; className?: string }) {

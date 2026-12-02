@@ -1,6 +1,6 @@
-# Handoff: main cards with Lumen sparkles → Prism
+# Handoff: main cards with Lumen sparkles → Lux
 
-This file and `insight-cards-reference.html` are the starting point for bringing the visual proposal into the Prism repo with Claude Code. Originally written in Spanish; translated to English.
+This file and `insight-cards-reference.html` are the starting point for bringing the visual proposal into the Lux repo with Claude Code. Originally written in Spanish; translated to English.
 
 ## How to use it
 
@@ -17,7 +17,7 @@ The prompt was given in Spanish. This is its translation.
 Read README.md, KIT.md, brand/brand.md, tokens/tokens.json and components/ (especially Banner and the Lumen variant).
 Then read design/handoff/cards-sparkle/HANDOFF.md and open insight-cards-reference.html as the visual reference.
 
-Goal: bring the look of those cards into Prism through tokens and components, not one-off styles.
+Goal: bring the look of those cards into Lux through tokens and components, not one-off styles.
 
 Step 1 (stop when you finish and wait for my validation):
 - Map every color, radius, spacing and shadow in the reference to the closest existing semantic token in tokens.json.
@@ -43,7 +43,7 @@ The amounts are placeholders (`[SALDO]`, `[GASTO]`, `[LÍMITE]`, `[N]`): replace
 
 ## Raw values in the reference (to map to tokens)
 
-| Use | Value | Candidate in Prism |
+| Use | Value | Candidate in Lux |
 |---|---|---|
 | Page background | `#070B1F` | `bg.canvas` (dark) |
 | Card surface | `#0C1230` | `bg.surface` (dark) |

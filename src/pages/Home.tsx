@@ -109,7 +109,7 @@ function SpendCard({ expanded, onExpand }: { expanded: boolean; onExpand: () => 
   );
 }
 
-/** Page. Home with real content, assembled only from Prism components on the AppShell template. */
+/** Page. Home with real content, assembled only from Lux components on the AppShell template. */
 export function Home() {
   const [chartExpanded, setChartExpanded] = useState(false);
   const first = account.user.name.split(" ")[0];

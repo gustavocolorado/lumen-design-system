@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds SwiftUI constants from tokens/tokens.json (semantic layer only).
 //
-//   node scripts/build-swift.mjs [--in tokens/tokens.json] [--out native/ios/PrismTokens.swift]
+//   node scripts/build-swift.mjs [--in tokens/tokens.json] [--out native/ios/LuxTokens.swift]
 //
 // semantic.platform.ios says what iOS adds, what it can't use and what behaves differently,
 // each with a note. The notes also become native/ios/token-differences.md.
@@ -13,7 +13,7 @@ import { loadTokens } from "./lib/tokens.mjs";
 const argv = process.argv.slice(2);
 const arg = (name, fallback) => (argv.includes(`--${name}`) ? argv[argv.indexOf(`--${name}`) + 1] : fallback);
 const IN = arg("in", "tokens/tokens.json");
-const OUT = arg("out", "native/ios/PrismTokens.swift");
+const OUT = arg("out", "native/ios/LuxTokens.swift");
 
 const { tokens, resolve } = loadTokens(IN);
 const { primitive, semantic } = tokens;
@@ -128,7 +128,7 @@ import UIKit
 import AppKit
 #endif
 
-enum Prism {
+enum Lux {
 ${[
   section("Colors", colors),
   section("Spacing", spacing),
@@ -184,9 +184,9 @@ ${table(["Token", "Difference"], Object.entries(ios.differs).map(([k, n]) => [`\
 
 ## Type
 
-iOS keeps the brand families, size and weight. Each style scales with the Dynamic Type style below (relativeTo). There are fewer system styles than Prism styles, so some share one. The app must bundle the font files (UIAppFonts).
+iOS keeps the brand families, size and weight. Each style scales with the Dynamic Type style below (relativeTo). There are fewer system styles than Lux styles, so some share one. The app must bundle the font files (UIAppFonts).
 
-${table(["Prism style", "Web size", "Weight", "Dynamic Type"], Object.entries(semantic.typography).map(([k, t]) => [`\`${k}\``, `${t.size}/${t.lineHeight}`, t.weight, `\`.${ios.textStyle[k]}\``]))}
+${table(["Lux style", "Web size", "Weight", "Dynamic Type"], Object.entries(semantic.typography).map(([k, t]) => [`\`${k}\``, `${t.size}/${t.lineHeight}`, t.weight, `\`.${ios.textStyle[k]}\``]))}
 `;
 
 mkdirSync(dirname(OUT), { recursive: true });

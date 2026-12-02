@@ -1,6 +1,6 @@
 # Interaction rules
 
-Rules for how Prism components behave and how screens arrange them. Each rule says what it is, why, and where it lives in the code. The rules are the system's: a screen follows them instead of inventing its own.
+Rules for how Lux components behave and how screens arrange them. Each rule says what it is, why, and where it lives in the code. The rules are the system's: a screen follows them instead of inventing its own.
 
 Status values: **enforced** (the component does it), **convention** (screens must follow it; no code check yet), **to verify** (applied, not checked in a browser or with assistive tech yet).
 

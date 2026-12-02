@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { TokensPage } from "../src/tokens/TokensPage";
 import { handWrittenColors, iosNotes, rows } from "../src/tokens/model";
 import css from "../src/styles/tokens.css?raw";
-import swift from "../native/ios/PrismTokens.swift?raw";
+import swift from "../native/ios/LuxTokens.swift?raw";
 import { iosComponents } from "../src/tokens/components";
 
 afterEach(cleanup);

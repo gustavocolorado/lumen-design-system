@@ -2,9 +2,9 @@
 
 In the app: `#/tokens` (`npm run dev`). Its Governance view is a hand-written summary of this file.
 
-How the ideas in [zeroheight's token features](https://zeroheight.com/features/tokens/) apply to Prism. Reviewed from the public product page on 2026-11-28. **Nothing is connected to zeroheight**: this maps its ideas to what the repo does today.
+How the ideas in [zeroheight's token features](https://zeroheight.com/features/tokens/) apply to Lux. Reviewed from the public product page on 2026-11-28. **Nothing is connected to zeroheight**: this maps its ideas to what the repo does today.
 
-| zeroheight offers | In Prism today | Next step in a real team |
+| zeroheight offers | In Lux today | Next step in a real team |
 |---|---|---|
 | Sync token JSON from Git (also Figma variables and styles) | `tokens/tokens.json` in Git is the only source | Sync from Git, so the docs read the source and never become a second one. No Figma sync in this exercise |
 | Keep aliases and show how they resolve | `{primitive}` references; the build fails on a broken one | Show the chain per token. 43 color values still skip primitives |
@@ -17,7 +17,7 @@ How the ideas in [zeroheight's token features](https://zeroheight.com/features/t
 
 ## What the page doesn't cover
 
-It doesn't mention version history or token status such as draft or approved. Prism would keep that in Git: pull requests for token changes, the contrast report in the diff, and `draft`, `ready`, `shipped` on each [component version](../native/ios/components/README.md).
+It doesn't mention version history or token status such as draft or approved. Lux would keep that in Git: pull requests for token changes, the contrast report in the diff, and `draft`, `ready`, `shipped` on each [component version](../native/ios/components/README.md).
 
 ## Before using any external tool
 

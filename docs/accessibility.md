@@ -1,6 +1,6 @@
 # Accessibility
 
-What was checked in Prism and the case, how, and what was not checked yet. Dated so the record shows when each check ran. Target: WCAG 2.2 AA.
+What was checked in Lux and the case, how, and what was not checked yet. Dated so the record shows when each check ran. Target: WCAG 2.2 AA.
 
 Checked on 2026-11-29, in the local dev build (`npm run dev`), in Chrome, desktop viewport.
 

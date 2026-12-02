@@ -26,7 +26,7 @@ Always symbol plus words.
 
 ## iOS rendering
 
-A `Label` with `Prism.Typography.labelSm`. Web keeps it on one line; iOS lets it wrap so large text sizes don't truncate it.
+A `Label` with `Lux.Typography.labelSm`. Web keeps it on one line; iOS lets it wrap so large text sizes don't truncate it.
 
 VoiceOver reads it as part of its field, not as a separate element. The symbol is hidden from accessibility.
 

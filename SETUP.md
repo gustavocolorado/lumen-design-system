@@ -16,7 +16,7 @@ Open http://localhost:5173. Pages:
 
 | Route | What it shows |
 |---|---|
-| `#/components` | Every Prism component, organized by atomic level, with its states |
+| `#/components` | Every Lux component, organized by atomic level, with its states |
 | `#/tokens` | Every semantic color and type style, with a light/dark switch |
 
 The kit's `data/` folder (invoices, OCR responses) is served as static files, so `/invoices/...` and `/ocr/...` work in the app.

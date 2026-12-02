@@ -5,7 +5,7 @@ import "./Welcome.css";
 
 /*
  * The reviewers' front door: the case study, told in the first person by the designer.
- * Presentation page, in English. Built from Prism components and semantic tokens.
+ * Presentation page, in English. Built from Lux components and semantic tokens.
  */
 
 const sections = [
@@ -44,7 +44,7 @@ const steps = [
 const decisions = [
   {
     title: "Elevate what was already good",
-    text: "Prism's tokens and components were a solid base, but the goal asked for more. I evolved them instead of replacing them, so each change reaches screens through the system.",
+    text: "Lux's tokens and components were a solid base, but the goal asked for more. I evolved them instead of replacing them, so each change reaches screens through the system.",
   },
   {
     title: "A light that belongs to Lumen",
@@ -84,7 +84,7 @@ const polish = [
   },
   {
     where: "Home: insight cards, spend chart and tasks",
-    why: "It is the first screen that says whether Prism evolved. Information there has to be easy to scan and lead somewhere.",
+    why: "It is the first screen that says whether Lux evolved. Information there has to be easy to scan and lead somewhere.",
   },
   {
     where: "Switches, tabs and segmented controls",
@@ -180,8 +180,8 @@ export function Welcome() {
   return (
     <div className="welcome" lang="en">
       <header className="welcome__hero">
-        <p className="welcome__eyebrow">Case study · Evolve Prism</p>
-        <h1 className="welcome__title">Welcome. This is how I evolved Prism.</h1>
+        <p className="welcome__eyebrow">Case study · Evolve Lux</p>
+        <h1 className="welcome__title">Welcome. This is how I evolved Lux, Lumen's Design System.</h1>
         <p className="welcome__intro">
           I took Lumen's design system and pushed it to feel modern and less like old-school fintech, without giving up accessibility or usability. I owned this challenge end to end: the
           decisions, the system, the prototype and the checks. Here is what I did, why I did it and where it still has room to grow.
@@ -197,7 +197,7 @@ export function Welcome() {
           </div>
           <div>
             <dt>For</dt>
-            <dd>Finance teams using Lumen, and the team that builds Prism</dd>
+            <dd>Finance teams using Lumen, and the team that builds Lux</dd>
           </div>
           <div className="welcome__facts-wide">
             <dt>What I worked on</dt>
@@ -233,7 +233,7 @@ export function Welcome() {
             <div className="welcome__grid">
               <Card>
                 <h3 className="welcome__h3">The problem</h3>
-                <p>Prism worked, but it felt like old-school fintech. It had to feel modern while keeping Lumen's logo and palette, and without losing accessibility or usability.</p>
+                <p>Lux worked, but it felt like old-school fintech. It had to feel modern while keeping Lumen's logo and palette, and without losing accessibility or usability.</p>
               </Card>
               <Card>
                 <h3 className="welcome__h3">What had to be proven</h3>
@@ -278,7 +278,7 @@ export function Welcome() {
 
           <Section id="w-home" lead="In a dashboard like this, information is everything. I think we can take it further than showing it.">
             <p>
-              I kept the structure of the original Home, and I used it to propose how Prism's components can do more. Lumen's insight card, the figures above the spend chart, the credit line
+              I kept the structure of the original Home, and I used it to propose how Lux's components can do more. Lumen's insight card, the figures above the spend chart, the credit line
               shown as usage and the new pending task all push in one direction: information that leads to a smart, contextual action, so people don't have to dig, or guess where to take
               care of what they are looking at.
             </p>

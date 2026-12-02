@@ -1,4 +1,4 @@
-/* The case study. Layout and type only: surfaces, chips and tables come from Prism components. */
+/* The case study. Layout and type only: surfaces, chips and tables come from Lux components. */
 .welcome { position: relative; display: flex; flex-direction: column; gap: var(--space-10); padding: var(--space-10) max(var(--space-6), calc((100% - 1120px) / 2 + var(--space-6))) var(--space-24); color: var(--color-fg-high-emphasis); }
 .welcome p { margin: 0; }
 .welcome__eyebrow { font: var(--font-label-md); color: var(--color-fg-low-emphasis); }

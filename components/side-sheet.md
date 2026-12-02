@@ -1,6 +1,6 @@
 # Side Sheet
 
-A panel that slides in from the right. It is Prism's default overlay for viewing, creating, editing and confirming.
+A panel that slides in from the right. It is Lux's default overlay for viewing, creating, editing and confirming.
 
 ## Specs
 
@@ -18,4 +18,4 @@ A panel that slides in from the right. It is Prism's default overlay for viewing
 - Create and edit forms
 - Confirmations and deletions
 
-For long flows that don't fit in a sheet, use a full page. Prism uses a Dialog only to warn about losing progress or to play media.
+For long flows that don't fit in a sheet, use a full page. Lux uses a Dialog only to warn about losing progress or to play media.

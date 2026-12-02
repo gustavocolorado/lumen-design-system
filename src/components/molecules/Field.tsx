@@ -47,7 +47,7 @@ type FieldProps = {
 const statusIcon = { error: CircleAlert, warning: AlertTriangle, success: CheckCircle2 } as const;
 
 /**
- * Molecule. Outlined text field (Material 3's outlined container, Prism's tokens). The label stays
+ * Molecule. Outlined text field (Material 3's outlined container, Lux's tokens). The label stays
  * inside the box: centered at rest, at the top inside edge when the field has focus or a value.
  * It never crosses the outline, so status colors and the Luz de IA ring have the edge to themselves.
  * Helper and message sit under it as supporting text; the label names the control and errors set aria-invalid.

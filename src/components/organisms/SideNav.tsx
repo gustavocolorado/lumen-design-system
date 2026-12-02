@@ -117,7 +117,7 @@ export function ThemeSwitch({
   );
 }
 
-/** Organism, new in Prism's kit (it existed only as a screenshot). The product's navy navigation. */
+/** Organism, new in Lux's kit (it existed only as a screenshot). The product's navy navigation. */
 export function SideNav({ company, companyMeta, items, footerItem, motionSwitch }: SideNavProps) {
   const link = (item: NavItem) => (
     <a key={item.label} href={item.href} className={cx("side-nav__item", item.active && "side-nav__item--active")} aria-current={item.active ? "page" : undefined}>

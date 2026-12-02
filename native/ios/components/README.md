@@ -1,4 +1,4 @@
-# Prism components on iOS
+# Lux components on iOS
 
 How each component on the review screen translates to iOS. The web specs in `components/` stay as they are; these are the **iOS versions** of the same components.
 
@@ -16,9 +16,9 @@ A component is one thing with one meaning and one version per platform. Platform
 
 ## Parity types
 
-- **Shared:** same contract and anatomy; custom SwiftUI view using Prism tokens.
+- **Shared:** same contract and anatomy; custom SwiftUI view using Lux tokens.
 - **Adapted:** same contract, different anatomy, built around a native control.
-- **Native:** Prism ships no component; it only says how to configure the system one.
+- **Native:** Lux ships no component; it only says how to configure the system one.
 
 ## Review screen
 

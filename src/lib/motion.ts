@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
  * switch, that choice is kept on this device and wins over the system. The choice lives on
  * <html data-motion="reduce|full">, so CSS (base.css) and JavaScript read the same value.
  */
-const KEY = "prism-motion";
-const EVENT = "prism-motion-change";
+const KEY = "lux-motion";
+const EVENT = "lux-motion-change";
 const systemQuery = "(prefers-reduced-motion: reduce)";
 
 type Choice = "reduce" | "full";

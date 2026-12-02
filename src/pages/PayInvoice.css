@@ -1,4 +1,4 @@
-/* Layout only. Every visual comes from Prism components. */
+/* Layout only. Every visual comes from Lux components. */
 .pay { display: flex; flex-direction: column; gap: var(--space-6); }
 
 .pay__upload { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-4); align-items: start; }

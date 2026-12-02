@@ -20,7 +20,7 @@ type SegmentedControlProps = {
 };
 
 /**
- * Molecule, new in Prism. A small set of mutually exclusive views. Built on native radios, so arrow
+ * Molecule, new in Lux. A small set of mutually exclusive views. Built on native radios, so arrow
  * keys move between segments and the group has a name. The dot is decoration: the label says it all.
  */
 export function SegmentedControl({ legend, value, onChange, segments, tone = "default", label, size = "md", className }: SegmentedControlProps) {
