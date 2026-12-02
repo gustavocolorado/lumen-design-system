@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Icon } from "../components/atoms";
 import { SegmentedControl } from "../components/molecules";
 import { ThemeSwitch } from "../components/organisms";
-import before from "../../screens/home.png";
+import before from "../../screens/home-lumen.png";
 import "./BeforeAfter.css";
 
 const W = 1440;
@@ -12,7 +12,7 @@ const H = 1100;
 type Mode = "slider" | "side";
 
 /**
- * The before/after deliverable. "Antes" is screens/home.png exactly as it came in the kit.
+ * The before/after deliverable. "Antes" is screens/home-lumen.png: the kit's Home screenshot with the Lumen name and logo swapped in.
  * "Después" is the live #/home page in an iframe at the same 1440px width, so it's the real
  * product built from Prism, not a picture of it.
  */
