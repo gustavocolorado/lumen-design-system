@@ -4,7 +4,7 @@
 //   node scripts/build-tokens.mjs [--in tokens/tokens.json] [--out src/styles/tokens.css] [--scope :root]
 //
 // --scope lets the same pipeline emit a second token set under another selector
-// (e.g. the baseline tokens under [data-prism="baseline"] for the before/after).
+// (e.g. the baseline tokens under [data-lux="baseline"] for the before/after).
 //
 // References like {lumenBlue.500} resolve against primitive.color first, then
 // against the other primitive groups ({spacing.4}, {radius.md}).
@@ -82,7 +82,7 @@ for (const [group, values] of Object.entries(semantic.motion ?? {}))
   for (const [k, v] of Object.entries(values))
     fixed.push([`--motion-${kebab(group)}-${kebab(k)}`, typeof v === "number" ? `${v}ms` : v]);
 
-// Spacing and radius have no semantic layer in Prism; they're exposed as scales.
+// Spacing and radius have no semantic layer in Lux; they're exposed as scales.
 for (const [k, v] of Object.entries(primitive.spacing ?? {})) fixed.push([`--space-${k.replace(".", "_")}`, px(v)]);
 for (const [k, v] of Object.entries(primitive.radius ?? {})) fixed.push([`--radius-${kebab(k)}`, px(v)]);
 // Semantic radius: what each kind of element uses. Components use these, not the scale.

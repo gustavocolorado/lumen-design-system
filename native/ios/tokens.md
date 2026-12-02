@@ -32,7 +32,7 @@ What `tokens/tokens.json` needs so one source can serve web and iOS. Differences
 
 ## Native surfaces
 
-A SwiftUI `Form` paints system backgrounds. To use Prism's: `.scrollContentBackground(.hidden)`, a `bg.base` background and `.listRowBackground(Prism.Colors.bgSurface)`. Navigation bars and sheets keep system materials. Sheets use elevated system colors in dark mode that Prism doesn't define; check custom content inside them.
+A SwiftUI `Form` paints system backgrounds. To use Lux's: `.scrollContentBackground(.hidden)`, a `bg.base` background and `.listRowBackground(Lux.Colors.bgSurface)`. Navigation bars and sheets keep system materials. Sheets use elevated system colors in dark mode that Lux doesn't define; check custom content inside them.
 
 A forced theme (web's `ThemeScope`) maps to `.environment(\.colorScheme, .dark)`. Test that the generated colors follow it.
 

@@ -18,7 +18,7 @@ One or two words. Seven statuses. The text carries the meaning; color reinforces
 
 ## iOS rendering
 
-A capsule with `Prism.Typography.labelSm` and 8 pt side padding. Web fixes the height at 24 px; iOS uses it as a minimum.
+A capsule with `Lux.Typography.labelSm` and 8 pt side padding. Web fixes the height at 24 px; iOS uses it as a minimum.
 
 | Web variant | iOS | Note |
 |---|---|---|

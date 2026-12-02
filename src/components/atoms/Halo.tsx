@@ -26,7 +26,7 @@ type HaloProps = {
 };
 
 /**
- * Atom, new in Prism. Lumen as light: the brand gradient drawn as a ring around what
+ * Atom, new in Lux. Lumen as light: the brand gradient drawn as a ring around what
  * the AI made, and a beam of light that travels along that edge only when there's a reason
  * (working, just finished). The beam is a still conic gradient rotating behind a ring-shaped mask,
  * so the light follows the stroke of any shape. It's decoration: what the AI did is always said in

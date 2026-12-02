@@ -8,7 +8,7 @@ type SequenceProps = {
 };
 
 /**
- * Atom, new in Prism. Brings a page's sections in, in reading order: each one rises 8px and
+ * Atom, new in Lux. Brings a page's sections in, in reading order: each one rises 8px and
  * settles (motion.easing.arrival), motion.sequence.stagger apart. Solid things arrive by moving,
  * never by a long fade. It runs once, on arrival; with reduced motion everything is simply there.
  */

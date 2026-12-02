@@ -11,7 +11,7 @@ type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children">
   size?: "sm" | "md";
 };
 
-/** Atom, new in Prism. A low-emphasis action shown only as an icon, with a 32 or 40px target. */
+/** Atom, new in Lux. A low-emphasis action shown only as an icon, with a 32 or 40px target. */
 export function IconButton({ icon, label, size = "sm", className, type = "button", ...rest }: IconButtonProps) {
   return (
     <button type={type} className={cx("icon-button", `icon-button--${size}`, className)} aria-label={label} title={label} {...rest}>

@@ -146,7 +146,7 @@ export function Catalog() {
   return (
     <div className="catalog" lang="en" data-level={current}>
       <header className="catalog__header">
-        <h1 className="catalog__title">Prism components</h1>
+        <h1 className="catalog__title">Lux components</h1>
         <p className="catalog__lede">
           Organized with atomic design: atoms combine into molecules, molecules into organisms. Every piece reads semantic tokens only.{" "}
           <strong>New</strong> marks components the invoice flow asked for.
@@ -369,7 +369,7 @@ export function Catalog() {
             <Tabs width="fill" label="Ejemplo ancho completo" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value={tabB} onChange={setTabB} />
           </div>
         </Specimen>
-        <Specimen title="Field" note="Outlined (MD3) with Prism tokens. Label, control, helper and message, wired with aria-describedby. The intelligence prop adds the Luz de IA standard to any field.">
+        <Specimen title="Field" note="Outlined (MD3) with Lux tokens. Label, control, helper and message, wired with aria-describedby. The intelligence prop adds the Luz de IA standard to any field.">
           <div className="grid-3">
             <Field label="RFC del proveedor" helper="12 caracteres para empresas.">
               {(p) => <Input {...p} placeholder="Ej. ABC123456XY1" />}

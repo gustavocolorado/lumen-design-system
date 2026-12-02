@@ -131,7 +131,7 @@ function useReading(state: FlowState, dispatch: (a: Action) => void) {
 function usePresentationBridge(state: FlowState) {
   useEffect(() => {
     if (window.parent === window) return;
-    window.parent.postMessage({ source: "prism-flow", phase: state.phase, stepIndex: state.stepIndex, issues: issues(state).length }, window.location.origin);
+    window.parent.postMessage({ source: "lux-flow", phase: state.phase, stepIndex: state.stepIndex, issues: issues(state).length }, window.location.origin);
   }, [state]);
 }
 

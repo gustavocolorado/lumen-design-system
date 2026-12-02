@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 
 export type Theme = "light" | "dark" | "system";
 
-const KEY = "prism-theme";
+const KEY = "lux-theme";
 
 /**
  * Starting theme: a theme pinned in the hash (?theme=dark, used by embeds) wins, then the viewer's

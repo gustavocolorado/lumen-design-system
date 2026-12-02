@@ -61,9 +61,9 @@ Everything not listed here means the same on web and iOS.
 
 ## Type
 
-iOS keeps the brand families, size and weight. Each style scales with the Dynamic Type style below (relativeTo). There are fewer system styles than Prism styles, so some share one. The app must bundle the font files (UIAppFonts).
+iOS keeps the brand families, size and weight. Each style scales with the Dynamic Type style below (relativeTo). There are fewer system styles than Lux styles, so some share one. The app must bundle the font files (UIAppFonts).
 
-| Prism style | Web size | Weight | Dynamic Type |
+| Lux style | Web size | Weight | Dynamic Type |
 |---|---|---|---|
 | `display.lg` | 40/48 | 600 | `.largeTitle` |
 | `heading.lg` | 32/40 | 600 | `.title` |

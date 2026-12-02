@@ -23,7 +23,7 @@ type ReadingProgressProps = {
 };
 
 /**
- * Organism, new in Prism. What Lumen is doing while it reads a document,
+ * Organism, new in Lux. What Lumen is doing while it reads a document,
  * step by step, from the steps the service reports (processing.json).
  * The active step is announced politely; the bar is a real progressbar. While it reads, the card
  * sits in a Halo whose light travels the edge, and a glint runs along the bar (Luz de IA).

@@ -30,7 +30,7 @@ type BarChartProps = {
 };
 
 /**
- * Organism, new in Prism. Bars in CSS, no chart library: Home needs one simple chart.
+ * Organism, new in Lux. Bars in CSS, no chart library: Home needs one simple chart.
  * The bars are decorative for screen readers; the same numbers are in a visually hidden table.
  * Every bar clears 3:1 against the surface (chart.bar; in the fade look, its cap line), and the current
  * period is also named in text, so it doesn't depend on color. With `explore`, the plot takes focus and

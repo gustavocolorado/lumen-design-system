@@ -20,7 +20,7 @@ const cases: Array<Segment & { value: CaseId; note: string }> = [
   { value: "unreadable", label: "Unreadable", tone: "neutral", note: "A blurry photo. Lumen stops, explains why and says what to do." },
 ];
 
-type FlowMessage = { source: "prism-flow"; phase: string; stepIndex: number; issues: number };
+type FlowMessage = { source: "lux-flow"; phase: string; stepIndex: number; issues: number };
 
 /**
  * Presentation page (stageshow principles): the real flow, framed on the Lumen-blue stage,
@@ -36,7 +36,7 @@ export function FlowStage() {
 
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
-      if (e.origin === window.location.origin && e.data?.source === "prism-flow") setMsg(e.data as FlowMessage);
+      if (e.origin === window.location.origin && e.data?.source === "lux-flow") setMsg(e.data as FlowMessage);
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);

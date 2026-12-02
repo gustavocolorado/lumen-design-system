@@ -29,7 +29,7 @@ const sparkles: InsightSparkle[] = [
 ];
 
 /**
- * Organism, new in Prism (design/handoff/cards-sparkle). Lumen's insight card: the
+ * Organism, new in Lux (design/handoff/cards-sparkle). Lumen's insight card: the
  * sparkle chip says the AI wrote it, each insight is a title with a short paragraph, the dots move between insights
  * (each a 24px target, the current one marked aria-current) and the cut-out corner leads to the detail.
  * Insights rotate on their own (every 6s) and pause on hover, on focus, with the pause button

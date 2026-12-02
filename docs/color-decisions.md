@@ -1,11 +1,11 @@
 # Color decisions
 
-Decisions about color in Prism that depart from `brand/brand.md` or add to the palette. Each one says what changed, why, and how it meets WCAG 2.2 AA. Contrast values come from [contrast.md](contrast.md).
+Decisions about color in Lux that depart from `brand/brand.md` or add to the palette. Each one says what changed, why, and how it meets WCAG 2.2 AA. Contrast values come from [contrast.md](contrast.md).
 
 ## Retired: the purple Intelligence gradient
 
 - **Was:** `#5353FA` → `#E122F6` (`brand.intelligenceStart` / `brand.intelligenceEnd`), the gradient `brand/brand.md` assigns to "anything the AI does for the user".
-- **Now:** not used anywhere in Prism. The Intelligence light is the green, blue and yellow gradient below.
+- **Now:** not used anywhere in Lux. The Intelligence light is the green, blue and yellow gradient below.
 - **Why:** it reads as a competitor's signature, and it doesn't combine with the tones Lumen already uses. The gradient was replaced by the team's decision, not by a bug.
 - **Kept in the palette:** the brand palette lists the purple as Lumen's, so `brand.intelligenceStart`, `brand.intelligenceEnd` and `brand.intelligenceFlat` stay in `tokens/tokens.json`. They're documented here as retired, so nobody reuses them by mistake.
 - **Contrast of the retired colors:** the purple's start is 5.27:1 on white and the end 3.65:1. Those numbers aren't used to justify anything now.

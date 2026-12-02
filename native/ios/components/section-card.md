@@ -17,4 +17,4 @@ A group of related content with a title. The title is a heading.
 
 ## iOS rendering
 
-A `Section` with its header inside the `Form`. Prism draws no card. A header action, when there is one, is a `.borderless` button.
+A `Section` with its header inside the `Form`. Lux draws no card. A header action, when there is one, is a `.borderless` button.

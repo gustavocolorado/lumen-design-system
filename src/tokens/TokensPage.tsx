@@ -296,7 +296,7 @@ const practices: Practice[] = [
 
 const practiceColumns: Column<Practice>[] = [
   { key: "idea", header: "Practice", render: (r) => r.idea },
-  { key: "today", header: "Prism today", render: (r) => r.today },
+  { key: "today", header: "Lux today", render: (r) => r.today },
   { key: "next", header: "Next step", render: (r) => r.next },
 ];
 
@@ -323,7 +323,7 @@ export function TokensPage() {
   return (
     <div className="tk" lang="en">
       <header className="tk__header">
-        <h1 className="tk__title">Prism tokens</h1>
+        <h1 className="tk__title">Lux tokens</h1>
         <p className="tk__intro">
           One source, <code>tokens/tokens.json</code>. A primitive holds a raw value, a semantic token gives it a meaning, and the build writes it for each platform.
         </p>
@@ -343,7 +343,7 @@ export function TokensPage() {
           </li>
           <li>
             <span>iOS</span>
-            <code>Prism.Colors.fgLink</code>
+            <code>Lux.Colors.fgLink</code>
           </li>
         </ol>
         <Tabs

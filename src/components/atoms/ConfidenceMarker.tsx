@@ -30,7 +30,7 @@ type ConfidenceMarkerProps = {
 };
 
 /**
- * Atom, new in Prism. Says that the AI did something, beyond a gradient: an icon and words,
+ * Atom, new in Lux. Says that the AI did something, beyond a gradient: an icon and words,
  * so the meaning survives without color. Sits next to a field's label.
  */
 export function ConfidenceMarker({ provenance, className }: ConfidenceMarkerProps) {

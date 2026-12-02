@@ -12,7 +12,7 @@ type CountProps = {
 const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
 /**
- * Atom, new in Prism. A number that arrives by rolling, like an odometer: each digit column
+ * Atom, new in Lux. A number that arrives by rolling, like an odometer: each digit column
  * slides to its value, the last digit first (motion.count.*). When the value changes, only the
  * digits that changed move. Screen readers get the plain value once; the columns are hidden.
  * With reduced motion the global rule makes the roll instant, so the number simply appears.

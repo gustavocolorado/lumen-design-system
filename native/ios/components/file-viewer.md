@@ -17,7 +17,7 @@ The user can compare any value with the document, and sees why a file failed.
 
 ## iOS rendering
 
-A row ("Ver factura" and the file name) opens `QLPreviewController` in a sheet. Quick Look provides zoom, pages, share and VoiceOver. Prism draws no toolbar. Closing the sheet returns to the same field and scroll position.
+A row ("Ver factura" and the file name) opens `QLPreviewController` in a sheet. Quick Look provides zoom, pages, share and VoiceOver. Lux draws no toolbar. Closing the sheet returns to the same field and scroll position.
 
 | Case | iOS |
 |---|---|

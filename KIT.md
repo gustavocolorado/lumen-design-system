@@ -1,11 +1,11 @@
 # What's in the kit
 
-This is a simplified version of Prism, prepared for this exercise. It gives you a starting point and context so you can spend your time on decisions, not on reverse-engineering.
+This is a simplified version of Lux, prepared for this exercise. It gives you a starting point and context so you can spend your time on decisions, not on reverse-engineering.
 
 | Folder | Contents |
 |---|---|
 | `brand/` | Logo, palette, typography, what we want to leave behind, open questions, and voice and tone |
-| `tokens/` | `tokens.json`: Prism's current token structure |
+| `tokens/` | `tokens.json`: Lux's current token structure |
 | `components/` | Specs for 18 core components |
 | `screens/` | Screenshots of today's product on web and in the native app, and of the components |
 | `data/` | Fictional invoices, simulated invoice-reading responses and account data |
@@ -19,13 +19,13 @@ This is a simplified version of Prism, prepared for this exercise. It gives you 
 
 ## Platforms
 
-Prism is web-only today. It's built in React, and every web app at Lumen uses it.
+Lux is web-only today. It's built in React, and every web app at Lumen uses it.
 
-Lumen's mobile app mostly uses native components: Apple's Human Interface Guidelines on iOS and Material on Android. It doesn't share tokens or components with Prism yet, so the native screen in the challenge is where you decide what should be shared and what should stay native.
+Lumen's mobile app mostly uses native components: Apple's Human Interface Guidelines on iOS and Material on Android. It doesn't share tokens or components with Lux yet, so the native screen in the challenge is where you decide what should be shared and what should stay native.
 
 ## Tokens
 
-Prism uses two layers:
+Lux uses two layers:
 
 - **Primitives** hold raw values: color scales, spacing, radius, fonts.
 - **Semantic tokens** give them a meaning (`bg.surface`, `fg.lowEmphasis`, `border.focus`), with a light and a dark value.
@@ -55,7 +55,7 @@ A reference like `{lumenBlue.500}` points to `primitive.color.lumenBlue.500`. Pr
 | Filters | Several filters behind one control, with chips |
 | Radio Card | Choosing one option that needs a description or an amount |
 
-The real Prism has more than 60 components. If you need one that isn't here, design it.
+The real Lux has more than 60 components. If you need one that isn't here, design it.
 
 ## Screens
 

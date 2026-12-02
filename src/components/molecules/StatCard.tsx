@@ -27,7 +27,7 @@ type StatCardProps = {
   actions?: ReactNode;
 };
 
-/** Molecule, new in Prism (Home used one-off boxes). A key number with its label and context. */
+/** Molecule, new in Lux (Home used one-off boxes). A key number with its label and context. */
 export function StatCard({ label, value, valueSuffix, meta, tone = "default", insight, aside, footer, actions }: StatCardProps) {
   return (
     <Card

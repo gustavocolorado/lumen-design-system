@@ -11,26 +11,26 @@ import "./IOSReview.css";
 
 /*
  * Design deliverable, not product code: the review screen as it would look on iOS, annotated with
- * what comes from Prism, what stays native and what was adapted. Spec: native/ios/review-screen.md.
+ * what comes from Lux, what stays native and what was adapted. Spec: native/ios/review-screen.md.
  * Nothing here is interactive; lucide icons stand in for SF Symbols.
  */
 
-type Origin = "prism" | "native" | "adapted";
+type Origin = "lux" | "native" | "adapted";
 
 const origins: Record<Origin, { label: string; tone: TagStatus }> = {
-  prism: { label: "From Prism", tone: "success" },
+  lux: { label: "From Lux", tone: "success" },
   native: { label: "Native iOS", tone: "neutral" },
   adapted: { label: "Adapted", tone: "info" },
 };
 
 const notes: { origin: Origin; title: string; text: string }[] = [
   { origin: "native", title: "Navigation bar", text: "NavigationStack with a system back button, inline title and swipe back. The tab bar hides during the flow." },
-  { origin: "adapted", title: "Stepper → subtitle", text: "Prism's three-step Stepper doesn't fit. The step becomes a subtitle under the title." },
+  { origin: "adapted", title: "Stepper → subtitle", text: "Lux's three-step Stepper doesn't fit. The step becomes a subtitle under the title." },
   { origin: "adapted", title: "File viewer → QuickLook", text: "The side-by-side viewer becomes a row that opens QLPreviewController in a sheet, with system zoom and share." },
-  { origin: "prism", title: "Validation summary", text: "Same content, order and Lumen marker as web. Tapping a row scrolls to the field and moves VoiceOver focus there." },
+  { origin: "lux", title: "Validation summary", text: "Same content, order and Lumen marker as web. Tapping a row scrolls to the field and moves VoiceOver focus there." },
   { origin: "native", title: "Grouped form", text: "Form with inset grouped sections: system insets, separators, keyboard avoidance and scrolling." },
-  { origin: "adapted", title: "AI field", text: "Prism's anatomy (label, value, state, reason, one suggestion) inside a native row, with a TextField, DatePicker or decimal pad." },
-  { origin: "prism", title: "State language", text: "Review and mismatch use Prism's status colors, always with an icon and text. Copy and MXN formats match web." },
+  { origin: "adapted", title: "AI field", text: "Lux's anatomy (label, value, state, reason, one suggestion) inside a native row, with a TextField, DatePicker or decimal pad." },
+  { origin: "lux", title: "State language", text: "Review and mismatch use Lux's status colors, always with an icon and text. Copy and MXN formats match web." },
   { origin: "adapted", title: "Primary action", text: "A system large button pinned with safeAreaInset, tinted with primary.base and fg.onPrimary. It replaces the web's inline action row." },
 ];
 
@@ -236,7 +236,7 @@ export function IOSReview() {
       <header className="ios__intro" lang="en">
         <h1 className="ios__heading" lang="en">Review screen, Mobile iOS</h1>
         <p className="ios__lead" lang="en">
-          The same review as web, built on native components. Prism contributes meaning: color, state, copy, amounts and how Lumen shows doubt. iOS keeps behavior: navigation,
+          The same review as web, built on native components. Lux contributes meaning: color, state, copy, amounts and how Lumen shows doubt. iOS keeps behavior: navigation,
           forms, keyboards, document preview and text scaling.
         </p>
         <ThemeSwitch className="page-theme" locale="en" />

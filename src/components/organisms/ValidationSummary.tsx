@@ -40,7 +40,7 @@ export function sortBySeverity<T extends { severity: "review" | "mismatch" }>(it
 }
 
 /**
- * Organism, new in Prism. The review's table of contents: what Lumen read well, what needs a look and
+ * Organism, new in Lux. The review's table of contents: what Lumen read well, what needs a look and
  * what doesn't add up. Each item jumps to its field. Mismatches go first: they're the ones that cost money.
  */
 export function ValidationSummary({ items, confidentCount, onSelect, headingId, className }: ValidationSummaryProps) {

@@ -8,9 +8,9 @@ An orb that replaces the spinner whenever Lumen (the AI) is working. It is a sma
 
 Reference: the Orb effect from libraries.dev (`thinking-orbs`). It has nine states, a size scale of 64 (chat avatar) and 20 (inline text), and `speed`, `dark` and `paused` props. It has zero runtime dependencies and needs React 18 or newer. This project uses React 19.3.1, so the requirement is met.
 
-## Why it fits Prism
+## Why it fits Lux
 
-- Prism already has light for the AI (`Halo`, `ReadingRing`, `ReadingProgress`). The orb is the compact form of the same idea: one light, one meaning.
+- Lux already has light for the AI (`Halo`, `ReadingRing`, `ReadingProgress`). The orb is the compact form of the same idea: one light, one meaning.
 - The spinner today says nothing about what is happening. The orb's states can say it: reading, checking, suggesting.
 - It works at 20 px, so it can sit in the Field label, the summary header and the chat avatar without a new size system.
 
@@ -41,7 +41,7 @@ The other states (`working`, `solving`, `listening`, `weaving`, `shaping`) are n
 
 ## Implementation plan (after naming is settled)
 
-1. Verify the library's license and that it fits Prism's dependency policy. Not verified yet.
+1. Verify the library's license and that it fits Lux's dependency policy. Not verified yet.
 2. Install `thinking-orbs` and wrap it in `src/components/atoms/LumenOrb/`, with a spec in `components/lumen-orb.md`.
 3. Map the wrapper's colors to `intelligence.*` tokens and check contrast.
 4. Replace the spinner in the invoice flow, then check keyboard, reduced motion and the 20 px size in the catalog.

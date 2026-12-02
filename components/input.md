@@ -32,4 +32,4 @@ Every form control sits inside a Field, which connects it to its label, helper t
 
 ## Related inputs
 
-Prism also has specialized inputs: currency (formats `$1,250.50` and blocks negatives), date picker, phone, PIN and search. They share this Field structure.
+Lux also has specialized inputs: currency (formats `$1,250.50` and blocks negatives), date picker, phone, PIN and search. They share this Field structure.

@@ -12,7 +12,7 @@ type ProgressBarProps = {
 };
 
 /**
- * Atom, new in Prism. How much of something is used. A real progressbar; the numbers are always
+ * Atom, new in Lux. How much of something is used. A real progressbar; the numbers are always
  * shown in text next to it too, so the bar never carries the information alone.
  */
 export function ProgressBar({ label, value, max = 100, valueText, className }: ProgressBarProps) {

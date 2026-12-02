@@ -52,7 +52,7 @@ const fieldStatus: Record<Provenance, FieldStatus> = {
 };
 
 /**
- * Molecule, new in Prism. A Field whose value Lumen read.
+ * Molecule, new in Lux. A Field whose value Lumen read.
  * It shows where the value came from (ConfidenceMarker), tints values nobody has checked yet,
  * escalates to warning or error when confidence is low or a check fails, and can offer a fix.
  * Editing the value hands it to the user: provenance becomes "edited" (the screen decides that).

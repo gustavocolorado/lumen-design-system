@@ -14,7 +14,7 @@ type SectionCardProps = {
 };
 
 /**
- * Molecule, new in Prism. A titled section of a page on a Card. Home repeated this header
+ * Molecule, new in Lux. A titled section of a page on a Card. Home repeated this header
  * (title + "Ver todos") three times as one-off markup; now it's one component.
  */
 export function SectionCard({ title, action, body = "padded", className, children }: SectionCardProps) {

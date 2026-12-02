@@ -20,7 +20,7 @@ One high-emphasis action per view. Infinitive verb, three words at most. Loading
 
 ## Variants
 
-| Prism | SwiftUI | Colors |
+| Lux | SwiftUI | Colors |
 |---|---|---|
 | primary | `.borderedProminent`, capsule, `.controlSize(.large)` | Fill `primary.base`, label `fg.onPrimary` |
 | tonal | `.bordered` | `tonal.bg`, `tonal.fg` |

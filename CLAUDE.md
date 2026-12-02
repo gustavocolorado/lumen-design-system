@@ -1,6 +1,6 @@
-# Prism evolution: instructions for Claude
+# Lux evolution: instructions for Claude
 
-Case study: evolve Prism, Lumen's design system, so it feels modern and less like old-school fintech without losing accessibility. The brief is in `README.md`; the kit's map is in `KIT.md`. Read `brand/brand.md` and `brand/voice-and-tone.md` before touching UI or copy.
+Case study: evolve Lux, Lumen's design system, so it feels modern and less like old-school fintech without losing accessibility. The brief is in `README.md`; the kit's map is in `KIT.md`. Read `brand/brand.md` and `brand/voice-and-tone.md` before touching UI or copy.
 
 ## What is fixed
 
@@ -19,7 +19,7 @@ Case study: evolve Prism, Lumen's design system, so it feels modern and less lik
 ## Components
 
 - Specs live in `components/*.md`. Implementations live in `src/components/`, one folder per component.
-- A component the flow needs that isn't in the kit gets designed as a Prism component (spec + implementation), not built inside a screen.
+- A component the flow needs that isn't in the kit gets designed as a Lux component (spec + implementation), not built inside a screen.
 - Every interactive component works with the keyboard, shows a visible focus ring (`border.focus`), and exposes the right role and name.
 
 ## Accessibility (WCAG 2.2 AA)

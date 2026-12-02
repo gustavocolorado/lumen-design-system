@@ -1,11 +1,11 @@
-# Sparkle cards → Prism · Step 1: token mapping
+# Sparkle cards → Lux · Step 1: token mapping
 
 Status when written: **waiting for validation**. Neither `tokens.json` nor any component had been touched for this proposal. Originally written in Spanish; translated to English.
-Contrast computed with the WCAG 2.2 formula on Prism's dark values at that time (already navy, commit `b189fbf`).
+Contrast computed with the WCAG 2.2 formula on Lux's dark values at that time (already navy, commit `b189fbf`).
 
 ## 1. Reference values → existing tokens
 
-| Use | Reference | Prism token (dark) | Value | Contrast |
+| Use | Reference | Lux token (dark) | Value | Contrast |
 |---|---|---|---|---|
 | Page background | `#070B1F` | `bg.base` | `lumenBlue.950` #000D24 | — |
 | Card surface | `#0C1230` | `bg.surface` | `navy.800` #0D182D | — |

@@ -103,7 +103,7 @@ function colorRows(node: Tree, path: string[] = []): TokenRow[] {
         light: value(modes ? modes.light : v),
         dark: modes ? value(modes.dark) : undefined,
         web: `--color-${kebab(next.join("-"))}`,
-        swift: `Prism.Colors.${camel(next)}`,
+        swift: `Lux.Colors.${camel(next)}`,
       }),
     ];
   });
@@ -135,7 +135,7 @@ const typography: TokenRow[] = Object.entries(semantic.typography as Record<stri
   category: "typography",
   light: { origin: `fontFamily.${t.family}`, css: `${t.size}/${t.lineHeight} · ${t.weight}` },
   web: `--font-${kebab(k)}`,
-  swift: `Prism.Typography.${camel([k])}`,
+  swift: `Lux.Typography.${camel([k])}`,
   ios: "differs",
   note: `Same family, size and weight as web. Scales with Dynamic Type relative to .${textStyle[k]}. The app bundles the font files.`,
 }));
@@ -147,7 +147,7 @@ const sizes = Object.entries(semantic.size as Record<string, Record<string, numb
       category: "size",
       light: { origin: HAND, css: `${v}px` },
       web: `--size-${kebab(group)}-${kebab(k)}`,
-      swift: `Prism.Size.${camel([group, k])}`,
+      swift: `Lux.Size.${camel([group, k])}`,
       // A group's $description is its usage rule. It shows once, on the group's first token, so the table doesn't repeat it.
       usage: k === Object.keys(values).find((key) => !key.startsWith("$")) && typeof values["$description"] === "string" ? values["$description"] : undefined,
     }),
@@ -155,7 +155,7 @@ const sizes = Object.entries(semantic.size as Record<string, Record<string, numb
 );
 
 const radii = Object.entries(semantic.radius as Record<string, string>).map(([k, v]) =>
-  row({ id: `radius.${k}`, category: "radius", light: value(v, "px"), web: `--radius-${kebab(k)}`, swift: `Prism.Radius.${camel([k])}` }),
+  row({ id: `radius.${k}`, category: "radius", light: value(v, "px"), web: `--radius-${kebab(k)}`, swift: `Lux.Radius.${camel([k])}` }),
 );
 
 const motion = Object.entries(semantic.motion as Record<string, Record<string, string | number>>).flatMap(([group, values]) =>
@@ -165,16 +165,16 @@ const motion = Object.entries(semantic.motion as Record<string, Record<string, s
       category: "motion",
       light: { origin: HAND, css: typeof v === "number" ? `${v}ms` : v },
       web: `--motion-${kebab(group)}-${kebab(k)}`,
-      swift: `Prism.Motion.${group === "easing" ? camel(["ease", k]) : camel([group, k])}`,
+      swift: `Lux.Motion.${group === "easing" ? camel(["ease", k]) : camel([group, k])}`,
     }),
   ),
 );
 
 const tint = ios.add["color.tint"];
 const iosOnly: TokenRow[] = [
-  { id: "color.tint", category: "color", light: value(tint.value.light), dark: value(tint.value.dark), swift: "Prism.Colors.tint", ios: "ios-only", note: tint.note },
-  { id: "size.target.min", category: "size", light: { origin: HAND, css: `${ios.add["size.target.min"].value}pt` }, swift: "Prism.Size.targetMin", ios: "ios-only", note: ios.add["size.target.min"].note },
-  { id: "motion.press.scale", category: "motion", light: { origin: HAND, css: String(ios.add["motion.press.scale"].value) }, swift: "Prism.Motion.pressScale", ios: "ios-only", note: ios.add["motion.press.scale"].note },
+  { id: "color.tint", category: "color", light: value(tint.value.light), dark: value(tint.value.dark), swift: "Lux.Colors.tint", ios: "ios-only", note: tint.note },
+  { id: "size.target.min", category: "size", light: { origin: HAND, css: `${ios.add["size.target.min"].value}pt` }, swift: "Lux.Size.targetMin", ios: "ios-only", note: ios.add["size.target.min"].note },
+  { id: "motion.press.scale", category: "motion", light: { origin: HAND, css: String(ios.add["motion.press.scale"].value) }, swift: "Lux.Motion.pressScale", ios: "ios-only", note: ios.add["motion.press.scale"].note },
 ];
 
 export const rows: TokenRow[] = [...colorRows(semantic.color as Tree), ...typography, ...sizes, ...radii, ...shadows, ...motion, ...iosOnly];
