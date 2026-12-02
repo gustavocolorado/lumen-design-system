@@ -9,14 +9,14 @@ import { AppShell } from "../templates/AppShell";
 import "./Home.css";
 
 // Content mirrors screens/home.png so the before/after compares the system, not the copy.
-const clara = account.funding_sources.find((s) => s.type === "clara_account")!;
+const lumen = account.funding_sources.find((s) => s.type === "lumen_account")!;
 const credit = account.funding_sources.find((s) => s.type === "credit_line")!;
 const creditLimit = 500000;
 const creditUsed = creditLimit - credit.available_balance;
 
-// What Clara noticed this week, from the same data the rest of Home shows.
+// What Lumen noticed this week, from the same data the rest of Home shows.
 const insights: Insight[] = [
-  { title: "Clara clasificó 128 gastos esta semana", description: "Revisa las 6 sugerencias que necesitan tu confirmación." },
+  { title: "Lumen clasificó 128 gastos esta semana", description: "Revisa las 6 sugerencias que necesitan tu confirmación." },
   { title: "Junio fue tu mes con más gasto", description: `Llegó a ${formatMoney(1856000)}, el monto más alto de los últimos 12 meses.` },
   { title: "El pago a Papelería Lumbre está por aprobar", description: `Son ${formatMoney(6214.5)} y vence el 08 nov 2026.` },
   { title: "3 gastos siguen sin comprobante", description: "Son del equipo de Ventas y ya están vencidos." },
@@ -46,7 +46,7 @@ const tasks: Task[] = [
   { id: "t1", title: "Aprobar pago a Papelería Lumbre", detail: `${formatMoney(6214.5)} · vence 08 nov`, status: "Por aprobar", tone: "warning", href: "#/home" },
   { id: "t2", title: "3 gastos sin comprobante", detail: "Equipo de Ventas", status: "Vencido", tone: "critical", href: "#/home" },
   { id: "t3", title: "Cierre de octubre", detail: "12 de 14 tareas listas", status: "En curso", tone: "info", href: "#/home" },
-  { id: "t4", title: "Revisar 6 sugerencias de Clara", detail: "Clasificadas esta semana", status: "Por revisar", tone: "warning", href: "#/home" },
+  { id: "t4", title: "Revisar 6 sugerencias de Lumen", detail: "Clasificadas esta semana", status: "Por revisar", tone: "warning", href: "#/home" },
 ];
 
 type Txn = { merchant: string; category: string; person: string; date: string; status: string; tone: TagStatus; amount: number };
@@ -130,15 +130,15 @@ export function Home() {
         />
 
         {/* Insight cards (design/handoff/cards-sparkle, option A): same layout as home.png, the AI banner row
-            becomes Clara's insight card and the three numbers take the insight look. They follow the page's theme. */}
+            becomes Lumen's insight card and the three numbers take the insight look. They follow the page's theme. */}
         <IntelligenceCard insights={insights} />
 
         <div className="home__stats">
           <StatCard
             label="Saldo disponible"
-            value={formatMoney(clara.available_balance)}
-            meta={`${clara.label} •• ${clara.last4}`}
-            insight={{ focus: "top-right", sparkles: [{ x: 85, y: 20, size: "md", delay: 800 }, { x: 66, y: 10, size: "sm", delay: 2600 }] }}
+            value={formatMoney(lumen.available_balance)}
+            meta={`${lumen.label} •• ${lumen.last4}`}
+            insight={{ focus: "top-right" }}
             actions={
               <>
                 {/* "Pagar a proveedor" is this view's one high-emphasis action, so these stay medium and low. */}
@@ -160,7 +160,7 @@ export function Home() {
                 +12% vs. octubre
               </Tag>
             }
-            insight={{ focus: "bottom-right", sparkles: [{ x: 80, y: 85, size: "sm", delay: 1900 }] }}
+            insight={{ focus: "bottom-right" }}
           />
           <StatCard
             label="Línea de crédito utilizada"
@@ -175,7 +175,7 @@ export function Home() {
                 valueText={`${formatMoney(creditUsed)} de ${formatMoney(creditLimit)}`}
               />
             }
-            insight={{ focus: "bottom-left", sparkles: [{ x: 19, y: 90, size: "sm", delay: 1200 }] }}
+            insight={{ focus: "bottom-left" }}
           />
         </div>
 

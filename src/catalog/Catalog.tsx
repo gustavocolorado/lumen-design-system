@@ -51,7 +51,7 @@ function HaloModes() {
   );
 }
 
-/** The Luz de IA standard on plain MD3 fields: a value Clara read (one beam) and one it suggests (lit ring). */
+/** The Luz de IA standard on plain MD3 fields: a value Lumen read (one beam) and one it suggests (lit ring). */
 function IntelligenceFields() {
   const [run, setRun] = useState(0);
   return (
@@ -161,7 +161,7 @@ export function Catalog() {
               { id: "atoms", label: "Atoms" },
               { id: "molecules", label: "Molecules" },
               { id: "organisms", label: "Organisms" },
-              { id: "intelligence", label: "Clara Intelligence" },
+              { id: "intelligence", label: "Lumen" },
             ]}
             value={current}
             onChange={(id) => {
@@ -300,7 +300,7 @@ export function Catalog() {
               <Tag status="warning" variant="glass">Por aprobar</Tag>
               <Tag status="critical" variant="glass">Fallido</Tag>
               <Tag status="advice" variant="glass">Sugerencia</Tag>
-              <Tag status="intelligence" variant="glass">Leída por Clara</Tag>
+              <Tag status="intelligence" variant="glass">Leída por Lumen</Tag>
             </div>
           </ThemeScope>
         </Specimen>
@@ -313,7 +313,7 @@ export function Catalog() {
             <Tag status="warning" variant="glass-light">Por aprobar</Tag>
             <Tag status="critical" variant="glass-light">Fallido</Tag>
             <Tag status="advice" variant="glass-light">Sugerencia</Tag>
-            <Tag status="intelligence" variant="glass-light">Leída por Clara</Tag>
+            <Tag status="intelligence" variant="glass-light">Leída por Lumen</Tag>
           </div>
           </ThemeScope>
         </Specimen>
@@ -329,13 +329,13 @@ export function Catalog() {
         <Specimen title="Input and Select" note="No label of their own: they live inside a Field.">
           <div className="grid-3">
             <Input aria-label="Ejemplo vacío" placeholder="Ej. ABC123456XY1" />
-            <Input aria-label="Ejemplo leído por Clara" status="intelligence" defaultValue="Papelería Lumbre" />
+            <Input aria-label="Ejemplo leído por Lumen" status="intelligence" defaultValue="Papelería Lumbre" />
             <Input aria-label="Ejemplo con error" status="error" defaultValue="01218000123" />
             <Input aria-label="Ejemplo deshabilitado" disabled defaultValue="MXN" />
             <Input aria-label="Ejemplo de solo lectura" readOnly defaultValue="GAC180215KX3" />
             <Select aria-label="Cuenta de origen" defaultValue="a">
-              <option value="a">Cuenta Clara •• 4417</option>
-              <option value="b">Línea de crédito Clara</option>
+              <option value="a">Cuenta Lumen •• 4417</option>
+              <option value="b">Línea de crédito Lumen</option>
             </Select>
           </div>
         </Specimen>
@@ -383,7 +383,7 @@ export function Catalog() {
           </div>
           <IntelligenceFields />
         </Specimen>
-        <Specimen title="AIField · New" note="A Field Clara Intelligence filled. Try editing, or accept the suggestion.">
+        <Specimen title="AIField · New" note="A Field Lumen filled. Try editing, or accept the suggestion.">
           <div className="grid-3">
             <AIField label="Proveedor" provenance="read" value="Papelería Lumbre, S.A. de C.V." onChange={() => {}} />
             <AIField
@@ -444,8 +444,8 @@ export function Catalog() {
             value={source}
             onChange={setSource}
             options={[
-              { value: "src_01", title: "Cuenta Clara •• 4417", description: "Disponible hoy", aside: formatMoney(485320.18) },
-              { value: "src_02", title: "Línea de crédito Clara", description: "Se suma a tu estado de cuenta", aside: formatMoney(120000) },
+              { value: "src_01", title: "Cuenta Lumen •• 4417", description: "Disponible hoy", aside: formatMoney(485320.18) },
+              { value: "src_02", title: "Línea de crédito Lumen", description: "Se suma a tu estado de cuenta", aside: formatMoney(120000) },
             ]}
           />
         </Specimen>
@@ -461,8 +461,8 @@ export function Catalog() {
             <StatCard
               label="Saldo disponible"
               value={formatMoney(485320.18)}
-              meta="Cuenta Clara •• 4417"
-              insight={{ focus: "top-right", sparkles: [{ x: 85, y: 20 }] }}
+              meta="Cuenta Lumen •• 4417"
+              insight={{ focus: "top-right" }}
               actions={
                 <Button variant="secondary" size="sm">
                   Agregar fondos
@@ -492,7 +492,7 @@ export function Catalog() {
       </Level>
 
       <Level id="organisms" title="Organisms" intro="Sections of a screen, shown in context.">
-        <Specimen title="Banner" note="Info variant. The intelligence variant is under Clara Intelligence.">
+        <Specimen title="Banner" note="Info variant. The intelligence variant is under Lumen.">
           <div className="stack">
             <Banner title="Nuevo: tarjetas para viajes" description="Límites por viaje y reportes en un clic." actions={<Button variant="secondary">Conocer más</Button>} />
           </div>
@@ -632,8 +632,8 @@ export function Catalog() {
 
       <Level
         id="intelligence"
-        title="Clara Intelligence"
-        intro="The sparkle says Clara did it; the light says what it's doing. The light is a gradient from amber.300 (a saturated yellow) through accent.highlight (spring green) and sky blue to accent.surface (Clara blue): sky blue bridges green and blue so they never turn muddy. Every piece works on light and dark surfaces: each is shown in both."
+        title="Lumen"
+        intro="The sparkle says Lumen did it; the light says what it's doing. The light is a gradient from amber.300 (a saturated yellow) through accent.highlight (spring green) and sky blue to accent.surface (Lumen blue): sky blue bridges green and blue so they never turn muddy. Every piece works on light and dark surfaces: each is shown in both."
       >
         <Specimen title="gradient.intelligence" note="Full gradient for fills (progress, the story timeline); intelligenceMark is its light half, behind the navy sparkle.">
           <div className="accent-swatches">
@@ -641,18 +641,18 @@ export function Catalog() {
             <div className="accent-swatch accent-swatch--mark" />
           </div>
         </Specimen>
-        <Specimen title="Halo · New" note="Rest: Clara touched this. Sweep: Clara just finished (replays on click). Orbit: a loop, wherever it's used.">
+        <Specimen title="Halo · New" note="Rest: Lumen touched this. Sweep: Lumen just finished (replays on click). Orbit: a loop, wherever it's used.">
           <Duo>{() => <HaloModes />}</Duo>
         </Specimen>
         <Specimen title="Banner · intelligence" note="The light sweeps the edge once when it arrives.">
           <Duo>{(tone) => <BannerSpecimen tone={tone} />}</Duo>
         </Specimen>
-        <Specimen title="IntelligenceCard · New" note="Clara's insight card: sparkle chip, a title and a short paragraph per insight, dots and a pause button and a cut-out corner action.">
+        <Specimen title="IntelligenceCard · New" note="Lumen's insight card: sparkle chip, a title and a short paragraph per insight, dots and a pause button and a cut-out corner action.">
           <Duo>
             {() => (
               <IntelligenceCard
                 insights={[
-                  { title: "Clara clasificó 128 gastos esta semana", description: "Revisa las 6 sugerencias que necesitan tu confirmación." },
+                  { title: "Lumen clasificó 128 gastos esta semana", description: "Revisa las 6 sugerencias que necesitan tu confirmación." },
                   { title: "El cierre de octubre está en curso", description: "Llevas 12 de 14 tareas listas." },
                 ]}
               />
@@ -662,7 +662,7 @@ export function Catalog() {
         <Specimen title="ReadingRing · New" note="Compact reading progress. Its light orbits in a loop.">
           <Duo>{(tone) => <ReadingSpecimen tone={tone} />}</Duo>
         </Specimen>
-        <Specimen title="Suggested value" note="A value Clara proposed keeps its ring until you confirm it.">
+        <Specimen title="Suggested value" note="A value Lumen proposed keeps its ring until you confirm it.">
           <Duo>{(tone) => <FieldSpecimen tone={tone} />}</Duo>
         </Specimen>
         <Specimen title="Button · intelligence" note="Confirms the AI's work. Its light orbits in a loop.">
