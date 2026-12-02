@@ -18,7 +18,7 @@ export type Category = "color" | "typography" | "size" | "radius" | "shadow" | "
 export type IosStatus = "same" | "differs" | "not-exported" | "ios-only";
 
 export type Value = {
-  /** What the token points to, e.g. "claraBlue.500", or "written by hand". */
+  /** What the token points to, e.g. "lumenBlue.500", or "written by hand". */
   origin: string;
   /** The resolved value. */
   css: string;

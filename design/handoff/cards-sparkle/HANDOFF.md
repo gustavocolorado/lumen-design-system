@@ -1,4 +1,4 @@
-# Handoff: main cards with Clara sparkles → Prism
+# Handoff: main cards with Lumen sparkles → Prism
 
 This file and `insight-cards-reference.html` are the starting point for bringing the visual proposal into the Prism repo with Claude Code. Originally written in Spanish; translated to English.
 
@@ -14,7 +14,7 @@ This file and `insight-cards-reference.html` are the starting point for bringing
 The prompt was given in Spanish. This is its translation.
 
 ```
-Read README.md, KIT.md, brand/brand.md, tokens/tokens.json and components/ (especially Banner and the Clara Intelligence variant).
+Read README.md, KIT.md, brand/brand.md, tokens/tokens.json and components/ (especially Banner and the Lumen variant).
 Then read design/handoff/cards-sparkle/HANDOFF.md and open insight-cards-reference.html as the visual reference.
 
 Goal: bring the look of those cards into Prism through tokens and components, not one-off styles.
@@ -35,7 +35,7 @@ Step 2 (only after I approve):
 
 | Card | Elements |
 |---|---|
-| Clara Intelligence | Chip with a star, carousel of 4 insights, main text, cut-out corner with an arrow |
+| Lumen | Chip with a star, carousel of 4 insights, main text, cut-out corner with an arrow |
 | Available balance | Amount, metadata, primary button "Pagar" and secondary "Movimientos" |
 | Corporate cards | Status tag, amount used against the limit, progress bar |
 
@@ -50,8 +50,8 @@ The amounts are placeholders (`[SALDO]`, `[GASTO]`, `[LÍMITE]`, `[N]`): replace
 | Card border | `rgba(201,212,255,.08)` | `border.subtle` |
 | Main text | `#FFFFFF` | `fg.highEmphasis` |
 | Secondary text | `#A9B4D6` (~8.6:1 on the card, estimated by hand) | `fg.lowEmphasis` |
-| Primary action | `#1F76FF` | `claraBlue.500` (verify) |
-| AI accent | `#9B8CFF` / `#542FF5` | Clara Intelligence color in Banner |
+| Primary action | `#1F76FF` | `lumenBlue.500` (verify) |
+| AI accent | `#9B8CFF` / `#542FF5` | Lumen color in Banner |
 | Focus | `#9B8CFF`, 2px, offset 3px | `border.focus` |
 | Card radius | 24px | `radius.xl` or new |
 | Chip / button radius | 12px / 16px | existing radii |

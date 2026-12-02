@@ -3,7 +3,7 @@ import "./StoryTimeline.css";
 
 export type Beat = {
   title: string;
-  /** Who acts: the user or Clara Intelligence. Sets the bar's color, and is said in words. */
+  /** Who acts: the user or Lumen. Sets the bar's color, and is said in words. */
   actor: "user" | "intelligence";
   actorLabel: string;
   state: "done" | "active" | "upcoming" | "error";
@@ -11,7 +11,7 @@ export type Beat = {
 
 /**
  * Organism, new in Prism. The beats of a flow told left to right: what happened, who did it.
- * The user's beats fill in the action green, Clara's in the Intelligence gradient. The active
+ * The user's beats fill in the action green, Lumen's in the Intelligence gradient. The active
  * bar fills as it plays; state is also in words for screen readers (ordered list + aria-current).
  */
 export function StoryTimeline({ beats, label, className }: { beats: Beat[]; label: string; className?: string }) {

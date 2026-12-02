@@ -1,0 +1,13 @@
+<svg role="img" aria-label="Lumen" width="960" height="320" viewBox="0 0 960 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="160" cy="160" r="84" fill="#fff"/>
+  <path d="M291.5 148.5A132 132 0 1 1 171.5 28.5" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="253.3" cy="66.7" r="16" fill="#fff"/>
+  <!-- The wordmark: a geometric sans built from strokes, flat terminals and square corners. Outlined, no font needed. -->
+  <g stroke="#fff" stroke-width="22" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M391 85V224H466"/>
+    <path d="M490 135V189A35 35 0 0 0 560 189M560 135V235"/>
+    <path d="M595 235V135M595 181A30 35 0 0 1 655 181V235M655 181A30 35 0 0 1 715 181V235"/>
+    <path d="M751 185H829A39 39 0 1 0 817.6 212.6"/>
+    <path d="M868 235V135M868 181A35 35 0 0 1 938 181V235"/>
+  </g>
+</svg>

@@ -14,7 +14,7 @@
 │                  │                  │  utilizada       │
 │  $485,320.18     │  $1,284,560.40   │  $380,000.00     │
 │                  │  +12% vs. oct    │  de $500,000.00  │
-│  Cuenta Clara    │  Comparado       │  Disponible      │
+│  Cuenta Lumen    │  Comparado       │  Disponible      │
 │  •• 4417         │  con octubre     │  $120,000.00     │
 │                  │                  │  [============]  │
 │  [Agregar fondos]│  [Tag: +12%]     │  [ProgressBar]   │
@@ -55,7 +55,7 @@
 │                  │                  │  utilizada       │
 │  $485,320.18     │  $1,284,560.40   │  $380,000.00     │
 │                  │                  │  de $500,000.00  │
-│  Cuenta Clara    │  Comparado       │  Disponible      │
+│  Cuenta Lumen    │  Comparado       │  Disponible      │
 │  •• 4417         │  con octubre     │  $120,000.00     │
 │                  │                  │  [============]  │
 │  [Agregar fondos]│  [Tag: +12%]     │  [ProgressBar]   │

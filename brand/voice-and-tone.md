@@ -1,6 +1,6 @@
 # Voice and tone
 
-Clara speaks like a partner who understands finance from the inside: clear, confident, warm and never robotic.
+Lumen speaks like a partner who understands finance from the inside: clear, confident, warm and never robotic.
 
 ## Principles
 

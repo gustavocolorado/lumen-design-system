@@ -18,7 +18,7 @@ type FileViewerProps = {
   errorMessage?: ReactNode;
   /** XML has no visual preview; pass its text to show it formatted. */
   text?: string;
-  /** Clara Intelligence is reading this document: shows the scan. */
+  /** Lumen is reading this document: shows the scan. */
   reading?: boolean;
   /** With reduced motion there is no scan line: this text shows the reading instead, e.g. "Leyendo: 56%". */
   readingLabel?: string;

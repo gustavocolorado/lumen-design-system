@@ -10,7 +10,7 @@ A component is one thing with one meaning and one version per platform. Platform
 |---|---|
 | Version | `major.minor`. Major: anatomy or behavior contract changes. Minor: new state or variant |
 | Status | `draft` (documented), `ready` (reviewed by design and iOS, can be built), `shipped` (in the app) |
-| Based on | The web spec and code it was read from (first read at commit `6eb1f25`; summary rows, typography and the Clara mark updated on 2026-11-29) |
+| Based on | The web spec and code it was read from (first read at commit `6eb1f25`; summary rows, typography and the Lumen mark updated on 2026-11-29) |
 
 **Contract** is what must match on every platform: states and their meaning, content order, copy, formats and accessibility. A contract change updates every platform's file in the same pull request. **Rendering** (controls, navigation, type, motion curve) belongs to each platform.
 

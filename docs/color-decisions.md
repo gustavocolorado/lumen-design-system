@@ -6,13 +6,13 @@ Decisions about color in Prism that depart from `brand/brand.md` or add to the p
 
 - **Was:** `#5353FA` → `#E122F6` (`brand.intelligenceStart` / `brand.intelligenceEnd`), the gradient `brand/brand.md` assigns to "anything the AI does for the user".
 - **Now:** not used anywhere in Prism. The Intelligence light is the green, blue and yellow gradient below.
-- **Why:** it reads as a competitor's signature, and it doesn't combine with the tones Clara already uses. The gradient was replaced by the team's decision, not by a bug.
-- **Kept in the palette:** the brand palette lists the purple as Clara's, so `brand.intelligenceStart`, `brand.intelligenceEnd` and `brand.intelligenceFlat` stay in `tokens/tokens.json`. They're documented here as retired, so nobody reuses them by mistake.
+- **Why:** it reads as a competitor's signature, and it doesn't combine with the tones Lumen already uses. The gradient was replaced by the team's decision, not by a bug.
+- **Kept in the palette:** the brand palette lists the purple as Lumen's, so `brand.intelligenceStart`, `brand.intelligenceEnd` and `brand.intelligenceFlat` stay in `tokens/tokens.json`. They're documented here as retired, so nobody reuses them by mistake.
 - **Contrast of the retired colors:** the purple's start is 5.27:1 on white and the end 3.65:1. Those numbers aren't used to justify anything now.
 
 ## Kept: the green, blue and yellow Intelligence gradient
 
-Stops: `brand.intelligenceGlowBeta` `#FFD54A` → `brand.springGreen` `#86EA63` → `brand.skyBlue` `#AAC2FE` → `claraBlue.500` `#0853B6` (light). In dark, the last stop is `claraBlue.400`.
+Stops: `brand.intelligenceGlowBeta` `#FFD54A` → `brand.springGreen` `#86EA63` → `brand.skyBlue` `#AAC2FE` → `lumenBlue.500` `#0853B6` (light). In dark, the last stop is `lumenBlue.400`.
 
 ### Its own yellow, separate from warning
 
@@ -24,7 +24,7 @@ The glow yellow is `brand.intelligenceGlowBeta`, its own token. It is **not** `a
 
 ### Why the team chose it
 
-Green and blue come from Clara's palette, and they make the mood of the AI feel lively without the competitor look. The yellow ties the gradient together and gives it a distinct identity.
+Green and blue come from Lumen's palette, and they make the mood of the AI feel lively without the competitor look. The yellow ties the gradient together and gives it a distinct identity.
 
 ### Brand fit (`CLAUDE.md`)
 
@@ -56,6 +56,6 @@ WCAG 2.2 AA sets the rules by use, not by hue. The yellow passes because of how 
 ## Demo chrome: the comparison divider
 
 - **Tokens:** `demo.divider` (`navy.700`, both modes) and `demo.onDivider` (white, both modes). They are for the Before and after divider and its knob only.
-- **Why not a system token:** the divider is part of the demo, not Clara's UI. Keeping it out of the system stops the demo's look from changing product components.
+- **Why not a system token:** the divider is part of the demo, not Lumen's UI. Keeping it out of the system stops the demo's look from changing product components.
 - **Why the same in both modes:** the divider sits over a screenshot and a live page. A fixed dark gray with white arrows reads the same on either.
 - **Accessibility:** the knob's arrows are white on `navy.700` (high contrast). The line is decorative divider, and the knob is operable with pointer and keys. In dark mode the line is about 1.2:1 against the surface. It is excluded from the contrast gate on purpose and is not a system component; it is recorded here as a known exception.

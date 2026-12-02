@@ -23,7 +23,7 @@ type ReadingProgressProps = {
 };
 
 /**
- * Organism, new in Prism. What Clara Intelligence is doing while it reads a document,
+ * Organism, new in Prism. What Lumen is doing while it reads a document,
  * step by step, from the steps the service reports (processing.json).
  * The active step is announced politely; the bar is a real progressbar. While it reads, the card
  * sits in a Halo whose light travels the edge, and a glint runs along the bar (Luz de IA).
@@ -33,7 +33,7 @@ export function ReadingProgress({ title, steps, percent, hint, found, className 
   const active = steps.find((s) => s.state === "active");
   const failed = steps.some((s) => s.state === "error");
   return (
-    // The card is lit while Clara reads: the light travels its edge (orbit). On failure the light goes out.
+    // The card is lit while Lumen reads: the light travels its edge (orbit). On failure the light goes out.
     <Halo mode={failed ? "rest" : "orbit"} ring={!failed} glow={!failed}>
       <section className={cx("reading-progress", failed && "reading-progress--failed", className)} aria-labelledby={titleId}>
         <div className="reading-progress__head">

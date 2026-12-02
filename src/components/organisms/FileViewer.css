@@ -83,7 +83,7 @@
 .file-viewer__zoom { font: var(--font-caption-md); color: var(--color-fg-low-emphasis); }
 
 /*
- * The scan: a gradient line that sweeps the page while Clara reads it.
+ * The scan: a gradient line that sweeps the page while Lumen reads it.
  * It explains what's happening ("the AI is looking at your document"); it doesn't decorate.
  * With reduced motion it stays still as a tinted band, and the glow on the frame remains.
  */

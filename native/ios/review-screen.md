@@ -1,12 +1,12 @@
 # Invoice review, Mobile iOS
 
-The web review screen (`#/pagar`) designed for iOS. The annotated mockup is at `#/ios` (`npm run dev`); it shows case B (two fields Clara isn't sure about) and case C (a total read wrong with high confidence). It's a design, not a build.
+The web review screen (`#/pagar`) designed for iOS. The annotated mockup is at `#/ios` (`npm run dev`); it shows case B (two fields Lumen isn't sure about) and case C (a total read wrong with high confidence). It's a design, not a build.
 
 **Platform choice:** iOS, SwiftUI, iOS 17+.
 
 **Component versions:** see [components/](components/README.md). **Token analysis:** see [tokens.md](tokens.md). The mockup takes its review copy and order from the same code as web.
 
-**The rule:** Prism owns meaning (color, state, copy, formats, how Clara Intelligence shows doubt). iOS owns behavior (navigation, forms, keyboards, previews, text scaling, haptics).
+**The rule:** Prism owns meaning (color, state, copy, formats, how Lumen shows doubt). iOS owns behavior (navigation, forms, keyboards, previews, text scaling, haptics).
 
 ## What comes from where
 
@@ -15,7 +15,7 @@ The web review screen (`#/pagar`) designed for iOS. The annotated mockup is at `
 | 1 | Navigation bar | Native | `NavigationStack`, inline title, "Cancelar"; tab bar hidden with `.toolbar(.hidden, for: .tabBar)` | Back, swipe back and focus order come free |
 | 2 | Stepper | Adapted | Subtitle in a `.principal` toolbar item: "Paso 2 de 3" | Three labeled steps don't fit a phone |
 | 3 | File viewer | Adapted | A row that opens `QLPreviewController` in a sheet | No room for side by side; Quick Look handles PDF and images with zoom and share |
-| 4 | Validation summary | Prism | A custom first `Section`: "Clara" chip, count, one button per flagged field, each row tinted by severity as on web | This is the product's behavior, the same on every platform |
+| 4 | Validation summary | Prism | A custom first `Section`: "Lumen" chip, count, one button per flagged field, each row tinted by severity as on web | This is the product's behavior, the same on every platform |
 | 5 | Form | Native | `Form` with inset grouped `Section`s | Insets, separators, keyboard avoidance and scrolling |
 | 6 | AI field | Adapted | Custom row: label, `TextField` / `DatePicker` (`.compact`), state, reason, one suggestion (`.buttonStyle(.bordered)`) | Prism's anatomy around native inputs |
 | 7 | Review and mismatch states | Prism | `Prism.Colors.fgWarning` / `fgCritical`, a leading edge, symbol and text | One state language; never color alone |
@@ -27,7 +27,7 @@ Also from Prism: Spanish (Mexico) copy, `$18,336.40` and `05 nov 2026` formats, 
 
 **Typography is brand.** DM Sans (titles) and Inter (text) carry into the native screen with web's sizes and weights, and scale with Dynamic Type. System chrome (status bar, keyboard, pickers, dialogs) stays in SF.
 
-**The Clara chip.** On iOS the summary opens with the "Clara" chip and its sparkle. It's reserved for this kind of suggestion, so the person knows Clara is the one asking. Web's summary shows the sparkle alone, in `intelligence.fg`; the title, meta line and order are the same.
+**The Lumen chip.** On iOS the summary opens with the "Lumen" chip and its sparkle. It's reserved for this kind of suggestion, so the person knows Lumen is the one asking. Web's summary shows the sparkle alone, in `intelligence.fg`; the title, meta line and order are the same.
 
 **Actions.** "Cancelar" lives in the navigation bar and "Continuar al pago" is the single primary action, pinned at the bottom. Web places the same pair in one row, secondary left and primary right.
 
@@ -39,7 +39,7 @@ SF Symbols replace Prism's web icons (the mockup uses the web ones as stand-ins)
 |---|---|
 | Review | `exclamationmark.triangle` |
 | Mismatch | `exclamationmark.circle` |
-| Clara Intelligence | `sparkle` (confirm against Clara's AI mark; ship it as a custom symbol if they differ) |
+| Lumen | `sparkle` (confirm against Lumen's AI mark; ship it as a custom symbol if they differ) |
 | Invoice file | `doc.text` |
 
 ## How the app communicates the flow
@@ -49,8 +49,8 @@ The reference was a chat flow (WhatsApp), where each message says who did what. 
 | Moment | Who | Channel | The person reads |
 |---|---|---|---|
 | 1. Upload | You | In app, Pagos | "Sube la factura" |
-| 2. Reading | Clara | In-app progress; the person can leave | "Clara está leyendo tu factura. Puedes salir. Te avisamos cuando esté lista." |
-| 3. Ready | Clara | Push, and an item in the Task tab | "Tu factura está lista. 2 datos necesitan tu revisión." |
+| 2. Reading | Lumen | In-app progress; the person can leave | "Lumen está leyendo tu factura. Puedes salir. Te avisamos cuando esté lista." |
+| 3. Ready | Lumen | Push, and an item in the Task tab | "Tu factura está lista. 2 datos necesitan tu revisión." |
 | 4. Review | You | Review screen | "2 datos necesitan tu revisión" |
 | 5. Confirm | You | Confirm screen, then push when the payment arrives | "Pago programado… Te avisamos cuando llegue." |
 

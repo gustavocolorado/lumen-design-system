@@ -26,7 +26,7 @@ export function BannerSpecimen({ tone }: { tone: Tone }) {
       <Banner
         key={run}
         variant="intelligence"
-        title="Clara Intelligence clasificó 128 gastos"
+        title="Lumen clasificó 128 gastos"
         description="Revisa las 6 sugerencias pendientes."
         actions={<Button variant={variants[tone].medium}>Revisar</Button>}
       />
@@ -82,7 +82,7 @@ export function FieldSpecimen({ tone }: { tone: Tone }) {
         label="RFC del proveedor"
         intelligence={confirmed ? undefined : "suggested"}
         labelAddon={<ConfidenceMarker provenance={confirmed ? "confirmed" : "suggested"} />}
-        helper={confirmed ? "Confirmaste el RFC." : "Clara lo tomó de tus proveedores: Transportes Cerro Alto."}
+        helper={confirmed ? "Confirmaste el RFC." : "Lumen lo tomó de tus proveedores: Transportes Cerro Alto."}
       >
         {(p) => <Input {...p} defaultValue="TCA210407Q52" status={confirmed ? "default" : "intelligence"} />}
       </Field>

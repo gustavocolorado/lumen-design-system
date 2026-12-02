@@ -21,7 +21,7 @@ type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "prefix"> &
 
 /**
  * Atom. The box a value lives in. On its own it has no label: wrap it in a Field.
- * `status="intelligence"` marks a value Clara Intelligence filled and nobody has changed yet.
+ * `status="intelligence"` marks a value Lumen filled and nobody has changed yet.
  */
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   { controlSize = "md", status = "default", prefix, suffix, className, readOnly, ...rest },

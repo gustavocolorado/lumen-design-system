@@ -53,7 +53,7 @@ Status values: **enforced** (the component does it), **convention** (screens mus
 ### R8. Focus follows the work
 - **Rule:** when an action removes the control the user was on, or changes the step, focus moves to the next meaningful element: the field that needs attention, or the heading of the new step.
 - **Why:** a keyboard user who presses a button that disappears would otherwise drop to the top of the page.
-- **Where:** `AIField.tsx` (focus moves to the field after the suggestion is accepted), `PayInvoice.tsx` (focus on the reading heading when Clara starts, and on the step heading at each step change).
+- **Where:** `AIField.tsx` (focus moves to the field after the suggestion is accepted), `PayInvoice.tsx` (focus on the reading heading when Lumen starts, and on the step heading at each step change).
 - **Status:** enforced in these screens; to verify with a full keyboard walkthrough.
 
 ### R9. Summaries move focus to the problem
@@ -114,14 +114,14 @@ Status values: **enforced** (the component does it), **convention** (screens mus
 - **Where:** `base.css` (CSS: `data-motion="reduce"` and the system query, with `data-motion="full"` as an explicit override), `lib/motion.ts` (the choice, read by JavaScript such as `Count` and the insight rotation), `SideNav.tsx` (the switch inside the Configuración group on product screens: Home and Pagar factura).
 - **Status:** enforced. Verified in the browser: the switch changes the setting and the transitions; `Count` shows its value at first paint under reduced motion.
 
-### R17. Clara's light has one meaning per state
-- **Rule:** a beam (one pass of light) marks a value Clara just read. A lit ring marks a value Clara suggests and waits for the user to confirm. The ring stops at focus, and focus stays in the Intelligence color family.
+### R17. Lumen's light has one meaning per state
+- **Rule:** a beam (one pass of light) marks a value Lumen just read. A lit ring marks a value Lumen suggests and waits for the user to confirm. The ring stops at focus, and focus stays in the Intelligence color family.
 - **Why:** the user must tell "read" from "suggested" without a label.
 - **Where:** `Field.css` (the Luz de IA standard), `Halo.tsx` (`ring` off for one-time cues).
 - **Status:** enforced in `Field`; to verify with the flow's review step.
 
 ### R18. Motion explains what the AI is doing
-- **Rule:** the reading motion shows the step Clara is on, not decoration. Bars and steps move in reading order.
+- **Rule:** the reading motion shows the step Lumen is on, not decoration. Bars and steps move in reading order.
 - **Why:** the brief asks for motion that helps the user understand the AI.
 - **Where:** `ReadingProgress.css` (glint along the filled part while reading), `BarChart.css` (bars rise in reading order).
 - **Status:** convention; to verify on screen.

@@ -8,7 +8,7 @@
   box-shadow: var(--shadow-card);
 }
 .validation-summary__head { display: flex; gap: var(--space-3); }
-/* The same Clara sparkle color as the suggestion fields (intelligence.fg): it passes contrast in both themes. */
+/* The same Lumen sparkle color as the suggestion fields (intelligence.fg): it passes contrast in both themes. */
 .validation-summary__icon { flex: none; color: var(--color-intelligence-fg); }
 .validation-summary--clear .validation-summary__icon { color: var(--color-fg-success); }
 .validation-summary__title { margin: 0; font: var(--font-subheading-md); }

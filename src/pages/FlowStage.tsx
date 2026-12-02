@@ -14,16 +14,16 @@ const CHROME = 380;
 
 type CaseId = "a" | "b" | "c" | "unreadable";
 const cases: Array<Segment & { value: CaseId; note: string }> = [
-  { value: "a", label: "Correct", tone: "success", note: "Digital PDF. Clara reads all 8 fields with high confidence and the totals add up." },
-  { value: "b", label: "Unsure", tone: "warning", note: "A crooked scan. The tax ID comes in incomplete and the date is blurry: Clara flags both and suggests the tax ID saved for this supplier." },
-  { value: "c", label: "Misread", tone: "critical", note: "Clara read $2,900.00 with confidence, but subtotal plus VAT is $29,000.00. The totals check catches it." },
-  { value: "unreadable", label: "Unreadable", tone: "neutral", note: "A blurry photo. Clara stops, explains why and says what to do." },
+  { value: "a", label: "Correct", tone: "success", note: "Digital PDF. Lumen reads all 8 fields with high confidence and the totals add up." },
+  { value: "b", label: "Unsure", tone: "warning", note: "A crooked scan. The tax ID comes in incomplete and the date is blurry: Lumen flags both and suggests the tax ID saved for this supplier." },
+  { value: "c", label: "Misread", tone: "critical", note: "Lumen read $2,900.00 with confidence, but subtotal plus VAT is $29,000.00. The totals check catches it." },
+  { value: "unreadable", label: "Unreadable", tone: "neutral", note: "A blurry photo. Lumen stops, explains why and says what to do." },
 ];
 
 type FlowMessage = { source: "prism-flow"; phase: string; stepIndex: number; issues: number };
 
 /**
- * Presentation page (stageshow principles): the real flow, framed on the Clara-blue stage,
+ * Presentation page (stageshow principles): the real flow, framed on the Lumen-blue stage,
  * with the story told underneath. The window is the product itself in an iframe, so anyone can
  * click through it; the timeline listens to what the flow reports and lights the current beat.
  */
@@ -106,7 +106,7 @@ function toBeats(msg: FlowMessage | null): Beat[] {
   const b = (title: string, actor: Beat["actor"], state: Beat["state"]): Beat => ({
     title,
     actor,
-    actorLabel: actor === "user" ? "You" : "Clara",
+    actorLabel: actor === "user" ? "You" : "Lumen",
     state,
   });
   const phase = msg?.phase ?? "upload";
@@ -123,8 +123,8 @@ function toBeats(msg: FlowMessage | null): Beat[] {
   const decideTitle = phase === "paid" ? "You paid" : phase === "review" && msg?.issues ? `You review ${msg.issues === 1 ? "1 field" : `${msg.issues} fields`}` : "You confirm the payment";
   return [
     b("You upload the invoice", "user", upload),
-    b(failed ? "Couldn't be read" : "Clara reads it", "intelligence", read),
-    b("Clara checks it with SAT", "intelligence", check),
+    b(failed ? "Couldn't be read" : "Lumen reads it", "intelligence", read),
+    b("Lumen checks it with SAT", "intelligence", check),
     b(decideTitle, "user", decide),
   ];
 }

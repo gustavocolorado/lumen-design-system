@@ -21,7 +21,7 @@ It doesn't mention version history or token status such as draft or approved. Pr
 
 ## Before using any external tool
 
-The kit is confidential. Syncing it to a third-party service needs Clara's approval first.
+The kit is confidential. Syncing it to a third-party service needs Lumen's approval first.
 
 ## Icon size xs (12px): rule
 

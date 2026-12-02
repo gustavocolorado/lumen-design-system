@@ -76,6 +76,32 @@
 }
 .card__sparkle--sm { width: var(--space-2); height: var(--space-2); }
 .card__sparkle--md { width: var(--space-3); height: var(--space-3); }
+/* Circles: the same decoration as an orb, a small dot inside a soft disc. Quiet on purpose.
+   They sit on a crossing of the grid lines: round() snaps the requested position to the 32px cells. */
+.card__circle {
+  position: absolute;
+  left: var(--at-x);
+  top: var(--at-y);
+  left: clamp(var(--space-8), round(nearest, var(--at-x), var(--space-8)), calc(100% - var(--space-8)));
+  top: clamp(var(--space-8), round(nearest, var(--at-y), var(--space-8)), calc(100% - var(--space-8)));
+  border-radius: var(--radius-pill);
+  background: var(--color-effect-sparkle);
+  transform: translate(-50%, -50%);
+  animation: card-glint var(--motion-effect-sparkle) var(--motion-easing-standard) infinite;
+}
+.card__circle::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--space-1) * -1.5);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-effect-sparkle) 8%, transparent);
+}
+.card__circle--sm { width: var(--space-0_5); height: var(--space-0_5); }
+.card__circle--md { width: var(--space-1); height: var(--space-1); }
+@keyframes card-glint {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.55; }
+}
 @keyframes card-twinkle {
   0%, 100% { opacity: 0.25; transform: translate(-50%, -50%) scale(0.7); }
   50% { opacity: 0.95; transform: translate(-50%, -50%) scale(1); }
@@ -106,14 +132,14 @@
 
 
 @media (prefers-reduced-motion: reduce) {
-  .card__glow, .card__sparkle { animation: none; }
+  .card__glow, .card__sparkle, .card__circle { animation: none; }
 }
 /* Beats the dark-mode hairline rules above, whatever mode the page is in. */
 :root .card.card--insight { background: none; box-shadow: none; }
 /* Elevation that follows the cut-out shape: a filter token (drop-shadow, not box-shadow). Used by insight cards. */
 .card--insight { filter: var(--shadow-drop-elevation); }
 
-/* Orbit: Clara Intelligence's light travelling the card's outline (a ring clipped to the cut-out shape).
+/* Orbit: Lumen's light travelling the card's outline (a ring clipped to the cut-out shape).
    Same light as Halo: the quiet ring, a rotating beam and the halo glow. */
 .card__orbit-ring,
 .card__orbit-trail { position: absolute; inset: 0; z-index: 1; pointer-events: none; }

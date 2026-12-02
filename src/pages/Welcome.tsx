@@ -47,17 +47,17 @@ const decisions = [
     text: "Prism's tokens and components were a solid base, but the goal asked for more. I evolved them instead of replacing them, so each change reaches screens through the system.",
   },
   {
-    title: "A light that belongs to Clara",
-    text: "Halos of light give Clara Intelligence its own presence: it shows when Clara is reading, suggesting or done. Words and icons always say the same thing, so meaning never depends on the light.",
+    title: "A light that belongs to Lumen",
+    text: "Halos of light give Lumen its own presence: it shows when Lumen is reading, suggesting or done. Words and icons always say the same thing, so meaning never depends on the light.",
   },
   {
-    title: "Why Clara Intelligence changed colors",
+    title: "Why Lumen changed colors",
     swatch: true,
-    text: "The brand guide gives AI a purple gradient. I retired it: it reads as another company's signature look and doesn't combine with the tones Clara already uses. The light now runs through Clara's green and blue, with a yellow that gives it its own identity. That yellow is a new color, outside the original palette, so it is labeled Beta and has its own token: changing it never changes a warning. It is never used for text or status, and words and icons carry the meaning. This is a deliberate departure from the guide, and one I want to talk through. The purple stays in the tokens, documented as retired.",
+    text: "The brand guide gives AI a purple gradient. I retired it: it reads as another company's signature look and doesn't combine with the tones Lumen already uses. The light now runs through Lumen's green and blue, with a yellow that gives it its own identity. That yellow is a new color, outside the original palette, so it is labeled Beta and has its own token: changing it never changes a warning. It is never used for text or status, and words and icons carry the meaning. This is a deliberate departure from the guide, and one I want to talk through. The purple stays in the tokens, documented as retired.",
   },
   {
     title: "Texture with a brand reason",
-    text: "Insight cards carry a grid, a brand glow and sparkles. The texture ties the key numbers to Clara's identity. It is decorative and hidden from assistive technology.",
+    text: "Insight cards carry a grid, a brand glow and sparkles. The texture ties the key numbers to Lumen's identity. It is decorative and hidden from assistive technology.",
   },
   {
     title: "Motion is a setting",
@@ -79,7 +79,7 @@ const decisions = [
 
 const polish = [
   {
-    where: "Clara Intelligence: halo, mark and gradient",
+    where: "Lumen: halo, mark and gradient",
     why: "It carries the most meaning and the most risk. It has to feel new, stay on brand and still read in light, dark and reduced motion.",
   },
   {
@@ -103,7 +103,7 @@ const polish = [
 type Fix = { id: string; miss: string; fix: string };
 const fixes: Fix[] = [
   { id: "1", miss: "The halo was reported as orbiting. It never moved.", fix: "I caught it on screen. The light was rebuilt and checked by reading its movement over time." },
-  { id: "2", miss: "An outside reference's rule replaced Clara's sparkle with a ring.", fix: "I reverted it: a reference never overrides the brand." },
+  { id: "2", miss: "An outside reference's rule replaced Lumen's sparkle with a ring.", fix: "I reverted it: a reference never overrides the brand." },
   { id: "3", miss: "A theme change turned the Intelligence mark dark on its gradient.", fix: "I caught it. It got its own token, checked against the gradient." },
   { id: "4", miss: "Page styles overrode system components to get a tab look.", fix: "I stopped it. Tabs became a real component, with a new rule: fix the core." },
   { id: "5", miss: "The moon in the theme switch was invisible, and the AI reported it as fine.", fix: "I flagged it twice. The color was fixed in the component." },
@@ -183,7 +183,7 @@ export function Welcome() {
         <p className="welcome__eyebrow">Case study · Evolve Prism</p>
         <h1 className="welcome__title">Welcome. This is how I evolved Prism.</h1>
         <p className="welcome__intro">
-          I took Clara's design system and pushed it to feel modern and less like old-school fintech, without giving up accessibility or usability. I owned this challenge end to end: the
+          I took Lumen's design system and pushed it to feel modern and less like old-school fintech, without giving up accessibility or usability. I owned this challenge end to end: the
           decisions, the system, the prototype and the checks. Here is what I did, why I did it and where it still has room to grow.
         </p>
         <ThemeSwitch className="page-theme" locale="en" />
@@ -197,7 +197,7 @@ export function Welcome() {
           </div>
           <div>
             <dt>For</dt>
-            <dd>Finance teams using Clara, and the team that builds Prism</dd>
+            <dd>Finance teams using Lumen, and the team that builds Prism</dd>
           </div>
           <div className="welcome__facts-wide">
             <dt>What I worked on</dt>
@@ -233,12 +233,12 @@ export function Welcome() {
             <div className="welcome__grid">
               <Card>
                 <h3 className="welcome__h3">The problem</h3>
-                <p>Prism worked, but it felt like old-school fintech. It had to feel modern while keeping Clara's logo and palette, and without losing accessibility or usability.</p>
+                <p>Prism worked, but it felt like old-school fintech. It had to feel modern while keeping Lumen's logo and palette, and without losing accessibility or usability.</p>
               </Card>
               <Card>
                 <h3 className="welcome__h3">What had to be proven</h3>
                 <p>
-                  A before and after of an existing screen, an invoice payment flow where Clara Intelligence reads, doubts and gets things wrong, the same review screen on a native
+                  A before and after of an existing screen, an invoice payment flow where Lumen reads, doubts and gets things wrong, the same review screen on a native
                   platform, and what all of it asked of the system. Everything had to meet WCAG 2.2 AA.
                 </p>
               </Card>
@@ -278,7 +278,7 @@ export function Welcome() {
 
           <Section id="w-home" lead="In a dashboard like this, information is everything. I think we can take it further than showing it.">
             <p>
-              I kept the structure of the original Home, and I used it to propose how Prism's components can do more. Clara's insight card, the figures above the spend chart, the credit line
+              I kept the structure of the original Home, and I used it to propose how Prism's components can do more. Lumen's insight card, the figures above the spend chart, the credit line
               shown as usage and the new pending task all push in one direction: information that leads to a smart, contextual action, so people don't have to dig, or guess where to take
               care of what they are looking at.
             </p>
@@ -348,7 +348,7 @@ export function Welcome() {
 
           <Section id="w-next">
             <p>
-              One thing I would love to explore at Clara is how this system adapts to iOS and Android. It is a challenge that really intrigues me, above all making it happen together with the
+              One thing I would love to explore at Lumen is how this system adapts to iOS and Android. It is a challenge that really intrigues me, above all making it happen together with the
               engineering team: deciding what is shared, what stays native and how one change in the system reaches every platform.
             </p>
           </Section>
@@ -365,7 +365,7 @@ export function Welcome() {
               </p>
               <p>
                 I hope my passion for creating memorable digital products with this new way of working shows in what you are about to see. I am more than sure my contribution will go beyond
-                what you expect, and I would love to know more about what is coming next for Clara.
+                what you expect, and I would love to know more about what is coming next for Lumen.
               </p>
               <p className="welcome__thanks">Thank you for taking the time to review my work.</p>
               <Button onClick={() => (window.location.hash = "#/components")}>Start the tour</Button>

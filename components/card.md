@@ -7,7 +7,7 @@ A surface that groups related content: `bg.surface`, `radius.card` and `shadow.c
 | Variant | Surface | Use for |
 |---|---|---|
 | default | `bg.surface`, `shadow.card` | Sections and grouped content |
-| insight | `bg.surface` plus a grid (`effect.gridLine`), a halo (`effect.glowStrong` / `effect.glowSoft`) and sparkles (`effect.sparkle`) | The key cards at the top of a page: Clara's insight and the main numbers |
+| insight | `bg.surface` plus a grid (`effect.gridLine`), a halo (`effect.glowStrong` / `effect.glowSoft`) and sparkles (`effect.sparkle`) | The key cards at the top of a page: Lumen's insight and the main numbers |
 
 `insight` is designed for a dark theme scope (`ThemeScope theme="dark"`), where it reads as the page's 30% navy. It also works in light, with the lighter effect values.
 
@@ -22,7 +22,7 @@ A surface that groups related content: `bg.surface`, `radius.card` and `shadow.c
 
 ## Built on it
 
-- **IntelligenceCard** (organism): sparkle chip "Clara Intelligence", one sentence per insight, dots to move between insights and the corner action.
+- **IntelligenceCard** (organism): sparkle chip "Lumen", one sentence per insight, dots to move between insights and the corner action.
 - **StatCard** with `insight`: label on top, the number and its context at the bottom. Optional `aside` (e.g. a glass Tag), `footer` (e.g. a ProgressBar) and `actions`.
 - **Tag** `variant="glass"`: translucent status tint (`glass.*`) that lets the insight surface through; text keeps the status color.
 - **ProgressBar** (atom): a real progressbar; the numbers are always in text next to it.
@@ -30,9 +30,9 @@ A surface that groups related content: `bg.surface`, `radius.card` and `shadow.c
 ## Guidelines
 
 - Grid, halo and sparkles are `aria-hidden` and carry no information.
-- Sparkles use a generic four-point sparkle, not the Clara logo's star: the logo isn't redrawn or repeated as decoration.
+- Sparkles use a generic four-point sparkle, not the Lumen logo's star: the logo isn't redrawn or repeated as decoration.
 - Actions inside insight cards follow the emphasis pyramid: the page keeps its one high-emphasis action, so card actions are medium or low.
-- The corner action needs an `aria-label` that says where it goes ("Revisar sugerencias de Clara").
+- The corner action needs an `aria-label` that says where it goes ("Revisar sugerencias de Lumen").
 - Insights never autoplay: they change only when the user picks a dot, and the text is announced politely.
 
 ## Accessibility

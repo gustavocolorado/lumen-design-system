@@ -15,8 +15,8 @@
 
 | State | Label | Color token | SF Symbol |
 |---|---|---|---|
-| read | Leído por Clara | `intelligence.fg` | `sparkle` |
-| suggested | Sugerido por Clara | `intelligence.fg` | `sparkle` |
+| read | Leído por Lumen | `intelligence.fg` | `sparkle` |
+| suggested | Sugerido por Lumen | `intelligence.fg` | `sparkle` |
 | review | Revisa este dato | `fg.warning` | `exclamationmark.triangle` |
 | mismatch | No cuadra | `fg.critical` | `exclamationmark.circle` |
 | edited | Editado por ti | `fg.lowEmphasis` | `pencil.line` |
@@ -32,4 +32,4 @@ VoiceOver reads it as part of its field, not as a separate element. The symbol i
 
 ## Open
 
-- Confirm that `sparkle` can stand for Clara's AI mark. If not, ship the mark as a custom symbol.
+- Confirm that `sparkle` can stand for Lumen's AI mark. If not, ship the mark as a custom symbol.

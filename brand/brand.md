@@ -1,10 +1,11 @@
-# Clara brand
+# Lumen brand
 
-Clara is a B2B fintech for mid-size and large companies in Mexico, Brazil and Colombia. Finance teams use it to issue corporate cards, control spending, pay suppliers and close the month. More than 40,000 companies use it.
+Lumen is a B2B fintech for mid-size and large companies in Mexico, Brazil and Colombia. Finance teams use it to issue corporate cards, control spending, pay suppliers and close the month. More than 40,000 companies use it.
 
 ## What's fixed
 
-- **The logo:** `logo.svg` on light surfaces, `logo-white.svg` on dark ones. Don't redraw, recolor or stretch it.
+- **The logo:** the Lumen isotype, an orb with an open orbit and a spark. `logo.svg` (Intelligence gradient) on light surfaces, `logo-white.svg` (flat white) on dark ones. It is square, so size it by height. Don't redraw, recolor or stretch it.
+- **Horizontal version:** `logo-horizontal.svg` (navy wordmark) and `logo-horizontal-white.svg` (white), for the sidebar and wide spaces. The wordmark is outlined strokes, so it needs no font. Use the isotype alone where height is tight (favicon, avatars).
 - **The brand palette** below.
 
 Everything else, including how and where each color is used, is yours to decide.
@@ -24,11 +25,11 @@ Everything else, including how and where each color is used, is yours to decide.
 | Salmon | Salmon | `#F09E99` | Photography props, illustrations |
 | Salmon | Coral | `#D35A5A` | Charts |
 | Salmon | Brick | `#994242` | Charts |
-| Clara Intelligence | Gradient | `#5353FA` → `#E122F6` | Anything the AI does for the user |
+| Lumen | Gradient | `#5353FA` → `#E122F6` | Anything the AI does for the user |
 
-## Clara Intelligence
+## Lumen
 
-Clara Intelligence is the brand for AI features: reading invoices, matching receipts, suggesting categories. Its gradient tells the user "the AI did this". At very small sizes, where a gradient doesn't fit, use the flat `#8618F1`.
+Lumen is the brand for AI features: reading invoices, matching receipts, suggesting categories. Its gradient tells the user "the AI did this". At very small sizes, where a gradient doesn't fit, use the flat `#8618F1`.
 
 ## Typography
 
@@ -41,7 +42,7 @@ Both are free on Google Fonts.
 
 ## Personality
 
-Clear, confident and warm. Clara should feel like a modern financial partner that takes care of the hard parts, not like a bank.
+Clear, confident and warm. Lumen should feel like a modern financial partner that takes care of the hard parts, not like a bank.
 
 ## What we want to leave behind
 
@@ -57,6 +58,6 @@ These are real decisions we haven't made. You don't need to answer all of them, 
 2. How much of the website's personality belongs in a tool people use 8 hours a day?
 3. The product is mostly white. How does it sit next to a darker, more expressive website without feeling like a different company?
 4. How should the product show that the AI did something, beyond a purple gradient?
-5. What does Clara's motion feel like, and how is it encoded so every team gets it right?
+5. What does Lumen's motion feel like, and how is it encoded so every team gets it right?
 
-See `voice-and-tone.md` for how Clara writes.
+See `voice-and-tone.md` for how Lumen writes.

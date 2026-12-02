@@ -1,6 +1,6 @@
 # Prism evolution: instructions for Claude
 
-Case study: evolve Prism, Clara's design system, so it feels modern and less like old-school fintech without losing accessibility. The brief is in `README.md`; the kit's map is in `KIT.md`. Read `brand/brand.md` and `brand/voice-and-tone.md` before touching UI or copy.
+Case study: evolve Prism, Lumen's design system, so it feels modern and less like old-school fintech without losing accessibility. The brief is in `README.md`; the kit's map is in `KIT.md`. Read `brand/brand.md` and `brand/voice-and-tone.md` before touching UI or copy.
 
 ## What is fixed
 

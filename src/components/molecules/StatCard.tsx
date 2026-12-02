@@ -13,7 +13,7 @@ type StatCardProps = {
   /** A line under the value: an account, a comparison, a Tag. */
   meta?: ReactNode;
   /**
-   * accent: the one number the page is about, on Clara blue (the 10% of 60/30/10, same as the primary action).
+   * accent: the one number the page is about, on Lumen blue (the 10% of 60/30/10, same as the primary action).
    * One per page at most.
    */
   tone?: "default" | "accent";

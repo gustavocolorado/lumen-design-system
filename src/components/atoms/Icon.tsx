@@ -1,9 +1,13 @@
+import type { ComponentType, SVGProps } from "react";
 import type { LucideIcon } from "lucide-react";
+
+/** A Lucide icon or a Prism mark (LumenMark): anything that renders an svg and takes the usual props. */
+export type IconComponent = LucideIcon | ComponentType<SVGProps<SVGSVGElement>>;
 
 export type IconSize = "xs" | "sm" | "md" | "lg";
 
 type IconProps = {
-  icon: LucideIcon;
+  icon: IconComponent;
   size?: IconSize;
   /** Give a label only when the icon is the sole carrier of meaning. Otherwise it's hidden from assistive tech. */
   label?: string;

@@ -1,4 +1,4 @@
-// The invoice flow's rules, tested on the reducer: what Clara flags and how the user clears it.
+// The invoice flow's rules, tested on the reducer: what Lumen flags and how the user clears it.
 import { describe, expect, it } from "vitest";
 import { fieldStatus, initialState, issues, reducer, totalsCheck, type Action, type FlowState } from "../src/flow/invoice";
 

@@ -16,7 +16,7 @@ In Mexico, a supplier invoice (CFDI) is an XML file, often sent with a PDF. User
 
 ## Reading the invoice
 
-There's no real service. `ocr/` has the responses Clara Intelligence would return, so you can simulate it.
+There's no real service. `ocr/` has the responses Lumen would return, so you can simulate it.
 
 | File | Case |
 |---|---|

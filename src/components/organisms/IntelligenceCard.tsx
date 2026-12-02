@@ -8,7 +8,7 @@ import "./IntelligenceCard.css";
 import { prefersReducedMotion } from "../../lib/motion";
 
 export type Insight = {
-  /** What Clara noticed. One short sentence, no final period. */
+  /** What Lumen noticed. One short sentence, no final period. */
   title: string;
   /** Why it matters or what to do about it. One sentence. */
   description: string;
@@ -29,7 +29,7 @@ const sparkles: InsightSparkle[] = [
 ];
 
 /**
- * Organism, new in Prism (design/handoff/cards-sparkle). Clara Intelligence's insight card: the
+ * Organism, new in Prism (design/handoff/cards-sparkle). Lumen's insight card: the
  * sparkle chip says the AI wrote it, each insight is a title with a short paragraph, the dots move between insights
  * (each a 24px target, the current one marked aria-current) and the cut-out corner leads to the detail.
  * Insights rotate on their own (every 6s) and pause on hover, on focus, with the pause button
@@ -55,7 +55,7 @@ export function IntelligenceCard({ insights, actionLabel = "Revisar", onAction, 
     <Card
       as="section"
       variant="insight"
-      aria-label="Clara"
+      aria-label="Lumen"
       className={cx("intelligence-card", className)}
       onMouseEnter={() => setHeld(true)}
       onMouseLeave={() => setHeld(false)}

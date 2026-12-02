@@ -36,7 +36,7 @@ body {
 }
 
 /* Reduced motion: the system preference, unless the site's switch chose full motion (data-motion="full"),
-   or the site's switch chose reduced motion (data-motion="reduce"). Both use the same declarations. */
+   or the site's switch chose reduced motion (data-motion="reduce"). Both use the same delumentions. */
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion="full"]) *, :root:not([data-motion="full"]) *::before, :root:not([data-motion="full"]) *::after {
     animation-duration: 0.01ms !important;

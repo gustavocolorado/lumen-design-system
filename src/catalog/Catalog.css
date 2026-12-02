@@ -39,7 +39,7 @@
 .shell-demo .side-nav { min-height: 0; }
 .shell-demo__main { flex: 1; min-width: 0; }
 
-/* Clara Intelligence: each demo on a light and a dark surface. */
+/* Lumen: each demo on a light and a dark surface. */
 .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-4); }
 .duo__figure { margin: 0; }
 .duo__panel {
@@ -65,7 +65,7 @@
 }
 .duo__halo-box--action { cursor: pointer; }
 
-/* Clara Intelligence: gradient swatches */
+/* Lumen: gradient swatches */
 .accent-swatches { display: flex; flex-direction: column; gap: var(--space-3); max-width: 560px; }
 .accent-swatch { height: var(--space-6); border-radius: var(--radius-pill); }
 .accent-swatch--fill { background: var(--color-gradient-intelligence); }

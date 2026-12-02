@@ -6,7 +6,7 @@ import "./ReadingRing.css";
 type ReadingRingProps = {
   /** 0-100 */
   percent: number;
-  /** What Clara is doing now, e.g. "Leyendo los conceptos". Announced politely when it changes. */
+  /** What Lumen is doing now, e.g. "Leyendo los conceptos". Announced politely when it changes. */
   status: string;
   /** Accessible name of the progressbar, e.g. "Lectura de la factura". */
   label: string;
@@ -16,7 +16,7 @@ type ReadingRingProps = {
 
 /**
  * Organism, new in Prism (exploration for the invoice flow). The compact form of ReadingProgress:
- * the gradient fills a ring as Clara reads, inside a Halo whose light orbits in a loop; when it finishes
+ * the gradient fills a ring as Lumen reads, inside a Halo whose light orbits in a loop; when it finishes
  * the light sweeps once and stops. The number and the status are text, so nothing depends on the ring.
  */
 export function ReadingRing({ percent, status, label, done = false, className }: ReadingRingProps) {

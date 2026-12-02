@@ -1,6 +1,6 @@
-import { ChevronLeft, ChevronRight, CircleAlert, FileText, Sparkles, TriangleAlert } from "lucide-react";
+import { ChevronLeft, ChevronRight, CircleAlert, FileText, TriangleAlert } from "lucide-react";
 import { useState } from "react";
-import { ConfidenceMarker, Icon, Switch, Tag, type TagStatus } from "../components/atoms";
+import { ConfidenceMarker, Icon, LumenMark, Switch, Tag, type TagStatus } from "../components/atoms";
 import { StoryTimeline, ThemeSwitch, type Beat } from "../components/organisms";
 import { sortBySeverity, summaryMeta, summaryTitle } from "../components/organisms/ValidationSummary";
 import { fieldMessage, fieldSuggestion, summaryDetail } from "../flow/copy";
@@ -27,7 +27,7 @@ const notes: { origin: Origin; title: string; text: string }[] = [
   { origin: "native", title: "Navigation bar", text: "NavigationStack with a system back button, inline title and swipe back. The tab bar hides during the flow." },
   { origin: "adapted", title: "Stepper → subtitle", text: "Prism's three-step Stepper doesn't fit. The step becomes a subtitle under the title." },
   { origin: "adapted", title: "File viewer → QuickLook", text: "The side-by-side viewer becomes a row that opens QLPreviewController in a sheet, with system zoom and share." },
-  { origin: "prism", title: "Validation summary", text: "Same content, order and Clara marker as web. Tapping a row scrolls to the field and moves VoiceOver focus there." },
+  { origin: "prism", title: "Validation summary", text: "Same content, order and Lumen marker as web. Tapping a row scrolls to the field and moves VoiceOver focus there." },
   { origin: "native", title: "Grouped form", text: "Form with inset grouped sections: system insets, separators, keyboard avoidance and scrolling." },
   { origin: "adapted", title: "AI field", text: "Prism's anatomy (label, value, state, reason, one suggestion) inside a native row, with a TextField, DatePicker or decimal pad." },
   { origin: "prism", title: "State language", text: "Review and mismatch use Prism's status colors, always with an icon and text. Copy and MXN formats match web." },
@@ -127,8 +127,8 @@ function Phone({ caseId, caption }: { caseId: "b" | "c"; caption: string }) {
 
           <div className="ios__summary">
             <p className="ios__chip">
-              <Icon icon={Sparkles} size="sm" />
-              Clara
+              <Icon icon={LumenMark} size="sm" />
+              Lumen
               <Pin n={4} />
             </p>
             <p className="ios__summary-title">{summaryTitle(list.length)}</p>
@@ -178,19 +178,19 @@ function Phone({ caseId, caption }: { caseId: "b" | "c"; caption: string }) {
 const beats: Beat[] = (
   [
     ["You upload the invoice", "user"],
-    ["Clara reads it", "intelligence"],
-    ["Clara notifies you", "intelligence"],
+    ["Lumen reads it", "intelligence"],
+    ["Lumen notifies you", "intelligence"],
     ["You review the data", "user"],
     ["You confirm the payment", "user"],
   ] as const
-).map(([title, actor]) => ({ title, actor, actorLabel: actor === "user" ? "You" : "Clara", state: "done" }));
+).map(([title, actor]) => ({ title, actor, actorLabel: actor === "user" ? "You" : "Lumen", state: "done" }));
 
 function Moments() {
   const fields = reviewState("b").fields!;
   const total = formatMoney(Number(fields.total.value));
   const moments = [
     { channel: "In app · Pagos", title: "Sube la factura", text: "Toma una foto o elige un PDF o XML.", action: "Subir factura" },
-    { channel: "In app · Progress", title: "Clara está leyendo tu factura", text: "Puedes salir. Te avisamos cuando esté lista." },
+    { channel: "In app · Progress", title: "Lumen está leyendo tu factura", text: "Puedes salir. Te avisamos cuando esté lista." },
     { channel: "Push · also in Task tab", title: "Tu factura está lista", text: "2 datos necesitan tu revisión." },
     { channel: "Review screen", title: "2 datos necesitan tu revisión", text: "Toca un dato para ir a su campo.", action: "Continuar al pago" },
     { channel: "Confirm, then push", title: "Pago programado", text: `Enviamos ${total} a ${String(fields.supplier_name.value)}. Te avisamos cuando llegue.`, action: "Ver pago" },
@@ -221,7 +221,7 @@ function Moments() {
         ))}
       </ol>
       <p className="ios__flow-lead" lang="en">
-        <strong>If Clara can't read it:</strong> same channels, with what happened and what to do: <span lang="es-MX">"No pudimos leer la foto. Toma otra con buena luz o sube el PDF."</span>{" "}
+        <strong>If Lumen can't read it:</strong> same channels, with what happened and what to do: <span lang="es-MX">"No pudimos leer la foto. Toma otra con buena luz o sube el PDF."</span>{" "}
         <strong>Without notification permission,</strong> the Task tab holds the same item. <strong>On the lock screen,</strong> no amount or supplier name.
       </p>
     </section>
@@ -236,7 +236,7 @@ export function IOSReview() {
       <header className="ios__intro" lang="en">
         <h1 className="ios__heading" lang="en">Review screen, Mobile iOS</h1>
         <p className="ios__lead" lang="en">
-          The same review as web, built on native components. Prism contributes meaning: color, state, copy, amounts and how Clara shows doubt. iOS keeps behavior: navigation,
+          The same review as web, built on native components. Prism contributes meaning: color, state, copy, amounts and how Lumen shows doubt. iOS keeps behavior: navigation,
           forms, keyboards, document preview and text scaling.
         </p>
         <ThemeSwitch className="page-theme" locale="en" />
@@ -245,7 +245,7 @@ export function IOSReview() {
 
       <div className="ios__layout">
         <div className="ios__phones">
-          <Phone caseId="b" caption="Case B: two fields Clara isn't sure about" />
+          <Phone caseId="b" caption="Case B: two fields Lumen isn't sure about" />
           <Phone caseId="c" caption="Case C: a total read wrong with high confidence" />
         </div>
 

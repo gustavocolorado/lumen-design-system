@@ -304,7 +304,7 @@ function GovernanceView() {
   return (
     <>
       <p className="tk__intro">
-        Practices for keeping tokens in sync with the docs. Nothing is connected to an external docs tool: the kit is confidential, so syncing it would need Clara's approval.
+        Practices for keeping tokens in sync with the docs. Nothing is connected to an external docs tool: the kit is confidential, so syncing it would need Lumen's approval.
       </p>
       <section className="tk__panel">
         <Table caption="How token changes are kept honest" columns={practiceColumns} rows={practices} rowKey={(r) => r.idea} />
@@ -331,7 +331,7 @@ export function TokensPage() {
         <ol className="tk__chain" aria-label="From primitive to platform, for example">
           <li>
             <span>Primitive</span>
-            <code>claraBlue.500</code>
+            <code>lumenBlue.500</code>
           </li>
           <li>
             <span>Semantic</span>

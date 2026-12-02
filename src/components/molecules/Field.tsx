@@ -29,7 +29,7 @@ type FieldProps = {
   /** Extra content under the supporting text, e.g. a suggestion the user can accept. */
   footer?: ReactNode;
   /**
-   * Clara Intelligence filled this value (Luz de IA, the standard for any field):
+   * Lumen filled this value (Luz de IA, the standard for any field):
    * read = one beam of light along the outline as the value arrives, then nothing (low emphasis);
    * suggested = a lit ring and glow until the user confirms or edits it (medium emphasis).
    * Leave it out once the value is the user's.
@@ -37,7 +37,7 @@ type FieldProps = {
   intelligence?: "read" | "suggested";
   /** Change it to play the light again, e.g. the value after a suggestion is accepted. */
   intelligenceCue?: string | number;
-  /** Wait before the beam, e.g. to stagger fields as Clara finds them. */
+  /** Wait before the beam, e.g. to stagger fields as Lumen finds them. */
   intelligenceDelay?: string;
   className?: string;
   style?: CSSProperties;
@@ -51,7 +51,7 @@ const statusIcon = { error: CircleAlert, warning: AlertTriangle, success: CheckC
  * inside the box: centered at rest, at the top inside edge when the field has focus or a value.
  * It never crosses the outline, so status colors and the Luz de IA ring have the edge to themselves.
  * Helper and message sit under it as supporting text; the label names the control and errors set aria-invalid.
- * `intelligence` adds the Luz de IA standard for values Clara filled (see the prop).
+ * `intelligence` adds the Luz de IA standard for values Lumen filled (see the prop).
  */
 export function Field({
   label,
