@@ -25,7 +25,7 @@ The kit includes a simplified version of Lux: tokens, components, screens of tod
 
 ## Start here
 
-1. **[KIT.md](../KIT.md):** what’s in the kit, how tokens and components are organized, and which platforms Lux covers today.
+1. **[kit.md](kit.md):** what’s in the kit, how tokens and components are organized, and which platforms Lux covers today.
 2. **[brand/](../brand/brand.md):** the logo, palette and typography to keep, what to leave behind and how Lumen writes.
 3. **[screens/](../screens/):** today’s product on web and in the native app. Use one of the web screens for the before and after.
 4. **[tokens/tokens.json](../tokens/tokens.json)** and **[components/](../components/):** how Lux is built today.

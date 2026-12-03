@@ -34,7 +34,7 @@ Open http://localhost:5173. The dev server builds the tokens first.
 | `npm test` | Runs the Vitest suite, including axe-core accessibility checks |
 | `npm run build` | Tokens, strict contrast check, type check, tests, then the production bundle. Run it before every commit |
 
-More detail, including pages and routes, is in [SETUP.md](SETUP.md).
+More detail, including pages and routes, is in [docs/setup.md](docs/setup.md).
 
 ## How it is organized
 
@@ -60,5 +60,7 @@ More detail, including pages and routes, is in [SETUP.md](SETUP.md).
 
 ## More
 
+- [Documentation index](docs/README.md): every doc in one place
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to change a token or a component
 - [Case study: Evolve Lux](docs/case-study.md): the challenge this project answers
-- [KIT.md](KIT.md): what the original kit contained
+- [docs/kit.md](docs/kit.md): what the original kit contained
