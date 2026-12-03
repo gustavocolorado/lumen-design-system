@@ -1,6 +1,6 @@
 # What's in the kit
 
-This is a simplified version of Lux, prepared for this exercise. It gives you a starting point and context so you can spend your time on decisions, not on reverse-engineering.
+This is a simplified version of Lux. It gives a starting point and context so the work goes into decisions, not into reverse-engineering.
 
 | Folder | Contents |
 |---|---|

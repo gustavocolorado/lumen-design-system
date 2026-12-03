@@ -43,4 +43,4 @@ Case study: evolve Lux, Lumen's design system, so it feels modern and less like 
 
 ## Working log
 
-When the AI gets something wrong and it's fixed by hand, note it in `docs/ai-log.md` (what was asked, what came out, what was changed). It feeds the "what the AI got wrong" part of the call.
+When the AI gets something wrong and it's fixed by hand, note it in `docs/ai-log.md` (what was asked, what came out, what was changed).

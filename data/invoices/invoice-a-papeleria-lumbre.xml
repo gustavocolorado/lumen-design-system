@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Fictional CFDI 4.0 created for a design exercise. Simplified: no seals or certificates. -->
+<!-- Fictional CFDI 4.0 created as sample data. Simplified: no seals or certificates. -->
 <cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" Version="4.0" Serie="A" Folio="4821"
   Fecha="2026-11-02T10:14:22" FormaPago="99" MetodoPago="PPD" Moneda="MXN"
   SubTotal="15807.24" Total="18336.40" TipoDeComprobante="I" LugarExpedicion="03100">
