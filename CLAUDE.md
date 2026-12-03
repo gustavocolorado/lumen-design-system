@@ -18,6 +18,7 @@ Case study: evolve Lux, Lumen's design system, so it feels modern and less like 
 
 ## Components
 
+- Whenever you create, change or review a component, use the `component-check-skill` (`.claude/skills/component-check-skill/`) and follow its steps in order. Run its `check-component.mjs` on the component before the PR.
 - Specs live in `components/*.md`. Implementations live in `src/components/`, one folder per component.
 - A component the flow needs that isn't in the kit gets designed as a Lux component (spec + implementation), not built inside a screen.
 - Every interactive component works with the keyboard, shows a visible focus ring (`border.focus`), and exposes the right role and name.

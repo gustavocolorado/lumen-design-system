@@ -42,11 +42,7 @@ A component is ready when it has:
 6. **Motion from `motion.*` tokens** that becomes instant or a fade under `prefers-reduced-motion`.
 7. **`aria-live`** for updates the user needs to know about.
 
-The full checklist lives in [`.claude/skills/component-check-skill/SKILL.md`](.claude/skills/component-check-skill/SKILL.md). To run its automatic checks:
-
-```bash
-node .claude/skills/component-check-skill/scripts/check-component.mjs <ComponentName>
-```
+The full checklist lives in [`.claude/skills/component-check-skill/SKILL.md`](.claude/skills/component-check-skill/SKILL.md); see [Using Claude and the component-check skill](#using-claude-and-the-component-check-skill) to run it.
 
 Then look at it on screen in light and dark, at 320 px wide, and with long labels.
 
@@ -58,6 +54,19 @@ Then look at it on screen in light and dark, at 320 px wide, and with long label
 - Run `npm run build` before every commit that touches code. It checks tokens, contrast, types and tests, then builds the bundle.
 - Every PR gets a Vercel preview. Check it before asking for review.
 
-## Using AI tools
+## Using Claude and the component-check skill
 
-The repo includes `CLAUDE.md` and a component-check skill so AI assistants follow the same rules. When the AI gets something wrong and you fix it by hand, add an entry to [`docs/ai-log.md`](docs/ai-log.md).
+The repo ships a Claude Code skill, [`component-check-skill`](.claude/skills/component-check-skill/SKILL.md), and a [`CLAUDE.md`](CLAUDE.md) with the project rules. Claude Code loads both when you open the repo.
+
+**If you use Claude Code, use the skill whenever you create, change or review a component.** It runs the same checklist as above in order (reuse, tokens, spec, catalog specimen, accessibility, on-screen review, build), so nothing is skipped.
+
+- Start the task by asking for it: "Use the component-check-skill to add a Tooltip", or type `/component-check-skill`. It also activates by itself when you ask for a UI change that touches a shared component.
+- Before opening the PR, ask Claude to run the skill's check on the component, or run it yourself:
+
+```bash
+node .claude/skills/component-check-skill/scripts/check-component.mjs <ComponentName>
+```
+
+If you use another tool, the checklist in [SKILL.md](.claude/skills/component-check-skill/SKILL.md) works as a plain human checklist.
+
+When the AI gets something wrong and you fix it by hand, add an entry to [`docs/ai-log.md`](docs/ai-log.md).
