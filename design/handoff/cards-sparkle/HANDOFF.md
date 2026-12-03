@@ -14,7 +14,7 @@ This file and `insight-cards-reference.html` are the starting point for bringing
 The prompt was given in Spanish. This is its translation.
 
 ```
-Read README.md, KIT.md, brand/brand.md, tokens/tokens.json and components/ (especially Banner and the Lumen variant).
+Read README.md, docs/kit.md, brand/brand.md, tokens/tokens.json and components/ (especially Banner and the Lumen variant).
 Then read design/handoff/cards-sparkle/HANDOFF.md and open insight-cards-reference.html as the visual reference.
 
 Goal: bring the look of those cards into Lux through tokens and components, not one-off styles.
