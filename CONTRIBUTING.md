@@ -52,7 +52,8 @@ Then look at it on screen in light and dark, at 320 px wide, and with long label
 - One decision area per PR, for example tokens, components or docs.
 - Commit when a step is coherent and builds. Subject in the imperative and under 72 characters; the body says why.
 - Run `npm run build` before every commit that touches code. It checks tokens, contrast, types and tests, then builds the bundle.
-- Every PR gets a Vercel preview. Check it before asking for review.
+- Every PR runs CI (`npm run build`: tokens, strict contrast, types and tests) and gets a Vercel preview. Both must pass before merging.
+- The PR template has a checklist; fill it in.
 
 ## Using Claude and the component-check skill
 
