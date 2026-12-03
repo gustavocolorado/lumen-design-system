@@ -1,0 +1,35 @@
+name: Report a bug
+description: Something looks wrong or doesn't work as documented.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the page or component, and the theme (light or dark).
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser and device
+      placeholder: Safari 19 on macOS, iPhone 16
+  - type: checkboxes
+    id: a11y
+    attributes:
+      label: Is it an accessibility problem?
+      options:
+        - label: Yes (keyboard, screen reader, contrast, motion or target size)
