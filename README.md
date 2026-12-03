@@ -1,30 +1,64 @@
-# Case study: Evolve Lux
+![Lux, Lumen's Design System: 107 primitive and 294 semantic tokens, 165 of 165 contrast pairs passing WCAG 2.2 AA, one source for web and iOS, 46 components](docs/images/cover.png)
 
-## The challenge
+# Lux
 
-Lux is Lumen’s design system. We want it to feel more modern and less like old-school fintech, without losing accessibility or usability. Show how Lux’s visual language could evolve within the brand, and how that evolution reaches every screen through the system.
+Lux is Lumen's design system: tokens, React components and documentation for a modern, accessible finance product, built to WCAG 2.2 AA.
 
-The kit includes a simplified version of Lux: tokens, components, screens of today’s product, brand assets and sample data. Keep the logo and brand palette. Everything else is open: tokens, typography, color usage, components, layout and motion.
+[Live site](https://lumen-design-system-beta.vercel.app) · [Components](https://lumen-design-system-beta.vercel.app/#/components) · [Tokens](https://lumen-design-system-beta.vercel.app/#/tokens)
 
-## What to build
+## Who it is for
 
-* **A before and after.** Apply the evolved system to one of the kit’s existing screens without changing its layout. This shows how far the changes reach through tokens and components alone.
-* **An invoice payment flow, as a stress test for your system.** A finance manager in Mexico uploads a supplier invoice, waits while Lumen reads it, reviews what was found and confirms the payment. Build the full flow on desktop web. Cover Lumen reading the invoice, a field it isn’t sure about, a field it got wrong, and one error (for example, it can’t read the file). Keep the confirmation simple: the review is where we’ll focus. Show how motion helps the user understand what the AI is doing.
-* **The same review screen, native.** Pick iOS or Android and design the review screen for it. Our mobile app uses native components, so annotate what comes from Lux, what stays native and what you adapted. Generate your tokens for that platform from `tokens/tokens.json` (Swift, Kotlin or the format you’d use). You don’t need to build this screen.
-* **What the flow asked of the system.** List the tokens and components you added or changed, and why. We’d rather see a new component in Lux than a one-off style in a screen.
+| If you are… | Start with |
+|---|---|
+| **A designer** | The [component catalog](https://lumen-design-system-beta.vercel.app/#/components) for every component and its states, the [tokens page](https://lumen-design-system-beta.vercel.app/#/tokens) for colors and type in light and dark, and [`brand/`](brand/brand.md) for the logo, palette and voice. |
+| **A developer** | [Get started](#get-started) below, then [`components/`](components/) for specs and [`src/components/`](src/components/) for the code. |
+| **Reviewing the work** | The [case study](docs/case-study.md) (the brief) and the live site's Welcome page. |
 
-## Good to know
+## Get started
 
-* Decisions over polish. Rough is fine where it doesn’t matter.
-* Everything you change must meet WCAG 2.2 AA: contrast for new color tokens, the flow working with a keyboard, and motion that respects `prefers-reduced-motion`.
-* Screens can be in Spanish, Portuguese or English.
+You need Node 22.22+, 24.15+ or 26. The repo pins 26 in `.nvmrc`.
 
----
+```bash
+nvm use
+npm install
+npm run dev
+```
 
-## Start here
+Open http://localhost:5173. The dev server builds the tokens first.
 
-1. **[KIT.md](KIT.md):** what’s in the kit, how tokens and components are organized, and which platforms Lux covers today.
-2. **[brand/](brand/brand.md):** the logo, palette and typography to keep, what to leave behind and how Lumen writes.
-3. **[screens/](screens/):** today’s product on web and in the native app. Use one of the web screens for the before and after.
-4. **[tokens/tokens.json](tokens/tokens.json)** and **[components/](components/):** how Lux is built today.
-5. **[data/README.md](data/README.md):** the invoices and simulated responses the flow needs.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Builds tokens, then starts the Vite dev server |
+| `npm run tokens` | Generates `src/styles/tokens.css` and `native/ios/LuxTokens.swift` from `tokens/tokens.json` |
+| `npm run contrast` | Checks every color pair in `tokens/contrast-pairs.json` against WCAG 2.2 AA and writes `docs/contrast.md` |
+| `npm test` | Runs the Vitest suite, including axe-core accessibility checks |
+| `npm run build` | Tokens, strict contrast check, type check, tests, then the production bundle. Run it before every commit |
+
+More detail, including pages and routes, is in [SETUP.md](SETUP.md).
+
+## How it is organized
+
+| Folder | What is in it |
+|---|---|
+| [`tokens/`](tokens/) | `tokens.json`, the single source of truth (primitive and semantic layers, light and dark) |
+| [`src/components/`](src/components/) | React components by atomic level: `atoms`, `molecules`, `organisms` |
+| [`components/`](components/) | One spec per component: anatomy, states, accessibility |
+| [`src/pages/`](src/pages/), [`src/catalog/`](src/catalog/), [`src/tokens/`](src/tokens/) | The documentation site: catalog, tokens page, before and after, invoice flow |
+| [`brand/`](brand/) | Logo files, palette, typography, voice and tone |
+| [`native/ios/`](native/ios/) | Generated Swift tokens and the iOS review screen specs |
+| [`docs/`](docs/) | Accessibility, contrast, color decisions, interaction rules and the case study |
+| [`data/`](data/) | Fictional invoices and simulated AI reading responses for the invoice flow |
+| [`scripts/`](scripts/) | Token generators and the contrast checker |
+| [`screens/`](screens/) | Screenshots of the product before and after |
+| [`design/handoff/`](design/handoff/) | Design handoff notes for the insight cards |
+
+## Principles
+
+- **Semantic tokens only.** Product code never uses hex values or primitives. One source, many platforms.
+- **Accessible by default.** Keyboard support, visible focus, no color-only meaning, reduced motion respected.
+- **Spanish (Mexico) copy** for product screens, following [`brand/voice-and-tone.md`](brand/voice-and-tone.md).
+
+## More
+
+- [Case study: Evolve Lux](docs/case-study.md): the challenge this project answers
+- [KIT.md](KIT.md): what the original kit contained

@@ -1,6 +1,6 @@
 # Lux evolution: instructions for Claude
 
-Case study: evolve Lux, Lumen's design system, so it feels modern and less like old-school fintech without losing accessibility. The brief is in `README.md`; the kit's map is in `KIT.md`. Read `brand/brand.md` and `brand/voice-and-tone.md` before touching UI or copy.
+Case study: evolve Lux, Lumen's design system, so it feels modern and less like old-school fintech without losing accessibility. The brief is in `docs/case-study.md`; the kit's map is in `KIT.md`. Read `brand/brand.md` and `brand/voice-and-tone.md` before touching UI or copy.
 
 ## What is fixed
 
