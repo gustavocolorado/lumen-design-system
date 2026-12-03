@@ -1,10 +1,10 @@
+![Lux, Lumen's Design System: 107 primitive and 294 semantic tokens, 165 of 165 contrast pairs passing WCAG 2.2 AA, one source for web and iOS, 46 components](docs/images/cover.png)
+
 # Lux
 
 Lux is Lumen's design system: tokens, React components and documentation for a modern, accessible finance product, built to WCAG 2.2 AA.
 
 [Live site](https://lumen-design-system-beta.vercel.app) · [Components](https://lumen-design-system-beta.vercel.app/#/components) · [Tokens](https://lumen-design-system-beta.vercel.app/#/tokens)
-
-[![The Lux component catalog](docs/images/catalog.png)](https://lumen-design-system-beta.vercel.app/#/components)
 
 ## Who it is for
 
