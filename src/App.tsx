@@ -51,8 +51,8 @@ export function App() {
 
 const projectPages: Array<{ route: Route; href: string; label: string }> = [
   { route: "welcome", href: "#/welcome", label: "Welcome" },
-  { route: "components", href: "#/components", label: "Components" },
   { route: "tokens", href: "#/tokens", label: "Tokens" },
+  { route: "components", href: "#/components", label: "Components" },
   { route: "before-after", href: "#/before-after", label: "Before and after" },
   { route: "home", href: "#/home", label: "Home" },
   { route: "pay", href: "#/pagar", label: "Pay invoice" },

@@ -15,7 +15,7 @@ const CHROME = 380;
 type CaseId = "a" | "b" | "c" | "unreadable";
 const cases: Array<Segment & { value: CaseId; note: string }> = [
   { value: "a", label: "Correct", tone: "success", note: "Digital PDF. Lumen reads all 8 fields with high confidence and the totals add up." },
-  { value: "b", label: "Unsure", tone: "warning", note: "A crooked scan. The tax ID comes in incomplete and the date is blurry: Lumen flags both and suggests the tax ID saved for this supplier." },
+  { value: "b", label: "Unsure", tone: "warning", note: "A crooked scan. The tax ID comes in incomplete and the date is blurry: Lumen flags both and suggests the tax ID saved for this supplier. This way we validate the set of new key components and their variants." },
   { value: "c", label: "Misread", tone: "critical", note: "Lumen read $2,900.00 with confidence, but subtotal plus VAT is $29,000.00. The totals check catches it." },
   { value: "unreadable", label: "Unreadable", tone: "neutral", note: "A blurry photo. Lumen stops, explains why and says what to do." },
 ];
