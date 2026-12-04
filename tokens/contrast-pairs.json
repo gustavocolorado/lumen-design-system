@@ -178,21 +178,6 @@
       "level": "ui"
     },
     {
-      "fg": "accent.fg",
-      "bg": ["accent.surface"],
-      "level": "text"
-    },
-    {
-      "fg": "accent.onHighlight",
-      "bg": ["accent.highlight"],
-      "level": "text"
-    },
-    {
-      "fg": "accent.fgLow",
-      "bg": ["accent.surface"],
-      "level": "text"
-    },
-    {
       "fg": "aiLight.onSurface",
       "bg": ["gradient.stage"],
       "level": "text",

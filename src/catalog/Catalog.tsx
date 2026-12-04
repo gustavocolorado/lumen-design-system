@@ -1191,7 +1191,7 @@ export function Catalog() {
       <Level
         id="ai-light"
         title="AI light"
-        intro="The sparkle says Lumen did it; the light says what it's doing. The light is a gradient from amber.300 (a saturated yellow) through accent.highlight (spring green) and sky blue to accent.surface (Lumen blue): sky blue bridges green and blue so they never turn muddy. Every piece works on light and dark surfaces: each is shown in both."
+        intro="The sparkle says Lumen did it; the light says what it's doing. The light is a gradient from amber.300 (a saturated yellow) through spring green and sky blue to Lumen blue: sky blue bridges green and blue so they never turn muddy. Every piece works on light and dark surfaces: each is shown in both."
       >
         <Specimen title="gradient.aiLight" note="Full gradient for fills (progress, the story timeline); aiLightMark is its light half, behind the navy sparkle.">
           <SpecTable

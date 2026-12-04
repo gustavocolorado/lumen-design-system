@@ -4,8 +4,6 @@
   --color-primary-base: #86EA63;
   --color-primary-hover: #A4EB71;
   --color-primary-active: #86EA63;
-  --color-accent-highlight: #86EA63;
-  --color-accent-on-highlight: #011131;
   --color-inverse-bg: #FFFFFF;
   --color-inverse-fg: #011131;
   --color-inverse-hover: #F3F3F4;
@@ -153,9 +151,6 @@
   --color-tonal-fg: #003580;
   --color-selection-base: #0853B6;
   --color-selection-fg: #FFFFFF;
-  --color-accent-surface: #0853B6;
-  --color-accent-fg: #FFFFFF;
-  --color-accent-fg-low: #DBE9FE;
   --color-destructive-base: #C40326;
   --color-destructive-hover: #890619;
   --color-destructive-on-destructive: #FFFFFF;
@@ -249,9 +244,6 @@
     --color-tonal-fg: #DBE9FE;
     --color-selection-base: #5C98F4;
     --color-selection-fg: #011131;
-    --color-accent-surface: #5C98F4;
-    --color-accent-fg: #011131;
-    --color-accent-fg-low: #0D182D;
     --color-destructive-base: #E88383;
     --color-destructive-hover: #FFDBDB;
     --color-destructive-on-destructive: #011131;
@@ -346,9 +338,6 @@
   --color-tonal-fg: #DBE9FE;
   --color-selection-base: #5C98F4;
   --color-selection-fg: #011131;
-  --color-accent-surface: #5C98F4;
-  --color-accent-fg: #011131;
-  --color-accent-fg-low: #0D182D;
   --color-destructive-base: #E88383;
   --color-destructive-hover: #FFDBDB;
   --color-destructive-on-destructive: #011131;
@@ -441,9 +430,6 @@
   --color-tonal-fg: #003580;
   --color-selection-base: #0853B6;
   --color-selection-fg: #FFFFFF;
-  --color-accent-surface: #0853B6;
-  --color-accent-fg: #FFFFFF;
-  --color-accent-fg-low: #DBE9FE;
   --color-destructive-base: #C40326;
   --color-destructive-hover: #890619;
   --color-destructive-on-destructive: #FFFFFF;
