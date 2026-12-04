@@ -59,14 +59,14 @@
   --button-fg: var(--color-tonal-fg);
 }
 
-/* Medium, Intelligence family: accepting what Lumen suggests, on its tinted suggestion box. */
-.button--intelligenceSecondary {
+/* Medium, AI light family: accepting what Lumen suggests, on its tinted suggestion box. */
+.button--aiLightSecondary {
   --button-bg: var(--color-bg-surface);
-  --button-border: var(--color-intelligence-border);
-  --button-fg: var(--color-intelligence-fg);
-  --button-bg-hover: var(--color-intelligence-bg);
+  --button-border: var(--color-ai-light-border);
+  --button-fg: var(--color-ai-light-fg);
+  --button-bg-hover: var(--color-ai-light-bg);
 }
-.button--intelligenceSecondary:focus-visible { outline-color: var(--color-intelligence-border); }
+.button--aiLightSecondary:focus-visible { outline-color: var(--color-ai-light-border); }
 
 /* Medium, outlined: an alternative the user may well take (Nueva tarjeta next to Pagar a proveedor). */
 .button--secondary {
@@ -98,14 +98,14 @@
   --button-fg: var(--color-inverse-bg);
   --button-bg-hover: var(--color-inverse-ghost-hover);
 }
-.button--intelligence {
-  --button-bg: var(--color-intelligence-raised);
-  --button-bg-hover: var(--color-intelligence-surface);
-  --button-fg: var(--color-intelligence-on-surface);
+.button--aiLight {
+  --button-bg: var(--color-ai-light-raised);
+  --button-bg-hover: var(--color-ai-light-surface);
+  --button-fg: var(--color-ai-light-on-surface);
   border-radius: var(--radius-pill);
   padding: 0 var(--space-6);
 }
 .button--inversePrimary:focus-visible,
-.button--intelligence:focus-visible,
+.button--aiLight:focus-visible,
 .button--inverseSecondary:focus-visible,
 .button--inverseGhost:focus-visible { outline-color: var(--color-inverse-bg); }

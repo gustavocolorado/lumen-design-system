@@ -59,7 +59,7 @@ An iOS version can't be `ready` while the web spec and the web code disagree.
 
 | Component | Spec says | Code does |
 |---|---|---|
-| Button | Radius `md`; secondary has a `primary.base` border | Pill radius; secondary border is `border.control`; adds `tonal` and Intelligence variants not in the spec |
+| Button | Radius `md`; secondary has a `primary.base` border | Pill radius; secondary border is `border.control`; adds `tonal` and AI light variants not in the spec |
 | Tag | `glass` is the default variant | The default is `tint`, which the spec doesn't list |
 
 ValidationSummary, AIField and ConfidenceMarker now have web specs in `components/`. The iOS files follow the code.

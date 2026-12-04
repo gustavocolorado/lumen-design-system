@@ -15,8 +15,8 @@
   width: var(--size-control-md);
   height: var(--size-control-md);
   border-radius: var(--radius-pill);
-  background: var(--color-gradient-intelligence-mark);
-  color: var(--color-intelligence-on-gradient);
+  background: var(--color-gradient-ai-light-mark);
+  color: var(--color-ai-light-on-gradient);
 }
 .reading-progress--failed .reading-progress__mark { background: var(--color-bg-highlight); color: var(--color-fg-medium-emphasis); }
 .reading-progress__title { margin: 0; font: var(--font-heading-sm); letter-spacing: var(--tracking-heading-sm); }
@@ -32,7 +32,7 @@
   height: 100%;
   overflow: hidden;
   border-radius: inherit;
-  background: var(--color-gradient-intelligence);
+  background: var(--color-gradient-ai-light);
   transition: width var(--motion-duration-deliberate) var(--motion-easing-emphasized);
 }
 /* A glint of light runs along the filled part while Lumen reads: the same light as the Halo. */
@@ -41,9 +41,9 @@
   position: absolute;
   inset: 0;
   width: 40%;
-  background: linear-gradient(90deg, transparent, var(--color-intelligence-glint), transparent);
+  background: linear-gradient(90deg, transparent, var(--color-ai-light-glint), transparent);
   opacity: 0.7;
-  animation: reading-glint var(--motion-intelligence-scan) var(--motion-easing-travel) infinite;
+  animation: reading-glint var(--motion-ai-light-scan) var(--motion-easing-travel) infinite;
 }
 .reading-progress--failed .reading-progress__fill { background: var(--color-border-critical); }
 .reading-progress--failed .reading-progress__fill::after { display: none; }
@@ -73,10 +73,10 @@
   border-radius: var(--radius-pill);
 }
 .reading-progress__step--active { color: var(--color-fg-high-emphasis); font: var(--font-label-md); }
-.reading-progress__step--active .reading-progress__step-icon { border: 0; color: var(--color-intelligence-fg); }
+.reading-progress__step--active .reading-progress__step-icon { border: 0; color: var(--color-ai-light-fg); }
 .reading-progress__step--done { color: var(--color-fg-medium-emphasis); }
-.reading-progress__step--done .reading-progress__step-icon { border: 0; background: var(--color-intelligence-bg); color: var(--color-intelligence-fg); }
+.reading-progress__step--done .reading-progress__step-icon { border: 0; background: var(--color-ai-light-bg); color: var(--color-ai-light-fg); }
 .reading-progress__step--error { color: var(--color-fg-critical); }
 .reading-progress__step--error .reading-progress__step-icon { border: 0; color: var(--color-fg-critical); }
-.reading-progress__found { margin: 0; font: var(--font-body-sm); color: var(--color-intelligence-fg); }
+.reading-progress__found { margin: 0; font: var(--font-body-sm); color: var(--color-ai-light-fg); }
 

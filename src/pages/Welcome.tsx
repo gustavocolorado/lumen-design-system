@@ -104,7 +104,7 @@ type Fix = { id: string; miss: string; fix: string };
 const fixes: Fix[] = [
   { id: "1", miss: "The halo was reported as orbiting. It never moved.", fix: "I caught it on screen. The light was rebuilt and checked by reading its movement over time." },
   { id: "2", miss: "An outside reference's rule replaced Lumen's sparkle with a ring.", fix: "I reverted it: a reference never overrides the brand." },
-  { id: "3", miss: "A theme change turned the Intelligence mark dark on its gradient.", fix: "I caught it. It got its own token, checked against the gradient." },
+  { id: "3", miss: "A theme change turned the AI light mark dark on its gradient.", fix: "I caught it. It got its own token, checked against the gradient." },
   { id: "4", miss: "Page styles overrode system components to get a tab look.", fix: "I stopped it. Tabs became a real component, with a new rule: fix the core." },
   { id: "5", miss: "The moon in the theme switch was invisible, and the AI reported it as fine.", fix: "I flagged it twice. The color was fixed in the component." },
   { id: "6", miss: "With reduced motion on, card numbers still jumped.", fix: "I found it with my system setting. The number now appears at its final value." },

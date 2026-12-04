@@ -22,7 +22,7 @@ A surface that groups related content: `bg.surface`, `radius.card` and `shadow.c
 
 ## Built on it
 
-- **IntelligenceCard** (organism): sparkle chip "Lumen", one sentence per insight, dots to move between insights and the corner action.
+- **AILightCard** (organism): sparkle chip "Lumen", one sentence per insight, dots to move between insights and the corner action.
 - **StatCard** with `insight`: label on top, the number and its context at the bottom. Optional `aside` (e.g. a glass Tag), `footer` (e.g. a ProgressBar) and `actions`.
 - **Tag** `variant="glass"`: translucent status tint (`glass.*`) that lets the insight surface through; text keeps the status color.
 - **ProgressBar** (atom): a real progressbar; the numbers are always in text next to it.

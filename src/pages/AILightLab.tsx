@@ -1,13 +1,13 @@
-import { ApplySpecimen, BannerSpecimen, FieldSpecimen, ReadingSpecimen } from "../demos/IntelligenceSpecimens";
-import "./IntelligenceLab.css";
+import { ApplySpecimen, BannerSpecimen, FieldSpecimen, ReadingSpecimen } from "../demos/AILightSpecimens";
+import "./AILightLab.css";
 
 /**
  * Exploration: Lumen as light (reference: "Halo", one light, nine controls).
- * Four moments the invoice flow needs, on the near-black Intelligence surface. The light sweeps once
- * when Lumen finishes something, orbits in a loop on Intelligence objects, and rests as a quiet ring.
+ * Four moments the invoice flow needs, on the near-black AI light surface. The light sweeps once
+ * when Lumen finishes something, orbits in a loop on AI light objects, and rests as a quiet ring.
  * With reduced motion every specimen shows its final state, which tells the story alone.
  */
-export function IntelligenceLab() {
+export function AILightLab() {
   return (
     <div className="lab" lang="en">
       <header className="lab__header">

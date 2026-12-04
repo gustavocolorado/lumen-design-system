@@ -153,13 +153,13 @@
   aspect-ratio: 1;
   background: var(--color-gradient-halo);
   transform: translate(-50%, -50%);
-  animation: card-orbit var(--motion-intelligence-orbit) linear infinite;
+  animation: card-orbit var(--motion-ai-light-orbit) linear infinite;
 }
 @keyframes card-orbit {
   from { transform: translate(-50%, -50%) rotate(0deg); }
   to { transform: translate(-50%, -50%) rotate(360deg); }
 }
-/* The orbit glow as a filter token, so it follows the cut-out. Used by the Intelligence card while it reads. */
+/* The orbit glow as a filter token, so it follows the cut-out. Used by the AI light card while it reads. */
 .card--insight.card--orbit { filter: var(--shadow-drop-glow); }
 @media (prefers-reduced-motion: reduce) {
   .card__orbit-beam { animation: none; }

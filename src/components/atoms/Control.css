@@ -45,7 +45,7 @@
 .control--error, .control--error:hover { --control-border: var(--color-border-critical); }
 .control--warning, .control--warning:hover { --control-border: var(--color-border-warning); }
 .control--success, .control--success:hover { --control-border: var(--color-border-success); }
-.control--intelligence { --control-bg: var(--color-intelligence-bg); }
+.control--aiLight { --control-bg: var(--color-ai-light-bg); }
 
 .control--readonly { --control-border: transparent; --control-bg: var(--color-bg-highlight); }
 .control--disabled {

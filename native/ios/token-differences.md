@@ -18,16 +18,16 @@ Everything not listed here means the same on web and iOS.
 |---|---|
 | `shadow.dropElevation` | Web filter (drop-shadow). SwiftUI has shadow(), not a filter with a cut-out shape; the native card uses its own elevation. |
 | `shadow.dropGlow` | Web filter (drop-shadow) for the orbit glow. Native glow is built with shadow() on the shape; no token export. |
-| `color.gradient.intelligence` | CSS gradient string. SwiftUI needs angle and color stops as data. Until then, iOS shows reading progress with intelligence.fg. |
-| `color.gradient.intelligenceMark` | CSS gradient string. SwiftUI needs angle and color stops as data. The AI mark ships as an image asset or an SF Symbol. |
-| `color.gradient.halo` | CSS conic gradient animated through a mask (Halo). Not ported: a static intelligence.border stroke carries the same meaning. |
+| `color.gradient.aiLight` | CSS gradient string. SwiftUI needs angle and color stops as data. Until then, iOS shows reading progress with aiLight.fg. |
+| `color.gradient.aiLightMark` | CSS gradient string. SwiftUI needs angle and color stops as data. The AI mark ships as an image asset or an SF Symbol. |
+| `color.gradient.halo` | CSS conic gradient animated through a mask (Halo). Not ported: a static aiLight.border stroke carries the same meaning. |
 | `color.gradient.stage` | Radial CSS gradient for the web presentation stage. Not part of the product on iOS. |
 | `color.gradient.haloRing` | CSS conic gradient for the Halo ring. Not ported, same as gradient.halo. |
 | `shadow.card` | CSS shadow with two layers. A grouped Form separates cards by background, so no shadow. |
 | `shadow.raised` | CSS shadow with two layers. Use system materials and elevation. |
 | `shadow.overlay` | Sheets and dialogs get their elevation from the system. |
 | `shadow.left` | Belongs to the web side sheet. iOS uses a sheet from the bottom. |
-| `shadow.intelligence` | CSS ring plus colored glow. Use a 1 pt intelligence.border stroke. |
+| `shadow.aiLight` | CSS ring plus colored glow. Use a 1 pt aiLight.border stroke. |
 | `shadow.halo` | Colored CSS glow for the Halo. Not ported. |
 | `shadow.hero` | Uses an inset layer, which SwiftUI's shadow modifier doesn't take as a layer. Web only. |
 | `color.bg.hover` | Hover only. Touch has no hover; see motion.press.scale for the press. |

@@ -2,8 +2,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Users, Wallet } from "lucide-react";
 import { Button, Card, ConfidenceMarker, Halo, Icon, IconButton, Input, Switch, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
 import { AIField, Alert, CurrencyInput, Field, FileItem, RadioCardGroup, SegmentedControl, StatCard, Tabs, useToast } from "../components/molecules";
-import { Banner, BarChart, IntelligenceCard, FileUpload, FileViewer, ReadingProgress, SideNav, Stepper, Table, ThemeSwitch, TopBar, ValidationSummary, type BarDatum } from "../components/organisms";
-import { ApplySpecimen, BannerSpecimen, FieldSpecimen, ReadingSpecimen, type Tone } from "../demos/IntelligenceSpecimens";
+import { Banner, BarChart, AILightCard, FileUpload, FileViewer, ReadingProgress, SideNav, Stepper, Table, ThemeSwitch, TopBar, ValidationSummary, type BarDatum } from "../components/organisms";
+import { ApplySpecimen, BannerSpecimen, ReadingSpecimen, type Tone } from "../demos/AILightSpecimens";
 import { formatMoney } from "../lib/format";
 import tokens from "../../tokens/tokens.json";
 import { interactionGroups, statusLabel } from "./interactionRules";
@@ -82,7 +82,7 @@ function LayoutBoxes({ columns, labels }: { columns: string; labels: string[] })
   );
 }
 
-/** The same demo on a light and a dark Intelligence surface, side by side (theme scopes). */
+/** The same demo on a light and a dark AI light surface, side by side (theme scopes). */
 function Duo({ children }: { children: (tone: Tone) => ReactNode }) {
   return (
     <div className="duo">
@@ -126,18 +126,18 @@ function HaloModes() {
 }
 
 /** The Luz de IA standard on a plain MD3 field: a value Lumen read (one beam) or one it suggests (lit ring). */
-function IntelligenceField({ kind }: { kind: "read" | "suggested" }) {
+function AILightField({ kind }: { kind: "read" | "suggested" }) {
   const [run, setRun] = useState(0);
   return (
     <div className="stack spec-table__narrow">
       <div key={run}>
         {kind === "read" ? (
-          <Field label="Proveedor" intelligence="read" helper="intelligence=&quot;read&quot;: un haz al llegar.">
-            {(p) => <Input {...p} status="intelligence" defaultValue="Papelería Lumbre, S.A. de C.V." />}
+          <Field label="Proveedor" aiLight="read" helper="aiLight=&quot;read&quot;: un haz al llegar.">
+            {(p) => <Input {...p} status="aiLight" defaultValue="Papelería Lumbre, S.A. de C.V." />}
           </Field>
         ) : (
-          <Field label="RFC del proveedor" intelligence="suggested" helper="intelligence=&quot;suggested&quot;: anillo hasta confirmar.">
-            {(p) => <Input {...p} status="intelligence" defaultValue="TCA210407Q52" />}
+          <Field label="RFC del proveedor" aiLight="suggested" helper="aiLight=&quot;suggested&quot;: anillo hasta confirmar.">
+            {(p) => <Input {...p} status="aiLight" defaultValue="TCA210407Q52" />}
           </Field>
         )}
       </div>
@@ -146,6 +146,38 @@ function IntelligenceField({ kind }: { kind: "read" | "suggested" }) {
           Replay the light
         </Button>
       </div>
+    </div>
+  );
+}
+
+/** An AIField that doubts and offers a suggestion. Accepting it lights the field, so it can sit in a light and a dark panel. */
+function AIFieldSuggestion() {
+  const [rfc, setRfc] = useState("TCA21040");
+  const [provenance, setProvenance] = useState<"review" | "suggested" | "edited">("review");
+  return (
+    <div className="ai-demo__field">
+      <AIField
+        label="RFC del proveedor"
+        provenance={provenance}
+        value={rfc}
+        onChange={(v) => {
+          setRfc(v);
+          setProvenance("edited");
+        }}
+        message={provenance === "review" ? "Leímos 8 de 12 caracteres." : undefined}
+        suggestion={
+          provenance === "review"
+            ? {
+                text: "Transportes Cerro Alto está en tus proveedores con el RFC TCA210407Q52.",
+                actionLabel: "Usar este RFC",
+                onAccept: () => {
+                  setRfc("TCA210407Q52");
+                  setProvenance("suggested");
+                },
+              }
+            : undefined
+        }
+      />
     </div>
   );
 }
@@ -170,10 +202,12 @@ function FilledFileText() {
 }
 
 function Specimen({ title, note, isNew, children }: { title: string; note?: string; isNew?: boolean; children: ReactNode }) {
+  // An id can't hold spaces: aria-labelledby would read "Button · AI light" as three ids and name the section "Button".
+  const id = `sp-${title.replace(/[^A-Za-z0-9]+/g, "-")}`;
   return (
-    <section className="specimen" aria-labelledby={`sp-${title}`}>
+    <section className="specimen" aria-labelledby={id}>
       {isNew && <p className="specimen__eyebrow">New</p>}
-      <h3 id={`sp-${title}`} className="specimen__title">
+      <h3 id={id} className="specimen__title">
         {title}
       </h3>
       {note && <p className="specimen__note">{note}</p>}
@@ -194,7 +228,7 @@ function Level({ id, title, intro, children }: { id: string; title: string; intr
   );
 }
 
-const levelIds = ["foundations", "atoms", "molecules", "organisms", "intelligence"] as const;
+const levelIds = ["foundations", "atoms", "molecules", "organisms", "ai-light"] as const;
 type LevelId = (typeof levelIds)[number];
 
 /** The level named in the hash, or Foundations. Plain anchors only: the app's own #/ routes are ignored here. */
@@ -254,7 +288,7 @@ export function Catalog() {
               { id: "atoms", label: "Atoms" },
               { id: "molecules", label: "Molecules" },
               { id: "organisms", label: "Organisms" },
-              { id: "intelligence", label: "Lumen" },
+              { id: "ai-light", label: "AI light" },
             ]}
             value={current}
             onChange={(id) => {
@@ -469,8 +503,8 @@ export function Catalog() {
               { name: "Secondary", code: 'variant="secondary"', preview: <Button variant="secondary">Nueva tarjeta</Button>, description: "Medium emphasis. Next to a primary, such as Cancel or Back." },
               { name: "Ghost", code: 'variant="ghost"', preview: <Button variant="ghost">Ver detalle</Button>, description: "Low emphasis. Tertiary actions in toolbars and table rows." },
               { name: "Destructive", code: 'variant="destructive"', preview: <Button variant="destructive">Bloquear tarjeta</Button>, description: "High emphasis, replaces primary. Irreversible actions; the label names the consequence." },
-              { name: "Intelligence secondary", code: 'variant="intelligenceSecondary"', preview: <Button variant="intelligenceSecondary">Usar este RFC</Button>, description: "Medium emphasis in the Intelligence color. The action on a Lumen suggestion, such as accept or use this value." },
-              { name: "Intelligence", code: 'variant="intelligence"', preview: <Button variant="intelligence">Confirmar lectura</Button>, description: "Confirms the AI's work. A dark pill meant to sit inside a Halo. See the Lumen tab." },
+              { name: "AI light secondary", code: 'variant="aiLightSecondary"', preview: <Button variant="aiLightSecondary">Usar este RFC</Button>, description: "Medium emphasis in the AI light color. The action on a Lumen suggestion, such as accept or use this value." },
+              { name: "AI light", code: 'variant="aiLight"', preview: <Button variant="aiLight">Confirmar lectura</Button>, description: "Confirms the AI's work. A dark pill meant to sit inside a Halo. See the AI light tab." },
               {
                 name: "Inverse primary",
                 code: 'variant="inversePrimary"',
@@ -591,7 +625,7 @@ export function Catalog() {
               { name: "Warning", code: 'status="warning"', preview: <Tag status="warning">Por aprobar</Tag>, description: "Needs approval, due soon." },
               { name: "Critical", code: 'status="critical"', preview: <Tag status="critical">Fallido</Tag>, description: "Failed, rejected, errors." },
               { name: "Advice", code: 'status="advice"', preview: <Tag status="advice">Sugerencia</Tag>, description: "Suggestions and recommendations." },
-              { name: "Intelligence", code: 'status="intelligence"', preview: <Tag status="intelligence">Leída por Lumen</Tag>, description: "AI-generated insights and Lumen actions." },
+              { name: "AI light", code: 'status="aiLight"', preview: <Tag status="aiLight">Leída por Lumen</Tag>, description: "AI-generated insights and Lumen actions." },
             ]}
           />
           <SpecTable
@@ -623,7 +657,7 @@ export function Catalog() {
             nameHeader="Status"
             rows={[
               { name: "Default", preview: <Input aria-label="Ejemplo vacío" placeholder="Ej. ABC123456XY1" />, description: "At rest, empty or filled by the user." },
-              { name: "Intelligence", code: 'status="intelligence"', preview: <Input aria-label="Ejemplo leído por Lumen" status="intelligence" defaultValue="Papelería Lumbre" />, description: "A value Lumen filled that nobody has changed yet." },
+              { name: "AI light", code: 'status="aiLight"', preview: <Input aria-label="Ejemplo leído por Lumen" status="aiLight" defaultValue="Papelería Lumbre" />, description: "A value Lumen filled that nobody has changed yet." },
               { name: "Error", code: 'status="error"', preview: <Input aria-label="Ejemplo con error" status="error" defaultValue="01218000123" />, description: "The value is wrong. The message belongs in the Field, in text." },
               { name: "Disabled", code: "disabled", preview: <Input aria-label="Ejemplo deshabilitado" disabled defaultValue="MXN" />, description: "Visible and inactive." },
               { name: "Read-only", code: "readOnly", preview: <Input aria-label="Ejemplo de solo lectura" readOnly defaultValue="GAC180215KX3" />, description: "Shown and selectable, but not editable." },
@@ -718,11 +752,11 @@ export function Catalog() {
           />
           <SpecTable
             wide
-            title="Intelligence light"
-            nameHeader="Intelligence"
+            title="AI light"
+            nameHeader="AI light"
             rows={[
-              { name: "Read", code: 'intelligence="read"', preview: <IntelligenceField kind="read" />, description: "Lumen read the value. One beam of light runs along the outline as it arrives, then nothing. Low emphasis." },
-              { name: "Suggested", code: 'intelligence="suggested"', preview: <IntelligenceField kind="suggested" />, description: "Lumen proposes the value. A lit ring and glow stay until the user confirms or edits it. Medium emphasis." },
+              { name: "Read", code: 'aiLight="read"', preview: <AILightField kind="read" />, description: "Lumen read the value. One beam of light runs along the outline as it arrives, then nothing. Low emphasis." },
+              { name: "Suggested", code: 'aiLight="suggested"', preview: <AILightField kind="suggested" />, description: "Lumen proposes the value. A lit ring and glow stay until the user confirms or edits it. Medium emphasis." },
             ]}
           />
         </Specimen>
@@ -917,7 +951,7 @@ export function Catalog() {
             nameHeader="Variant"
             rows={[
               { name: "Info", preview: <Banner title="Nuevo: tarjetas para viajes" description="Límites por viaje y reportes en un clic." actions={<Button variant="secondary">Conocer más</Button>} />, description: "The default. Announces something new or useful, with one medium-emphasis action." },
-              { name: "Intelligence", code: 'variant="intelligence"', noPreview: "See the Lumen tab", description: "Lumen has something to say. The light sweeps the edge once when it arrives." },
+              { name: "AI light", code: 'variant="aiLight"', noPreview: "See the AI light tab", description: "Lumen has something to say. The light sweeps the edge once when it arrives." },
             ]}
           />
         </Specimen>
@@ -1081,7 +1115,7 @@ export function Catalog() {
                         <span>
                           Proveedor: <strong>Agencia Brújula Creativa</strong>
                         </span>
-                        <Tag status="intelligence">Leyendo</Tag>
+                        <Tag status="aiLight">Leyendo</Tag>
                       </>
                     }
                   />
@@ -1157,18 +1191,18 @@ export function Catalog() {
       </Level>
 
       <Level
-        id="intelligence"
-        title="Lumen"
+        id="ai-light"
+        title="AI light"
         intro="The sparkle says Lumen did it; the light says what it's doing. The light is a gradient from amber.300 (a saturated yellow) through accent.highlight (spring green) and sky blue to accent.surface (Lumen blue): sky blue bridges green and blue so they never turn muddy. Every piece works on light and dark surfaces: each is shown in both."
       >
-        <Specimen title="gradient.intelligence" note="Full gradient for fills (progress, the story timeline); intelligenceMark is its light half, behind the navy sparkle.">
+        <Specimen title="gradient.aiLight" note="Full gradient for fills (progress, the story timeline); aiLightMark is its light half, behind the navy sparkle.">
           <SpecTable
             wide
             title="Gradients"
             nameHeader="Token"
             rows={[
-              { name: "gradient.intelligence", code: "fill", preview: <div className="accent-swatch accent-swatch--fill" />, description: "The full gradient, for fills: progress bars and the story timeline." },
-              { name: "gradient.intelligenceMark", code: "mark", preview: <div className="accent-swatch accent-swatch--mark" />, description: "Its light half, behind the navy sparkle." },
+              { name: "gradient.aiLight", code: "fill", preview: <div className="accent-swatch accent-swatch--fill" />, description: "The full gradient, for fills: progress bars and the story timeline." },
+              { name: "gradient.aiLightMark", code: "mark", preview: <div className="accent-swatch accent-swatch--mark" />, description: "Its light half, behind the navy sparkle." },
             ]}
           />
         </Specimen>
@@ -1184,7 +1218,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Banner · intelligence" note="The light sweeps the edge once when it arrives.">
+        <Specimen title="Banner · AI light" note="The light sweeps the edge once when it arrives.">
           <SpecTable
             wide
             title="Modes"
@@ -1196,7 +1230,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="IntelligenceCard" isNew note="Lumen's insight card: sparkle chip, a title and a short paragraph per insight, dots and a pause button and a cut-out corner action.">
+        <Specimen title="AILightCard" isNew note="Lumen's insight card: sparkle chip, a title and a short paragraph per insight, dots and a pause button and a cut-out corner action.">
           <SpecTable
             wide
             title="Modes"
@@ -1205,7 +1239,7 @@ export function Catalog() {
               { name: "Light and dark", preview: (
                 <Duo>
             {() => (
-              <IntelligenceCard
+              <AILightCard
                 insights={[
                   { title: "Lumen clasificó 128 gastos esta semana", description: "Revisa las 6 sugerencias que necesitan tu confirmación." },
                   { title: "El cierre de octubre está en curso", description: "Llevas 12 de 14 tareas listas." },
@@ -1229,25 +1263,25 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Suggested value" note="A value Lumen proposed keeps its ring until you confirm it.">
+        <Specimen title="Suggested value" note="Only the field states that carry the light. A value Lumen read gets one beam; one it suggests keeps a lit ring until the user confirms or edits it. Review and mismatch carry no light: the status color speaks.">
           <SpecTable
             wide
             title="States"
             nameHeader="State"
             rows={[
-              { name: "Suggested, then confirmed", preview: (
-                <Duo>{(tone) => <FieldSpecimen tone={tone} />}</Duo>
-              ), description: "A value Lumen proposed keeps its ring until the user confirms or edits it." },
+              { name: "Read", code: 'aiLight="read"', preview: <Duo>{() => <div className="ai-demo__field"><AILightField kind="read" /></div>}</Duo>, description: "Lumen read the value. One beam of light runs along the outline as it arrives, then nothing. Low emphasis. Use Replay to see it again." },
+              { name: "Suggested", code: 'aiLight="suggested"', preview: <Duo>{() => <div className="ai-demo__field"><AILightField kind="suggested" /></div>}</Duo>, description: "Lumen proposes the value. A lit ring and glow stay until the user confirms or edits it. Medium emphasis." },
+              { name: "Review, with a suggestion", code: 'provenance="review"', preview: <Duo>{() => <AIFieldSuggestion />}</Duo>, description: "Lumen doubts, so there is no light yet. Accepting its suggestion fills the value and lights the field as Suggested. Try it." },
             ]}
           />
         </Specimen>
-        <Specimen title="Button · intelligence" note="Confirms the AI's work. Its light orbits in a loop.">
+        <Specimen title="Button · AI light" note="Confirms the AI's work. Its light orbits in a loop.">
           <SpecTable
             wide
             title="Variants"
             nameHeader="Variant"
             rows={[
-              { name: "Apply", code: 'variant="intelligence"', preview: (
+              { name: "Apply", code: 'variant="aiLight"', preview: (
                 <Duo>{() => <ApplySpecimen />}</Duo>
               ), description: "Confirms the AI's work. A dark pill whose light orbits in a loop, meant to sit inside a Halo." },
             ]}

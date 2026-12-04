@@ -99,13 +99,13 @@
 .field__box:has(.control--readonly) { --field-outline: transparent; }
 
 /* Luz de IA: a suggested value's lit ring is its outline (until focus brings back the 2px focus outline),
-   and its label takes the Intelligence color so it reads over the glow. */
+   and its label takes the AI light color so it reads over the glow. */
 .field--suggested .field__box:not(:focus-within) .field__outline { border-color: transparent; }
-.field--suggested .field__box:not(:focus-within) .field__label { color: var(--color-intelligence-fg); }
-/* Focus on a suggested value stays in the Intelligence family (2px), so it doesn't jump to blue mid-review. */
+.field--suggested .field__box:not(:focus-within) .field__label { color: var(--color-ai-light-fg); }
+/* Focus on a suggested value stays in the AI light family (2px), so it doesn't jump to blue mid-review. */
 .field--suggested .field__box:focus-within {
-  --field-outline: var(--color-intelligence-border);
-  --field-label-float: var(--color-intelligence-fg);
+  --field-outline: var(--color-ai-light-border);
+  --field-label-float: var(--color-ai-light-fg);
 }
 
 /* Supporting text row: message and helper start, addon (e.g. ConfidenceMarker) end. */

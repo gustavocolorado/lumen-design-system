@@ -14,7 +14,7 @@
 .tag--warning { background: var(--color-bg-warning); color: var(--color-fg-warning); }
 .tag--critical { background: var(--color-bg-critical); color: var(--color-fg-critical); }
 .tag--advice { background: var(--color-bg-advice); color: var(--color-fg-advice); }
-.tag--intelligence { background: var(--color-intelligence-bg); color: var(--color-intelligence-fg); }
+.tag--aiLight { background: var(--color-ai-light-bg); color: var(--color-ai-light-fg); }
 
 /* Glass: translucent status tint; text keeps the status color. */
 /* glass (dark): 5.3:1+ on navy.800 insight cards */
@@ -24,7 +24,7 @@
 .tag--glass.tag--warning { background: var(--color-glass-warning); }
 .tag--glass.tag--critical { background: var(--color-glass-critical); }
 .tag--glass.tag--advice { background: var(--color-glass-advice); }
-.tag--glass.tag--intelligence { background: var(--color-glass-intelligence); }
+.tag--glass.tag--aiLight { background: var(--color-glass-ai-light); }
 
 /* glass-light: 4.5:1+ on light backgrounds (white, #F3F5F8) */
 .tag--glass-light.tag--neutral { background: var(--color-glass-light-neutral); }
@@ -33,4 +33,4 @@
 .tag--glass-light.tag--warning { background: var(--color-glass-light-warning); }
 .tag--glass-light.tag--critical { background: var(--color-glass-light-critical); }
 .tag--glass-light.tag--advice { background: var(--color-glass-light-advice); }
-.tag--glass-light.tag--intelligence { background: var(--color-glass-light-intelligence); }
+.tag--glass-light.tag--aiLight { background: var(--color-glass-light-ai-light); }

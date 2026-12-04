@@ -8,15 +8,15 @@
 
 | Use | Tokens on iOS | Difference from web, and why |
 |---|---|---|
-| State color | `intelligence.fg`, `fg.warning`, `fg.critical`, `fg.success`, `fg.lowEmphasis` | Same |
+| State color | `aiLight.fg`, `fg.warning`, `fg.critical`, `fg.success`, `fg.lowEmphasis` | Same |
 | Text | `label.sm` → Footnote | Inter, scaling with Dynamic Type instead of a fixed 12 px |
 
 ## Contract (same as web)
 
 | State | Label | Color token | SF Symbol |
 |---|---|---|---|
-| read | Leído por Lumen | `intelligence.fg` | `sparkle` |
-| suggested | Sugerido por Lumen | `intelligence.fg` | `sparkle` |
+| read | Leído por Lumen | `aiLight.fg` | `sparkle` |
+| suggested | Sugerido por Lumen | `aiLight.fg` | `sparkle` |
 | review | Revisa este dato | `fg.warning` | `exclamationmark.triangle` |
 | mismatch | No cuadra | `fg.critical` | `exclamationmark.circle` |
 | edited | Editado por ti | `fg.lowEmphasis` | `pencil.line` |

@@ -18,7 +18,7 @@ All 7 statuses supported in both glass and glass-light:
 - **warning** — Needs approval, due soon
 - **critical** — Failed, rejected, errors
 - **advice** — Suggestions, recommendations
-- **intelligence** — AI-generated insights, Lumen actions
+- **aiLight** — AI-generated insights, Lumen actions
 
 ## Specs
 

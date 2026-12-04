@@ -35,8 +35,8 @@ type TextField = Common & { kind?: "text" | "date"; value: string; onChange: (va
 type MoneyField = Common & { kind: "money"; value: number | null; onChange: (value: number | null) => void };
 
 const controlStatus: Record<Provenance, ControlStatus> = {
-  read: "intelligence",
-  suggested: "intelligence",
+  read: "aiLight",
+  suggested: "aiLight",
   review: "warning",
   mismatch: "error",
   edited: "default",
@@ -60,7 +60,7 @@ const fieldStatus: Record<Provenance, FieldStatus> = {
  * Luz de IA, by emphasis: a value Lumen reads (low) gets one beam of light along its outline as it
  * arrives, then nothing; a value Lumen suggests (medium) keeps a lit ring until the user confirms or
  * edits it, and the light sweeps again when a suggestion is accepted. Review and mismatch carry no
- * light: the status color speaks. The light itself is Field's `intelligence` standard.
+ * light: the status color speaks. The light itself is Field's `aiLight` standard.
  */
 export function AIField(props: TextField | MoneyField) {
   const { label, id, provenance, message, helper, suggestion, required, revealIndex, inputMode, className } = props;
@@ -69,8 +69,8 @@ export function AIField(props: TextField | MoneyField) {
   const controlId = useRef<string>("");
 
   // The Luz de IA standard lives in Field: AIField only maps provenance to it.
-  const intelligence = provenance === "suggested" ? "suggested" : provenance === "read" && revealIndex !== undefined ? "read" : undefined;
-  const revealDelay = `calc(${revealIndex ?? 0} * var(--motion-intelligence-stagger) + var(--motion-intelligence-reveal))`;
+  const aiLight = provenance === "suggested" ? "suggested" : provenance === "read" && revealIndex !== undefined ? "read" : undefined;
+  const revealDelay = `calc(${revealIndex ?? 0} * var(--motion-ai-light-stagger) + var(--motion-ai-light-reveal))`;
 
   return (
     <Field
@@ -81,9 +81,9 @@ export function AIField(props: TextField | MoneyField) {
       message={message}
       status={fieldStatus[provenance]}
       required={required}
-      intelligence={intelligence}
-      intelligenceCue={intelligence === "suggested" ? String(props.value) : undefined}
-      intelligenceDelay={intelligence === "read" ? revealDelay : undefined}
+      aiLight={aiLight}
+      aiLightCue={aiLight === "suggested" ? String(props.value) : undefined}
+      aiLightDelay={aiLight === "read" ? revealDelay : undefined}
       className={cx("ai-field", revealIndex !== undefined && "ai-field--reveal", className)}
       style={revealIndex !== undefined ? ({ "--reveal-index": revealIndex } as CSSProperties) : undefined}
       footer={
@@ -93,7 +93,7 @@ export function AIField(props: TextField | MoneyField) {
             <p className="ai-field__suggestion-text">{suggestion.text}</p>
             <Button
               size="sm"
-              variant="intelligenceSecondary"
+              variant="aiLightSecondary"
               onClick={() => {
                 suggestion.onAccept();
                 requestAnimationFrame(() => document.getElementById(controlId.current)?.focus());

@@ -123,8 +123,8 @@ function toBeats(msg: FlowMessage | null): Beat[] {
   const decideTitle = phase === "paid" ? "You paid" : phase === "review" && msg?.issues ? `You review ${msg.issues === 1 ? "1 field" : `${msg.issues} fields`}` : "You confirm the payment";
   return [
     b("You upload the invoice", "user", upload),
-    b(failed ? "Couldn't be read" : "Lumen reads it", "intelligence", read),
-    b("Lumen checks it with SAT", "intelligence", check),
+    b(failed ? "Couldn't be read" : "Lumen reads it", "aiLight", read),
+    b("Lumen checks it with SAT", "aiLight", check),
     b(decideTitle, "user", decide),
   ];
 }

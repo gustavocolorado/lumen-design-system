@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Maximize2, Minimize2, MoreHorizontal, Plus, Wallet } from "lucide-react";
 import account from "../../data/account.json";
 import { Button, IconButton, ProgressBar, Select, Sequence, Tag, type TagStatus } from "../components/atoms";
-import { BarChart, IntelligenceCard, Table, TaskList, type BarDatum, type Insight, type Task } from "../components/organisms";
+import { BarChart, AILightCard, Table, TaskList, type BarDatum, type Insight, type Task } from "../components/organisms";
 import { PageHeader, SectionCard, StatCard, useToast } from "../components/molecules";
 import { formatMoney } from "../lib/format";
 import { AppShell } from "../templates/AppShell";
@@ -131,7 +131,7 @@ export function Home() {
 
         {/* Insight cards (design/handoff/cards-sparkle, option A): same layout as home.png, the AI banner row
             becomes Lumen's insight card and the three numbers take the insight look. They follow the page's theme. */}
-        <IntelligenceCard insights={insights} />
+        <AILightCard insights={insights} />
 
         <div className="home__stats">
           <StatCard

@@ -8,7 +8,7 @@
 
 | Use | Tokens on iOS | Difference from web, and why |
 |---|---|---|
-| Variant colors | `primary.base`, `fg.onPrimary`, `tonal.bg`, `tonal.fg`, `intelligence.border`, `intelligence.fg`, `border.control`, `fg.link`, `destructive.*` | `*.hover` isn't exported: touch has no hover |
+| Variant colors | `primary.base`, `fg.onPrimary`, `tonal.bg`, `tonal.fg`, `aiLight.border`, `aiLight.fg`, `border.control`, `fg.link`, `destructive.*` | `*.hover` isn't exported: touch has no hover |
 | Accent | `color.tint` | iOS only: green fails as an app tint |
 | Press | `motion.press.scale` | `primary.active` equals `primary.base` |
 | Size | `size.control.*`, `size.target.min` | Touch area of 44 pt; web keeps 32 and 40 |
@@ -24,11 +24,11 @@ One high-emphasis action per view. Infinitive verb, three words at most. Loading
 |---|---|---|
 | primary | `.borderedProminent`, capsule, `.controlSize(.large)` | Fill `primary.base`, label `fg.onPrimary` |
 | tonal | `.bordered` | `tonal.bg`, `tonal.fg` |
-| intelligenceSecondary | `.bordered` | Stroke `intelligence.border`, label `intelligence.fg` |
+| aiLightSecondary | `.bordered` | Stroke `aiLight.border`, label `aiLight.fg` |
 | secondary | `.bordered` | Stroke `border.control`, label `fg.highEmphasis` |
 | ghost | `.borderless` | `fg.link` |
 | destructive | `role: .destructive` | `destructive.*` |
-| inverse variants, intelligence | Not in 0.1 | Not used on this screen |
+| inverse variants, aiLight | Not in 0.1 | Not used on this screen |
 
 Build these as `ButtonStyle`s. Setting only `.tint` lets the system choose the label color.
 

@@ -178,8 +178,8 @@ function Phone({ caseId, caption }: { caseId: "b" | "c"; caption: string }) {
 const beats: Beat[] = (
   [
     ["You upload the invoice", "user"],
-    ["Lumen reads it", "intelligence"],
-    ["Lumen notifies you", "intelligence"],
+    ["Lumen reads it", "aiLight"],
+    ["Lumen notifies you", "aiLight"],
     ["You review the data", "user"],
     ["You confirm the payment", "user"],
   ] as const

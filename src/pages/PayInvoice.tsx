@@ -225,7 +225,7 @@ function ReviewStep({ state, dispatch, onRetry }: { state: FlowState; dispatch: 
           header={
             <>
               <span>{state.fileName}</span>
-              {reading && <Tag status="intelligence" variant="glass-light">Leyendo</Tag>}
+              {reading && <Tag status="aiLight" variant="glass-light">Leyendo</Tag>}
               {state.phase === "review" && <Tag status={list.length ? "warning" : "success"} variant="glass-light">{list.length ? "Por revisar" : "Lista"}</Tag>}
               {failed && <Tag status="critical" variant="glass-light">No se pudo leer</Tag>}
             </>

@@ -34,7 +34,7 @@
 
 /* inverse: glass on a dark stage; the selected segment becomes the light surface. */
 .segmented--inverse { border-color: var(--color-inverse-border); background: var(--color-inverse-ghost-hover); }
-.segmented--inverse .segmented__option { color: var(--color-intelligence-on-surface); }
+.segmented--inverse .segmented__option { color: var(--color-ai-light-on-surface); }
 .segmented--inverse .segmented__option:hover { background: var(--color-inverse-ghost-hover); }
 .segmented--inverse .segmented__option--selected { background: var(--color-inverse-bg); color: var(--color-inverse-fg); }
 .segmented--inverse .segmented__option:has(.segmented__input:focus-visible) { outline-color: var(--color-inverse-bg); }
@@ -42,7 +42,7 @@
 /* Optional visible label above the control. */
 .segmented-field { display: inline-flex; flex-direction: column; gap: var(--space-2); max-width: 100%; }
 .segmented__label { font: var(--font-label-md); color: var(--color-fg-medium-emphasis); }
-.segmented__label--inverse { color: var(--color-intelligence-on-surface-low); }
+.segmented__label--inverse { color: var(--color-ai-light-on-surface-low); }
 
 /* The selection slides: one thumb moves to the chosen option with the same timing as the switches. */
 .segmented__thumb { position: absolute; top: var(--space-1); bottom: var(--space-1); left: 0; z-index: 0; border-radius: var(--radius-pill); background: var(--color-bg-inverse); pointer-events: none; }

@@ -4,7 +4,7 @@ Lumen is a B2B fintech for mid-size and large companies in Mexico, Brazil and Co
 
 ## What's fixed
 
-- **The logo:** the Lumen isotype, an orb with an open orbit and a spark. `logo.svg` (Intelligence gradient) on light surfaces, `logo-white.svg` (flat white) on dark ones. It is square, so size it by height. Don't redraw, recolor or stretch it.
+- **The logo:** the Lumen isotype, an orb with an open orbit and a spark. `logo.svg` (AI light gradient) on light surfaces, `logo-white.svg` (flat white) on dark ones. It is square, so size it by height. Don't redraw, recolor or stretch it.
 - **Horizontal version:** `logo-horizontal.svg` (navy wordmark) and `logo-horizontal-white.svg` (white), for the sidebar and wide spaces. The wordmark is outlined strokes, so it needs no font. Use the isotype alone where height is tight (favicon, avatars).
 - **The brand palette** below.
 

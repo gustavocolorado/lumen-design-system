@@ -4,21 +4,21 @@
 
 ## Composition
 
-**Atomic level:** molecule · **Built from:** Field, Input, ConfidenceMarker, Button (intelligenceSecondary) · **Used by:** review screen
+**Atomic level:** molecule · **Built from:** Field, Input, ConfidenceMarker, Button (aiLightSecondary) · **Used by:** review screen
 
 | Use | Tokens on iOS | Difference from web, and why |
 |---|---|---|
 | Row | `bg.surface`, edge `border.warning` or `border.critical` | A leading edge replaces web's outline |
-| Lumen's values | `intelligence.bg`, `intelligence.border` | `gradient.halo` and `shadow.halo` aren't ported: a static stroke carries the meaning |
-| Suggestion | `intelligence.bg`, `intelligence.fg`, `fg.highEmphasis`, `radius.control` | Same |
-| Motion | `motion.intelligence.reveal` and `.stagger` | Skipped with Reduce Motion |
+| Lumen's values | `aiLight.bg`, `aiLight.border` | `gradient.halo` and `shadow.halo` aren't ported: a static stroke carries the meaning |
+| Suggestion | `aiLight.bg`, `aiLight.fg`, `fg.highEmphasis`, `radius.control` | Same |
+| Motion | `motion.aiLight.reveal` and `.stagger` | Skipped with Reduce Motion |
 
 ## Contract (same as web)
 
 - Six provenance states (see [ConfidenceMarker](confidence-marker.md)).
 - A message says why the field needs attention and what to do.
 - A suggestion says **where it comes from**, then offers one action. Accepting it keeps focus on the field.
-- Editing hands the value to the user: the state becomes `edited` and Intelligence styling goes away.
+- Editing hands the value to the user: the state becomes `edited` and AI light styling goes away.
 
 ## Anatomy
 
@@ -28,15 +28,15 @@
 | Label | Floats inside the box | Always on top, never floats |
 | Input | `Input`, `CurrencyInput`, date input | `TextField`, money field, `DatePicker(.compact)` |
 | State | Outline color | Leading 4 pt edge, plus symbol and text |
-| Suggestion | Tinted box with a small button | Same tinted box (`intelligence.bg`) with source text and a bordered button |
+| Suggestion | Tinted box with a small button | Same tinted box (`aiLight.bg`) with source text and a bordered button |
 | Required mark | Asterisk | None; every field on this screen is required |
 
 ## States
 
 | State | Edge | Input background | Light effect |
 |---|---|---|---|
-| read | None | `intelligence.bg` | One sweep on arrival (reading step only) |
-| suggested | None | `intelligence.bg` | Static `intelligence.border` stroke until confirmed or edited |
+| read | None | `aiLight.bg` | One sweep on arrival (reading step only) |
+| suggested | None | `aiLight.bg` | Static `aiLight.border` stroke until confirmed or edited |
 | review | `border.warning` | `bg.surface` | None |
 | mismatch | `border.critical` | `bg.surface` | None |
 | edited, confirmed | None | `bg.surface` | None |

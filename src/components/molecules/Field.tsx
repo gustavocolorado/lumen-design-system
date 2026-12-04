@@ -34,11 +34,11 @@ type FieldProps = {
    * suggested = a lit ring and glow until the user confirms or edits it (medium emphasis).
    * Leave it out once the value is the user's.
    */
-  intelligence?: "read" | "suggested";
+  aiLight?: "read" | "suggested";
   /** Change it to play the light again, e.g. the value after a suggestion is accepted. */
-  intelligenceCue?: string | number;
+  aiLightCue?: string | number;
   /** Wait before the beam, e.g. to stagger fields as Lumen finds them. */
-  intelligenceDelay?: string;
+  aiLightDelay?: string;
   className?: string;
   style?: CSSProperties;
   children: (control: ControlProps) => ReactNode;
@@ -51,7 +51,7 @@ const statusIcon = { error: CircleAlert, warning: AlertTriangle, success: CheckC
  * inside the box: centered at rest, at the top inside edge when the field has focus or a value.
  * It never crosses the outline, so status colors and the Luz de IA ring have the edge to themselves.
  * Helper and message sit under it as supporting text; the label names the control and errors set aria-invalid.
- * `intelligence` adds the Luz de IA standard for values Lumen filled (see the prop).
+ * `aiLight` adds the Luz de IA standard for values Lumen filled (see the prop).
  */
 export function Field({
   label,
@@ -62,9 +62,9 @@ export function Field({
   status = "default",
   required,
   footer,
-  intelligence,
-  intelligenceCue,
-  intelligenceDelay,
+  aiLight,
+  aiLightCue,
+  aiLightDelay,
   className,
   style,
   children,
@@ -77,16 +77,16 @@ export function Field({
 
 
   return (
-    <div className={cx("field", `field--${status}`, intelligence && `field--${intelligence}`, className)} style={style}>
+    <div className={cx("field", `field--${status}`, aiLight && `field--${aiLight}`, className)} style={style}>
       <div className="field__box">
         {/* Always wrapped, so the control never remounts when the light turns on or off (focus stays). */}
         <Halo
           shape="control"
-          mode={intelligence ? "sweep" : "rest"}
-          ring={intelligence === "suggested"}
-          glow={intelligence === "suggested"}
-          cue={intelligenceCue}
-          delay={intelligenceDelay}
+          mode={aiLight ? "sweep" : "rest"}
+          ring={aiLight === "suggested"}
+          glow={aiLight === "suggested"}
+          cue={aiLightCue}
+          delay={aiLightDelay}
         >
           {children({ id, "aria-describedby": describedBy, "aria-invalid": status === "error" || undefined, required, placeholder: " " })}
         </Halo>

@@ -8,7 +8,7 @@
   overflow: hidden;
   transition: box-shadow var(--motion-duration-slow) var(--motion-easing-standard);
 }
-.file-viewer--reading { box-shadow: var(--shadow-intelligence); }
+.file-viewer--reading { box-shadow: var(--shadow-ai-light); }
 .file-viewer__header {
   display: flex;
   flex-wrap: wrap;
@@ -91,11 +91,11 @@
   position: absolute;
   inset: 0 0 auto 0;
   height: 96px;
-  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-intelligence-fg) 14%, transparent));
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-ai-light-fg) 14%, transparent));
   border-bottom: 2px solid transparent;
-  border-image: var(--color-gradient-intelligence) 1;
+  border-image: var(--color-gradient-ai-light) 1;
   pointer-events: none;
-  animation: file-viewer-scan var(--motion-intelligence-scan) var(--motion-easing-standard) infinite alternate;
+  animation: file-viewer-scan var(--motion-ai-light-scan) var(--motion-easing-standard) infinite alternate;
 }
 @keyframes file-viewer-scan {
   from { transform: translateY(-96px); }
@@ -107,4 +107,4 @@
 }
 
 /* Reduced motion: the reading shows as text in the corner, not as a line. It follows the same percentage as the progress bar. */
-.file-viewer__reading { position: absolute; top: var(--space-3); left: var(--space-3); margin: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-intelligence-border); border-radius: var(--radius-control); background: var(--color-intelligence-bg); color: var(--color-intelligence-fg); font: var(--font-label-md); font-variant-numeric: tabular-nums; }
+.file-viewer__reading { position: absolute; top: var(--space-3); left: var(--space-3); margin: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-ai-light-border); border-radius: var(--radius-control); background: var(--color-ai-light-bg); color: var(--color-ai-light-fg); font: var(--font-label-md); font-variant-numeric: tabular-nums; }

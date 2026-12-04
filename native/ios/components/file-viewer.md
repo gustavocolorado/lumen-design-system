@@ -9,7 +9,7 @@
 | Use | Tokens on iOS | Difference from web, and why |
 |---|---|---|
 | Row | `fg.highEmphasis`, `fg.lowEmphasis`, `fg.critical` | Quick Look draws the viewer with system colors |
-| Reading scan | None | `gradient.intelligence` and `shadow.intelligence` aren't exported |
+| Reading scan | None | `gradient.aiLight` and `shadow.aiLight` aren't exported |
 
 ## Contract (same as web)
 

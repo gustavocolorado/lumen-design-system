@@ -3,7 +3,7 @@ import { Check, CircleAlert } from "lucide-react";
 import { cx } from "../../lib/cx";
 import { Halo } from "../atoms/Halo";
 import { Icon } from "../atoms/Icon";
-import { IntelligenceChip } from "../atoms/IntelligenceChip";
+import { AILightChip } from "../atoms/AILightChip";
 import { Spinner } from "../atoms/Spinner";
 import "./ReadingProgress.css";
 
@@ -38,7 +38,7 @@ export function ReadingProgress({ title, steps, percent, hint, found, className 
       <section className={cx("reading-progress", failed && "reading-progress--failed", className)} aria-labelledby={titleId}>
         <div className="reading-progress__head">
           <div>
-            <IntelligenceChip />
+            <AILightChip />
             <h2 id={titleId} className="reading-progress__title">
               {title}
             </h2>

@@ -8,9 +8,9 @@ A page-level announcement with a call to action: a new feature, a plan upgrade o
 |---|---|---|
 | info (default) | `bg.surface` with a border | General announcements and tips |
 | featured | Teal gradient | New features and launches |
-| intelligence | `gradient.intelligence` | Lumen and AI features |
+| aiLight | `gradient.aiLight` | Lumen and AI features |
 
-`featured` and `intelligence` look the same in light and dark mode. Text on them uses `fg.inverse` and buttons use the inverse variants.
+`featured` and `aiLight` look the same in light and dark mode. Text on them uses `fg.inverse` and buttons use the inverse variants.
 
 ## Sizes
 

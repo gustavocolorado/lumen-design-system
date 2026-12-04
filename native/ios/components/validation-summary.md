@@ -8,10 +8,10 @@
 
 | Use | Tokens on iOS | Difference from web, and why |
 |---|---|---|
-| Header | `intelligence.fg`, `fg.success`, `subheading.md` → Headline | `shadow.card` isn't exported |
+| Header | `aiLight.fg`, `fg.success`, `subheading.md` → Headline | `shadow.card` isn't exported |
 | Items | `fg.warning`, `fg.critical`, `fg.highEmphasis`, `label.md`, `body.sm` | Same as web: each row is tinted with `bg.warning` or `bg.critical`; the detail stays in `fg.highEmphasis` |
 
-Type uses the brand families (`Lux.Typography`). The header opens with the "Lumen" chip and sparkle, reserved for Lumen's suggestions; web shows the sparkle alone, in `intelligence.fg`.
+Type uses the brand families (`Lux.Typography`). The header opens with the "Lumen" chip and sparkle, reserved for Lumen's suggestions; web shows the sparkle alone, in `aiLight.fg`.
 
 ## Contract (same as web)
 

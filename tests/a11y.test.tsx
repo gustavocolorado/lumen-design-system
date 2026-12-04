@@ -23,7 +23,12 @@ describe("component catalog", () => {
     );
     const results = await axe.run(container, {
       iframes: false, // the PDF preview iframe has no document in jsdom
-      rules: { "color-contrast": { enabled: false } },
+      rules: {
+        "color-contrast": { enabled: false },
+        // The catalog shows the same component in several states, and on light and dark surfaces, so identical
+        // landmark names are expected here. In a real screen each landmark has its own name.
+        "landmark-unique": { enabled: false },
+      },
     });
     const report = results.violations.map((v) => `${v.id}: ${v.help}\n  ${v.nodes.map((n) => n.target.join(" ")).join("\n  ")}`);
     expect(report).toEqual([]);

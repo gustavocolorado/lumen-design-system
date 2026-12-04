@@ -3,7 +3,7 @@ import { cx } from "../../lib/cx";
 import { Icon } from "./Icon";
 import "./Tag.css";
 
-export type TagStatus = "neutral" | "info" | "success" | "warning" | "critical" | "advice" | "intelligence";
+export type TagStatus = "neutral" | "info" | "success" | "warning" | "critical" | "advice" | "aiLight";
 
 type TagProps = {
   status?: TagStatus;

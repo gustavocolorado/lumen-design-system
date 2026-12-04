@@ -30,7 +30,7 @@ const ZOOM_MAX = 300;
 
 /**
  * Organism. Previews the document next to the form that describes it.
- * New: `reading` draws the Intelligence scan over the page, so the user sees where the AI is looking.
+ * New: `reading` draws the AI light scan over the page, so the user sees where the AI is looking.
  * Zoom applies to images (PDFs use the browser's own viewer, which has zoom built in).
  */
 export function FileViewer({ src, kind, fileName, header, state = "ready", errorTitle, errorMessage, text, reading, readingLabel, className }: FileViewerProps) {

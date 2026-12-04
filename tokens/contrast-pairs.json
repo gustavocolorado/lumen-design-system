@@ -1,5 +1,5 @@
 {
-  "$description": "Color pairs that must meet WCAG 2.2 AA (the Intelligence gradient is decorative on light surfaces: progress and AI state are always also in text) in both modes (or only in `modes`, for surfaces that are always one mode, like the dark stage). text = 4.5:1 (1.4.3), large = 3:1 (1.4.3 large text), ui = 3:1 (1.4.11 non-text). A gradient background is checked against every stop. Checked by scripts/check-contrast.mjs.",
+  "$description": "Color pairs that must meet WCAG 2.2 AA (the AI light gradient is decorative on light surfaces: progress and AI state are always also in text) in both modes (or only in `modes`, for surfaces that are always one mode, like the dark stage). text = 4.5:1 (1.4.3), large = 3:1 (1.4.3 large text), ui = 3:1 (1.4.11 non-text). A gradient background is checked against every stop. Checked by scripts/check-contrast.mjs.",
   "pairs": [
     {
       "fg": "fg.highEmphasis",
@@ -62,29 +62,29 @@
       "level": "text"
     },
     {
-      "fg": "intelligence.fg",
-      "bg": ["bg.base", "bg.surface", "intelligence.bg"],
+      "fg": "aiLight.fg",
+      "bg": ["bg.base", "bg.surface", "aiLight.bg"],
       "level": "text"
     },
     {
-      "fg": "intelligence.onSurface",
-      "bg": ["intelligence.surface", "intelligence.raised"],
+      "fg": "aiLight.onSurface",
+      "bg": ["aiLight.surface", "aiLight.raised"],
       "level": "text"
     },
     {
-      "fg": "gradient.intelligence",
-      "bg": ["intelligence.surface"],
+      "fg": "gradient.aiLight",
+      "bg": ["aiLight.surface"],
       "level": "ui",
       "modes": ["dark"]
     },
     {
-      "fg": "intelligence.dot",
+      "fg": "aiLight.dot",
       "bg": ["bg.surface", "bg.base"],
       "level": "ui"
     },
     {
-      "fg": "intelligence.border",
-      "bg": ["bg.surface", "bg.base", "intelligence.bg"],
+      "fg": "aiLight.border",
+      "bg": ["bg.surface", "bg.base", "aiLight.bg"],
       "level": "ui"
     },
     {
@@ -141,7 +141,7 @@
     },
     {
       "fg": "inverse.border",
-      "bg": ["intelligence.surface"],
+      "bg": ["aiLight.surface"],
       "level": "ui",
       "modes": ["dark"]
     },
@@ -153,13 +153,13 @@
     },
     {
       "fg": "inverse.bg",
-      "bg": ["intelligence.surface"],
+      "bg": ["aiLight.surface"],
       "level": "ui",
       "modes": ["dark"]
     },
     {
-      "fg": "intelligence.onSurfaceLow",
-      "bg": ["intelligence.surface", "intelligence.raised"],
+      "fg": "aiLight.onSurfaceLow",
+      "bg": ["aiLight.surface", "aiLight.raised"],
       "level": "text"
     },
     {
@@ -193,13 +193,13 @@
       "level": "text"
     },
     {
-      "fg": "intelligence.onSurface",
+      "fg": "aiLight.onSurface",
       "bg": ["gradient.stage"],
       "level": "text",
       "modes": ["dark"]
     },
     {
-      "fg": "intelligence.onSurfaceLow",
+      "fg": "aiLight.onSurfaceLow",
       "bg": ["gradient.stage"],
       "level": "text",
       "modes": ["dark"]
@@ -212,32 +212,32 @@
     },
     {
       "fg": "field.outline",
-      "bg": ["bg.base", "bg.surface", "intelligence.bg"],
+      "bg": ["bg.base", "bg.surface", "aiLight.bg"],
       "level": "ui"
     },
     {
       "fg": "field.outlineHover",
-      "bg": ["bg.base", "bg.surface", "intelligence.bg"],
+      "bg": ["bg.base", "bg.surface", "aiLight.bg"],
       "level": "ui"
     },
     {
       "fg": "field.outlineFocus",
-      "bg": ["bg.base", "bg.surface", "intelligence.bg"],
+      "bg": ["bg.base", "bg.surface", "aiLight.bg"],
       "level": "ui"
     },
     {
       "fg": "field.label",
-      "bg": ["bg.base", "bg.surface", "intelligence.bg"],
+      "bg": ["bg.base", "bg.surface", "aiLight.bg"],
       "level": "text"
     },
     {
       "fg": "field.labelFocus",
-      "bg": ["bg.base", "bg.surface", "intelligence.bg"],
+      "bg": ["bg.base", "bg.surface", "aiLight.bg"],
       "level": "text"
     },
     {
       "fg": "field.value",
-      "bg": ["bg.surface", "intelligence.bg"],
+      "bg": ["bg.surface", "aiLight.bg"],
       "level": "text"
     },
     {
@@ -246,8 +246,8 @@
       "level": "text"
     },
     {
-      "fg": "intelligence.onGradient",
-      "bg": ["gradient.intelligenceMark"],
+      "fg": "aiLight.onGradient",
+      "bg": ["gradient.aiLightMark"],
       "level": "ui"
     },
     {
