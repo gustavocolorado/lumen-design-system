@@ -2,9 +2,9 @@ import { useEffect, useId, useState } from "react";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { cx } from "../../lib/cx";
 import { Icon } from "../atoms/Icon";
-import { IntelligenceChip } from "../atoms/IntelligenceChip";
+import { AILightChip } from "../atoms/AILightChip";
 import { Card, type InsightSparkle } from "../atoms/Card";
-import "./IntelligenceCard.css";
+import "./AILightCard.css";
 import { prefersReducedMotion } from "../../lib/motion";
 
 export type Insight = {
@@ -14,7 +14,7 @@ export type Insight = {
   description: string;
 };
 
-type IntelligenceCardProps = {
+type AILightCardProps = {
   insights: Insight[];
   /** Medium action in the cut-out corner, with an arrow: where the insight leads. Default "Revisar". */
   actionLabel?: string;
@@ -37,7 +37,7 @@ const sparkles: InsightSparkle[] = [
  * an insight it is, politely.
  */
 const ROTATE_MS = 6000; // motion.effect.rotate from tokens
-export function IntelligenceCard({ insights, actionLabel = "Revisar", onAction, className }: IntelligenceCardProps) {
+export function AILightCard({ insights, actionLabel = "Revisar", onAction, className }: AILightCardProps) {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
   const [held, setHeld] = useState(false);
@@ -56,7 +56,7 @@ export function IntelligenceCard({ insights, actionLabel = "Revisar", onAction, 
       as="section"
       variant="insight"
       aria-label="Lumen"
-      className={cx("intelligence-card", className)}
+      className={cx("ai-light-card", className)}
       onMouseEnter={() => setHeld(true)}
       onMouseLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
@@ -77,23 +77,23 @@ export function IntelligenceCard({ insights, actionLabel = "Revisar", onAction, 
         ),
       }}
     >
-      <div className="intelligence-card__head">
-        <IntelligenceChip />
+      <div className="ai-light-card__head">
+        <AILightChip />
       </div>
-      <div className="intelligence-card__body">
-        <div id={textId} className="intelligence-card__text" aria-live={picked && !rotating ? "polite" : "off"} aria-atomic="true">
-          <div key={current} className="intelligence-card__line">
-            <p className="intelligence-card__title">{insights[current].title}</p>
-            <p className="intelligence-card__description">{insights[current].description}</p>
+      <div className="ai-light-card__body">
+        <div id={textId} className="ai-light-card__text" aria-live={picked && !rotating ? "polite" : "off"} aria-atomic="true">
+          <div key={current} className="ai-light-card__line">
+            <p className="ai-light-card__title">{insights[current].title}</p>
+            <p className="ai-light-card__description">{insights[current].description}</p>
           </div>
         </div>
         {insights.length > 1 && (
-          <div className="intelligence-card__dots" role="group" aria-label="Insights">
+          <div className="ai-light-card__dots" role="group" aria-label="Insights">
             {insights.map((_, i) => (
               <button
                 key={i}
                 type="button"
-                className="intelligence-card__dot"
+                className="ai-light-card__dot"
                 aria-label={`Insight ${i + 1} de ${insights.length}`}
                 aria-current={i === current ? "true" : undefined}
                 aria-controls={textId}
@@ -107,7 +107,7 @@ export function IntelligenceCard({ insights, actionLabel = "Revisar", onAction, 
             ))}
             <button
               type="button"
-              className="intelligence-card__dot intelligence-card__toggle"
+              className="ai-light-card__dot ai-light-card__toggle"
               aria-label={paused ? "Reanudar insights" : "Pausar insights"}
               onClick={() => setPaused((p) => !p)}
             >

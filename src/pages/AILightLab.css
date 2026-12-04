@@ -2,13 +2,13 @@
 .lab {
   min-height: 100vh;
   padding: var(--space-10) max(var(--space-6), calc((100% - 1120px) / 2 + var(--space-6))) var(--space-16);
-  background: var(--color-intelligence-surface);
-  color: var(--color-intelligence-on-surface);
+  background: var(--color-ai-light-surface);
+  color: var(--color-ai-light-on-surface);
 }
 .lab__header { max-width: 800px; margin: 0 auto var(--space-12); text-align: center; }
-.lab__eyebrow { margin: 0 0 var(--space-2); font: var(--font-caption-lg); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-intelligence-on-surface-low); }
+.lab__eyebrow { margin: 0 0 var(--space-2); font: var(--font-caption-lg); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ai-light-on-surface-low); }
 .lab__title { margin: 0; font: var(--font-display-lg); letter-spacing: var(--tracking-display-lg); }
-.lab__lede { margin: var(--space-3) 0 var(--space-4); font: var(--font-body-lg); color: var(--color-intelligence-on-surface-low); }
+.lab__lede { margin: var(--space-3) 0 var(--space-4); font: var(--font-body-lg); color: var(--color-ai-light-on-surface-low); }
 
 .lab__grid {
   display: grid;
@@ -17,19 +17,19 @@
   margin: 0 auto;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--color-intelligence-track);
+  border-top: 1px solid var(--color-ai-light-track);
 }
 .lab__cell {
   display: flex;
   flex-direction: column;
   padding: var(--space-8) var(--space-6);
-  border-bottom: 1px solid var(--color-intelligence-track);
+  border-bottom: 1px solid var(--color-ai-light-track);
 }
-.lab__cell:nth-child(odd) { border-right: 1px solid var(--color-intelligence-track); }
+.lab__cell:nth-child(odd) { border-right: 1px solid var(--color-ai-light-track); }
 .lab__stage { display: grid; place-items: center; flex: 1; min-height: calc(var(--size-control-lg) * 6); }
 .lab__caption { margin: var(--space-6) 0 0; font: var(--font-label-md); }
-.lab__number { font-variant-numeric: tabular-nums; color: var(--color-intelligence-on-surface-low); margin-right: var(--space-2); }
-.lab__note { margin: var(--space-1) 0 0; font: var(--font-body-sm); color: var(--color-intelligence-on-surface-low); }
+.lab__number { font-variant-numeric: tabular-nums; color: var(--color-ai-light-on-surface-low); margin-right: var(--space-2); }
+.lab__note { margin: var(--space-1) 0 0; font: var(--font-body-sm); color: var(--color-ai-light-on-surface-low); }
 
 
 @media (max-width: 800px) {

@@ -69,17 +69,17 @@ enum Lux {
         static let navActiveAccent = Color(light: (0x2E6B12, 1), dark: (0xA4EB71, 1))
         static let demoDivider = Color(light: (0x19253E, 1), dark: (0x19253E, 1))
         static let demoOnDivider = Color(light: (0xFFFFFF, 1), dark: (0xFFFFFF, 1))
-        static let intelligenceFg = Color(light: (0x2E6B12, 1), dark: (0x86EA63, 1))
-        static let intelligenceBg = Color(light: (0xF4FCEF, 1), dark: (0x16260F, 1))
-        static let intelligenceBorder = Color(light: (0x2E6B12, 1), dark: (0x86EA63, 1))
-        static let intelligenceSurface = Color(light: (0xFFFFFF, 1), dark: (0x02050B, 1))
-        static let intelligenceOnSurface = Color(light: (0x011131, 1), dark: (0xFFFFFF, 1))
-        static let intelligenceOnSurfaceLow = Color(light: (0x5F646B, 1), dark: (0xCFD0D3, 1))
-        static let intelligenceOnGradient = Color(light: (0x011131, 1), dark: (0x011131, 1))
-        static let intelligenceGlint = Color(light: (0xFFFFFF, 1), dark: (0xFFFFFF, 1))
-        static let intelligenceDot = Color(light: (0x858A91, 1), dark: (0x8A919E, 1))
-        static let intelligenceTrack = Color(light: (0xE6EAF0, 1), dark: (0xFFFFFF, 0.1))
-        static let intelligenceRaised = Color(light: (0xF9FAFC, 1), dark: (0x011131, 1))
+        static let aiLightFg = Color(light: (0x2E6B12, 1), dark: (0x86EA63, 1))
+        static let aiLightBg = Color(light: (0xF4FCEF, 1), dark: (0x16260F, 1))
+        static let aiLightBorder = Color(light: (0x2E6B12, 1), dark: (0x86EA63, 1))
+        static let aiLightSurface = Color(light: (0xFFFFFF, 1), dark: (0x02050B, 1))
+        static let aiLightOnSurface = Color(light: (0x011131, 1), dark: (0xFFFFFF, 1))
+        static let aiLightOnSurfaceLow = Color(light: (0x5F646B, 1), dark: (0xCFD0D3, 1))
+        static let aiLightOnGradient = Color(light: (0x011131, 1), dark: (0x011131, 1))
+        static let aiLightGlint = Color(light: (0xFFFFFF, 1), dark: (0xFFFFFF, 1))
+        static let aiLightDot = Color(light: (0x858A91, 1), dark: (0x8A919E, 1))
+        static let aiLightTrack = Color(light: (0xE6EAF0, 1), dark: (0xFFFFFF, 0.1))
+        static let aiLightRaised = Color(light: (0xF9FAFC, 1), dark: (0x011131, 1))
         static let fieldOutline = Color(light: (0x858A91, 1), dark: (0x8A919E, 1))
         static let fieldOutlineFocus = Color(light: (0x0853B6, 1), dark: (0x5C98F4, 1))
         static let fieldLabel = Color(light: (0x5F646B, 1), dark: (0xCFD0D3, 1))
@@ -95,14 +95,14 @@ enum Lux {
         static let glassWarning = Color(light: (0x6B3B00, 0.1), dark: (0xFFD54A, 0.16))
         static let glassCritical = Color(light: (0xC40326, 0.08), dark: (0xE88383, 0.16))
         static let glassAdvice = Color(light: (0x4E2F89, 0.1), dark: (0xAEA1DA, 0.16))
-        static let glassIntelligence = Color(light: (0x2E6B12, 0.1), dark: (0xC9A2FF, 0.16))
+        static let glassAiLight = Color(light: (0x2E6B12, 0.1), dark: (0xC9A2FF, 0.16))
         static let glassLightNeutral = Color(light: (0xE8EAEC, 1), dark: (0xCFD0D3, 0.12))
         static let glassLightInfo = Color(light: (0xD0E5F5, 1), dark: (0x86B1D0, 0.16))
         static let glassLightSuccess = Color(light: (0xD7EED5, 1), dark: (0x7EBA7A, 0.16))
         static let glassLightWarning = Color(light: (0xF5EDD0, 1), dark: (0xFFD54A, 0.16))
         static let glassLightCritical = Color(light: (0xFFD9E0, 1), dark: (0xE88383, 0.16))
         static let glassLightAdvice = Color(light: (0xE8DFF5, 1), dark: (0xAEA1DA, 0.16))
-        static let glassLightIntelligence = Color(light: (0xE0EED8, 1), dark: (0xC9A2FF, 0.16))
+        static let glassLightAiLight = Color(light: (0xE0EED8, 1), dark: (0xC9A2FF, 0.16))
         static let overlay = Color(light: (0x71757A, 0.64), dark: (0x000D24, 0.8))
         /// iOS only.
         static let tint = Color(light: (0x0853B6, 1), dark: (0x8DB9FC, 1))
@@ -183,12 +183,12 @@ enum Lux {
         static let effectSparkle: TimeInterval = 4.8
         static let effectDrift: TimeInterval = 14
         static let effectRotate: TimeInterval = 6
-        static let intelligenceReveal: TimeInterval = 0.32
-        static let intelligenceStagger: TimeInterval = 0.08
-        static let intelligencePulse: TimeInterval = 1.6
-        static let intelligenceScan: TimeInterval = 2.4
-        static let intelligenceSweep: TimeInterval = 1.4
-        static let intelligenceOrbit: TimeInterval = 3.2
+        static let aiLightReveal: TimeInterval = 0.32
+        static let aiLightStagger: TimeInterval = 0.08
+        static let aiLightPulse: TimeInterval = 1.6
+        static let aiLightScan: TimeInterval = 2.4
+        static let aiLightSweep: TimeInterval = 1.4
+        static let aiLightOrbit: TimeInterval = 3.2
         static let pressScale: Double = 0.98
     }
 }

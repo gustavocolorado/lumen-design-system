@@ -12,13 +12,8 @@ type StatCardProps = {
   valueSuffix?: string;
   /** A line under the value: an account, a comparison, a Tag. */
   meta?: ReactNode;
-  /**
-   * accent: the one number the page is about, on Lumen blue (the 10% of 60/30/10, same as the primary action).
-   * One per page at most.
-   */
-  tone?: "default" | "accent";
-  /** The insight card look (grid, halo, sparkles). Use it on a dark theme scope, like the Home row. */
-  insight?: CardInsight;
+  /** The insight card look (grid, halo, sparkles), always on. It follows the page's theme, like the Home row. */
+  insight: CardInsight;
   /** Top right of an insight card, e.g. a glass Tag. */
   aside?: ReactNode;
   /** Under the value, e.g. a ProgressBar. */
@@ -28,13 +23,13 @@ type StatCardProps = {
 };
 
 /** Molecule, new in Lux (Home used one-off boxes). A key number with its label and context. */
-export function StatCard({ label, value, valueSuffix, meta, tone = "default", insight, aside, footer, actions }: StatCardProps) {
+export function StatCard({ label, value, valueSuffix, meta, insight, aside, footer, actions }: StatCardProps) {
   return (
     <Card
       as="section"
-      variant={insight ? "insight" : "default"}
+      variant="insight"
       insight={insight}
-      className={cx("stat-card", `stat-card--${tone}`, insight && "stat-card--insight")}
+      className={cx("stat-card", "stat-card--insight")}
       aria-label={label}
     >
       <div className="stat-card__head">

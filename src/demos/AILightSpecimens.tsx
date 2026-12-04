@@ -4,10 +4,10 @@ import processing from "../../data/ocr/processing.json";
 import { Button, ConfidenceMarker, Halo, Input, type ButtonVariant } from "../components/atoms";
 import { Field } from "../components/molecules";
 import { Banner, ReadingRing } from "../components/organisms";
-import "./IntelligenceSpecimens.css";
+import "./AILightSpecimens.css";
 
 /*
- * The four "Luz de IA" moments as live demos, shared by the exploration page (#/intelligence)
+ * The four "Luz de IA" moments as live demos, shared by the exploration page (#/ai-light)
  * and the component catalog. Components take their colors from the theme scope they sit in;
  * only the button variants change, because inverse buttons exist for dark surfaces.
  */
@@ -25,7 +25,7 @@ export function BannerSpecimen({ tone }: { tone: Tone }) {
     <div className="ai-demo__stack">
       <Banner
         key={run}
-        variant="intelligence"
+        variant="aiLight"
         title="Lumen clasificó 128 gastos"
         description="Revisa las 6 sugerencias pendientes."
         actions={<Button variant={variants[tone].medium}>Revisar</Button>}
@@ -80,11 +80,11 @@ export function FieldSpecimen({ tone }: { tone: Tone }) {
     <div className="ai-demo__field">
       <Field
         label="RFC del proveedor"
-        intelligence={confirmed ? undefined : "suggested"}
+        aiLight={confirmed ? undefined : "suggested"}
         labelAddon={<ConfidenceMarker provenance={confirmed ? "confirmed" : "suggested"} />}
         helper={confirmed ? "Confirmaste el RFC." : "Lumen lo tomó de tus proveedores: Transportes Cerro Alto."}
       >
-        {(p) => <Input {...p} defaultValue="TCA210407Q52" status={confirmed ? "default" : "intelligence"} />}
+        {(p) => <Input {...p} defaultValue="TCA210407Q52" status={confirmed ? "default" : "aiLight"} />}
       </Field>
       <div className="ai-demo__row">
         <Button variant={variants[tone].medium} size="sm" onClick={() => setConfirmed((c) => !c)}>
@@ -114,7 +114,7 @@ export function ApplySpecimen() {
   return (
     <div className="ai-demo__stack">
       <Halo shape="pill" mode="orbit" glow>
-        <Button variant="intelligence" size="lg" iconStart={state === "done" ? Check : undefined} onClick={apply} aria-disabled={state === "working"}>
+        <Button variant="aiLight" size="lg" iconStart={state === "done" ? Check : undefined} onClick={apply} aria-disabled={state === "working"}>
           {state === "idle" && "Aplicar 6 sugerencias"}
           {state === "working" && "Aplicando…"}
           {state === "done" && "6 sugerencias aplicadas"}

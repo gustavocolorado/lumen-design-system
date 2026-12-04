@@ -49,11 +49,11 @@
 /* sweep: one turn that slows as it lands, then the beam fades and the quiet ring stays. */
 .halo--sweep .halo__trail {
   opacity: 0;
-  animation: halo-fade var(--motion-intelligence-sweep) var(--motion-easing-standard) backwards;
+  animation: halo-fade var(--motion-ai-light-sweep) var(--motion-easing-standard) backwards;
   animation-delay: var(--halo-delay, 0ms);
 }
 .halo--sweep .halo__beam {
-  animation: halo-turn var(--motion-intelligence-sweep) var(--motion-easing-travel) backwards;
+  animation: halo-turn var(--motion-ai-light-sweep) var(--motion-easing-travel) backwards;
   animation-delay: var(--halo-delay, 0ms);
 }
 @keyframes halo-fade {
@@ -66,8 +66,8 @@
 }
 
 /* orbit: the AI is working. Linear and endless, so it reads as "in progress", not as an event. */
-.halo--orbit .halo__beam { animation: halo-orbit var(--motion-intelligence-orbit) linear infinite; }
-.halo--orbit .halo__glow { animation: halo-breathe var(--motion-intelligence-pulse) var(--motion-easing-standard) infinite alternate; }
+.halo--orbit .halo__beam { animation: halo-orbit var(--motion-ai-light-orbit) linear infinite; }
+.halo--orbit .halo__glow { animation: halo-breathe var(--motion-ai-light-pulse) var(--motion-easing-standard) infinite alternate; }
 @keyframes halo-orbit {
   from { transform: translate(-50%, -50%) rotate(0deg); }
   to { transform: translate(-50%, -50%) rotate(360deg); }

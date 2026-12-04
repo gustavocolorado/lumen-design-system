@@ -4,7 +4,7 @@ Status: proposal. Nothing is installed or built yet.
 
 ## What
 
-An orb that replaces the spinner whenever Lumen (the AI) is working. It is a small, living sphere of light: it says "the AI is doing something" without a generic loading icon, and it reuses the brand's intelligence gradient so it reads as Lumen and nothing else.
+An orb that replaces the spinner whenever Lumen (the AI) is working. It is a small, living sphere of light: it says "the AI is doing something" without a generic loading icon, and it reuses the brand's aiLight gradient so it reads as Lumen and nothing else.
 
 Reference: the Orb effect from libraries.dev (`thinking-orbs`). It has nine states, a size scale of 64 (chat avatar) and 20 (inline text), and `speed`, `dark` and `paused` props. It has zero runtime dependencies and needs React 18 or newer. This project uses React 19.3.1, so the requirement is met.
 
@@ -28,8 +28,8 @@ The other states (`working`, `solving`, `listening`, `weaving`, `shaping`) are n
 
 ## Tokens and color
 
-- Color comes from the intelligence gradient already in `tokens/tokens.json` (`brand.intelligenceStart`, `brand.intelligenceEnd`, `brand.intelligenceFlat`) through semantic tokens, never hex.
-- The library ships its own palette. Before it lands, its colors must be replaced by the `intelligence.*` semantic tokens, and the contrast pairs checked (4.5:1 text, 3:1 non-text UI).
+- Color comes from the aiLight gradient already in `tokens/tokens.json` (`brand.aiLightStart`, `brand.aiLightEnd`, `brand.aiLightFlat`) through semantic tokens, never hex.
+- The library ships its own palette. Before it lands, its colors must be replaced by the `aiLight.*` semantic tokens, and the contrast pairs checked (4.5:1 text, 3:1 non-text UI).
 - `dark` is driven by the app's theme (`data-theme`), not by `prefers-color-scheme`.
 
 ## Accessibility (WCAG 2.2 AA)
@@ -43,7 +43,7 @@ The other states (`working`, `solving`, `listening`, `weaving`, `shaping`) are n
 
 1. Verify the library's license and that it fits Lux's dependency policy. Not verified yet.
 2. Install `thinking-orbs` and wrap it in `src/components/atoms/LumenOrb/`, with a spec in `components/lumen-orb.md`.
-3. Map the wrapper's colors to `intelligence.*` tokens and check contrast.
+3. Map the wrapper's colors to `aiLight.*` tokens and check contrast.
 4. Replace the spinner in the invoice flow, then check keyboard, reduced motion and the 20 px size in the catalog.
 5. `npm run build` and tests before the commit.
 

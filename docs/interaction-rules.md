@@ -45,7 +45,7 @@ Status values: **enforced** (the component does it), **convention** (screens mus
 ### R7. Targets are at least 24 × 24 px
 - **Rule:** every interactive control has a target of at least 24 × 24 px. Icon-only buttons use 32 or 40 px.
 - **Why:** WCAG 2.2 AA (2.5.8). A smaller glyph is fine if its target stays large (see `size.icon.xs`).
-- **Where:** `IconButton.tsx`, `IntelligenceCard.css` (the 12 px pause glyph inside a 24 px target).
+- **Where:** `IconButton.tsx`, `AILightCard.css` (the 12 px pause glyph inside a 24 px target).
 - **Status:** enforced for the components listed; to verify for the rest.
 
 ## Focus and keyboard
@@ -106,7 +106,7 @@ Status values: **enforced** (the component does it), **convention** (screens mus
 - **Where:** `PayInvoice.tsx` (the unreadable and invalid states).
 - **Status:** enforced in the flow; convention for future screens (`brand/voice-and-tone.md`).
 
-## Motion and Intelligence
+## Motion and AI light
 
 ### R16. Motion respects reduced motion, and the site has its own switch
 - **Rule:** motion uses `motion.*` tokens. Reduced motion means an instant change, with no delay. It applies when either the system asks for it (`prefers-reduced-motion`) or the site's switch "Reducir movimiento" is on. The switch sits inside the product side navigation's Configuración group. The switch starts from the system setting; a click makes an explicit choice, saved on the device.
@@ -115,7 +115,7 @@ Status values: **enforced** (the component does it), **convention** (screens mus
 - **Status:** enforced. Verified in the browser: the switch changes the setting and the transitions; `Count` shows its value at first paint under reduced motion.
 
 ### R17. Lumen's light has one meaning per state
-- **Rule:** a beam (one pass of light) marks a value Lumen just read. A lit ring marks a value Lumen suggests and waits for the user to confirm. The ring stops at focus, and focus stays in the Intelligence color family.
+- **Rule:** a beam (one pass of light) marks a value Lumen just read. A lit ring marks a value Lumen suggests and waits for the user to confirm. The ring stops at focus, and focus stays in the AI light color family.
 - **Why:** the user must tell "read" from "suggested" without a label.
 - **Where:** `Field.css` (the Luz de IA standard), `Halo.tsx` (`ring` off for one-time cues).
 - **Status:** enforced in `Field`; to verify with the flow's review step.

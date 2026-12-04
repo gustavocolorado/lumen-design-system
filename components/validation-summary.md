@@ -4,7 +4,7 @@ The review's table of contents: what Lumen read well, what needs a look and what
 
 ## Anatomy
 
-- Sparkle icon in `intelligence.fg`, the same as on suggestion fields. With nothing flagged, a success check.
+- Sparkle icon in `aiLight.fg`, the same as on suggestion fields. With nothing flagged, a success check.
 - Title and meta line.
 - One button per flagged field: severity icon, field label, detail and "Revisar". The row is tinted with `bg.warning` or `bg.critical`.
 

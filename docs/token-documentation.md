@@ -13,7 +13,7 @@ How the ideas in [zeroheight's token features](https://zeroheight.com/features/t
 | Link components to the tokens they use | Each iOS component file has a Composition table, kept by hand | Generate it from the code, for web too |
 | Live token tables in the docs | `#/tokens` is built from `tokens.json`, with search, aliases, platform names and iOS notes. `token-differences.md` and `contrast.md` are generated | Show each color pair's contrast in the table |
 | Warn on broken aliases, duplicate paths and wrong types | Broken references fail the build; an iOS note that points to no token does too | Validate types against a schema |
-| Find hard-coded colors in repos | A written rule, checked by hand. Known debt: a black in `IntelligenceCard.css` | A lint rule in CI |
+| Find hard-coded colors in repos | A written rule, checked by hand. Known debt: a black in `AILightCard.css` | A lint rule in CI |
 
 ## What the page doesn't cover
 
@@ -26,7 +26,7 @@ The kit is confidential. Syncing it to a third-party service needs Lumen's appro
 ## Icon size xs (12px): rule
 
 - **Token:** `size.icon.xs` = 12px (`--size-icon-xs`). It is outside the default icon scale (`sm` 16, `md` 20, `lg` 24) and exists for one job: small inline controls where the glyph must stay small.
-- **Where it is allowed:** only the small control glyphs, such as the pause toggle in `IntelligenceCard`. Do not use it for content icons, status icons or buttons with labels.
+- **Where it is allowed:** only the small control glyphs, such as the pause toggle in `AILightCard`. Do not use it for content icons, status icons or buttons with labels.
 - **Glyph style:** at 12px the glyph is filled (`fill: currentColor`, `stroke: none`), not a line icon. Line icons at 12px lose their detail.
 - **Target size:** the control keeps a 24 × 24 px target, so the smaller glyph does not shrink the hit area.
 
@@ -40,4 +40,4 @@ Shadows that follow a cut-out shape are filter values (`drop-shadow`). They are 
 
 A value can be a list, to stack several drops (for example the orbit glow). `scripts/build-tokens.mjs` builds the CSS string from these parts, so changing the base color or the alpha happens in one place.
 
-Current drops: `shadow.dropElevation` (insight card elevation, used by `StatCard` and `IntelligenceCard`) and `shadow.dropGlow` (the Intelligence orbit glow). Both are reusable by any shape that is cut out.
+Current drops: `shadow.dropElevation` (insight card elevation, used by `StatCard` and `AILightCard`) and `shadow.dropGlow` (the AI light orbit glow). Both are reusable by any shape that is cut out.

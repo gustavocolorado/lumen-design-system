@@ -1,22 +1,22 @@
 /* Lumen chip: the isotype (orb, orbit and spark) and the label. Shared by the insight card and the reading progress. */
-.intelligence-chip { display: inline-flex; align-items: center; gap: var(--space-2); font: var(--font-label-md); color: var(--color-fg-high-emphasis); }
+.ai-light-chip { display: inline-flex; align-items: center; gap: var(--space-2); font: var(--font-label-md); color: var(--color-fg-high-emphasis); }
 
 /* The isotype as a mask, so its color comes from a token and it follows the theme scope it sits in. */
-.intelligence-chip__mark {
+.ai-light-chip__mark {
   flex: none;
   width: var(--size-icon-lg);
   height: var(--size-icon-lg);
-  background: var(--color-gradient-intelligence-mark);
+  background: var(--color-gradient-ai-light-mark);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Ccircle cx='160' cy='160' r='84'/%3E%3Cpath d='M291.5 148.5A132 132 0 1 1 171.5 28.5' fill='none' stroke='%23000' stroke-width='38' stroke-linecap='round'/%3E%3Ccircle cx='253.3' cy='66.7' r='22'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Ccircle cx='160' cy='160' r='84'/%3E%3Cpath d='M291.5 148.5A132 132 0 1 1 171.5 28.5' fill='none' stroke='%23000' stroke-width='38' stroke-linecap='round'/%3E%3Ccircle cx='253.3' cy='66.7' r='22'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* The isotype alone, flat, in the Intelligence green. Same shape as the chip's mark. Decorative. */
+/* The isotype alone, flat, in the AI light green. Same shape as the chip's mark. Decorative. */
 .lumen-spark {
   flex: none;
   width: var(--size-icon-sm);
   height: var(--size-icon-sm);
-  background: var(--color-intelligence-fg);
+  background: var(--color-ai-light-fg);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Ccircle cx='160' cy='160' r='84'/%3E%3Cpath d='M291.5 148.5A132 132 0 1 1 171.5 28.5' fill='none' stroke='%23000' stroke-width='38' stroke-linecap='round'/%3E%3Ccircle cx='253.3' cy='66.7' r='22'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Ccircle cx='160' cy='160' r='84'/%3E%3Cpath d='M291.5 148.5A132 132 0 1 1 171.5 28.5' fill='none' stroke='%23000' stroke-width='38' stroke-linecap='round'/%3E%3Ccircle cx='253.3' cy='66.7' r='22'/%3E%3C/svg%3E") center / contain no-repeat;
 }

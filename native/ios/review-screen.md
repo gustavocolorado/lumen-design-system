@@ -27,7 +27,7 @@ Also from Lux: Spanish (Mexico) copy, `$18,336.40` and `05 nov 2026` formats, th
 
 **Typography is brand.** DM Sans (titles) and Inter (text) carry into the native screen with web's sizes and weights, and scale with Dynamic Type. System chrome (status bar, keyboard, pickers, dialogs) stays in SF.
 
-**The Lumen chip.** On iOS the summary opens with the "Lumen" chip and its sparkle. It's reserved for this kind of suggestion, so the person knows Lumen is the one asking. Web's summary shows the sparkle alone, in `intelligence.fg`; the title, meta line and order are the same.
+**The Lumen chip.** On iOS the summary opens with the "Lumen" chip and its sparkle. It's reserved for this kind of suggestion, so the person knows Lumen is the one asking. Web's summary shows the sparkle alone, in `aiLight.fg`; the title, meta line and order are the same.
 
 **Actions.** "Cancelar" lives in the navigation bar and "Continuar al pago" is the single primary action, pinned at the bottom. Web places the same pair in one row, secondary left and primary right.
 

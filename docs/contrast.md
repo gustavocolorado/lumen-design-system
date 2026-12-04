@@ -34,16 +34,16 @@ WCAG 2.2 AA: text 4.5:1 (1.4.3), large text 3:1, non-text UI 3:1 (1.4.11). A gra
 | light | `fg.advice` | `bg.surface` | text 4.5:1 | #4E2F89 on #FFFFFF | **10.04** | Pass |
 | light | `nav.fg` | `nav.bg` | text 4.5:1 | #011131 on #FFFFFF | **18.65** | Pass |
 | light | `nav.fgLow` | `nav.bg` | text 4.5:1 | #5F646B on #FFFFFF | **5.96** | Pass |
-| light | `intelligence.fg` | `bg.base` | text 4.5:1 | #2E6B12 on #F3F5F8 | **5.96** | Pass |
-| light | `intelligence.fg` | `bg.surface` | text 4.5:1 | #2E6B12 on #FFFFFF | **6.51** | Pass |
-| light | `intelligence.fg` | `intelligence.bg` | text 4.5:1 | #2E6B12 on #F4FCEF | **6.20** | Pass |
-| light | `intelligence.onSurface` | `intelligence.surface` | text 4.5:1 | #011131 on #FFFFFF | **18.65** | Pass |
-| light | `intelligence.onSurface` | `intelligence.raised` | text 4.5:1 | #011131 on #F9FAFC | **17.86** | Pass |
-| light | `intelligence.dot` | `bg.surface` | ui 3:1 | #858A91 on #FFFFFF | **3.48** | Pass |
-| light | `intelligence.dot` | `bg.base` | ui 3:1 | #858A91 on #F3F5F8 | **3.18** | Pass |
-| light | `intelligence.border` | `bg.surface` | ui 3:1 | #2E6B12 on #FFFFFF | **6.51** | Pass |
-| light | `intelligence.border` | `bg.base` | ui 3:1 | #2E6B12 on #F3F5F8 | **5.96** | Pass |
-| light | `intelligence.border` | `intelligence.bg` | ui 3:1 | #2E6B12 on #F4FCEF | **6.20** | Pass |
+| light | `aiLight.fg` | `bg.base` | text 4.5:1 | #2E6B12 on #F3F5F8 | **5.96** | Pass |
+| light | `aiLight.fg` | `bg.surface` | text 4.5:1 | #2E6B12 on #FFFFFF | **6.51** | Pass |
+| light | `aiLight.fg` | `aiLight.bg` | text 4.5:1 | #2E6B12 on #F4FCEF | **6.20** | Pass |
+| light | `aiLight.onSurface` | `aiLight.surface` | text 4.5:1 | #011131 on #FFFFFF | **18.65** | Pass |
+| light | `aiLight.onSurface` | `aiLight.raised` | text 4.5:1 | #011131 on #F9FAFC | **17.86** | Pass |
+| light | `aiLight.dot` | `bg.surface` | ui 3:1 | #858A91 on #FFFFFF | **3.48** | Pass |
+| light | `aiLight.dot` | `bg.base` | ui 3:1 | #858A91 on #F3F5F8 | **3.18** | Pass |
+| light | `aiLight.border` | `bg.surface` | ui 3:1 | #2E6B12 on #FFFFFF | **6.51** | Pass |
+| light | `aiLight.border` | `bg.base` | ui 3:1 | #2E6B12 on #F3F5F8 | **5.96** | Pass |
+| light | `aiLight.border` | `aiLight.bg` | ui 3:1 | #2E6B12 on #F4FCEF | **6.20** | Pass |
 | light | `border.control` | `bg.base` | ui 3:1 | #858A91 on #F3F5F8 | **3.18** | Pass |
 | light | `border.control` | `bg.surface` | ui 3:1 | #858A91 on #FFFFFF | **3.48** | Pass |
 | light | `border.focus` | `bg.base` | ui 3:1 | #00449D on #F3F5F8 | **8.31** | Pass |
@@ -57,8 +57,8 @@ WCAG 2.2 AA: text 4.5:1 (1.4.3), large text 3:1, non-text UI 3:1 (1.4.11). A gra
 | light | `destructive.onDestructive` | `destructive.hover` | text 4.5:1 | #FFFFFF on #890619 | **9.98** | Pass |
 | light | `inverse.fg` | `inverse.bg` | text 4.5:1 | #011131 on #FFFFFF | **18.65** | Pass |
 | light | `inverse.fg` | `inverse.hover` | text 4.5:1 | #011131 on #F3F3F4 | **16.82** | Pass |
-| light | `intelligence.onSurfaceLow` | `intelligence.surface` | text 4.5:1 | #5F646B on #FFFFFF | **5.96** | Pass |
-| light | `intelligence.onSurfaceLow` | `intelligence.raised` | text 4.5:1 | #5F646B on #F9FAFC | **5.71** | Pass |
+| light | `aiLight.onSurfaceLow` | `aiLight.surface` | text 4.5:1 | #5F646B on #FFFFFF | **5.96** | Pass |
+| light | `aiLight.onSurfaceLow` | `aiLight.raised` | text 4.5:1 | #5F646B on #F9FAFC | **5.71** | Pass |
 | light | `fg.onInverse` | `bg.inverse` | text 4.5:1 | #FFFFFF on #13171C | **17.99** | Pass |
 | light | `chart.bar` | `bg.surface` | ui 3:1 | #3F80E8 on #FFFFFF | **3.84** | Pass |
 | light | `chart.barActive` | `bg.surface` | ui 3:1 | #011131 on #FFFFFF | **18.65** | Pass |
@@ -67,24 +67,24 @@ WCAG 2.2 AA: text 4.5:1 (1.4.3), large text 3:1, non-text UI 3:1 (1.4.11). A gra
 | light | `accent.fgLow` | `accent.surface` | text 4.5:1 | #DBE9FE on #0853B6 | **5.85** | Pass |
 | light | `field.outline` | `bg.base` | ui 3:1 | #858A91 on #F3F5F8 | **3.18** | Pass |
 | light | `field.outline` | `bg.surface` | ui 3:1 | #858A91 on #FFFFFF | **3.48** | Pass |
-| light | `field.outline` | `intelligence.bg` | ui 3:1 | #858A91 on #F4FCEF | **3.31** | Pass |
+| light | `field.outline` | `aiLight.bg` | ui 3:1 | #858A91 on #F4FCEF | **3.31** | Pass |
 | light | `field.outlineHover` | `bg.base` | ui 3:1 | #011131 on #F3F5F8 | **17.08** | Pass |
 | light | `field.outlineHover` | `bg.surface` | ui 3:1 | #011131 on #FFFFFF | **18.65** | Pass |
-| light | `field.outlineHover` | `intelligence.bg` | ui 3:1 | #011131 on #F4FCEF | **17.78** | Pass |
+| light | `field.outlineHover` | `aiLight.bg` | ui 3:1 | #011131 on #F4FCEF | **17.78** | Pass |
 | light | `field.outlineFocus` | `bg.base` | ui 3:1 | #0853B6 on #F3F5F8 | **6.58** | Pass |
 | light | `field.outlineFocus` | `bg.surface` | ui 3:1 | #0853B6 on #FFFFFF | **7.18** | Pass |
-| light | `field.outlineFocus` | `intelligence.bg` | ui 3:1 | #0853B6 on #F4FCEF | **6.85** | Pass |
+| light | `field.outlineFocus` | `aiLight.bg` | ui 3:1 | #0853B6 on #F4FCEF | **6.85** | Pass |
 | light | `field.label` | `bg.base` | text 4.5:1 | #5F646B on #F3F5F8 | **5.46** | Pass |
 | light | `field.label` | `bg.surface` | text 4.5:1 | #5F646B on #FFFFFF | **5.96** | Pass |
-| light | `field.label` | `intelligence.bg` | text 4.5:1 | #5F646B on #F4FCEF | **5.68** | Pass |
+| light | `field.label` | `aiLight.bg` | text 4.5:1 | #5F646B on #F4FCEF | **5.68** | Pass |
 | light | `field.labelFocus` | `bg.base` | text 4.5:1 | #0853B6 on #F3F5F8 | **6.58** | Pass |
 | light | `field.labelFocus` | `bg.surface` | text 4.5:1 | #0853B6 on #FFFFFF | **7.18** | Pass |
-| light | `field.labelFocus` | `intelligence.bg` | text 4.5:1 | #0853B6 on #F4FCEF | **6.85** | Pass |
+| light | `field.labelFocus` | `aiLight.bg` | text 4.5:1 | #0853B6 on #F4FCEF | **6.85** | Pass |
 | light | `field.value` | `bg.surface` | text 4.5:1 | #011131 on #FFFFFF | **18.65** | Pass |
-| light | `field.value` | `intelligence.bg` | text 4.5:1 | #011131 on #F4FCEF | **17.78** | Pass |
+| light | `field.value` | `aiLight.bg` | text 4.5:1 | #011131 on #F4FCEF | **17.78** | Pass |
 | light | `tonal.fg` | `tonal.bg` | text 4.5:1 | #003580 on #EEF4FF | **10.44** | Pass |
 | light | `tonal.fg` | `tonal.bgHover` | text 4.5:1 | #003580 on #DBE9FE | **9.39** | Pass |
-| light | `intelligence.onGradient` | `gradient.intelligenceMark` | ui 3:1 | #011131 on #FFD54A → #86EA63 → #AAC2FE | **10.53** | Pass |
+| light | `aiLight.onGradient` | `gradient.aiLightMark` | ui 3:1 | #011131 on #FFD54A → #86EA63 → #AAC2FE | **10.53** | Pass |
 | light | `selection.base` | `bg.highlight` | ui 3:1 | #0853B6 on #F3F5F8 | **6.58** | Pass |
 | dark | `fg.highEmphasis` | `bg.base` | text 4.5:1 | #FFFFFF on #000D24 | **19.39** | Pass |
 | dark | `fg.highEmphasis` | `bg.surface` | text 4.5:1 | #FFFFFF on #0D182D | **17.71** | Pass |
@@ -112,17 +112,17 @@ WCAG 2.2 AA: text 4.5:1 (1.4.3), large text 3:1, non-text UI 3:1 (1.4.11). A gra
 | dark | `fg.advice` | `bg.surface` | text 4.5:1 | #AEA1DA on #0D182D | **7.51** | Pass |
 | dark | `nav.fg` | `nav.bg` | text 4.5:1 | #FFFFFF on #011131 | **18.65** | Pass |
 | dark | `nav.fgLow` | `nav.bg` | text 4.5:1 | #8A919E on #011131 | **5.88** | Pass |
-| dark | `intelligence.fg` | `bg.base` | text 4.5:1 | #86EA63 on #000D24 | **12.89** | Pass |
-| dark | `intelligence.fg` | `bg.surface` | text 4.5:1 | #86EA63 on #0D182D | **11.78** | Pass |
-| dark | `intelligence.fg` | `intelligence.bg` | text 4.5:1 | #86EA63 on #16260F | **10.59** | Pass |
-| dark | `intelligence.onSurface` | `intelligence.surface` | text 4.5:1 | #FFFFFF on #02050B | **20.41** | Pass |
-| dark | `intelligence.onSurface` | `intelligence.raised` | text 4.5:1 | #FFFFFF on #011131 | **18.65** | Pass |
-| dark | `gradient.intelligence` | `intelligence.surface` | ui 3:1 | #FFD54A → #86EA63 → #AAC2FE → #5C98F4 on #02050B | **7.05** | Pass |
-| dark | `intelligence.dot` | `bg.surface` | ui 3:1 | #8A919E on #0D182D | **5.59** | Pass |
-| dark | `intelligence.dot` | `bg.base` | ui 3:1 | #8A919E on #000D24 | **6.12** | Pass |
-| dark | `intelligence.border` | `bg.surface` | ui 3:1 | #86EA63 on #0D182D | **11.78** | Pass |
-| dark | `intelligence.border` | `bg.base` | ui 3:1 | #86EA63 on #000D24 | **12.89** | Pass |
-| dark | `intelligence.border` | `intelligence.bg` | ui 3:1 | #86EA63 on #16260F | **10.59** | Pass |
+| dark | `aiLight.fg` | `bg.base` | text 4.5:1 | #86EA63 on #000D24 | **12.89** | Pass |
+| dark | `aiLight.fg` | `bg.surface` | text 4.5:1 | #86EA63 on #0D182D | **11.78** | Pass |
+| dark | `aiLight.fg` | `aiLight.bg` | text 4.5:1 | #86EA63 on #16260F | **10.59** | Pass |
+| dark | `aiLight.onSurface` | `aiLight.surface` | text 4.5:1 | #FFFFFF on #02050B | **20.41** | Pass |
+| dark | `aiLight.onSurface` | `aiLight.raised` | text 4.5:1 | #FFFFFF on #011131 | **18.65** | Pass |
+| dark | `gradient.aiLight` | `aiLight.surface` | ui 3:1 | #FFD54A → #86EA63 → #AAC2FE → #5C98F4 on #02050B | **7.05** | Pass |
+| dark | `aiLight.dot` | `bg.surface` | ui 3:1 | #8A919E on #0D182D | **5.59** | Pass |
+| dark | `aiLight.dot` | `bg.base` | ui 3:1 | #8A919E on #000D24 | **6.12** | Pass |
+| dark | `aiLight.border` | `bg.surface` | ui 3:1 | #86EA63 on #0D182D | **11.78** | Pass |
+| dark | `aiLight.border` | `bg.base` | ui 3:1 | #86EA63 on #000D24 | **12.89** | Pass |
+| dark | `aiLight.border` | `aiLight.bg` | ui 3:1 | #86EA63 on #16260F | **10.59** | Pass |
 | dark | `border.control` | `bg.base` | ui 3:1 | #8A919E on #000D24 | **6.12** | Pass |
 | dark | `border.control` | `bg.surface` | ui 3:1 | #8A919E on #0D182D | **5.59** | Pass |
 | dark | `border.focus` | `bg.base` | ui 3:1 | #5C98F4 on #000D24 | **6.70** | Pass |
@@ -138,38 +138,38 @@ WCAG 2.2 AA: text 4.5:1 (1.4.3), large text 3:1, non-text UI 3:1 (1.4.11). A gra
 | dark | `inverse.fg` | `inverse.bg` | text 4.5:1 | #011131 on #FFFFFF | **18.65** | Pass |
 | dark | `inverse.fg` | `inverse.hover` | text 4.5:1 | #011131 on #F3F3F4 | **16.82** | Pass |
 | dark | `inverse.border` | `nav.bg` | ui 3:1 | #8A919E on #011131 | **5.88** | Pass |
-| dark | `inverse.border` | `intelligence.surface` | ui 3:1 | #8A919E on #02050B | **6.44** | Pass |
+| dark | `inverse.border` | `aiLight.surface` | ui 3:1 | #8A919E on #02050B | **6.44** | Pass |
 | dark | `inverse.bg` | `nav.bg` | ui 3:1 | #FFFFFF on #011131 | **18.65** | Pass |
-| dark | `inverse.bg` | `intelligence.surface` | ui 3:1 | #FFFFFF on #02050B | **20.41** | Pass |
-| dark | `intelligence.onSurfaceLow` | `intelligence.surface` | text 4.5:1 | #CFD0D3 on #02050B | **13.23** | Pass |
-| dark | `intelligence.onSurfaceLow` | `intelligence.raised` | text 4.5:1 | #CFD0D3 on #011131 | **12.09** | Pass |
+| dark | `inverse.bg` | `aiLight.surface` | ui 3:1 | #FFFFFF on #02050B | **20.41** | Pass |
+| dark | `aiLight.onSurfaceLow` | `aiLight.surface` | text 4.5:1 | #CFD0D3 on #02050B | **13.23** | Pass |
+| dark | `aiLight.onSurfaceLow` | `aiLight.raised` | text 4.5:1 | #CFD0D3 on #011131 | **12.09** | Pass |
 | dark | `fg.onInverse` | `bg.inverse` | text 4.5:1 | #011131 on #F3F5F8 | **17.08** | Pass |
 | dark | `chart.bar` | `bg.surface` | ui 3:1 | #5C98F4 on #0D182D | **6.12** | Pass |
 | dark | `chart.barActive` | `bg.surface` | ui 3:1 | #86EA63 on #0D182D | **11.78** | Pass |
 | dark | `accent.fg` | `accent.surface` | text 4.5:1 | #011131 on #5C98F4 | **6.44** | Pass |
 | dark | `accent.onHighlight` | `accent.highlight` | text 4.5:1 | #011131 on #86EA63 | **12.40** | Pass |
 | dark | `accent.fgLow` | `accent.surface` | text 4.5:1 | #0D182D on #5C98F4 | **6.12** | Pass |
-| dark | `intelligence.onSurface` | `gradient.stage` | text 4.5:1 | #FFFFFF on #003580 → #011131 | **11.53** | Pass |
-| dark | `intelligence.onSurfaceLow` | `gradient.stage` | text 4.5:1 | #CFD0D3 on #003580 → #011131 | **7.48** | Pass |
+| dark | `aiLight.onSurface` | `gradient.stage` | text 4.5:1 | #FFFFFF on #003580 → #011131 | **11.53** | Pass |
+| dark | `aiLight.onSurfaceLow` | `gradient.stage` | text 4.5:1 | #CFD0D3 on #003580 → #011131 | **7.48** | Pass |
 | dark | `primary.base` | `gradient.stage` | ui 3:1 | #86EA63 on #003580 → #011131 | **7.67** | Pass |
 | dark | `field.outline` | `bg.base` | ui 3:1 | #8A919E on #000D24 | **6.12** | Pass |
 | dark | `field.outline` | `bg.surface` | ui 3:1 | #8A919E on #0D182D | **5.59** | Pass |
-| dark | `field.outline` | `intelligence.bg` | ui 3:1 | #8A919E on #16260F | **5.03** | Pass |
+| dark | `field.outline` | `aiLight.bg` | ui 3:1 | #8A919E on #16260F | **5.03** | Pass |
 | dark | `field.outlineHover` | `bg.base` | ui 3:1 | #CFD0D3 on #000D24 | **12.57** | Pass |
 | dark | `field.outlineHover` | `bg.surface` | ui 3:1 | #CFD0D3 on #0D182D | **11.48** | Pass |
-| dark | `field.outlineHover` | `intelligence.bg` | ui 3:1 | #CFD0D3 on #16260F | **10.33** | Pass |
+| dark | `field.outlineHover` | `aiLight.bg` | ui 3:1 | #CFD0D3 on #16260F | **10.33** | Pass |
 | dark | `field.outlineFocus` | `bg.base` | ui 3:1 | #5C98F4 on #000D24 | **6.70** | Pass |
 | dark | `field.outlineFocus` | `bg.surface` | ui 3:1 | #5C98F4 on #0D182D | **6.12** | Pass |
-| dark | `field.outlineFocus` | `intelligence.bg` | ui 3:1 | #5C98F4 on #16260F | **5.50** | Pass |
+| dark | `field.outlineFocus` | `aiLight.bg` | ui 3:1 | #5C98F4 on #16260F | **5.50** | Pass |
 | dark | `field.label` | `bg.base` | text 4.5:1 | #CFD0D3 on #000D24 | **12.57** | Pass |
 | dark | `field.label` | `bg.surface` | text 4.5:1 | #CFD0D3 on #0D182D | **11.48** | Pass |
-| dark | `field.label` | `intelligence.bg` | text 4.5:1 | #CFD0D3 on #16260F | **10.33** | Pass |
+| dark | `field.label` | `aiLight.bg` | text 4.5:1 | #CFD0D3 on #16260F | **10.33** | Pass |
 | dark | `field.labelFocus` | `bg.base` | text 4.5:1 | #8DB9FC on #000D24 | **9.67** | Pass |
 | dark | `field.labelFocus` | `bg.surface` | text 4.5:1 | #8DB9FC on #0D182D | **8.84** | Pass |
-| dark | `field.labelFocus` | `intelligence.bg` | text 4.5:1 | #8DB9FC on #16260F | **7.95** | Pass |
+| dark | `field.labelFocus` | `aiLight.bg` | text 4.5:1 | #8DB9FC on #16260F | **7.95** | Pass |
 | dark | `field.value` | `bg.surface` | text 4.5:1 | #FFFFFF on #0D182D | **17.71** | Pass |
-| dark | `field.value` | `intelligence.bg` | text 4.5:1 | #FFFFFF on #16260F | **15.93** | Pass |
+| dark | `field.value` | `aiLight.bg` | text 4.5:1 | #FFFFFF on #16260F | **15.93** | Pass |
 | dark | `tonal.fg` | `tonal.bg` | text 4.5:1 | #DBE9FE on #000D24 | **15.79** | Pass |
 | dark | `tonal.fg` | `tonal.bgHover` | text 4.5:1 | #DBE9FE on #011A44 | **13.87** | Pass |
-| dark | `intelligence.onGradient` | `gradient.intelligenceMark` | ui 3:1 | #011131 on #FFD54A → #86EA63 → #AAC2FE | **10.53** | Pass |
+| dark | `aiLight.onGradient` | `gradient.aiLightMark` | ui 3:1 | #011131 on #FFD54A → #86EA63 → #AAC2FE | **10.53** | Pass |
 | dark | `selection.base` | `bg.highlight` | ui 3:1 | #5C98F4 on #19253E | **5.27** | Pass |

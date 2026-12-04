@@ -1,0 +1,47 @@
+/* Compact but with air: the height comes from the content, in three groups (who, what, where in the set). */
+/* Less below: the dots sit inside 24px targets, which already add 10px of air. */
+.card.ai-light-card { padding-block: var(--space-5) var(--space-3); }
+.ai-light-card .card__content { gap: var(--space-4); padding-block: 0; }
+
+.ai-light-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.ai-light-card__body { max-width: calc(100% - var(--space-24) - var(--space-10)); }
+.ai-light-card__dots {
+  /* Each dot's button keeps a 24px target (space-6) and grows with its dot, so every gap between dots
+     is the same. The row sits under the paragraph; the first dot starts exactly at the text's edge. */
+  --dot: var(--space-1);
+  --dot-pad: calc((var(--space-6) - var(--dot)) / 2);
+  display: flex;
+  align-items: center;
+  margin: var(--space-3) 0 0 calc(var(--dot-pad) * -1);
+}
+.ai-light-card__dot {
+  display: inline-flex;
+  align-items: center;
+  height: var(--space-6);
+  min-width: var(--space-6);
+  padding: 0 var(--dot-pad);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  cursor: pointer;
+}
+.ai-light-card__dot span {
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: var(--radius-pill);
+  background: var(--color-ai-light-dot);
+  transition: width var(--motion-duration-normal) var(--motion-easing-standard), background-color var(--motion-duration-normal) var(--motion-easing-standard);
+}
+.ai-light-card__dot[aria-current="true"] span { width: var(--space-3); background: var(--color-fg-high-emphasis); }
+
+.ai-light-card__title { margin: 0; font: var(--font-heading-sm); letter-spacing: var(--tracking-heading-sm); color: var(--color-fg-high-emphasis); }
+.ai-light-card__description { margin: var(--space-1) 0 0; font: var(--font-body-md); color: var(--color-fg-medium-emphasis); }
+/* Narrower, a title or paragraph can take two lines: reserve both so rotating never moves the page. */
+@media (max-width: 1023px) { .ai-light-card__title, .ai-light-card__description { min-height: 2lh; } }
+.ai-light-card__toggle { justify-content: center; padding: 0; margin-left: var(--space-1); color: var(--color-fg-medium-emphasis); }
+/* Rule: 12px (size.icon.xs) is only for these small controls, and they use filled glyphs, not line icons.
+   The glyph is solid with no stroke, so it stays legible at 12px. The target is still 24px. */
+.ai-light-card__toggle svg { width: var(--size-icon-xs); height: var(--size-icon-xs); fill: currentColor; stroke: none; }
+.ai-light-card__toggle:hover { color: var(--color-fg-high-emphasis); }
+.ai-light-card__line { display: block; animation: insight-in var(--motion-duration-slow) var(--motion-easing-standard); }
+@keyframes insight-in { from { opacity: 0; } }

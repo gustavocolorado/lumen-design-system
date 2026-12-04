@@ -7,23 +7,23 @@ import { BeforeAfter } from "./pages/BeforeAfter";
 import { Home } from "./pages/Home";
 import { Welcome } from "./pages/Welcome";
 import { IOSReview } from "./pages/IOSReview";
-import { IntelligenceLab } from "./pages/IntelligenceLab";
+import { AILightLab } from "./pages/AILightLab";
 import { PayInvoice } from "./pages/PayInvoice";
 import { FlowStage } from "./pages/FlowStage";
 import { TokensPage } from "./tokens/TokensPage";
 
-type Route = "welcome" | "components" | "tokens" | "home" | "before-after" | "intelligence" | "pay" | "stage" | "ios";
+type Route = "welcome" | "components" | "tokens" | "home" | "before-after" | "ai-light" | "pay" | "stage" | "ios";
 
 // Hash routes that start with "#/" are pages. Plain anchors belong to a page: catalog levels (#atoms) and the
 // welcome case study sections (#w-…). With no route, the site opens on Welcome.
-const catalogAnchors = ["#foundations", "#atoms", "#molecules", "#organisms", "#intelligence"];
+const catalogAnchors = ["#foundations", "#atoms", "#molecules", "#organisms", "#ai-light"];
 const readRoute = (): Route => {
   const hash = window.location.hash;
   if (hash.startsWith("#/ios")) return "ios";
   if (hash.startsWith("#/tokens")) return "tokens";
   if (hash.startsWith("#/home")) return "home";
   if (hash.startsWith("#/before-after")) return "before-after";
-  if (hash.startsWith("#/intelligence")) return "intelligence";
+  if (hash.startsWith("#/ai-light")) return "ai-light";
   if (hash.startsWith("#/pagar")) return "pay";
   if (hash.startsWith("#/flujo")) return "stage";
   if (hash.startsWith("#/components") || catalogAnchors.includes(hash)) return "components";
@@ -39,9 +39,9 @@ export function App() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  // The Intelligence exploration is designed on the dark surface, so it pins dark.
+  // The AI light exploration is designed on the dark surface, so it pins dark.
   return (
-    <ThemeProvider forced={route === "intelligence" ? "dark" : undefined}>
+    <ThemeProvider forced={route === "ai-light" ? "dark" : undefined}>
       <ToastProvider>
         <Pages route={route} />
       </ToastProvider>
@@ -90,7 +90,7 @@ function Pages({ route }: { route: Route }) {
         {route === "welcome" && <Welcome />}
         {route === "components" && <Catalog />}
         {route === "before-after" && <BeforeAfter />}
-        {route === "intelligence" && <IntelligenceLab />}
+        {route === "ai-light" && <AILightLab />}
         {route === "stage" && <FlowStage />}
         {route === "ios" && <IOSReview />}
         {route === "tokens" && <TokensPage />}

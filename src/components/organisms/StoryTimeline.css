@@ -6,7 +6,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  color: var(--color-intelligence-on-surface);
+  color: var(--color-ai-light-on-surface);
 }
 .story__beat { display: flex; flex-direction: column; gap: var(--space-1); }
 .story__bar {
@@ -14,7 +14,7 @@
   height: var(--space-1);
   margin-bottom: var(--space-3);
   border-radius: var(--radius-pill);
-  background: var(--color-intelligence-track);
+  background: var(--color-ai-light-track);
   overflow: hidden;
 }
 .story__fill {
@@ -26,14 +26,14 @@
   transition: transform var(--motion-duration-deliberate) var(--motion-easing-arrival);
 }
 .story__beat--user .story__fill { background: var(--color-primary-base); }
-.story__beat--intelligence .story__fill { background: var(--color-gradient-intelligence); box-shadow: var(--shadow-halo); }
+.story__beat--aiLight .story__fill { background: var(--color-gradient-ai-light); box-shadow: var(--shadow-halo); }
 .story__beat--done .story__fill { transform: scaleX(1); }
 /* Active: fills while the beat plays, then holds, so the eye knows where the story is. */
-.story__beat--active .story__fill { animation: story-fill var(--motion-intelligence-scan) var(--motion-easing-travel) forwards; }
+.story__beat--active .story__fill { animation: story-fill var(--motion-ai-light-scan) var(--motion-easing-travel) forwards; }
 .story__beat--error .story__fill { transform: scaleX(1); background: var(--color-border-critical); box-shadow: none; }
 
 .story__title { font: var(--font-subheading-md); transition: opacity var(--motion-duration-normal) var(--motion-easing-standard); }
-.story__actor { font: var(--font-body-md); color: var(--color-intelligence-on-surface-low); }
+.story__actor { font: var(--font-body-md); color: var(--color-ai-light-on-surface-low); }
 .story__beat--upcoming .story__title { opacity: 0.64; }
 
 @keyframes story-fill {

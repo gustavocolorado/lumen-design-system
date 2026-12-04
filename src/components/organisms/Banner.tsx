@@ -3,16 +3,16 @@ import { Megaphone, X } from "lucide-react";
 import { cx } from "../../lib/cx";
 import { Halo } from "../atoms/Halo";
 import { Icon } from "../atoms/Icon";
-import { IntelligenceChip } from "../atoms/IntelligenceChip";
+import { AILightChip } from "../atoms/AILightChip";
 import "./Banner.css";
 
 type BannerProps = {
-  variant?: "info" | "intelligence";
+  variant?: "info" | "aiLight";
   /** Small label above the title, e.g. "Lumen". */
   eyebrow?: string;
   title: string;
   description?: ReactNode;
-  /** Buttons. On the intelligence variant use the inverse button variants. */
+  /** Buttons. On the aiLight variant use the inverse button variants. */
   actions?: ReactNode;
   onDismiss?: () => void;
   className?: string;
@@ -20,7 +20,7 @@ type BannerProps = {
 
 /**
  * Organism. A page-level announcement, one per page at most.
- * The intelligence variant changed: navy surface with the gradient as a hairline and icon,
+ * The aiLight variant changed: navy surface with the gradient as a hairline and icon,
  * instead of text on the gradient (white on its magenta end is 3.65:1 and fails AA).
  * Since the visual pass it sits inside a Halo: the light sweeps the edge once when the banner arrives
  * (the AI just finished). The sparkle stays: it is Lumen's mark, drawn from the logo's star.
@@ -29,8 +29,8 @@ type BannerProps = {
 export function Banner({ variant = "info", eyebrow, title, description, actions, onDismiss, className }: BannerProps) {
   const banner = (
     <section className={cx("banner", `banner--${variant}`, className)} aria-label={eyebrow ?? title}>
-      {variant === "intelligence" ? (
-        <IntelligenceChip markOnly className="banner__chip" />
+      {variant === "aiLight" ? (
+        <AILightChip markOnly className="banner__chip" />
       ) : (
         <span className="banner__mark" aria-hidden="true">
           <Icon icon={Megaphone} size="md" />
@@ -49,7 +49,7 @@ export function Banner({ variant = "info", eyebrow, title, description, actions,
       )}
     </section>
   );
-  if (variant === "intelligence") {
+  if (variant === "aiLight") {
     return (
       <Halo mode="sweep" glow>
         {banner}

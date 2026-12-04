@@ -9,7 +9,7 @@ type HaloProps = {
   /**
    * rest: a quiet ring, the AI touched this.
    * sweep: one pass of light along the edge, the AI just finished something. Replays when `cue` changes.
-   * orbit: the light travels the edge in an endless loop: the object's own Intelligence signature.
+   * orbit: the light travels the edge in an endless loop: the object's own AI light signature.
    */
   mode?: HaloMode;
   /** Change it to play the sweep again (e.g. a counter bumped when the AI finishes). */

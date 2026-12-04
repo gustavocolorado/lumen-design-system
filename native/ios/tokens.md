@@ -38,7 +38,7 @@ A forced theme (web's `ThemeScope`) maps to `.environment(\.colorScheme, .dark)`
 
 ## Web debt that blocks parity
 
-- `IntelligenceCard.css` draws the AI mark from an inline SVG with a hard-coded black. It needs a shared asset and a token for the star's color.
+- `AILightCard.css` draws the AI mark from an inline SVG with a hard-coded black. It needs a shared asset and a token for the star's color.
 - `Tag.css` fixes the height at `24px` instead of using a token.
 
 ## Next

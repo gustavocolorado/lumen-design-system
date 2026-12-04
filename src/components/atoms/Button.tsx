@@ -12,8 +12,8 @@ import "./Button.css";
 export type ButtonVariant =
   | "primary"
   | "tonal"
-  /** Medium, in the Intelligence color: the action on a Lumen suggestion (accept, use this value). */
-  | "intelligenceSecondary"
+  /** Medium, in the AI light color: the action on a Lumen suggestion (accept, use this value). */
+  | "aiLightSecondary"
   | "secondary"
   | "ghost"
   | "destructive"
@@ -21,7 +21,7 @@ export type ButtonVariant =
   | "inverseSecondary"
   | "inverseGhost"
   /** Confirms the AI's work. Dark pill meant to sit inside a Halo (shape="pill"). */
-  | "intelligence";
+  | "aiLight";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
