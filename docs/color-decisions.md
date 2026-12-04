@@ -4,11 +4,10 @@ Decisions about color in Lux that depart from `brand/brand.md` or add to the pal
 
 ## Retired: the purple AI light gradient
 
-- **Was:** `#5353FA` → `#E122F6` (`brand.aiLightStart` / `brand.aiLightEnd`), the gradient `brand/brand.md` assigns to "anything the AI does for the user".
-- **Now:** not used anywhere in Lux. The AI light is the green, blue and yellow gradient below.
-- **Why:** it reads as a competitor's signature, and it doesn't combine with the tones Lumen already uses. The gradient was replaced by the team's decision, not by a bug.
-- **Kept in the palette:** the brand palette lists the purple as Lumen's, so `brand.aiLightStart`, `brand.aiLightEnd` and `brand.aiLightFlat` stay in `tokens/tokens.json`. They're documented here as retired, so nobody reuses them by mistake.
-- **Contrast of the retired colors:** the purple's start is 5.27:1 on white and the end 3.65:1. Those numbers aren't used to justify anything now.
+- **Was:** `#5353FA` → `#E122F6` (`brand.aiLightStart` / `brand.aiLightEnd`), with `#8618F1` (`brand.aiLightFlat`) for small sizes. `brand/brand.md` assigned it to "anything the AI does for the user".
+- **Now:** gone from Lux, and removed from the palette: the three tokens are deleted from `tokens/tokens.json`, and `brand/brand.md` lists the green, blue and yellow gradient and the flat AI light green instead.
+- **Why:** it reads as a competitor's signature, and it doesn't combine with the tones Lumen already uses. The gradient was replaced by the team's decision, not by a bug. The tokens were first kept, documented as retired, so nobody would reuse them; nothing used them, so they were then removed.
+- **Contrast of the retired colors:** the purple's start was 5.27:1 on white and the end 3.65:1. The kit's report of that gradient is kept in [contrast-baseline.md](contrast-baseline.md).
 
 ## Kept: the green, blue and yellow AI light gradient
 

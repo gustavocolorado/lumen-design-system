@@ -25,11 +25,11 @@ Everything else, including how and where each color is used, is yours to decide.
 | Salmon | Salmon | `#F09E99` | Photography props, illustrations |
 | Salmon | Coral | `#D35A5A` | Charts |
 | Salmon | Brick | `#994242` | Charts |
-| Lumen | Gradient | `#5353FA` → `#E122F6` | Anything the AI does for the user |
+| Lumen | Gradient | `#FFD54A` → `#86EA63` → `#AAC2FE` → `#0853B6` | Anything the AI does for the user |
 
 ## Lumen
 
-Lumen is the brand for AI features: reading invoices, matching receipts, suggesting categories. Its gradient tells the user "the AI did this". At very small sizes, where a gradient doesn't fit, use the flat `#8618F1`.
+Lumen is the brand for AI features: reading invoices, matching receipts, suggesting categories. Its gradient tells the user "the AI did this". At very small sizes, where a gradient doesn't fit, use the flat AI light green (`aiLight.fg`).
 
 ## Typography
 
