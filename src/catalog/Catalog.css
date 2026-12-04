@@ -90,3 +90,81 @@
 
 /* A dark stage for the inverse segmented control. */
 .inverse-stage { padding: var(--space-4); border-radius: var(--radius-card); background: var(--color-bg-base); }
+
+/* Component labels: what kind of component it is, at a glance. */
+.specimen__labels { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.specimen__label { display: inline-flex; align-items: center; min-height: var(--space-6); padding: 0 var(--space-2); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-pill); background: var(--color-bg-surface); color: var(--color-fg-medium-emphasis); font: var(--font-label-sm); }
+.specimen__label--new { border-color: transparent; background: var(--color-bg-inverse); color: var(--color-fg-on-inverse); }
+
+/* Option tables: example, name, description. */
+.spec-group { margin-top: var(--space-4); }
+.spec-group__title { margin: 0 0 var(--space-2); font: var(--font-subheading-sm); color: var(--color-fg-high-emphasis); }
+.spec-table__scroll { overflow-x: auto; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-card); background: var(--color-bg-surface); }
+.spec-table { width: 100%; min-width: 36rem; table-layout: fixed; border-collapse: collapse; text-align: left; }
+.spec-table th, .spec-table td { padding: var(--space-3) var(--space-4); vertical-align: middle; border-bottom: 1px solid var(--color-border-subtle); }
+.spec-table thead th { background: var(--color-bg-base); font: var(--font-label-md); color: var(--color-fg-high-emphasis); }
+.spec-table tbody tr:last-child > * { border-bottom: 0; }
+.spec-table__preview-head, .spec-table__preview { width: 15rem; }
+.spec-table__name-head { width: 13rem; }
+.spec-table__preview { text-align: center; }
+.spec-table__preview > * { margin-inline: auto; }
+.spec-table__name { width: 13rem; font: var(--font-label-md); color: var(--color-fg-high-emphasis); }
+.spec-table__code { display: block; margin-top: var(--space-1); font: var(--font-caption-md); font-family: var(--font-family-mono), monospace; color: var(--color-fg-medium-emphasis); }
+.spec-table__description { font: var(--font-body-sm); color: var(--color-fg-medium-emphasis); }
+.spec-table__none { font: var(--font-caption-md); color: var(--color-fg-low-emphasis); }
+.spec-table__dark { display: inline-flex; padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-intelligence-surface); }
+.spec-table__light { display: inline-flex; padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-bg-surface); }
+
+/* Narrow screens: each row stacks (example, name, description) so nothing hides off to the side. */
+@media (max-width: 720px) {
+  .spec-table { min-width: 0; }
+  .spec-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .spec-table, .spec-table tbody, .spec-table tr, .spec-table th, .spec-table td { display: block; }
+  .spec-table tr { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-subtle); }
+  .spec-table tbody tr:last-child { border-bottom: 0; }
+  .spec-table th, .spec-table td { padding: 0; border: 0; }
+  .spec-table__preview, .spec-table__name { width: auto; }
+  .spec-table__preview { margin-bottom: var(--space-2); text-align: left; }
+  .spec-table__preview > * { margin-inline: 0; }
+  .spec-table__description { margin-top: var(--space-1); }
+}
+
+.spec-group__description { margin: calc(var(--space-1) * -1) 0 var(--space-2); font: var(--font-body-sm); color: var(--color-fg-medium-emphasis); }
+.spec-group__stage { display: flex; flex-direction: column; gap: var(--space-4); }
+.spec-group, .spec-group__stage, .spec-group__stage > * { min-width: 0; max-width: 100%; }
+
+/* Wide mode, for components that need the full width: name and description on top, the example under them. */
+@media (min-width: 721px) {
+  .spec-table--wide { min-width: 0; }
+  .spec-table--wide thead tr, .spec-table--wide tbody tr { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: var(--space-4); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-subtle); }
+  .spec-table--wide tbody tr:last-child { border-bottom: 0; }
+  .spec-table--wide th, .spec-table--wide td { padding: 0; border: 0; }
+  .spec-table--wide thead { display: block; background: var(--color-bg-base); }
+  .spec-table--wide thead tr { padding-block: var(--space-3); }
+  .spec-table--wide .spec-table__preview-head { display: none; }
+  .spec-table--wide .spec-table__name-head, .spec-table--wide .spec-table__name { width: auto; }
+  .spec-table--wide tbody { display: block; }
+  .spec-table--wide .spec-table__name { grid-area: 1 / 1; align-self: start; }
+  .spec-table--wide .spec-table__description { grid-area: 1 / 2; align-self: start; }
+  .spec-table--wide .spec-table__preview { grid-area: 2 / 1 / 3 / -1; width: auto; margin-top: var(--space-3); text-align: left; }
+  .spec-table--wide .spec-table__preview > * { margin-inline: 0; }
+}
+.spec-table__narrow { max-width: 24rem; }
+
+/* Foundations: type samples, spacing bars, grid and layout diagrams. */
+.type-sample { display: block; max-width: 100%; color: var(--color-fg-high-emphasis); overflow-wrap: anywhere; }
+.space-bar { display: block; height: var(--space-3); border-radius: var(--radius-sm); background: var(--color-primary-base); }
+.spec-table__code--inline { display: inline; margin: 0; }
+.grid-demo { position: relative; width: 100%; max-width: 24rem; height: calc(var(--space-8) * 3); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background-color: var(--color-bg-base); background-image: linear-gradient(to right, var(--color-border-subtle) 1px, transparent 1px), linear-gradient(to bottom, var(--color-border-subtle) 1px, transparent 1px); background-size: var(--space-8) var(--space-8); }
+.grid-demo__dot { position: absolute; width: var(--space-2); height: var(--space-2); margin: calc(var(--space-1) * -1) 0 0 calc(var(--space-1) * -1); border-radius: var(--radius-pill); background: var(--color-primary-base); }
+.grid-demo__dot--a { left: calc(var(--space-8) * 2); top: var(--space-8); }
+.grid-demo__dot--b { left: calc(var(--space-8) * 6); top: calc(var(--space-8) * 2); }
+.grid-demo__dot--c { left: calc(var(--space-8) * 9); top: var(--space-8); }
+.layout-demo { display: grid; gap: var(--space-4); width: 100%; }
+.layout-demo__box { display: flex; align-items: center; justify-content: center; min-height: var(--space-12); padding: var(--space-2); border: 1px dashed var(--color-border-control); border-radius: var(--radius-md); background: var(--color-bg-base); font: var(--font-caption-lg); color: var(--color-fg-medium-emphasis); text-align: center; }
+.shell-diagram { display: grid; grid-template-columns: 7.25rem minmax(0, 1fr); grid-template-rows: var(--space-8) calc(var(--space-12) * 2); gap: var(--space-2); width: 100%; max-width: 36rem; font: var(--font-caption-lg); }
+.shell-diagram > span { display: flex; align-items: center; justify-content: center; padding: var(--space-2); border-radius: var(--radius-md); text-align: center; }
+.shell-diagram__nav { grid-row: 1 / 3; background: var(--color-bg-inverse); color: var(--color-fg-on-inverse); }
+.shell-diagram__top { border: 1px solid var(--color-border-subtle); background: var(--color-bg-surface); color: var(--color-fg-medium-emphasis); }
+.shell-diagram__content { border: 1px dashed var(--color-border-control); background: var(--color-bg-base); color: var(--color-fg-medium-emphasis); }
+.spec-table__preview .space-bar { margin-inline: 0; }
