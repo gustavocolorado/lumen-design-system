@@ -55,6 +55,25 @@ Then look at it on screen in light and dark, at 320 px wide, and with long label
 - Every PR runs CI (`npm run build`: tokens, strict contrast, types and tests) and gets a Vercel preview. Both must pass before merging.
 - The PR template has a checklist; fill it in.
 
+## If the CI fails
+
+A red check means something the project promises is broken. Don't merge a red pull request, and if `main` is red, fixing it comes before new work.
+
+1. **Open the failed check** in the pull request and read the log. It names the step that failed and why.
+2. **Reproduce it locally** with `npm run build`. It runs the same steps as the CI, in the same order, so what fails there fails here.
+3. **Fix the cause** by the step that failed:
+
+| Step | Usual cause | What to do |
+|---|---|---|
+| Tokens | A token points to one that doesn't exist | Fix the reference in `tokens/tokens.json` and run `npm run tokens` |
+| Contrast | A color pair is below 4.5:1 (text) or 3:1 (large text, UI), or it is missing from the list | Change the color, or add the pair to `tokens/contrast-pairs.json`; see `docs/contrast.md` |
+| Types | A prop or an import doesn't match its type | Run `npm run typecheck` and fix what it points to |
+| Tests | An axe-core violation (a name, a role, a label) or a changed behavior | Run `npm test` and fix the component, not the test |
+| Bundle | The build can't resolve a file or an import | Check the path, especially after moving a file |
+
+4. **Push the fix.** The CI and the Vercel preview run again by themselves.
+5. **If it looks unrelated to your change**, or it passes locally and fails only in the CI (a slow runner, for example), use "Re-run jobs" on the check. If it fails again, say so in the pull request instead of merging it.
+
 ## Using Claude and the component-check skill
 
 The repo ships a Claude Code skill, [`component-check-skill`](.claude/skills/component-check-skill/SKILL.md), and a [`CLAUDE.md`](CLAUDE.md) with the project rules. Claude Code loads both when you open the repo.
