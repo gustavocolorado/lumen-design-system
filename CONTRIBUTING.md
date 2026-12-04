@@ -36,7 +36,7 @@ A component is ready when it has:
 
 1. **Code** in `src/components/atoms`, `molecules` or `organisms`, exported from that level's `index.ts`, with its own CSS.
 2. **A spec** in `components/<name>.md`: anatomy, states, accessibility.
-3. **A specimen** in `src/catalog/Catalog.tsx`, in the catalog's format: a one-sentence note and a `SpecTable` for each group of options (Variants, Content, Sizes, States) with an example, a name and a description per row. Use `SpecGroup` for live examples too wide for a table cell.
+3. **A specimen** in `src/catalog/Catalog.tsx`, in the catalog's format: a one-sentence note and a `SpecTable` for each group of options (Variants, Content, Sizes, States) with an example, a name and a description per row. Use `SpecGroup` for live examples too wide for a table cell, and wrap a control in `ForcedState` (`hover`, `pressed` or `focus`) to show a state that normally lasts a moment.
 4. **Keyboard support**, a visible focus ring (`border.focus`), the right role and name, and targets of at least 24 × 24 px.
 5. **No color-only meaning**: status always has text or a labelled icon.
 6. **Motion from `motion.*` tokens** that becomes instant or a fade under `prefers-reduced-motion`.

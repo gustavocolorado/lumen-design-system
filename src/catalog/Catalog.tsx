@@ -7,6 +7,7 @@ import { ApplySpecimen, BannerSpecimen, ReadingSpecimen, type Tone } from "../de
 import { formatMoney } from "../lib/format";
 import tokens from "../../tokens/tokens.json";
 import { interactionGroups, statusLabel } from "./interactionRules";
+import { ForcedState } from "./ForcedState";
 import { SpecGroup, SpecTable, type SpecRow } from "./SpecTable";
 import "./Catalog.css";
 
@@ -513,7 +514,8 @@ export function Catalog() {
               { name: "On", code: "checked", preview: <Switch label="Reducir movimiento" checked onToggle={() => {}} stateText="Movimiento reducido" />, description: "The track uses the high-emphasis color and the thumb moves to the end." },
               { name: "With icon", code: "icon", preview: <Switch label="Tema" checked onToggle={() => {}} stateText="Modo oscuro" icon={<Icon icon={Moon} size="sm" />} />, description: "An icon in the thumb, such as a sun or a moon. The label stays visible: the icon is never the only label." },
               { name: "Disabled", code: "disabled", preview: <Switch label="Tema" checked={false} onToggle={() => {}} stateText="Modo claro" icon={<Icon icon={Sun} size="sm" />} disabled />, description: "Visible and inactive (opacity 0.5). Don't use it to hide a setting." },
-              { name: "Focus", description: "Space or Enter toggles it. A 2 px ring in border.focus shows on keyboard focus." },
+              { name: "Hover", preview: <ForcedState state="hover"><Switch label="Reducir movimiento" checked={false} onToggle={() => {}} stateText="Movimiento completo" /></ForcedState>, description: "The row takes the hover background." },
+              { name: "Focus", preview: <ForcedState state="focus"><Switch label="Reducir movimiento" checked={false} onToggle={() => {}} stateText="Movimiento completo" /></ForcedState>, description: "Space or Enter toggles it. A 2 px ring in border.focus shows on keyboard focus." },
             ]}
           />
           <SpecTable
@@ -615,9 +617,9 @@ export function Catalog() {
             title="States"
             nameHeader="State"
             rows={[
-              { name: "Hover", description: "The fill moves to the hover token (primary.hover for primary)." },
-              { name: "Pressed", description: "The fill moves to the active token (primary.active for primary)." },
-              { name: "Focus", description: "A 2 px ring in border.focus on keyboard focus. Always visible." },
+              { name: "Hover", preview: <ForcedState state="hover"><Button>Pagar factura</Button></ForcedState>, description: "The fill moves to the hover token (primary.hover for primary)." },
+              { name: "Pressed", preview: <ForcedState state="pressed"><Button>Pagar factura</Button></ForcedState>, description: "The button shrinks slightly (scale 0.98) and the fill takes the active token. For primary that is the same green, so only the size changes." },
+              { name: "Focus", preview: <ForcedState state="focus"><Button>Pagar factura</Button></ForcedState>, description: "A 2 px ring in border.focus on keyboard focus. Always visible." },
               { name: "Disabled", code: "disabled", preview: <Button disabled>Continuar</Button>, description: "Not available. Out of the interaction, and the reason belongs in nearby text." },
               { name: "Loading", code: "loading", preview: <Button loading>Pagar factura</Button>, description: "A spinner replaces the label and the button keeps its width. Announced as busy." },
             ]}
@@ -638,7 +640,8 @@ export function Catalog() {
             rows={[
               { name: "Default", preview: <IconButton icon={MoreHorizontal} label="Más opciones" />, description: "At rest." },
               { name: "Pressed (toggle)", code: "aria-pressed", preview: <IconButton icon={MoreHorizontal} size="md" label="Más opciones de la gráfica" aria-pressed={true} />, description: "For buttons that switch something on and off, such as expand and collapse. Announced as pressed." },
-              { name: "Focus", description: "A visible ring in border.focus on keyboard focus. The target is at least 24 × 24 px." },
+              { name: "Hover", preview: <ForcedState state="hover"><IconButton icon={MoreHorizontal} label="Más opciones" /></ForcedState>, description: "The background moves to bg.highlight and the icon to high emphasis." },
+              { name: "Focus", preview: <ForcedState state="focus"><IconButton icon={MoreHorizontal} label="Más opciones" /></ForcedState>, description: "A visible ring in border.focus on keyboard focus. The target is at least 24 × 24 px." },
             ]}
           />
         </Specimen>
