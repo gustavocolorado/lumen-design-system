@@ -91,10 +91,6 @@
 /* A dark stage for the inverse segmented control. */
 .inverse-stage { padding: var(--space-4); border-radius: var(--radius-card); background: var(--color-bg-base); }
 
-/* Component labels: what kind of component it is, at a glance. */
-.specimen__labels { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
-.specimen__label { display: inline-flex; align-items: center; min-height: var(--space-6); padding: 0 var(--space-2); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-pill); background: var(--color-bg-surface); color: var(--color-fg-medium-emphasis); font: var(--font-label-sm); }
-.specimen__label--new { border-color: transparent; background: var(--color-bg-inverse); color: var(--color-fg-on-inverse); }
 
 /* Option tables: example, name, description. */
 .spec-group { margin-top: var(--space-4); }
@@ -168,3 +164,6 @@
 .shell-diagram__top { border: 1px solid var(--color-border-subtle); background: var(--color-bg-surface); color: var(--color-fg-medium-emphasis); }
 .shell-diagram__content { border: 1px dashed var(--color-border-control); background: var(--color-bg-base); color: var(--color-fg-medium-emphasis); }
 .spec-table__preview .space-bar { margin-inline: 0; }
+
+/* "New" above a title: the component the invoice flow asked for. */
+.specimen__eyebrow { margin: 0 0 var(--space-1); font: var(--font-caption-lg); color: var(--color-fg-link); }
