@@ -173,3 +173,5 @@
 .shadow-stage { display: flex; align-items: center; justify-content: center; width: 100%; padding: var(--space-5); border-radius: var(--radius-control); background: var(--color-bg-base); }
 .shadow-box { display: block; width: 6rem; height: var(--size-control-lg); border-radius: var(--radius-control); background: var(--color-bg-surface); }
 .forced-state { display: contents; }
+.nav-states { width: min(100%, 15rem); height: 20rem; overflow: hidden; border-radius: var(--radius-card); }
+.nav-states .side-nav { height: 100%; min-height: 0; }
