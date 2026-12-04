@@ -549,6 +549,15 @@ export function Catalog() {
               <SegmentedControl tone="inverse" legend="Opciones inversas" label="Inverse" value={segA} onChange={setSegA} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} />
             </ThemeScope>
           </SpecGroup>
+          <SpecTable
+            wide
+            title="States"
+            nameHeader="State"
+            rows={[
+              { name: "Hover", preview: <ForcedState state="hover" index={1}><SegmentedControl legend="Ejemplo con el cursor encima" value="one" onChange={() => {}} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} /></ForcedState>, description: "An unselected option takes the hover background." },
+              { name: "Focus", preview: <ForcedState state="focus" index={1}><SegmentedControl legend="Ejemplo con foco" value="one" onChange={() => {}} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} /></ForcedState>, description: "A 2 px ring in border.focus around the option. Arrow keys move the selection." },
+            ]}
+          />
         </Specimen>
         <Specimen title="Button" note="Starts an action: submit a form, open a panel, run something that takes time. One high-emphasis action per view.">
           <SpecTable
@@ -748,6 +757,14 @@ export function Catalog() {
               { name: "Large", code: 'controlSize="lg"', preview: <Input aria-label="Ejemplo grande" controlSize="lg" placeholder="Grande" />, description: "48 px high. Payment flow forms." },
             ]}
           />
+          <SpecTable
+            title="States"
+            nameHeader="State"
+            rows={[
+              { name: "Hover", preview: <ForcedState state="hover"><Input aria-label="Ejemplo con el cursor encima" placeholder="Ej. ABC123456XY1" /></ForcedState>, description: "The border moves to border.hover." },
+              { name: "Focus", preview: <ForcedState state="focus"><Input aria-label="Ejemplo con foco" placeholder="Ej. ABC123456XY1" /></ForcedState>, description: "The border takes the focus color and gains a 1 px ring." },
+            ]}
+          />
         </Specimen>
         <Specimen title="Spinner" note="Shows that something is loading. It is announced to screen readers unless a parent already announces the busy state.">
           <SpecTable
@@ -796,6 +813,15 @@ export function Catalog() {
               { name: "Fill", code: 'width="fill"', preview: <Tabs width="fill" label="Ejemplo ancho completo" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value={tabB} onChange={setTabB} />, description: "The tabs share the row width equally, with the label centred. Use it for two to four views of the same kind, such as the views of the tokens page." },
             ]}
           />
+          <SpecTable
+            wide
+            title="States"
+            nameHeader="State"
+            rows={[
+              { name: "Hover", preview: <ForcedState state="hover" index={1}><Tabs width="hug" label="Ejemplo con el cursor encima" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value="one" onChange={() => {}} /></ForcedState>, description: "The label of an unselected tab moves to high emphasis." },
+              { name: "Focus", preview: <ForcedState state="focus" index={1}><Tabs width="hug" label="Ejemplo con foco" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value="one" onChange={() => {}} /></ForcedState>, description: "A 2 px ring in border.focus, drawn inside the tab. Arrow keys move between tabs." },
+            ]}
+          />
         </Specimen>
         <Specimen title="Field" note="An outlined field (Material 3) with Lux tokens: label, control, helper and message, wired together with aria-describedby.">
           <SpecTable
@@ -815,6 +841,15 @@ export function Catalog() {
             rows={[
               { name: "Read", code: 'aiLight="read"', preview: <AILightField kind="read" />, description: "Lumen read the value. One beam of light runs along the outline as it arrives, then nothing. Low emphasis." },
               { name: "Suggested", code: 'aiLight="suggested"', preview: <AILightField kind="suggested" />, description: "Lumen proposes the value. A lit ring and glow stay until the user confirms or edits it. Medium emphasis." },
+            ]}
+          />
+          <SpecTable
+            wide
+            title="States"
+            nameHeader="State"
+            rows={[
+              { name: "Hover", preview: <div className="spec-table__narrow"><ForcedState state="hover"><Field label="RFC del proveedor" helper="12 caracteres para empresas.">{(p) => <Input {...p} placeholder="Ej. ABC123456XY1" />}</Field></ForcedState></div>, description: "The outline moves to the hover color." },
+              { name: "Focus", preview: <div className="spec-table__narrow"><ForcedState state="focus"><Field label="RFC del proveedor" helper="12 caracteres para empresas.">{(p) => <Input {...p} placeholder="Ej. ABC123456XY1" />}</Field></ForcedState></div>, description: "The outline takes the focus color and thickens to 2 px, and the label floats up." },
             ]}
           />
         </Specimen>
@@ -933,6 +968,37 @@ export function Catalog() {
                   />
                 ),
                 description: "Each option has a title, a line of context and a figure at the end. The selected card is marked with a ring and a filled radio.",
+              },
+            ]}
+          />
+          <SpecTable
+            wide
+            title="States"
+            nameHeader="State"
+            rows={[
+              {
+                name: "Hover",
+                preview: (
+                  <ForcedState state="hover" index={1}>
+                    <RadioCardGroup legend="Ejemplo con el cursor encima" value="src_01" onChange={() => {}} options={[
+                  { value: "src_01", title: "Cuenta Lumen •• 4417", description: "Disponible hoy", aside: formatMoney(485320.18) },
+                  { value: "src_02", title: "Línea de crédito Lumen", description: "Se suma a tu estado de cuenta", aside: formatMoney(120000) },
+                ]} />
+                  </ForcedState>
+                ),
+                description: "The border of an unselected card moves to border.hover.",
+              },
+              {
+                name: "Focus",
+                preview: (
+                  <ForcedState state="focus" index={1}>
+                    <RadioCardGroup legend="Ejemplo con foco" value="src_01" onChange={() => {}} options={[
+                  { value: "src_01", title: "Cuenta Lumen •• 4417", description: "Disponible hoy", aside: formatMoney(485320.18) },
+                  { value: "src_02", title: "Línea de crédito Lumen", description: "Se suma a tu estado de cuenta", aside: formatMoney(120000) },
+                ]} />
+                  </ForcedState>
+                ),
+                description: "A 2 px ring in border.focus around the card. Arrow keys move between cards.",
               },
             ]}
           />
@@ -1097,6 +1163,8 @@ export function Catalog() {
                 ),
                 description: "Accepted files are listed under the zone, each with its own state and a remove button.",
               },
+              { name: "Hover", preview: <ForcedState state="hover" target=".file-upload__dropzone"><FileUpload accept={["pdf", "xml", "jpg", "png"]} maxBytes={10 * 1024 * 1024} hint="PDF, XML, JPG o PNG. Máximo 10 MB." onSelect={() => {}} onReject={() => {}} /></ForcedState>, description: "The dashed border moves to border.hover." },
+              { name: "Focus", preview: <ForcedState state="focus"><FileUpload accept={["pdf", "xml", "jpg", "png"]} maxBytes={10 * 1024 * 1024} hint="PDF, XML, JPG o PNG. Máximo 10 MB." onSelect={() => {}} onReject={() => {}} /></ForcedState>, description: "A 2 px ring in border.focus around the drop zone. Enter or Space opens the file picker." },
             ]}
           />
         </Specimen>
@@ -1240,6 +1308,43 @@ export function Catalog() {
                   </div>
                 ),
                 description: "The current section is marked in text and style, not by color alone. The top bar holds search, notifications and the user.",
+              },
+            ]}
+          />
+          <SpecTable
+            wide
+            title="States"
+            nameHeader="State"
+            rows={[
+              {
+                name: "Hover",
+                preview: (
+                  <div className="nav-states">
+                    <ForcedState state="hover" index={2}>
+                      <SideNav company="Grupo Andino Comercial" companyMeta="México · MXN" items={[
+                      { label: "Inicio", icon: Home, href: "#molecules", active: true },
+                      { label: "Tarjetas", icon: CreditCard, href: "#molecules" },
+                      { label: "Gastos", icon: Receipt, href: "#molecules" },
+                    ]} />
+                    </ForcedState>
+                  </div>
+                ),
+                description: "An item takes the navigation hover background.",
+              },
+              {
+                name: "Focus",
+                preview: (
+                  <div className="nav-states">
+                    <ForcedState state="focus" index={2}>
+                      <SideNav company="Grupo Andino Comercial" companyMeta="México · MXN" items={[
+                      { label: "Inicio", icon: Home, href: "#molecules", active: true },
+                      { label: "Tarjetas", icon: CreditCard, href: "#molecules" },
+                      { label: "Gastos", icon: Receipt, href: "#molecules" },
+                    ]} />
+                    </ForcedState>
+                  </div>
+                ),
+                description: "A 2 px ring inside the item, in the navigation foreground. Each item is a link in the tab order.",
               },
             ]}
           />
