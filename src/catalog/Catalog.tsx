@@ -70,6 +70,16 @@ const spaceSteps: Array<{ key: string; px: number; use: string }> = [
   { key: "24", px: 96, use: "The largest step. Space between big blocks of a page." },
 ];
 
+const radiusSteps: Array<{ key: string; px: string; role?: string; use: string }> = [
+  { key: "none", px: "0 px", use: "Square corners. No component uses it today." },
+  { key: "sm", px: "4 px", use: "Small parts: skeleton lines, chart bars and navigation items." },
+  { key: "md", px: "8 px", use: "A middle step. No component uses it directly today." },
+  { key: "lg", px: "12 px", role: "control", use: "Fields, alerts and file items: the boxes you type in or read." },
+  { key: "xl", px: "16 px", use: "The corner action of the insight cards." },
+  { key: "2xl", px: "24 px", role: "card, overlay", use: "Cards and panels, and floating layers. Same value for both roles." },
+  { key: "full", px: "full", role: "pill", use: "Buttons, tags, tabs, switches and progress bars: anything fully round." },
+];
+
 function LayoutBoxes({ columns, labels }: { columns: string; labels: string[] }) {
   return (
     <div className="layout-demo" style={{ gridTemplateColumns: columns }} aria-hidden="true">
@@ -342,6 +352,51 @@ export function Catalog() {
                 ),
                 description: "The grid of the insight cards. Their three circles always sit on a crossing of the lines: the position is rounded to the nearest 32 px and kept inside the card.",
               },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="Radius" note="One scale, and four roles on top of it. Components use the role (control, card, overlay, pill), so changing a role changes every component that uses it.">
+          <SpecTable
+            title="Scale"
+            nameHeader="Step"
+            rows={radiusSteps.map((r) => ({
+              name: `radius-${r.key}`,
+              code: r.role ? `${r.px} · ${r.role}` : r.px,
+              preview: <span className="radius-box" style={{ borderRadius: `var(--radius-${r.key})` }} />,
+              description: r.use,
+            }))}
+          />
+          <SpecTable
+            title="Roles"
+            nameHeader="Role"
+            rows={[
+              { name: "control", code: "radius.lg · 12 px", preview: <span className="radius-box" style={{ borderRadius: "var(--radius-control)" }} />, description: "Fields, alerts and file items." },
+              { name: "card", code: "radius.2xl · 24 px", preview: <span className="radius-box" style={{ borderRadius: "var(--radius-card)" }} />, description: "Cards, banners, the file upload and the viewer." },
+              { name: "overlay", code: "radius.2xl · 24 px", preview: <span className="radius-box" style={{ borderRadius: "var(--radius-overlay)" }} />, description: "Layers that float above the page. Today only the presentation stage uses it, with the same value as card." },
+              { name: "pill", code: "radius.full", preview: <span className="radius-box" style={{ borderRadius: "var(--radius-pill)" }} />, description: "Buttons, tags, tabs, switches and progress bars." },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="Shadows" note="Elevation says how far a surface sits above the page. Light surfaces use these shadows. In dark mode shadows barely read, so cards swap them for a one-pixel edge; the elevation there comes from the surface color.">
+          <SpecTable
+            title="Elevation"
+            nameHeader="Token"
+            rows={[
+              { name: "shadow.card", code: "resting", preview: <span className="shadow-stage"><span className="shadow-box" style={{ boxShadow: "var(--shadow-card)" }} /></span>, description: "Surfaces at rest: cards, banners, the top bar, the document viewer and the validation summary." },
+              { name: "shadow.raised", code: "lifted", preview: <span className="shadow-stage"><span className="shadow-box" style={{ boxShadow: "var(--shadow-raised)" }} /></span>, description: "Surfaces lifted above the rest, such as the document viewer and the comparison on Before and after." },
+              { name: "shadow.overlay", code: "floating", preview: <span className="shadow-stage"><span className="shadow-box" style={{ boxShadow: "var(--shadow-overlay)" }} /></span>, description: "Layers that float above the page, such as toasts." },
+              { name: "shadow.left", code: "side panel", preview: <span className="shadow-stage"><span className="shadow-box" style={{ boxShadow: "var(--shadow-left)" }} /></span>, description: "Cast to the left, for a panel that slides in from the right edge. Defined, but no component uses it yet." },
+              { name: "shadow.hero", code: "stage", preview: <span className="shadow-stage"><span className="shadow-box" style={{ boxShadow: "var(--shadow-hero)" }} /></span>, description: "A deep shadow with a light top edge, for the presentation stage of the flow." },
+            ]}
+          />
+          <SpecTable
+            title="AI light"
+            nameHeader="Token"
+            rows={[
+              { name: "shadow.aiLight", code: "ring + glow", preview: <span className="shadow-stage"><span className="shadow-box" style={{ boxShadow: "var(--shadow-ai-light)" }} /></span>, description: "A thin blue ring and a green glow, for what Lumen is reading, such as the document viewer." },
+              { name: "shadow.halo", code: "glow", preview: <span className="shadow-stage"><span className="shadow-box" style={{ boxShadow: "var(--shadow-halo)" }} /></span>, description: "A soft blue and green glow around what Lumen touched. Used by Halo and the story timeline." },
+              { name: "shadow.dropElevation", code: "filter", preview: <span className="shadow-stage"><span className="shadow-box" style={{ filter: "var(--shadow-drop-elevation)" }} /></span>, description: "A filter (drop-shadow, not box-shadow), so the elevation follows the cut-out shape of the insight cards." },
+              { name: "shadow.dropGlow", code: "filter", preview: <span className="shadow-stage"><span className="shadow-box" style={{ filter: "var(--shadow-drop-glow)" }} /></span>, description: "The same idea for the AI light: a filter glow that follows the shape of the insight cards." },
             ]}
           />
         </Specimen>

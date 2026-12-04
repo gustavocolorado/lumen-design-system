@@ -43,3 +43,7 @@
 .tk__swatch { display: flex; flex-direction: column; gap: var(--space-1); }
 .tk__block { height: var(--space-12); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control); }
 .tk__columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-24) * 3), 1fr)); align-items: start; gap: var(--space-4); }
+
+/* A pointer from a raw scale to the guide that says how it is used. */
+.tk__more { margin: 0; padding: var(--space-3) var(--space-6) var(--space-4); border-top: 1px solid var(--color-border-subtle); font: var(--font-body-sm); }
+.tk__more a { color: var(--color-fg-link); }

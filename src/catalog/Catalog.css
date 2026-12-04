@@ -167,3 +167,8 @@
 
 /* "New" above a title: the component the invoice flow asked for. */
 .specimen__eyebrow { margin: 0 0 var(--space-1); font: var(--font-caption-lg); color: var(--color-fg-link); }
+
+/* Foundations: radius and shadow samples. */
+.radius-box { display: block; width: 6rem; height: var(--space-16); border: 1px solid var(--color-border-control); background: var(--color-bg-surface); }
+.shadow-stage { display: flex; align-items: center; justify-content: center; width: 100%; padding: var(--space-5); border-radius: var(--radius-control); background: var(--color-bg-base); }
+.shadow-box { display: block; width: 6rem; height: var(--size-control-lg); border-radius: var(--radius-control); background: var(--color-bg-surface); }

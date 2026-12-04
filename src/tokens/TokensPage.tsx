@@ -238,12 +238,21 @@ function PrimitiveView() {
       <div className="tk__columns">
         <section className="tk__panel">
           <Table caption="Spacing" columns={scaleColumns("px")} rows={spacingScale} rowKey={(r) => r[0]} />
+          <p className="tk__more">
+            <a href="#foundations">How spacing is used: Spacing and grid, in Foundations</a>
+          </p>
         </section>
         <section className="tk__panel">
           <Table caption="Radius" columns={scaleColumns("px")} rows={radiusScale} rowKey={(r) => r[0]} />
+          <p className="tk__more">
+            <a href="#foundations">How radius is used: Radius, in Foundations</a>
+          </p>
         </section>
         <section className="tk__panel">
           <Table caption="Font family" columns={scaleColumns("")} rows={fontFamilies} rowKey={(r) => r[0]} />
+          <p className="tk__more">
+            <a href="#foundations">How type is used: Typography, in Foundations</a>
+          </p>
         </section>
       </div>
     </>
