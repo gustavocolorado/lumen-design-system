@@ -892,14 +892,12 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="StatCard" note="A key number with its label and context. It can carry a Tag, a ProgressBar and actions. The numbers are always text; the decoration is hidden from assistive technology.">
+        <Specimen title="StatCard" note="A key number with its label and context, on the insight card. It can carry a Tag, a ProgressBar and actions. The numbers are always text; the decoration is hidden from assistive technology.">
           <SpecTable
             wide
-            title="Tone and look"
+            title="Look"
             nameHeader="Look"
             rows={[
-              { name: "Default", preview: <div className="spec-table__narrow"><StatCard label="Saldo disponible" value={formatMoney(485320.18)} meta="Cuenta Lumen •• 4417" /></div>, description: "A number with its label and a line of context." },
-              { name: "Accent", code: 'tone="accent"', preview: <div className="spec-table__narrow"><StatCard label="Saldo disponible" value={formatMoney(485320.18)} meta="Cuenta Lumen •• 4417" tone="accent" /></div>, description: "The one number the page is about, in Lumen blue. One per page at most." },
               {
                 name: "Insight",
                 code: "insight",

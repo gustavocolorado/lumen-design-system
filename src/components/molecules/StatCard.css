@@ -21,16 +21,6 @@
 .stat-card__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
 .stat-card__meta { display: flex; align-items: center; gap: var(--space-2); font: var(--font-body-sm); color: var(--color-fg-low-emphasis); }
 
-/* accent: same card on Lumen blue; white ink in light, navy ink in dark. */
-.stat-card--accent,
-[data-theme="dark"] .stat-card--accent { background: var(--color-accent-surface); box-shadow: none; }
-.stat-card--accent .stat-card__label,
-.stat-card--accent .stat-card__meta { color: var(--color-accent-fg-low); }
-.stat-card--accent .stat-card__value { color: var(--color-accent-fg); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .stat-card--accent { box-shadow: none; }
-}
-
 /* insight: label on top, the number and its context pushed to the bottom, like the handoff reference. */
 .stat-card--insight { min-height: calc(var(--size-control-lg) * 4.5); }
 .stat-card--insight .card__content { justify-content: space-between; gap: var(--space-6); }
