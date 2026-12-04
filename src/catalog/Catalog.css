@@ -172,3 +172,4 @@
 .radius-box { display: block; width: 6rem; height: var(--space-16); border: 1px solid var(--color-border-control); background: var(--color-bg-surface); }
 .shadow-stage { display: flex; align-items: center; justify-content: center; width: 100%; padding: var(--space-5); border-radius: var(--radius-control); background: var(--color-bg-base); }
 .shadow-box { display: block; width: 6rem; height: var(--size-control-lg); border-radius: var(--radius-control); background: var(--color-bg-surface); }
+.forced-state { display: contents; }

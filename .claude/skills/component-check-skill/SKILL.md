@@ -36,7 +36,7 @@ Two controls can look alike and still mean different things to a screen reader a
 
 1. Code in `src/components/(atoms|molecules|organisms)/`, exported from that level's `index.ts`.
 2. A spec in `components/<name>.md`, starting from [assets/spec-template.md](assets/spec-template.md). The specs that came with the kit (`git ls-tree --name-only baseline components/`) are reference material: ask before editing one.
-3. A specimen in `src/catalog/Catalog.tsx` showing its variants, sizes and states, in the catalog's format: a one-sentence note and a `SpecTable` per group of options (example, name, description). Use `SpecGroup` for wide live examples. Component examples are in Spanish (es-MX); catalog titles and notes are in English.
+3. A specimen in `src/catalog/Catalog.tsx` showing its variants, sizes and states, in the catalog's format: a one-sentence note and a `SpecTable` per group of options (example, name, description). Use `SpecGroup` for wide live examples, and `ForcedState` to show hover, pressed and focus at rest. Component examples are in Spanish (es-MX); catalog titles and notes are in English.
 
 ## 5. Accessibility (WCAG 2.2 AA)
 
