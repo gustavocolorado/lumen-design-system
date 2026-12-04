@@ -28,7 +28,7 @@ The other states (`working`, `solving`, `listening`, `weaving`, `shaping`) are n
 
 ## Tokens and color
 
-- Color comes from the aiLight gradient already in `tokens/tokens.json` (`brand.aiLightStart`, `brand.aiLightEnd`, `brand.aiLightFlat`) through semantic tokens, never hex.
+- Color comes from the AI light gradient already in `tokens/tokens.json` (`gradient.aiLight`, `gradient.aiLightMark` and the `aiLight.*` colors) through semantic tokens, never hex.
 - The library ships its own palette. Before it lands, its colors must be replaced by the `aiLight.*` semantic tokens, and the contrast pairs checked (4.5:1 text, 3:1 non-text UI).
 - `dark` is driven by the app's theme (`data-theme`), not by `prefers-color-scheme`.
 

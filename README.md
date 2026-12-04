@@ -1,4 +1,4 @@
-![Lux, Lumen's Design System: 107 primitive and 287 semantic tokens, 159 of 159 contrast pairs passing WCAG 2.2 AA, one source for web and iOS, 44 components](docs/images/cover.png)
+![Lux, Lumen's Design System: 104 primitive and 287 semantic tokens, 159 of 159 contrast pairs passing WCAG 2.2 AA, one source for web and iOS, 44 components](docs/images/cover.png)
 
 # Lux
 
