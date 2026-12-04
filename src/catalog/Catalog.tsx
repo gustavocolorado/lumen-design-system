@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Users, Wallet } from "lucide-react";
 import { Button, Card, ConfidenceMarker, Halo, Icon, IconButton, Input, Switch, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
 import { AIField, Alert, CurrencyInput, Field, FileItem, RadioCardGroup, SegmentedControl, StatCard, Tabs, useToast } from "../components/molecules";
@@ -169,36 +169,18 @@ function FilledFileText() {
   );
 }
 
-/** Which level a specimen sits in, so its label says "Atom", "Molecule" or "Organism" without repeating it. */
-const LevelLabel = createContext<string | null>(null);
-
-type SpecimenLabels = {
-  /** What the component is for: Action, Input, Feedback, Navigation, Data display, Surface. */
-  category: string;
-  isNew?: boolean;
-};
-
-function Specimen({ title, note, labels, children }: { title: string; note?: string; labels?: SpecimenLabels; children: ReactNode }) {
-  const level = useContext(LevelLabel);
+function Specimen({ title, note, isNew, children }: { title: string; note?: string; isNew?: boolean; children: ReactNode }) {
   return (
     <section className="specimen" aria-labelledby={`sp-${title}`}>
+      {isNew && <p className="specimen__eyebrow">New</p>}
       <h3 id={`sp-${title}`} className="specimen__title">
         {title}
       </h3>
-      {labels && (
-        <ul className="specimen__labels" aria-label="Component type">
-          {level && <li className="specimen__label">{level}</li>}
-          <li className="specimen__label">{labels.category}</li>
-          {labels.isNew && <li className="specimen__label specimen__label--new">New</li>}
-        </ul>
-      )}
       {note && <p className="specimen__note">{note}</p>}
       <div className="specimen__stage" lang="es-MX">{children}</div>
     </section>
   );
 }
-
-const levelLabels: Record<string, string> = { foundations: "Foundation", atoms: "Atom", molecules: "Molecule", organisms: "Organism", intelligence: "Lumen" };
 
 function Level({ id, title, intro, children }: { id: string; title: string; intro: string; children: ReactNode }) {
   return (
@@ -207,7 +189,7 @@ function Level({ id, title, intro, children }: { id: string; title: string; intr
         {title}
       </h2>
       <p className="level__intro">{intro}</p>
-      <LevelLabel.Provider value={levelLabels[id] ?? null}>{children}</LevelLabel.Provider>
+      {children}
     </section>
   );
 }
@@ -283,7 +265,7 @@ export function Catalog() {
       </header>
 
       <Level id="foundations" title="Foundations" intro="The raw decisions every atom reads: sizes come from tokens, never from pixel values.">
-        <Specimen title="Typography" labels={{ category: "Type" }} note="Two families and one scale. Headings and amounts use DM Sans; the product interface uses Inter; code uses JetBrains Mono. Every style is a token, so a size never appears as a loose number.">
+        <Specimen title="Typography" note="Two families and one scale. Headings and amounts use DM Sans; the product interface uses Inter; code uses JetBrains Mono. Every style is a token, so a size never appears as a loose number.">
           <SpecTable
             wide
             title="Families"
@@ -298,7 +280,7 @@ export function Catalog() {
           <SpecTable wide title="Text" nameHeader="Style" rows={typeRows(["body.lg", "body.md", "body.sm", "label.lg", "label.md", "label.sm", "caption.lg", "caption.md"])} />
           <SpecTable wide title="Amounts" nameHeader="Style" rows={typeRows(["amount.xl", "amount.lg", "amount.md", "amount.sm"])} />
         </Specimen>
-        <Specimen title="Spacing and grid" labels={{ category: "Space" }} note="Everything sits on a 4 px base unit, and most gaps are multiples of 8. Spacing has no semantic layer: components use the scale directly, as CSS variables.">
+        <Specimen title="Spacing and grid" note="Everything sits on a 4 px base unit, and most gaps are multiples of 8. Spacing has no semantic layer: components use the scale directly, as CSS variables.">
           <SpecTable
             title="Scale"
             nameHeader="Step"
@@ -329,7 +311,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Layout" labels={{ category: "Layout" }} note="A page is a frame and a content area. Inside the content area, blocks follow a few column patterns, and every pattern becomes one column on a narrow screen.">
+        <Specimen title="Layout" note="A page is a frame and a content area. Inside the content area, blocks follow a few column patterns, and every pattern becomes one column on a narrow screen.">
           <SpecTable
             wide
             title="Page frame"
@@ -371,7 +353,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Icon sizes" labels={{ category: "Sizing" }} note="Four steps from size.icon. Line icons at sm, md and lg. xs is for small control glyphs and is always filled.">
+        <Specimen title="Icon sizes" note="Four steps from size.icon. Line icons at sm, md and lg. xs is for small control glyphs and is always filled.">
           <div className="icon-scale">
             <figure className="icon-scale__cell">
               <div className="icon-scale__glyphs">
@@ -407,7 +389,7 @@ export function Catalog() {
             </figure>
           </div>
         </Specimen>
-        <Specimen title="Interaction rules" labels={{ category: "Rules" }} note="How components behave and how screens arrange them. Source: docs/interaction-rules.md.">
+        <Specimen title="Interaction rules" note="How components behave and how screens arrange them. Source: docs/interaction-rules.md.">
           <div className="rules">
             {interactionGroups.map((group) => (
               <section key={group.title} className="rules__group" aria-labelledby={`rules-${group.title}`}>
@@ -433,7 +415,7 @@ export function Catalog() {
       </Level>
 
       <Level id="atoms" title="Atoms" intro="The smallest pieces that still do a job.">
-        <Specimen title="Switch" labels={{ category: "Input", isNew: true }} note="A labelled on/off setting. The label names the setting, the track shows the state, and the state is also read as text, so it never relies on color or position alone.">
+        <Specimen title="Switch" isNew note="A labelled on/off setting. The label names the setting, the track shows the state, and the state is also read as text, so it never relies on color or position alone.">
           <SpecTable
             title="States"
             nameHeader="State"
@@ -463,7 +445,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="SegmentedControl" labels={{ category: "Input", isNew: true }} note="A small set of mutually exclusive views. Every option is visible and the selected one is filled. Built on native radios, so arrow keys move between options.">
+        <Specimen title="SegmentedControl" isNew note="A small set of mutually exclusive views. Every option is visible and the selected one is filled. Built on native radios, so arrow keys move between options.">
           <SpecGroup title="Sizes" description="Same heights as Button. Pick one size per group; don't mix sizes in one row.">
             <div className="stack">
               <SegmentedControl size="sm" legend="Opciones sm" label="Small · 32 px" value={segA} onChange={setSegA} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} />
@@ -477,7 +459,7 @@ export function Catalog() {
             </ThemeScope>
           </SpecGroup>
         </Specimen>
-        <Specimen title="Button" labels={{ category: "Action" }} note="Starts an action: submit a form, open a panel, run something that takes time. One high-emphasis action per view.">
+        <Specimen title="Button" note="Starts an action: submit a form, open a panel, run something that takes time. One high-emphasis action per view.">
           <SpecTable
             title="Variants"
             nameHeader="Variant"
@@ -552,7 +534,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="IconButton" labels={{ category: "Action", isNew: true }} note="A low-emphasis action shown only as an icon, for compact layouts such as chart actions and toggles. The label is required: it names the action for screen readers and appears as a tooltip.">
+        <Specimen title="IconButton" isNew note="A low-emphasis action shown only as an icon, for compact layouts such as chart actions and toggles. The label is required: it names the action for screen readers and appears as a tooltip.">
           <SpecTable
             title="Sizes"
             nameHeader="Size"
@@ -571,7 +553,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Tag" labels={{ category: "Data display" }} note="Shows the status of a record in one or two words. The label always carries the meaning; color only reinforces it.">
+        <Specimen title="Tag" note="Shows the status of a record in one or two words. The label always carries the meaning; color only reinforces it.">
           <SpecTable
             title="Variants"
             nameHeader="Variant"
@@ -621,7 +603,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="ConfidenceMarker" labels={{ category: "Data display", isNew: true }} note="Says where a value came from, in an icon and words, so the meaning survives without color. It sits next to a field's label.">
+        <Specimen title="ConfidenceMarker" isNew note="Says where a value came from, in an icon and words, so the meaning survives without color. It sits next to a field's label.">
           <SpecTable
             title="Provenance"
             nameHeader="Provenance"
@@ -635,7 +617,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Input and Select" labels={{ category: "Input" }} note="The box a value lives in. They have no label of their own: wrap them in a Field.">
+        <Specimen title="Input and Select" note="The box a value lives in. They have no label of their own: wrap them in a Field.">
           <SpecTable
             title="Status"
             nameHeader="Status"
@@ -675,7 +657,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Spinner" labels={{ category: "Feedback" }} note="Shows that something is loading. It is announced to screen readers unless a parent already announces the busy state.">
+        <Specimen title="Spinner" note="Shows that something is loading. It is announced to screen readers unless a parent already announces the busy state.">
           <SpecTable
             title="Sizes"
             nameHeader="Size"
@@ -686,7 +668,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Skeleton" labels={{ category: "Feedback" }} note="A placeholder that holds the space of content that is still loading. Match the shape of what it stands in for.">
+        <Specimen title="Skeleton" note="A placeholder that holds the space of content that is still loading. Match the shape of what it stands in for.">
           <SpecTable
             title="Shapes"
             nameHeader="Shape"
@@ -697,7 +679,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Card" labels={{ category: "Surface" }} note="The surface that groups related content. The insight variant, with its grid, halo and circles, is shown under StatCard.">
+        <Specimen title="Card" note="The surface that groups related content. The insight variant, with its grid, halo and circles, is shown under StatCard.">
           <SpecTable
             title="Padding"
             nameHeader="Padding"
@@ -711,7 +693,7 @@ export function Catalog() {
       </Level>
 
       <Level id="molecules" title="Molecules" intro="Atoms working as a unit with one responsibility.">
-        <Specimen title="Tabs" labels={{ category: "Navigation" }} note="Switches between sections of content in the same place. The selected tab is marked in text and style; a status dot is decoration, the label carries the meaning.">
+        <Specimen title="Tabs" note="Switches between sections of content in the same place. The selected tab is marked in text and style; a status dot is decoration, the label carries the meaning.">
           <SpecTable
             wide
             title="Variants"
@@ -723,7 +705,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Field" labels={{ category: "Input" }} note="An outlined field (Material 3) with Lux tokens: label, control, helper and message, wired together with aria-describedby.">
+        <Specimen title="Field" note="An outlined field (Material 3) with Lux tokens: label, control, helper and message, wired together with aria-describedby.">
           <SpecTable
             wide
             title="Status"
@@ -744,7 +726,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="AIField" labels={{ category: "Input", isNew: true }} note="A Field whose value Lumen read. It shows where the value came from and, when it doubts, why and what it suggests.">
+        <Specimen title="AIField" isNew note="A Field whose value Lumen read. It shows where the value came from and, when it doubts, why and what it suggests.">
           <SpecTable
             wide
             title="Provenance"
@@ -802,7 +784,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Alert" labels={{ category: "Feedback" }} note="A message about something on the page. Status is always in the title and an icon, never in color alone.">
+        <Specimen title="Alert" note="A message about something on the page. Status is always in the title and an icon, never in color alone.">
           <SpecTable
             wide
             title="Status"
@@ -826,7 +808,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Toast" labels={{ category: "Feedback" }} note="A short confirmation that appears and goes away on its own. It is announced politely and can carry one action, such as Deshacer.">
+        <Specimen title="Toast" note="A short confirmation that appears and goes away on its own. It is announced politely and can carry one action, such as Deshacer.">
           <SpecTable
             title="Status"
             nameHeader="Status"
@@ -839,7 +821,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="RadioCardGroup" labels={{ category: "Input" }} note="A choice between a few options that need a title, a description and a figure. Built on native radios, so arrow keys move between cards.">
+        <Specimen title="RadioCardGroup" note="A choice between a few options that need a title, a description and a figure. Built on native radios, so arrow keys move between cards.">
           <SpecTable
             wide
             title="Content"
@@ -863,7 +845,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="FileItem" labels={{ category: "Data display" }} note="A file in a list, with its size and state. A problem is always said in text, with what to do.">
+        <Specimen title="FileItem" note="A file in a list, with its size and state. A problem is always said in text, with what to do.">
           <SpecTable
             wide
             title="Status"
@@ -876,7 +858,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="StatCard" labels={{ category: "Data display" }} note="A key number with its label and context. It can carry a Tag, a ProgressBar and actions. The numbers are always text; the decoration is hidden from assistive technology.">
+        <Specimen title="StatCard" note="A key number with its label and context. It can carry a Tag, a ProgressBar and actions. The numbers are always text; the decoration is hidden from assistive technology.">
           <SpecTable
             wide
             title="Tone and look"
@@ -928,7 +910,7 @@ export function Catalog() {
       </Level>
 
       <Level id="organisms" title="Organisms" intro="Sections of a screen, shown in context.">
-        <Specimen title="Banner" labels={{ category: "Feedback" }} note="A message that spans a section, with a title, a line of context and actions.">
+        <Specimen title="Banner" note="A message that spans a section, with a title, a line of context and actions.">
           <SpecTable
             wide
             title="Variants"
@@ -939,7 +921,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="BarChart" labels={{ category: "Data display", isNew: true }} note="Bars drawn in CSS, no chart library. It is responsive and explorable: Tab to the chart, then use the arrow keys to move between months, and each month is announced.">
+        <Specimen title="BarChart" isNew note="Bars drawn in CSS, no chart library. It is responsive and explorable: Tab to the chart, then use the arrow keys to move between months, and each month is announced.">
           <SpecTable
             wide
             title="Looks"
@@ -968,7 +950,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Stepper" labels={{ category: "Navigation" }} note="Shows where the user is in a multi-step flow. Completed steps can be revisited; on mobile it collapses to “Paso 2 de 3”.">
+        <Specimen title="Stepper" note="Shows where the user is in a multi-step flow. Completed steps can be revisited; on mobile it collapses to “Paso 2 de 3”.">
           <SpecTable
             wide
             title="States"
@@ -1009,7 +991,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="FileUpload" labels={{ category: "Input" }} note="A drop zone and a button to choose a file. It checks type and size, and says what went wrong in text.">
+        <Specimen title="FileUpload" note="A drop zone and a button to choose a file. It checks type and size, and says what went wrong in text.">
           <SpecTable
             wide
             title="States"
@@ -1028,7 +1010,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="ReadingProgress" labels={{ category: "Feedback", isNew: true }} note="What Lumen is doing while it reads a document: the step it is on, how much it found and how long it may take. Progress is announced with aria-live.">
+        <Specimen title="ReadingProgress" isNew note="What Lumen is doing while it reads a document: the step it is on, how much it found and how long it may take. Progress is announced with aria-live.">
           <SpecTable
             wide
             title="States"
@@ -1055,7 +1037,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="ValidationSummary" labels={{ category: "Feedback", isNew: true }} note="The review’s table of contents: what Lumen read well, what needs a look and what does not add up. Each row takes the user to its field.">
+        <Specimen title="ValidationSummary" isNew note="The review’s table of contents: what Lumen read well, what needs a look and what does not add up. Each row takes the user to its field.">
           <SpecTable
             wide
             title="Severity"
@@ -1079,7 +1061,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="FileViewer" labels={{ category: "Data display" }} note="Shows the original document beside what was read from it. While Lumen reads, a scan passes over the page.">
+        <Specimen title="FileViewer" note="Shows the original document beside what was read from it. While Lumen reads, a scan passes over the page.">
           <SpecTable
             wide
             title="States"
@@ -1109,7 +1091,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Table" labels={{ category: "Data display" }} note="Rows and columns for comparing records. It has a caption, real headers, and amounts aligned to the end.">
+        <Specimen title="Table" note="Rows and columns for comparing records. It has a caption, real headers, and amounts aligned to the end.">
           <SpecTable
             wide
             title="Content"
@@ -1139,7 +1121,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="SideNav and TopBar" labels={{ category: "Navigation", isNew: true }} note="The product’s navy navigation: a side bar with the company and its sections, and a top bar with notifications and the user.">
+        <Specimen title="SideNav and TopBar" isNew note="The product’s navy navigation: a side bar with the company and its sections, and a top bar with notifications and the user.">
           <SpecTable
             wide
             title="Shell"
@@ -1179,7 +1161,7 @@ export function Catalog() {
         title="Lumen"
         intro="The sparkle says Lumen did it; the light says what it's doing. The light is a gradient from amber.300 (a saturated yellow) through accent.highlight (spring green) and sky blue to accent.surface (Lumen blue): sky blue bridges green and blue so they never turn muddy. Every piece works on light and dark surfaces: each is shown in both."
       >
-        <Specimen title="gradient.intelligence" labels={{ category: "Color" }} note="Full gradient for fills (progress, the story timeline); intelligenceMark is its light half, behind the navy sparkle.">
+        <Specimen title="gradient.intelligence" note="Full gradient for fills (progress, the story timeline); intelligenceMark is its light half, behind the navy sparkle.">
           <SpecTable
             wide
             title="Gradients"
@@ -1190,7 +1172,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Halo" labels={{ category: "Effect", isNew: true }} note="Rest: Lumen touched this. Sweep: Lumen just finished (replays on click). Orbit: a loop, wherever it's used.">
+        <Specimen title="Halo" isNew note="Rest: Lumen touched this. Sweep: Lumen just finished (replays on click). Orbit: a loop, wherever it's used.">
           <SpecTable
             wide
             title="Modes"
@@ -1202,7 +1184,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Banner · intelligence" labels={{ category: "Feedback" }} note="The light sweeps the edge once when it arrives.">
+        <Specimen title="Banner · intelligence" note="The light sweeps the edge once when it arrives.">
           <SpecTable
             wide
             title="Modes"
@@ -1214,7 +1196,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="IntelligenceCard" labels={{ category: "Data display", isNew: true }} note="Lumen's insight card: sparkle chip, a title and a short paragraph per insight, dots and a pause button and a cut-out corner action.">
+        <Specimen title="IntelligenceCard" isNew note="Lumen's insight card: sparkle chip, a title and a short paragraph per insight, dots and a pause button and a cut-out corner action.">
           <SpecTable
             wide
             title="Modes"
@@ -1235,7 +1217,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="ReadingRing" labels={{ category: "Feedback", isNew: true }} note="Compact reading progress. Its light orbits in a loop.">
+        <Specimen title="ReadingRing" isNew note="Compact reading progress. Its light orbits in a loop.">
           <SpecTable
             wide
             title="Modes"
@@ -1247,7 +1229,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Suggested value" labels={{ category: "Input" }} note="A value Lumen proposed keeps its ring until you confirm it.">
+        <Specimen title="Suggested value" note="A value Lumen proposed keeps its ring until you confirm it.">
           <SpecTable
             wide
             title="States"
@@ -1259,7 +1241,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Button · intelligence" labels={{ category: "Action" }} note="Confirms the AI's work. Its light orbits in a loop.">
+        <Specimen title="Button · intelligence" note="Confirms the AI's work. Its light orbits in a loop.">
           <SpecTable
             wide
             title="Variants"
