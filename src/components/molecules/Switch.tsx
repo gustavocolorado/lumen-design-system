@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "../../lib/cx";
+import { Toggle } from "../atoms/Toggle";
 import "./Switch.css";
 
 export type SwitchProps = {
@@ -18,7 +19,7 @@ export type SwitchProps = {
 };
 
 /**
- * Atom. A labelled on/off switch: the label names the setting, the track shows the state, and the thumb can carry
+ * Molecule. A labelled on/off switch, built from the Toggle atom plus a label: the label names the setting, the track shows the state, and the thumb can carry
  * an icon. The state is also read as text, so the switch never relies on color or position alone.
  */
 export function Switch({ label, checked, onToggle, stateText, icon, tone = "page", disabled, className }: SwitchProps) {
@@ -32,9 +33,7 @@ export function Switch({ label, checked, onToggle, stateText, icon, tone = "page
       onClick={onToggle}
     >
       <span className="switch__label">{label}</span>
-      <span className="switch__track" aria-hidden="true">
-        <span className="switch__thumb">{icon}</span>
-      </span>
+      <Toggle checked={checked} disabled={disabled} tone={tone} icon={icon} />
       <span className="visually-hidden">{stateText ?? (checked ? "On" : "Off")}</span>
     </button>
   );

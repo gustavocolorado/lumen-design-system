@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Upload, Users, Wallet } from "lucide-react";
-import { AILightChip, Button, Card, ConfidenceMarker, Count, CurrencyInput, Halo, Icon, IconButton, Input, LumenSpark, Segment, Switch, ProgressBar, Select, Skeleton, Spinner, Tab, Tag, ThemeScope, type HaloMode } from "../components/atoms";
-import { AIField, Alert, Field, FileItem, IconBadge, PageHeader, RadioCardGroup, SectionCard, SegmentedControl, ProgressMeter, StatCard, StepMarker, SummaryList, Tabs, useToast } from "../components/molecules";
+import { AILightChip, Button, Card, ConfidenceMarker, Count, CurrencyInput, Halo, Icon, IconButton, Input, LumenSpark, Segment, ProgressBar, Select, Skeleton, Spinner, Tab, Tag, Toggle, ThemeScope, type HaloMode } from "../components/atoms";
+import { AIField, Alert, Field, FileItem, IconBadge, PageHeader, RadioCardGroup, SectionCard, SegmentedControl, Switch, ProgressMeter, StatCard, StepMarker, SummaryList, Tabs, useToast } from "../components/molecules";
 import { Banner, BarChart, AILightCard, FileUpload, FileViewer, ReadingProgress, ReadingRing, SideNav, Stepper, StoryTimeline, Table, TaskList, ThemeSwitch, TopBar, ValidationSummary, type Beat, type BarDatum, type Task } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, ReadingSpecimen, type Tone } from "../demos/AILightSpecimens";
 import { formatMoney } from "../lib/format";
@@ -580,34 +580,40 @@ export function Catalog() {
       </Level>
 
       <Level id="atoms" title="Atoms" intro="The smallest pieces that still do a job.">
-        <Specimen title="Switch" isNew note="A labelled on/off setting. The label names the setting, the track shows the state, and the state is also read as text, so it never relies on color or position alone.">
+        <Specimen title="Toggle" isNew note="The switch on its own: a track and a thumb, with no label. A Switch (molecule) adds the label and the state text. Use Toggle alone only inside a component that already labels it.">
           <SpecTable
-            title="States"
-            nameHeader="State"
+            title="Checked"
+            nameHeader="Checked"
             rows={[
-              { name: "Off", code: "checked={false}", preview: <Switch label="Reducir movimiento" checked={false} onToggle={() => {}} stateText="Movimiento completo" />, description: "The track uses border.control and the thumb sits at the start." },
-              { name: "On", code: "checked", preview: <Switch label="Reducir movimiento" checked onToggle={() => {}} stateText="Movimiento reducido" />, description: "The track uses the high-emphasis color and the thumb moves to the end." },
-              { name: "With icon", code: "icon", preview: <Switch label="Tema" checked onToggle={() => {}} stateText="Modo oscuro" icon={<Icon icon={Moon} size="sm" />} />, description: "An icon in the thumb, such as a sun or a moon. The label stays visible: the icon is never the only label." },
-              { name: "Disabled", code: "disabled", preview: <Switch label="Tema" checked={false} onToggle={() => {}} stateText="Modo claro" icon={<Icon icon={Sun} size="sm" />} disabled />, description: "Visible and inactive (opacity 0.5). Don't use it to hide a setting." },
-              { name: "Hover", preview: <ForcedState state="hover"><Switch label="Reducir movimiento" checked={false} onToggle={() => {}} stateText="Movimiento completo" /></ForcedState>, description: "The row takes the hover background." },
-              { name: "Focus", preview: <ForcedState state="focus"><Switch label="Reducir movimiento" checked={false} onToggle={() => {}} stateText="Movimiento completo" /></ForcedState>, description: "Space or Enter toggles it. A 2 px ring in border.focus shows on keyboard focus." },
+              { name: "Off", code: 'checked={false}', preview: <Toggle checked={false} />, description: "The track uses border.control and the thumb sits at the start." },
+              { name: "On", code: 'checked', preview: <Toggle checked />, description: "The track uses the high-emphasis color and the thumb moves to the end." },
             ]}
           />
           <SpecTable
-            title="Tones"
+            title="States"
+            nameHeader="States"
+            rows={[
+              { name: "Focus", preview: <Toggle checked focus />, description: "A 2 px ring in border.focus, 2 px outside the track." },
+              { name: "Disabled", code: 'disabled', preview: <Toggle checked={false} disabled />, description: "Visible and inactive (opacity 0.5)." },
+            ]}
+          />
+          <SpecTable
+            title="Content"
+            nameHeader="Content"
+            rows={[
+              { name: "Thumb icon", code: 'icon', preview: <Toggle checked icon={<Icon icon={Sun} size="sm" />} />, description: "An icon in the thumb, such as a sun or a moon. Decoration: the label says what it does." },
+            ]}
+          />
+          <SpecTable
+            title="Tone"
             nameHeader="Tone"
             rows={[
-              { name: "Page", code: 'tone="page"', preview: <Switch label="Tema" checked={false} onToggle={() => {}} stateText="Modo claro" icon={<Icon icon={Sun} size="sm" />} />, description: "Settings inside page content. Follows the page tokens. The default." },
-              {
-                name: "Nav",
-                code: 'tone="nav"',
-                preview: (
+              { name: "Page", code: 'tone="page"', preview: <Toggle checked />, description: "Settings inside page content." },
+              { name: "Nav", code: 'tone="nav"', preview: (
                   <ThemeScope theme="dark" className="spec-table__dark">
-                    <Switch label="Tema" checked onToggle={() => {}} stateText="Modo oscuro" icon={<Icon icon={Moon} size="sm" />} tone="nav" />
+                    <Toggle checked tone="nav" />
                   </ThemeScope>
-                ),
-                description: "Settings inside the product sidebar. Follows the navigation tokens.",
-              },
+                ), description: "Settings inside the product sidebar. Follows the nav colors." },
             ]}
           />
         </Specimen>
@@ -958,6 +964,37 @@ export function Catalog() {
       </Level>
 
       <Level id="molecules" title="Molecules" intro="Atoms working as a unit with one responsibility.">
+        <Specimen title="Switch" isNew note="A Toggle atom plus its label and state text: a labelled on/off setting. The label names the setting, the track shows the state, and the state is also read as text, so it never relies on color or position alone.">
+          <SpecTable
+            title="States"
+            nameHeader="State"
+            rows={[
+              { name: "Off", code: "checked={false}", preview: <Switch label="Reducir movimiento" checked={false} onToggle={() => {}} stateText="Movimiento completo" />, description: "The track uses border.control and the thumb sits at the start." },
+              { name: "On", code: "checked", preview: <Switch label="Reducir movimiento" checked onToggle={() => {}} stateText="Movimiento reducido" />, description: "The track uses the high-emphasis color and the thumb moves to the end." },
+              { name: "With icon", code: "icon", preview: <Switch label="Tema" checked onToggle={() => {}} stateText="Modo oscuro" icon={<Icon icon={Moon} size="sm" />} />, description: "An icon in the thumb, such as a sun or a moon. The label stays visible: the icon is never the only label." },
+              { name: "Disabled", code: "disabled", preview: <Switch label="Tema" checked={false} onToggle={() => {}} stateText="Modo claro" icon={<Icon icon={Sun} size="sm" />} disabled />, description: "Visible and inactive (opacity 0.5). Don't use it to hide a setting." },
+              { name: "Hover", preview: <ForcedState state="hover"><Switch label="Reducir movimiento" checked={false} onToggle={() => {}} stateText="Movimiento completo" /></ForcedState>, description: "The row takes the hover background." },
+              { name: "Focus", preview: <ForcedState state="focus"><Switch label="Reducir movimiento" checked={false} onToggle={() => {}} stateText="Movimiento completo" /></ForcedState>, description: "Space or Enter toggles it. A 2 px ring in border.focus shows on keyboard focus." },
+            ]}
+          />
+          <SpecTable
+            title="Tones"
+            nameHeader="Tone"
+            rows={[
+              { name: "Page", code: 'tone="page"', preview: <Switch label="Tema" checked={false} onToggle={() => {}} stateText="Modo claro" icon={<Icon icon={Sun} size="sm" />} />, description: "Settings inside page content. Follows the page tokens. The default." },
+              {
+                name: "Nav",
+                code: 'tone="nav"',
+                preview: (
+                  <ThemeScope theme="dark" className="spec-table__dark">
+                    <Switch label="Tema" checked onToggle={() => {}} stateText="Modo oscuro" icon={<Icon icon={Moon} size="sm" />} tone="nav" />
+                  </ThemeScope>
+                ),
+                description: "Settings inside the product sidebar. Follows the navigation tokens.",
+              },
+            ]}
+          />
+        </Specimen>
         <Specimen title="SegmentedControl" isNew note="A group of Segment atoms: a small set of mutually exclusive views. Every option is visible and the selected one is filled. Built on native radios, so arrow keys move between options.">
           <SpecGroup title="Sizes" description="Same heights as Button. Pick one size per group; don't mix sizes in one row.">
             <div className="stack">

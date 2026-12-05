@@ -1,0 +1,10 @@
+/* Track 40 × 24 px, thumb 20 px. Colors come from the tone. */
+.toggle { position: relative; display: inline-block; flex: none; width: var(--space-10); height: var(--space-6); border-radius: var(--radius-pill); background: var(--toggle-off, var(--color-border-control)); transition: background-color var(--motion-duration-fast) var(--motion-easing-standard); }
+.toggle--checked { background: var(--toggle-on, var(--color-fg-high-emphasis)); }
+.toggle--disabled { opacity: 0.5; }
+.toggle--focus { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.toggle__thumb { position: absolute; top: calc((var(--space-6) - var(--space-5)) / 2); left: calc((var(--space-6) - var(--space-5)) / 2); width: var(--space-5); height: var(--space-5); display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--toggle-thumb, var(--color-bg-surface)); color: var(--toggle-thumb-fg, var(--color-fg-high-emphasis)); transition: transform var(--motion-duration-fast) var(--motion-easing-standard); }
+.toggle--checked .toggle__thumb { transform: translateX(calc(var(--space-10) - var(--space-6))); background: var(--toggle-thumb-on, var(--color-bg-base)); color: var(--toggle-thumb-on-fg, var(--color-fg-high-emphasis)); }
+
+/* Nav tone: the sidebar's colors, which follow the theme. */
+.toggle--nav { --toggle-off: var(--color-nav-fg-low); --toggle-on: var(--color-nav-fg); --toggle-thumb: var(--color-nav-bg); --toggle-thumb-on: var(--color-nav-bg); --toggle-thumb-fg: var(--color-nav-fg); --toggle-thumb-on-fg: var(--color-nav-fg); }

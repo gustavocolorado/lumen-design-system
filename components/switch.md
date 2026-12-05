@@ -4,8 +4,10 @@ A labelled on/off setting. The label names the setting, the track shows the stat
 
 ## Anatomy
 
+A Molecule: the [Toggle](toggle.md) atom plus a label and the state text. The public props and the behavior are the ones below.
+
 - **Label:** one or two words that name the setting: "Tema", "Reducir movimiento", "VS".
-- **Track:** 40 × 24 px. Off uses `border.control`; on uses the high-emphasis text color.
+- **Toggle:** the track and the thumb, from the Toggle atom. Track: 40 × 24 px. Off uses `border.control`; on uses the high-emphasis text color.
 - **Thumb:** 20 px, with an optional icon (sun, moon). Moves to the end when on.
 - **State text:** read by screen readers only, e.g. "Modo oscuro", "Lado a lado", "On" / "Off".
 

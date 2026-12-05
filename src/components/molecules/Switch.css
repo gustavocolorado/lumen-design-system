@@ -1,0 +1,13 @@
+/* The row: a label, the Toggle atom (src/components/atoms/Toggle.css) and its state text. */
+.switch { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--size-control-md); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-control); background: none; color: var(--color-fg-high-emphasis); font: var(--font-label-md); text-align: left; cursor: pointer; }
+.switch:hover { background: var(--color-bg-hover); }
+.switch:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.switch:disabled { opacity: 0.5; cursor: not-allowed; }
+.switch:disabled:hover { background: none; }
+/* The whole row is already dimmed when disabled: the Toggle inside must not dim twice. */
+.switch:disabled .toggle { opacity: 1; }
+.switch__label { min-width: 0; line-height: var(--space-5); }
+
+/* Nav tone: the sidebar's colors, which follow the theme. */
+.switch--nav { color: var(--color-nav-fg); }
+.switch--nav:hover { background: var(--color-nav-item-hover); }
