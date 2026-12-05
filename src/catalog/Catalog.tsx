@@ -1,8 +1,8 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Users, Wallet } from "lucide-react";
-import { Button, Card, ConfidenceMarker, Halo, Icon, IconButton, Input, Switch, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
-import { AIField, Alert, CurrencyInput, Field, FileItem, RadioCardGroup, SegmentedControl, StatCard, Tabs, useToast } from "../components/molecules";
-import { Banner, BarChart, AILightCard, FileUpload, FileViewer, ReadingProgress, SideNav, Stepper, Table, ThemeSwitch, TopBar, ValidationSummary, type BarDatum } from "../components/organisms";
+import { AILightChip, Button, Card, ConfidenceMarker, Count, Halo, Icon, IconButton, Input, LumenSpark, Switch, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
+import { AIField, Alert, CurrencyInput, Field, FileItem, PageHeader, RadioCardGroup, SectionCard, SegmentedControl, StatCard, SummaryList, Tabs, useToast } from "../components/molecules";
+import { Banner, BarChart, AILightCard, FileUpload, FileViewer, ReadingProgress, ReadingRing, SideNav, Stepper, StoryTimeline, Table, TaskList, ThemeSwitch, TopBar, ValidationSummary, type Beat, type BarDatum, type Task } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, ReadingSpecimen, type Tone } from "../demos/AILightSpecimens";
 import { formatMoney } from "../lib/format";
 import tokens from "../../tokens/tokens.json";
@@ -109,31 +109,59 @@ function Duo({ children }: { children: (tone: Tone) => ReactNode }) {
   );
 }
 
-/** The segmented controls, live: each keeps its own selection. */
-
-function HaloModes() {
+/** One Halo with its content. Sweep replays on click, so it can be seen again. */
+function HaloDemo({ mode = "rest", shape, glow }: { mode?: HaloMode; shape?: "card" | "control" | "pill"; glow?: boolean }) {
   const [cue, setCue] = useState(0);
-  const modes: Array<[HaloMode, string]> = [
-    ["rest", "Rest"],
-    ["sweep", "Sweep"],
-    ["orbit", "Orbit"],
-  ];
   return (
     <div className="duo__halos">
-      {modes.map(([mode, label]) => (
-        <Halo key={mode} mode={mode} cue={mode === "sweep" ? cue : undefined} glow={mode !== "rest"}>
-          {mode === "sweep" ? (
-            <button type="button" className="duo__halo-box duo__halo-box--action" onClick={() => setCue((c) => c + 1)}>
-              {label}
-              <span className="visually-hidden">, replay</span>
-            </button>
-          ) : (
-            <span className="duo__halo-box">{label}</span>
-          )}
-        </Halo>
-      ))}
+      <Halo mode={mode} shape={shape} glow={glow} cue={mode === "sweep" ? cue : undefined}>
+        {mode === "sweep" ? (
+          <button type="button" className="duo__halo-box duo__halo-box--action" onClick={() => setCue((c) => c + 1)}>
+            Contenido
+            <span className="visually-hidden">, replay</span>
+          </button>
+        ) : (
+          <span className="duo__halo-box">Contenido</span>
+        )}
+      </Halo>
     </div>
   );
+}
+
+/** Catalog only. Puts a state class on something the component sets only from inside (a drag over the drop zone). */
+function ForcedClass({ selector, className, children }: { selector: string; className: string; children: ReactNode }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    ref.current?.querySelector(selector)?.classList.add(className);
+  }, [selector, className]);
+  return (
+    <span ref={ref} className="forced-state">
+      {children}
+    </span>
+  );
+}
+
+/** Catalog only. Opens the Configuración group of the side bar, which only opens on a click. */
+function OpenSettings({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const opened = useRef(false);
+  useEffect(() => {
+    // Once only: in development React runs effects twice, and a second click would close it again.
+    if (opened.current) return;
+    opened.current = true;
+    ref.current?.querySelector<HTMLButtonElement>(".side-nav__group")?.click();
+  }, []);
+  return (
+    <span ref={ref} className="forced-state">
+      {children}
+    </span>
+  );
+}
+
+/** A text style from tokens, as the inline style that applies it (the same way the typography rows do). */
+function textStyle(key: string): CSSProperties {
+  const slug = key.replace(".", "-");
+  return { font: `var(--font-${slug})`, letterSpacing: `var(--tracking-${slug}, normal)`, fontVariantNumeric: `var(--numeric-${slug}, normal)` };
 }
 
 /** The Luz de IA standard on a plain MD3 field: a value Lumen read (one beam) or one it suggests (lit ring). */
@@ -262,6 +290,53 @@ const spendMonths: BarDatum[] = [
   { label: "oct", fullLabel: "octubre 2026", value: 1583000 },
   { label: "nov", fullLabel: "noviembre 2026", value: 1284560.4 },
 ];
+
+const navItems = [
+  { label: "Inicio", icon: Home, href: "#organisms", active: true },
+  { label: "Tarjetas", icon: CreditCard, href: "#organisms" },
+  { label: "Pagos", icon: Wallet, href: "#organisms" },
+  { label: "Proveedores", icon: Users, href: "#organisms" },
+  { label: "Reportes", icon: BarChart3, href: "#organisms" },
+];
+const settingsItem = { label: "Configuración", icon: Settings, href: "#organisms" };
+
+type InvoiceRow = { provider: string; due: string; status: string; tone: "warning" | "info" | "success"; amount: string };
+const invoiceRows: InvoiceRow[] = [
+  { provider: "Transportes Cerro Alto", due: "05 nov 2026", status: "Por pagar", tone: "warning", amount: formatMoney(18336.4) },
+  { provider: "Grupo Norte", due: "12 nov 2026", status: "En revisión", tone: "info", amount: formatMoney(7420) },
+  { provider: "Papelería Reforma", due: "28 oct 2026", status: "Pagada", tone: "success", amount: formatMoney(750, "USD") },
+];
+
+function InvoiceTable({ rows }: { rows: InvoiceRow[] }) {
+  return (
+    <Table
+      caption="Facturas por pagar"
+      columns={[
+        { key: "provider", header: "Proveedor", render: (r: InvoiceRow) => r.provider },
+        { key: "due", header: "Vencimiento", render: (r) => r.due },
+        { key: "status", header: "Estatus", render: (r) => <Tag status={r.tone}>{r.status}</Tag> },
+        { key: "amount", header: "Monto", align: "end", render: (r) => r.amount },
+      ]}
+      rows={rows}
+      rowKey={(r) => r.provider}
+    />
+  );
+}
+
+const tasks: Task[] = [
+  { id: "t1", title: "Pagar factura de Cerro Alto", detail: `Vence 05 nov 2026 · ${formatMoney(18336.4)}`, status: "Por pagar", tone: "warning", href: "#organisms" },
+  { id: "t2", title: "Revisar CFDI de Grupo Norte", detail: "Lumen leyó 11 de 12 datos", status: "En revisión", tone: "info", href: "#organisms" },
+  { id: "t3", title: "Conciliar tarjeta terminación 4821", detail: `Cargo de ${formatMoney(750, "USD")}`, status: "Listo", tone: "success", href: "#organisms" },
+];
+
+function storyBeats(active: 1 | 2 | 3): Beat[] {
+  const base: Array<Pick<Beat, "title" | "actor" | "actorLabel">> = [
+    { title: "Subes tu factura", actor: "user", actorLabel: "Tú" },
+    { title: "Lumen la lee", actor: "aiLight", actorLabel: "Lumen" },
+    { title: "Confirmas y pagas", actor: "user", actorLabel: "Tú" },
+  ];
+  return base.map((b, i) => ({ ...b, state: i + 1 < active ? "done" : i + 1 === active ? "active" : "upcoming" }));
+}
 
 export function Catalog() {
   const toast = useToast();
@@ -799,17 +874,55 @@ export function Catalog() {
             ]}
           />
         </Specimen>
+        <Specimen title="ProgressBar" isNew note="How much of something is used. It is a real progressbar, and the numbers are always shown in text next to it too, so the bar never carries the information alone.">
+          <SpecTable
+            title="Value"
+            nameHeader="Value"
+            rows={[
+              { name: "Empty", code: "value={0}", preview: <div className="spec-table__narrow"><ProgressBar label="Línea de crédito utilizada" value={0} /></div>, description: "Nothing used yet. The track shows alone." },
+              { name: "Partial", code: "value={50}", preview: <div className="spec-table__narrow"><ProgressBar label="Línea de crédito utilizada" value={50} /></div>, description: "Part of the total. Say the figure in text beside the bar, such as “$380,000.00 de $500,000.00”." },
+              { name: "Full", code: "value={100}", preview: <div className="spec-table__narrow"><ProgressBar label="Línea de crédito utilizada" value={100} /></div>, description: "All used. Pair it with a status when it matters." },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="Count" isNew note="A number that arrives by rolling, like an odometer: each digit column slides to its value, the last digit first. Screen readers get the plain value once. With reduced motion the number simply appears. The roll is documented in motion.count.*; see it in the StatCard insight cards.">
+          <SpecTable
+            title="Sizes"
+            nameHeader="Size"
+            rows={[
+              { name: "Extra large", code: "amount.xl", preview: <span style={textStyle("amount.xl")}><Count value="$1,284,560.40" /></span>, description: "The headline figure of a screen. Digits are tabular, so columns of amounts line up." },
+              { name: "Large", code: "amount.lg", preview: <span style={textStyle("amount.lg")}><Count value="$1,284,560.40" /></span>, description: "Key figures in cards." },
+              { name: "Medium", code: "amount.md", preview: <span style={textStyle("amount.md")}><Count value="$1,284,560.40" /></span>, description: "Amounts in lists and summaries." },
+              { name: "Small", code: "amount.sm", preview: <span style={textStyle("amount.sm")}><Count value="$1,284,560.40" /></span>, description: "Amounts in tables." },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="AILightChip" note="The Lumen chip: the isotype in the AI light gradient and the word “Lumen”. The mark is decorative; the label is text. LumenSpark is the isotype alone, flat, for small places.">
+          <SpecTable
+            title="Chip"
+            nameHeader="Variant"
+            rows={[
+              { name: "With label", code: "markOnly={false}", preview: <AILightChip />, description: "The mark and the word Lumen. The default." },
+              { name: "Mark only", code: "markOnly", preview: <AILightChip markOnly />, description: "Drops the label where the surrounding text already names the AI, such as a banner." },
+            ]}
+          />
+          <SpecTable
+            title="LumenSpark"
+            nameHeader="Variant"
+            rows={[{ name: "Spark", code: "LumenSpark", preview: <LumenSpark />, description: "The isotype alone, flat, in the AI light green. 16 px. Decorative." }]}
+          />
+        </Specimen>
       </Level>
 
       <Level id="molecules" title="Molecules" intro="Atoms working as a unit with one responsibility.">
-        <Specimen title="Tabs" note="Switches between sections of content in the same place. The selected tab is marked in text and style; a status dot is decoration, the label carries the meaning.">
+        <Specimen title="Tabs" note="Switches between sections of content in the same place. The selected tab is marked in text and style. A bar has a status dot on all its tabs or on none, and from there it hugs or fills. The dot is decoration; the label carries the meaning.">
           <SpecTable
             wide
             title="Variants"
             nameHeader="Variant"
             rows={[
               { name: "Hug", code: 'width="hug"', preview: <Tabs width="hug" label="Ejemplo ajustado" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value={tabA} onChange={setTabA} />, description: "Each tab is as wide as its label. Use it when the sections have different names and lengths, such as the five levels of this catalog." },
-              { name: "Hug with status", code: "tone", preview: <Tabs width="hug" label="Estado de la factura" items={[{ id: "ok", label: "Correcto", tone: "success" }, { id: "doubt", label: "Dudoso", tone: "warning" }, { id: "bad", label: "Mala lectura", tone: "critical" }, { id: "none", label: "Sin lectura", tone: "neutral" }]} value={tabC} onChange={setTabC} />, description: "Adds a status dot in a semantic color. The dot is decoration. Used for the invoice cases on Scan flows." },
+              { name: "Hug with status", code: "tone", preview: <Tabs width="hug" label="Estado de la factura" items={[{ id: "ok", label: "Correcto", tone: "success" }, { id: "doubt", label: "Dudoso", tone: "warning" }, { id: "bad", label: "Mala lectura", tone: "critical" }, { id: "none", label: "Sin lectura", tone: "neutral" }]} value={tabC} onChange={setTabC} />, description: "Adds a status dot in a semantic color: every tab in the bar carries one, or none does, never mixed. Hug or fill still applies. The dot is decoration. Used for the invoice cases on Scan flows." },
               { name: "Fill", code: 'width="fill"', preview: <Tabs width="fill" label="Ejemplo ancho completo" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value={tabB} onChange={setTabB} />, description: "The tabs share the row width equally, with the label centred. Use it for two to four views of the same kind, such as the views of the tokens page." },
             ]}
           />
@@ -820,17 +933,22 @@ export function Catalog() {
             rows={[
               { name: "Hover", preview: <ForcedState state="hover" index={1}><Tabs width="hug" label="Ejemplo con el cursor encima" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value="one" onChange={() => {}} /></ForcedState>, description: "The label of an unselected tab moves to high emphasis." },
               { name: "Focus", preview: <ForcedState state="focus" index={1}><Tabs width="hug" label="Ejemplo con foco" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value="one" onChange={() => {}} /></ForcedState>, description: "A 2 px ring in border.focus, drawn inside the tab. Arrow keys move between tabs." },
+              { name: "Selected", code: "value", preview: <Tabs width="hug" label="Ejemplo con la pestaña elegida" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value="one" onChange={() => {}} />, description: "The label and a 3 px line take the link color." },
             ]}
           />
         </Specimen>
-        <Specimen title="Field" note="An outlined field (Material 3) with Lux tokens: label, control, helper and message, wired together with aria-describedby.">
+        <Specimen title="Field" note="An outlined field (Material 3) with Lux tokens: label, control, helper and message, wired together with aria-describedby. The label stays inside the box and floats up with focus or a value. CurrencyInput has its own entry.">
           <SpecTable
             wide
             title="Status"
             nameHeader="Status"
             rows={[
               { name: "Default", code: "helper", preview: <div className="spec-table__narrow"><Field label="RFC del proveedor" helper="12 caracteres para empresas.">{(p) => <Input {...p} placeholder="Ej. ABC123456XY1" />}</Field></div>, description: "Label, control and a helper that says what is expected." },
+              { name: "Filled", preview: <div className="spec-table__narrow"><Field label="Proveedor" helper="Texto de ayuda">{(p) => <Input {...p} defaultValue="Transportes Cerro Alto" />}</Field></div>, description: "The label floats to the top inside edge and the value sits below it." },
               { name: "Error", code: 'status="error"', preview: <div className="spec-table__narrow"><Field label="CLABE" status="error" message="La CLABE debe tener 18 dígitos." required>{(p) => <Input {...p} status="error" defaultValue="01218000123" />}</Field></div>, description: "The message says what happened and what to do, in text and with an icon. Required fields are marked." },
+              { name: "Warning", code: 'status="warning"', preview: <div className="spec-table__narrow"><Field label="Proveedor" status="warning" message="Revisa este dato" helper="Texto de ayuda">{(p) => <Input {...p} status="warning" defaultValue="Transportes Cerro Alto" />}</Field></div>, description: "Something to check. The outline and the label take the warning color, with an icon and a message." },
+              { name: "Success", code: 'status="success"', preview: <div className="spec-table__narrow"><Field label="Proveedor" status="success" message="Proveedor verificado" helper="Texto de ayuda">{(p) => <Input {...p} defaultValue="Transportes Cerro Alto" />}</Field></div>, description: "The outline takes the success color and the message says what worked." },
+              { name: "Disabled", code: "disabled", preview: <div className="spec-table__narrow"><Field label="Proveedor" helper="Texto de ayuda">{(p) => <Input {...p} disabled defaultValue="Transportes Cerro Alto" />}</Field></div>, description: "Visible and inactive. The outline moves to border.base and the label to fg.disabled." },
               { name: "Currency", code: "CurrencyInput", preview: <div className="spec-table__narrow"><Field label="Monto">{(p) => <CurrencyInput {...p} value={amount} onValueChange={setAmount} />}</Field></div>, description: "Formats amounts as $1,250.50 and blocks negatives." },
             ]}
           />
@@ -853,13 +971,14 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="AIField" isNew note="A Field whose value Lumen read. It shows where the value came from and, when it doubts, why and what it suggests.">
+        <Specimen title="AIField" isNew note="A Field whose value Lumen read. It shows where the value came from and, when it doubts, why and what it suggests. Review and mismatch carry no light: the status color speaks.">
           <SpecTable
             wide
             title="Provenance"
             nameHeader="Provenance"
             rows={[
               { name: "Read", code: 'provenance="read"', preview: <div className="spec-table__narrow"><AIField label="Proveedor" provenance="read" value="Papelería Lumbre, S.A. de C.V." onChange={() => {}} /></div>, description: "Lumen read it with confidence. The marker says so and the field stays quiet." },
+              { name: "Suggested", code: 'provenance="suggested"', preview: <div className="spec-table__narrow"><AIField label="Proveedor" provenance="suggested" value="Transportes Cerro Alto" onChange={() => {}} /></div>, description: "Lumen filled it from another source, such as a saved supplier. A lit ring stays until the user confirms or edits it." },
               {
                 name: "Review, with a suggestion",
                 code: 'provenance="review"',
@@ -908,6 +1027,8 @@ export function Catalog() {
                 ),
                 description: "A check failed. The message says what does not add up. Fix the value and the state becomes Edited.",
               },
+              { name: "Edited", code: 'provenance="edited"', preview: <div className="spec-table__narrow"><AIField label="Proveedor" provenance="edited" value="Transportes Cerro Alto" onChange={() => {}} /></div>, description: "The user changed what Lumen read. Lumen steps back and the field looks like any other." },
+              { name: "Confirmed", code: 'provenance="confirmed"', preview: <div className="spec-table__narrow"><AIField label="Proveedor" provenance="confirmed" value="Transportes Cerro Alto" onChange={() => {}} /></div>, description: "The user checked a value Lumen flagged and kept it." },
             ]}
           />
         </Specimen>
@@ -977,6 +1098,17 @@ export function Catalog() {
             nameHeader="State"
             rows={[
               {
+                name: "Selected",
+                code: "checked",
+                preview: (
+                  <RadioCardGroup legend="Ejemplo con una opción elegida" value="src_01" onChange={() => {}} options={[
+                    { value: "src_01", title: "Cuenta Lumen •• 4417", description: "Disponible hoy", aside: formatMoney(485320.18) },
+                    { value: "src_02", title: "Línea de crédito Lumen", description: "Se suma a tu estado de cuenta", aside: formatMoney(120000) },
+                  ]} />
+                ),
+                description: "A 2 px ring in selection.base, a filled radio and the selected background.",
+              },
+              {
                 name: "Hover",
                 preview: (
                   <ForcedState state="hover" index={1}>
@@ -999,6 +1131,17 @@ export function Catalog() {
                   </ForcedState>
                 ),
                 description: "A 2 px ring in border.focus around the card. Arrow keys move between cards.",
+              },
+              {
+                name: "Disabled",
+                code: "disabled",
+                preview: (
+                  <RadioCardGroup legend="Ejemplo con una opción deshabilitada" value="src_01" onChange={() => {}} options={[
+                    { value: "src_01", title: "Cuenta Lumen •• 4417", description: "Disponible hoy", aside: formatMoney(485320.18) },
+                    { value: "src_02", title: "Cheque", description: "No disponible para este proveedor", disabled: true },
+                  ]} />
+                ),
+                description: "Visible and inactive. Say why in nearby text.",
               },
             ]}
           />
@@ -1060,6 +1203,100 @@ export function Catalog() {
                 ),
                 description: "The grid, halo and three circles of the insight card, on a dark theme scope as in Home. Circles snap to the grid and are decoration only.",
               },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="SummaryList" note="Label and value pairs, one per row, with a hairline between rows. The emphasized row uses the amount text style, for the total.">
+          <SpecTable
+            wide
+            title="Rows"
+            nameHeader="Row"
+            rows={[
+              { name: "Row", code: "emphasis={false}", preview: <div className="spec-table__narrow"><SummaryList items={[{ label: "Subtotal", value: formatMoney(15807.24) }]} /></div>, description: "A label in medium emphasis and a value in label.md, aligned to the end." },
+              { name: "Emphasized", code: "emphasis", preview: <div className="spec-table__narrow"><SummaryList items={[{ label: "Total", value: formatMoney(18336.4), emphasis: true }]} /></div>, description: "The value takes the amount style. Use it once, for the total." },
+            ]}
+          />
+          <SpecTable
+            wide
+            title="Composed"
+            nameHeader="Example"
+            rows={[
+              {
+                name: "Summary list",
+                preview: <div className="spec-table__narrow"><SummaryList items={[{ label: "Proveedor", value: "Transportes Cerro Alto" }, { label: "Vence", value: "05 nov 2026" }, { label: "Subtotal", value: formatMoney(15807.24) }, { label: "Total", value: formatMoney(18336.4), emphasis: true }]} /></div>,
+                description: "Four rows, the last one emphasized and without a divider.",
+              },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="PageHeader" note="The title of a page, with an optional description and actions at the end. The actions wrap under the text on narrow screens.">
+          <SpecTable
+            wide
+            title="Content"
+            nameHeader="Content"
+            rows={[
+              {
+                name: "Title, description and actions",
+                preview: (
+                  <PageHeader
+                    headingLevel={5}
+                    title="Pagar factura"
+                    description="Revisa los datos que leyó Lumen y confirma el pago."
+                    actions={
+                      <>
+                        <Button variant="secondary">Guardar borrador</Button>
+                        <Button>Pagar factura</Button>
+                      </>
+                    }
+                  />
+                ),
+                description: "The title uses heading.lg. The description is body.lg in medium emphasis. One primary action at most, last on the right.",
+              },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="SectionCard" note="A titled Card: a header with an optional action, then a body. padded gives the body its own padding; flush lets tables and lists run edge to edge.">
+          <SpecTable
+            wide
+            title="Body"
+            nameHeader="Body"
+            rows={[
+              {
+                name: "Padded",
+                code: 'body="padded"',
+                preview: (
+                  <div className="spec-table__narrow">
+                    <SectionCard title="Datos de la factura" action={<Button variant="ghost" size="sm">Editar</Button>}>
+                      <SummaryList items={[{ label: "Proveedor", value: "Transportes Cerro Alto" }, { label: "Vence", value: "05 nov 2026" }, { label: "Subtotal", value: formatMoney(15807.24) }, { label: "Total", value: formatMoney(18336.4), emphasis: true }]} />
+                    </SectionCard>
+                  </div>
+                ),
+                description: "The body has its own padding (space.6 on the sides). The default.",
+              },
+              {
+                name: "Flush",
+                code: 'body="flush"',
+                preview: (
+                  <div className="spec-table__narrow">
+                    <SectionCard title="Datos de la factura" body="flush" action={<Button variant="ghost" size="sm">Editar</Button>}>
+                      <SummaryList items={[{ label: "Proveedor", value: "Transportes Cerro Alto" }, { label: "Vence", value: "05 nov 2026" }, { label: "Subtotal", value: formatMoney(15807.24) }, { label: "Total", value: formatMoney(18336.4), emphasis: true }]} />
+                    </SectionCard>
+                  </div>
+                ),
+                description: "The body has no side padding, so a Table or a list runs edge to edge.",
+              },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="CurrencyInput" note="An input for money: a “$” prefix and tabular figures. It formats amounts as $1,250.50 and blocks negatives. Use it inside a Field.">
+          <SpecTable
+            wide
+            title="Sizes"
+            nameHeader="Size"
+            rows={[
+              { name: "Small", code: 'controlSize="sm"', preview: <div className="spec-table__narrow"><CurrencyInput aria-label="Monto pequeño" controlSize="sm" value={18336.4} onValueChange={() => {}} /></div>, description: "32 px high. Dense layouts and filters." },
+              { name: "Medium", code: 'controlSize="md"', preview: <div className="spec-table__narrow"><CurrencyInput aria-label="Monto mediano" controlSize="md" value={18336.4} onValueChange={() => {}} /></div>, description: "40 px high. The default." },
+              { name: "Large", code: 'controlSize="lg"', preview: <div className="spec-table__narrow"><CurrencyInput aria-label="Monto grande" controlSize="lg" value={18336.4} onValueChange={() => {}} /></div>, description: "48 px high. Payment flow forms." },
             ]}
           />
         </Specimen>
@@ -1147,28 +1384,31 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="FileUpload" note="A drop zone and a button to choose a file. It checks type and size, and says what went wrong in text.">
+        <Specimen title="FileUpload" note="A drop zone and a button to choose a file. It checks type and size, and says what went wrong in text. The hidden file input takes the keyboard focus.">
           <SpecTable
             wide
             title="States"
             nameHeader="State"
             rows={[
-              { name: "Empty", preview: <FileUpload accept={["pdf", "xml", "jpg", "png"]} maxBytes={10 * 1024 * 1024} hint="PDF, XML, JPG o PNG. Máximo 10 MB." onSelect={() => {}} onReject={() => {}} />, description: "Drag a file in or choose one. The hint says which types and what size." },
+              { name: "Empty", preview: <FileUpload accept={["pdf", "xml", "jpg", "png"]} maxBytes={10 * 1024 * 1024} hint="PDF, XML o imagen. Máximo 10 MB." onSelect={() => {}} onReject={() => {}} />, description: "Drag a file in or choose one. The hint says which types and what size." },
               {
                 name: "With a file",
                 preview: (
-                  <FileUpload accept={["pdf", "xml", "jpg", "png"]} maxBytes={10 * 1024 * 1024} hint="PDF, XML, JPG o PNG. Máximo 10 MB." onSelect={() => {}} onReject={() => {}}>
-                    <FileItem name="factura-A4821.xml" size={24576} status="success" onRemove={() => {}} />
+                  <FileUpload accept={["pdf", "xml", "jpg", "png"]} maxBytes={10 * 1024 * 1024} hint="PDF, XML o imagen. Máximo 10 MB." onSelect={() => {}} onReject={() => {}}>
+                    <FileItem name="factura-cerro-alto.pdf" size={248 * 1024} status="success" onRemove={() => {}} />
+                    <FileItem name="factura-cerro-alto.pdf" status="invalid" message="El archivo pesa más de 10 MB" onRemove={() => {}} />
                   </FileUpload>
                 ),
                 description: "Accepted files are listed under the zone, each with its own state and a remove button.",
               },
-              { name: "Hover", preview: <ForcedState state="hover" target=".file-upload__dropzone"><FileUpload accept={["pdf", "xml", "jpg", "png"]} maxBytes={10 * 1024 * 1024} hint="PDF, XML, JPG o PNG. Máximo 10 MB." onSelect={() => {}} onReject={() => {}} /></ForcedState>, description: "The dashed border moves to border.hover." },
-              { name: "Focus", preview: <ForcedState state="focus"><FileUpload accept={["pdf", "xml", "jpg", "png"]} maxBytes={10 * 1024 * 1024} hint="PDF, XML, JPG o PNG. Máximo 10 MB." onSelect={() => {}} onReject={() => {}} /></ForcedState>, description: "A 2 px ring in border.focus around the drop zone. Enter or Space opens the file picker." },
+              { name: "Hover", preview: <ForcedState state="hover" target=".file-upload__dropzone"><FileUpload accept={["pdf", "xml", "jpg", "png"]} maxBytes={10 * 1024 * 1024} hint="PDF, XML o imagen. Máximo 10 MB." onSelect={() => {}} onReject={() => {}} /></ForcedState>, description: "The dashed border moves to border.hover." },
+              { name: "Focus", preview: <ForcedState state="focus"><FileUpload accept={["pdf", "xml", "jpg", "png"]} maxBytes={10 * 1024 * 1024} hint="PDF, XML o imagen. Máximo 10 MB." onSelect={() => {}} onReject={() => {}} /></ForcedState>, description: "A 2 px ring in border.focus around the drop zone. Enter or Space opens the file picker." },
+              { name: "Drag over", code: "dragOver", preview: <ForcedClass selector=".file-upload__dropzone" className="file-upload__dropzone--over"><FileUpload accept={["pdf", "xml", "jpg", "png"]} maxBytes={10 * 1024 * 1024} hint="PDF, XML o imagen. Máximo 10 MB." onSelect={() => {}} onReject={() => {}} /></ForcedClass>, description: "The border turns solid in border.focus and the zone takes the selected background." },
+              { name: "Disabled", code: "disabled", preview: <FileUpload disabled accept={["pdf", "xml", "jpg", "png"]} maxBytes={10 * 1024 * 1024} hint="PDF, XML o imagen. Máximo 10 MB." onSelect={() => {}} onReject={() => {}} />, description: "Visible and inactive." },
             ]}
           />
         </Specimen>
-        <Specimen title="ReadingProgress" isNew note="What Lumen is doing while it reads a document: the step it is on, how much it found and how long it may take. Progress is announced with aria-live.">
+        <Specimen title="ReadingProgress" isNew note="What Lumen is doing while it reads a document: the step it is on, how much it found and how long it may take. Progress is announced with aria-live. A halo orbits the card while it reads.">
           <SpecTable
             wide
             title="States"
@@ -1178,19 +1418,36 @@ export function Catalog() {
                 name: "Reading",
                 preview: (
                   <ReadingProgress
-                    title="Leyendo tu factura…"
-                    hint="Suele tardar menos de 10 segundos."
+                    title="Lumen está leyendo tu factura"
+                    hint="Esto toma unos segundos. Puedes seguir en otra pestaña."
                     percent={62}
-                    found="2 de 11 datos encontrados"
+                    found="Encontré 11 datos de 12 hasta ahora."
                     steps={[
                       { id: "uploading", label: "Subiendo archivo", state: "done" },
-                      { id: "reading_document", label: "Leyendo documento", state: "done" },
-                      { id: "extracting_fields", label: "Extrayendo datos", state: "active" },
-                      { id: "validating_with_sat", label: "Validando con el SAT", state: "pending" },
+                      { id: "reading_document", label: "Leyendo el documento", state: "active" },
+                      { id: "validating_data", label: "Validando datos", state: "pending" },
+                      { id: "ready", label: "Listo", state: "pending" },
                     ]}
                   />
                 ),
                 description: "Reading a document, at the extraction step. Done steps show a check, the active one a spinner and pending ones stay quiet.",
+              },
+              {
+                name: "Failed",
+                preview: (
+                  <ReadingProgress
+                    title="No pudimos terminar la lectura"
+                    hint="Revisa que el archivo no esté dañado e inténtalo de nuevo."
+                    percent={40}
+                    steps={[
+                      { id: "uploading", label: "Subiendo archivo", state: "done" },
+                      { id: "reading_document", label: "Leyendo el documento", state: "error" },
+                      { id: "validating_data", label: "Validando datos", state: "pending" },
+                      { id: "ready", label: "Listo", state: "pending" },
+                    ]}
+                  />
+                ),
+                description: "The halo and the gradient give way to the critical color. The failed step shows an alert icon and the title says it stopped.",
               },
             ]}
           />
@@ -1249,7 +1506,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Table" note="Rows and columns for comparing records. It has a caption, real headers, and amounts aligned to the end.">
+        <Specimen title="Table" note="Rows and columns for comparing records. It has a caption, real headers, and amounts aligned to the end with tabular figures. A table body is one Tab stop: Up and Down move between records, Home and End jump, and the focus ring wraps the whole row.">
           <SpecTable
             wide
             title="Content"
@@ -1257,57 +1514,59 @@ export function Catalog() {
             rows={[
               {
                 name: "Text, status and amounts",
-                preview: (
-                  <Card padding="none">
-                    <Table
-                      caption="Últimas transacciones"
-                      columns={[
-                        { key: "c", header: "Comercio", render: (r: { c: string; s: string; m: number }) => r.c },
-                        { key: "s", header: "Estatus", render: (r) => <Tag status={r.s === "Conciliado" ? "success" : "warning"}>{r.s}</Tag> },
-                        { key: "m", header: "Monto", align: "end", render: (r) => formatMoney(r.m) },
-                      ]}
-                      rows={[
-                        { c: "Amazon Web Services", s: "Conciliado", m: 18420 },
-                        { c: "Aeroméxico", s: "Sin comprobante", m: 7836 },
-                      ]}
-                      rowKey={(r) => r.c}
-                    />
-                  </Card>
-                ),
+                preview: <Card padding="none"><InvoiceTable rows={invoiceRows} /></Card>,
                 description: "Text columns on the left, a status Tag in the middle and amounts aligned to the end.",
               },
             ]}
           />
+          <SpecTable
+            wide
+            title="Row states"
+            nameHeader="State"
+            rows={[
+              { name: "Default", preview: <Card padding="none"><InvoiceTable rows={invoiceRows.slice(0, 1)} /></Card>, description: "At rest." },
+              { name: "Hover", preview: <ForcedState state="hover" target="tbody tr"><Card padding="none"><InvoiceTable rows={invoiceRows.slice(0, 1)} /></Card></ForcedState>, description: "The row takes the hover background." },
+              { name: "Focus", preview: <ForcedState state="focus" target="tbody tr"><Card padding="none"><InvoiceTable rows={invoiceRows.slice(0, 1)} /></Card></ForcedState>, description: "A 2 px ring in border.focus inside the row." },
+            ]}
+          />
         </Specimen>
-        <Specimen title="SideNav and TopBar" isNew note="The product’s navy navigation: a side bar with the company and its sections, and a top bar with notifications and the user.">
+        <Specimen title="TaskList" isNew note="A short list of what needs the user: a linked title, a detail with tabular figures and a status Tag (glass-light on the surface). The status always has text; color only reinforces it.">
+          <SpecTable
+            wide
+            title="Content"
+            nameHeader="Content"
+            rows={[
+              {
+                name: "Title, detail and status",
+                preview: <div className="spec-table__narrow"><TaskList tasks={tasks} /></div>,
+                description: "Three tasks with a hairline between them. The first has no top padding.",
+              },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="SideNav and TopBar" isNew note="The product’s navigation: a side bar with the company and its sections, and a top bar with search, notifications and the user. The side bar takes the nav.* colors, which follow the theme; the logo file is used untouched and code swaps to the white file on dark. Each section is a NavItem: mark the one that matches the screen as active.">
           <SpecTable
             wide
             title="Shell"
             nameHeader="Part"
             rows={[
               {
-                name: "Side bar and top bar",
-                preview: (
-                  <div className="shell-demo">
-                    <SideNav
-                      company="Grupo Andino Comercial"
-                      companyMeta="México · MXN"
-                      items={[
-                        { label: "Inicio", icon: Home, href: "#organisms", active: true },
-                        { label: "Tarjetas", icon: CreditCard, href: "#organisms" },
-                        { label: "Gastos", icon: Receipt, href: "#organisms" },
-                        { label: "Pagos", icon: Wallet, href: "#organisms" },
-                        { label: "Proveedores", icon: Users, href: "#organisms" },
-                        { label: "Reportes", icon: BarChart3, href: "#organisms" },
-                      ]}
-                      footerItem={{ label: "Configuración", icon: Settings, href: "#organisms" }}
-                    />
-                    <div className="shell-demo__main">
-                      <TopBar userInitials="MO" userName="Mariana Ortega" hasNotifications />
-                    </div>
-                  </div>
-                ),
-                description: "The current section is marked in text and style, not by color alone. The top bar holds search, notifications and the user.",
+                name: "Side bar",
+                code: "closed",
+                preview: <div className="nav-states"><SideNav company="Transportes del Norte" companyMeta="Plan Empresas" items={navItems} footerItem={settingsItem} /></div>,
+                description: "The current section is marked in text and style (an accent bar and a colored icon), not by color alone. Settings sits at the bottom.",
+              },
+              {
+                name: "Side bar, Settings open",
+                code: "open",
+                preview: <div className="nav-states"><OpenSettings><SideNav company="Transportes del Norte" companyMeta="Plan Empresas" items={navItems} footerItem={settingsItem} motionSwitch /></OpenSettings></div>,
+                description: "Settings opens Account links and the Accessibility switches: Theme and Reduce motion.",
+              },
+              {
+                name: "Top bar",
+                code: "notifications",
+                preview: <div className="shell-demo__main"><TopBar userInitials="LG" userName="Laura García" hasNotifications /></div>,
+                description: "The top bar holds search, notifications and the user. A red dot means there are new notifications and is also said in the button name.",
               },
             ]}
           />
@@ -1367,15 +1626,34 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Halo" isNew note="Rest: Lumen touched this. Sweep: Lumen just finished (replays on click). Orbit: a loop, wherever it's used.">
+        <Specimen title="Halo" isNew note="Lumen as light: the brand gradient drawn as a ring around what the AI made. Rest: Lumen touched this. Sweep: Lumen just finished (replays on click). Orbit: a loop, wherever it's used.">
           <SpecTable
             wide
             title="Modes"
             nameHeader="Mode"
             rows={[
-              { name: "Rest, sweep and orbit", preview: (
-                <Duo>{() => <HaloModes />}</Duo>
-              ), description: "Rest: Lumen touched this. Sweep: Lumen just finished, and it replays on click. Orbit: a loop, wherever it is used. Shown on light and dark surfaces." },
+              { name: "Rest", code: 'mode="rest"', preview: <Duo>{() => <HaloDemo mode="rest" />}</Duo>, description: "A quiet ring. Lumen touched this." },
+              { name: "Sweep", code: 'mode="sweep"', preview: <Duo>{() => <HaloDemo mode="sweep" glow />}</Duo>, description: "One pass of light along the edge: Lumen just finished something. Replays when the cue changes; here, on click." },
+              { name: "Orbit", code: 'mode="orbit"', preview: <Duo>{() => <HaloDemo mode="orbit" glow />}</Duo>, description: "The light travels the edge in an endless loop: Lumen is working, or it is the object's own AI light signature." },
+            ]}
+          />
+          <SpecTable
+            wide
+            title="Shapes"
+            nameHeader="Shape"
+            rows={[
+              { name: "Card", code: 'shape="card"', preview: <Duo>{() => <HaloDemo shape="card" />}</Duo>, description: "Follows radius.card. Cards and panels. The default." },
+              { name: "Control", code: 'shape="control"', preview: <Duo>{() => <HaloDemo shape="control" />}</Duo>, description: "Follows radius.control. Fields and inputs." },
+              { name: "Pill", code: 'shape="pill"', preview: <Duo>{() => <HaloDemo shape="pill" />}</Duo>, description: "Follows radius.pill. Buttons and round dials." },
+            ]}
+          />
+          <SpecTable
+            wide
+            title="Glow"
+            nameHeader="Glow"
+            rows={[
+              { name: "Off", preview: <Duo>{() => <HaloDemo />}</Duo>, description: "Only the ring." },
+              { name: "On", code: "glow", preview: <Duo>{() => <HaloDemo glow />}</Duo>, description: "Soft colored light around the edge (shadow.halo)." },
             ]}
           />
         </Specimen>
@@ -1412,7 +1690,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="ReadingRing" isNew note="Compact reading progress. Its light orbits in a loop.">
+        <Specimen title="ReadingRing" isNew note="Compact reading progress on the AI light surface: the percent in the center, a gradient arc around it, a label and a status line (aria-live). Its light orbits in a loop.">
           <SpecTable
             wide
             title="Modes"
@@ -1421,6 +1699,20 @@ export function Catalog() {
               { name: "Light and dark", preview: (
                 <Duo>{(tone) => <ReadingSpecimen tone={tone} />}</Duo>
               ), description: "Compact reading progress. Its light orbits in a loop." },
+              { name: "Reading", code: "done={false}", preview: <Duo>{() => <ReadingRing percent={62} label="Leyendo factura" status="Validando datos" />}</Duo>, description: "The arc fills as Lumen reads. The status line says which step it is on." },
+              { name: "Done", code: "done", preview: <Duo>{() => <ReadingRing percent={100} done label="Factura leída" status="Listo para revisar" />}</Duo>, description: "The ring is complete and the status says it is ready to review." },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="StoryTimeline" isNew note="The beats of a story, one bar each. User beats fill with primary and AI light beats with the AI light gradient: done is full, active is in progress, upcoming is empty. Meant for the AI light surface, as in the presentation of the flow.">
+          <SpecTable
+            wide
+            title="Beats"
+            nameHeader="Active beat"
+            rows={[
+              { name: "First beat", code: "Active=1", preview: <ThemeScope theme="dark" className="spec-table__dark"><StoryTimeline label="Historia de la factura, primer paso" beats={storyBeats(1)} /></ThemeScope>, description: "The user uploads. The next beats are upcoming and a little dimmer." },
+              { name: "Second beat", code: "Active=2", preview: <ThemeScope theme="dark" className="spec-table__dark"><StoryTimeline label="Historia de la factura, segundo paso" beats={storyBeats(2)} /></ThemeScope>, description: "Lumen reads. The bar fills with the AI light gradient." },
+              { name: "Third beat", code: "Active=3", preview: <ThemeScope theme="dark" className="spec-table__dark"><StoryTimeline label="Historia de la factura, tercer paso" beats={storyBeats(3)} /></ThemeScope>, description: "The user confirms. The first two are done." },
             ]}
           />
         </Specimen>
