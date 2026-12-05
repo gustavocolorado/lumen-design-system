@@ -18,7 +18,6 @@ The chart needs:
 | `activeIndex` | number | — | Index to highlight (usually data.length - 1) |
 | `format` | (value) => string | — | Formats values in tooltips and live region (e.g., `(v) => "$" + Math.round(v / 1e3) + "K"`) |
 | `summary` | boolean | false | Show active period and amount above bars |
-| `look` | `"plain" \| "fade"` | `"plain"` | Fade: bars fade downward with solid cap line (3:1 contrast) |
 | `dashed` | boolean | false | Dashed guides at 25% intervals instead of solid grid |
 | `max` | number | max value | Top of the scale; pass a round number for nicer labels |
 | `ticks` | string[] | — | Axis labels (5 values, e.g., `["$0", "$500K", "$1M", "$1.5M", "$2M"]`) |
@@ -27,13 +26,9 @@ The chart needs:
 | `explore` | boolean | false | Keyboard navigation: Tab to chart, arrow keys to move, announces in live region |
 | `className` | string | — | Custom class |
 
-## Looks
+## Look
 
-### plain
-Solid rectangles. Use for simple overviews.
-
-### fade
-Bars fade downward (40% → 4% opacity) under a solid cap line. The cap carries 3:1 contrast (not color alone). More visual interest than plain.
+Bars fade downward (40% → 4% opacity) under a solid cap line. The cap carries 3:1 contrast (not color alone). There is a single look: the earlier solid `plain` look was never used and was removed to match Figma.
 
 ## Guides
 
@@ -58,7 +53,7 @@ Bars fade downward (40% → 4% opacity) under a solid cap line. The cap carries 
 
 - **Screen readers**: visible data as a hidden `<table>`
 - **Keyboard users**: arrow keys + live region for exploration
-- **Color not alone**: fade look uses solid cap lines for contrast; current bar is also labeled in text
+- **Color not alone**: the cap lines are solid for contrast; current bar is also labeled in text
 - **Reduced motion**: chart draws without animations
 - **Touch**: bars ≥40px wide at sm size; near 24×24 target
 
@@ -80,7 +75,6 @@ export function SpendCard() {
       data={months}
       activeIndex={months.length - 1}
       format={(v) => "$" + (v / 1e6).toFixed(1) + "M"}
-      look="fade"
       dashed
       tooltip
       explore

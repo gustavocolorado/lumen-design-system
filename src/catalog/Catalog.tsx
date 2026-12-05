@@ -1352,19 +1352,18 @@ export function Catalog() {
         <Specimen title="BarChart" isNew note="Bars drawn in CSS, no chart library. It is responsive and explorable: Tab to the chart, then use the arrow keys to move between months, and each month is announced.">
           <SpecTable
             wide
-            title="Looks"
-            nameHeader="Look"
+            title="Variants"
+            nameHeader="Variant"
             rows={[
               {
-                name: "Fade, explorable",
-                code: 'look="fade" dashed tooltip explore',
+                name: "Explorable",
+                code: "dashed tooltip explore",
                 preview: (
                   <BarChart
                     title="Gasto por mes, últimos 12 meses (explorable)"
                     data={spendMonths}
                     activeIndex={spendMonths.length - 1}
                     format={(v) => `$${(v / 1e6).toFixed(1)}M`}
-                    look="fade"
                     dashed
                     tooltip
                     explore
@@ -1373,7 +1372,7 @@ export function Catalog() {
                     size="md"
                   />
                 ),
-                description: "Fade look with solid cap lines (3:1 contrast), dashed guides every 25% and a tooltip on the active month.",
+                description: "Bars fade downward under solid cap lines (3:1 contrast), with dashed guides every 25% and a tooltip on the active month.",
               },
             ]}
           />

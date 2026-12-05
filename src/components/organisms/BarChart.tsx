@@ -13,8 +13,6 @@ type BarChartProps = {
   format: (value: number) => string;
   /** Show the active period and its amount above the bars. */
   summary?: boolean;
-  /** plain: solid bars. fade: bars fade downward under a solid cap line (chart.bar only, no new colors). */
-  look?: "plain" | "fade";
   /** Dashed guides at 25% steps instead of solid lines. */
   dashed?: boolean;
   /** Top of the scale. Defaults to the largest value; pass a round number to label the axis. */
@@ -32,7 +30,7 @@ type BarChartProps = {
 /**
  * Organism, new in Lux. Bars in CSS, no chart library: Home needs one simple chart.
  * The bars are decorative for screen readers; the same numbers are in a visually hidden table.
- * Every bar clears 3:1 against the surface (chart.bar; in the fade look, its cap line), and the current
+ * Every bar clears 3:1 against the surface (its cap line, in chart.bar), and the current
  * period is also named in text, so it doesn't depend on color. With `explore`, the plot takes focus and
  * the arrow keys move the tooltip, so sighted keyboard users can read every month too.
  */
@@ -42,7 +40,6 @@ export function BarChart({
   activeIndex,
   format,
   summary,
-  look = "plain",
   dashed = false,
   max: maxProp,
   ticks,
@@ -68,7 +65,7 @@ export function BarChart({
 
   return (
     <figure
-      className={cx("bar-chart", `bar-chart--${look}`, `bar-chart--${size}`, dashed && "bar-chart--dashed", className)}
+      className={cx("bar-chart", `bar-chart--${size}`, dashed && "bar-chart--dashed", className)}
     >
       {summary && active && (
         <figcaption className="bar-chart__summary">
