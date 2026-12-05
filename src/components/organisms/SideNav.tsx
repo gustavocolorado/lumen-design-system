@@ -3,7 +3,7 @@ import { ChevronDown, ChevronUp, Moon, Sun } from "lucide-react";
 import { useState } from "react";
 import { cx } from "../../lib/cx";
 import { Icon } from "../atoms/Icon";
-import { Switch } from "../atoms/Switch";
+import { Switch } from "../molecules/Switch";
 import { useReducedMotion } from "../../lib/motion";
 import { resolvedTheme, useTheme } from "../../lib/theme";
 import logo from "../../../brand/logo-horizontal.svg";
@@ -80,7 +80,7 @@ function MotionSwitch() {
 }
 
 /**
- * Tema: light or dark for the whole site, built on the Switch atom. Uncontrolled, it changes the site theme;
+ * Tema: light or dark for the whole site, built on the Switch molecule. Uncontrolled, it changes the site theme;
  * controlled (checked + onToggle), it can drive another setting, like a page's own theme.
  */
 export function ThemeSwitch({

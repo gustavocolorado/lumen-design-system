@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, CircleAlert, FileText, TriangleAlert } from "lucide-react";
 import { useState } from "react";
-import { ConfidenceMarker, Icon, LumenMark, Switch, Tag, type TagStatus } from "../components/atoms";
+import { ConfidenceMarker, Icon, LumenMark, Tag, type TagStatus } from "../components/atoms";
+import { Switch } from "../components/molecules";
 import { StoryTimeline, ThemeSwitch, type Beat } from "../components/organisms";
 import { sortBySeverity, summaryMeta, summaryTitle } from "../components/organisms/ValidationSummary";
 import { fieldMessage, fieldSuggestion, summaryDetail } from "../flow/copy";

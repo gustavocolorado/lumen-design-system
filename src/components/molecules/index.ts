@@ -13,3 +13,4 @@ export { StepMarker, type StepMarkerState } from "./StepMarker";
 export { IconBadge, type IconBadgeSurface } from "./IconBadge";
 export { SegmentedControl, type SegmentOption } from "./SegmentedControl";
 export { Tabs, type TabItem, type TabsProps } from "./Tabs";
+export { Switch, type SwitchProps } from "./Switch";

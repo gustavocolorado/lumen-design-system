@@ -100,5 +100,5 @@
 .page-theme { position: absolute; top: var(--space-6); right: max(var(--space-6), calc((100% - 1120px) / 2 + var(--space-6))); width: auto; }
 
 
-/* Switches in the sidebar fill the panel width; their look comes from the Switch atom (tone nav). */
+/* Switches in the sidebar fill the panel width; their look comes from the Switch molecule (tone nav). */
 .side-nav__footer .switch { width: 100%; }
