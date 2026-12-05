@@ -6,7 +6,7 @@ A numeric input for money. It uses the Field structure, like any Input.
 
 - Formats as the user types: thousands separators and two decimals (`$1,250.50`).
 - Blocks negative values.
-- Takes an optional symbol at the start (`$`) and a currency code at the end (`MXN`).
+- Shows the symbol at the start (`$`) and the currency code at the end (`MXN` by default; pass `currency` for foreign amounts).
 - Opens the decimal keypad on mobile.
 - Stores the plain number (`1250.5`), not the formatted text.
 
@@ -16,5 +16,5 @@ Combines the amount with a searchable currency picker in one field. The picker c
 
 ## Guidelines
 
-- Show the currency code only for foreign amounts. Mexican pesos show just `$`.
+- The code is always shown, pesos included, so the currency is never implied. Foreign amounts pass their own code (`USD`).
 - Amounts align right in tables but left in forms.

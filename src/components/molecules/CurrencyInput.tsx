@@ -7,12 +7,12 @@ const raw = (value: number | null) => (value === null ? "" : String(value));
 type CurrencyInputProps = Omit<ComponentProps<typeof Input>, "value" | "onChange" | "type" | "prefix" | "suffix"> & {
   value: number | null;
   onValueChange: (value: number | null) => void;
-  /** Only foreign currencies show their code. Pesos show just "$". */
+  /** The code shown after the amount. Defaults to "MXN"; foreign amounts pass theirs ("USD"). */
   currency?: string;
 };
 
 /**
- * Molecule. Money in a Field. Shows "$18,336.40" at rest, plain digits while editing,
+ * Molecule. Money in a Field. Shows "$18,336.40 MXN" at rest, plain digits while editing,
  * blocks negatives and stores the number, not the text.
  *
  * The draft remembers which value it was typed for. If the value changes from outside while
@@ -31,7 +31,7 @@ export function CurrencyInput({ value, onValueChange, currency = "MXN", onFocus,
       type="text"
       inputMode="decimal"
       prefix="$"
-      suffix={currency === "MXN" ? undefined : currency}
+      suffix={currency}
       value={text}
       onFocus={(e) => {
         setFocused(true);

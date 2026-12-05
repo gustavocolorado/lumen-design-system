@@ -1323,7 +1323,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="CurrencyInput" note="An input for money: a “$” prefix and tabular figures. It formats amounts as $1,250.50 and blocks negatives. Use it inside a Field.">
+        <Specimen title="CurrencyInput" note="An input for money: a “$” prefix, the currency (MXN) as suffix and tabular figures. It formats amounts as $1,250.50 and blocks negatives. Use it inside a Field.">
           <SpecTable
             wide
             title="Sizes"
