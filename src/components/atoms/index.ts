@@ -15,3 +15,6 @@ export { ProgressBar } from "./ProgressBar";
 export { IconButton } from "./IconButton";
 export { AILightChip, LumenSpark } from "./AILightChip";
 export { LumenMark } from "./LumenMark";
+export { CurrencyInput } from "./CurrencyInput";
+export { SegmentedControl, type Segment } from "./SegmentedControl";
+export { Tabs, type TabItem, type TabsProps } from "./Tabs";

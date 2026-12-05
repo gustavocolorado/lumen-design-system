@@ -23,7 +23,7 @@ export type TabsProps = {
 };
 
 /**
- * Molecule. Switches between views: each tab stands for a section of the page. The selected tab is marked
+ * Atom. Switches between views: each tab stands for a section of the page. The selected tab is marked
  * with an indicator and a heavier label. Keyboard: Left and Right move between tabs (wrapping), Home and End
  * go to the first and last, and the focused tab is the only Tab stop (roving focus).
  * For choosing one value among options on the same screen, use SegmentedControl instead.

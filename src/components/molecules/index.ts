@@ -1,6 +1,5 @@
 export { AIField } from "./AIField";
 export { Alert, type AlertStatus } from "./Alert";
-export { CurrencyInput } from "./CurrencyInput";
 export { Field, type ControlProps, type FieldStatus } from "./Field";
 export { FileItem, type FileStatus } from "./FileItem";
 export { RadioCardGroup, type RadioCardOption } from "./RadioCardGroup";
@@ -9,8 +8,6 @@ export { ToastProvider, useToast } from "./Toast";
 export { PageHeader } from "./PageHeader";
 export { SectionCard } from "./SectionCard";
 export { SummaryList, type SummaryItem } from "./SummaryList";
-export { SegmentedControl, type Segment } from "./SegmentedControl";
-export { Tabs, type TabItem, type TabsProps } from "./Tabs";
 export { ProgressMeter, type ProgressMeterProps } from "./ProgressMeter";
 export { StepMarker, type StepMarkerState } from "./StepMarker";
 export { IconBadge, type IconBadgeSurface } from "./IconBadge";

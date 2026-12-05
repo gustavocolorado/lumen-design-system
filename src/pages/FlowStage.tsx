@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { Button } from "../components/atoms";
-import { Tabs, type Segment } from "../components/molecules";
+import { Tabs, type Segment } from "../components/atoms";
 import { StoryTimeline, type Beat } from "../components/organisms";
 import "./FlowStage.css";
 
