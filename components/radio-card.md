@@ -4,7 +4,7 @@ Choose one option when each option needs more than a label: a description, an am
 
 ## Anatomy
 
-A bordered card with a radio indicator, a title (`label.md`), a description (`body.sm`) and optional extra content on the right, like a balance.
+A bordered card with a [Radio](radio.md) atom, a title (`label.md`), a description (`body.sm`) and optional extra content on the right, like a balance.
 
 ## States
 
