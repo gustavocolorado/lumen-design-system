@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Upload, Users, Wallet } from "lucide-react";
-import { AILightChip, Button, Card, ConfidenceMarker, Count, CurrencyInput, Halo, Icon, IconButton, Input, LumenSpark, Segment, ProgressBar, Select, Skeleton, Spinner, Tab, Tag, Toggle, ThemeScope, type HaloMode } from "../components/atoms";
+import { AILightChip, Button, Card, ConfidenceMarker, Count, CurrencyInput, Halo, Icon, IconButton, Input, LumenSpark, Checkbox, Radio, Segment, ProgressBar, Select, Skeleton, Spinner, Tab, Tag, Toggle, ThemeScope, type HaloMode } from "../components/atoms";
 import { AIField, Alert, Field, FileItem, IconBadge, PageHeader, RadioCardGroup, SectionCard, SegmentedControl, Switch, ProgressMeter, StatCard, StepMarker, SummaryList, Tabs, useToast } from "../components/molecules";
 import { Banner, BarChart, AILightCard, FileUpload, FileViewer, ReadingProgress, ReadingRing, SideNav, Stepper, StoryTimeline, Table, TaskList, ThemeSwitch, TopBar, ValidationSummary, type Beat, type BarDatum, type Task } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, ReadingSpecimen, type Tone } from "../demos/AILightSpecimens";
@@ -614,6 +614,45 @@ export function Catalog() {
                     <Toggle checked tone="nav" />
                   </ThemeScope>
                 ), description: "Settings inside the product sidebar. Follows the nav colors." },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="Radio" isNew note="A round option on its own, with no label. It needs a visible label or a legend next to it. RadioCard and SegmentedControl are built on native radios.">
+          <SpecTable
+            title="Checked"
+            nameHeader="Checked"
+            rows={[
+              { name: "Off", code: 'checked={false}', preview: <Radio aria-label="Ejemplo de opción" onChange={() => {}} checked={false} />, description: "A 1 px ring in border.control on the surface." },
+              { name: "On", code: 'checked', preview: <Radio aria-label="Ejemplo de opción" onChange={() => {}} checked />, description: "A 6 px ring in selection.base around the empty center." },
+            ]}
+          />
+          <SpecTable
+            title="States"
+            nameHeader="States"
+            rows={[
+              { name: "Hover", preview: <ForcedState state="hover"><Radio aria-label="Ejemplo de opción" onChange={() => {}} checked={false} /></ForcedState>, description: "The ring of an unchecked radio moves to border.hover." },
+              { name: "Focus", preview: <ForcedState state="focus"><Radio aria-label="Ejemplo de opción" onChange={() => {}} checked /></ForcedState>, description: "A 2 px ring in border.focus, 2 px outside. Arrow keys move between the radios of a group." },
+              { name: "Disabled", code: 'disabled', preview: <Radio aria-label="Ejemplo de opción" onChange={() => {}} checked={false} disabled />, description: "Visible and inactive (opacity 0.5). Say why in nearby text." },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="Checkbox" isNew note="A square option on its own, with no label. It needs a visible label next to it. Use it for choices that can be on together; use Radio when only one can be.">
+          <SpecTable
+            title="Checked"
+            nameHeader="Checked"
+            rows={[
+              { name: "Off", code: 'checked={false}', preview: <Checkbox aria-label="Ejemplo de casilla" onChange={() => {}} checked={false} />, description: "A 1 px outline in border.control on the surface." },
+              { name: "On", code: 'checked', preview: <Checkbox aria-label="Ejemplo de casilla" onChange={() => {}} checked />, description: "Filled with selection.base and a check." },
+              { name: "Mixed", code: 'indeterminate', preview: <Checkbox aria-label="Ejemplo de casilla" onChange={() => {}} indeterminate />, description: "Filled with a minus: some of the options it controls are on, not all." },
+            ]}
+          />
+          <SpecTable
+            title="States"
+            nameHeader="States"
+            rows={[
+              { name: "Hover", preview: <ForcedState state="hover"><Checkbox aria-label="Ejemplo de casilla" onChange={() => {}} checked={false} /></ForcedState>, description: "The outline of an unchecked box moves to border.hover." },
+              { name: "Focus", preview: <ForcedState state="focus"><Checkbox aria-label="Ejemplo de casilla" onChange={() => {}} checked /></ForcedState>, description: "A 2 px ring in border.focus, 2 px outside. Space toggles it." },
+              { name: "Disabled", code: 'disabled', preview: <Checkbox aria-label="Ejemplo de casilla" onChange={() => {}} checked={false} disabled />, description: "Visible and inactive (opacity 0.5). Say why in nearby text." },
             ]}
           />
         </Specimen>

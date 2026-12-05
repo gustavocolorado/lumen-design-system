@@ -93,6 +93,11 @@
       "level": "ui"
     },
     {
+      "fg": "border.hover",
+      "bg": ["bg.base", "bg.surface"],
+      "level": "ui"
+    },
+    {
       "fg": "border.focus",
       "bg": ["bg.base", "bg.surface"],
       "level": "ui"

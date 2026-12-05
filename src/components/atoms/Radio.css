@@ -1,0 +1,6 @@
+/* 20 px ring on the surface. Checked: a 6 px ring in selection.base around the empty center. */
+.radio { appearance: none; -webkit-appearance: none; flex: none; box-sizing: border-box; width: var(--space-5); height: var(--space-5); margin: 0; border: 1px solid var(--color-border-control); border-radius: var(--radius-pill); background: var(--color-bg-surface); cursor: pointer; transition: border-color var(--motion-duration-fast) var(--motion-easing-standard), border-width var(--motion-duration-fast) var(--motion-easing-standard); }
+.radio:hover:not(:checked):not(:disabled) { border-color: var(--color-border-hover); }
+.radio:checked { border: 6px solid var(--color-selection-base); }
+.radio:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.radio:disabled { opacity: 0.5; cursor: not-allowed; }
