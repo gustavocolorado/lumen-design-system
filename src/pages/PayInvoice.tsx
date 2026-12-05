@@ -1,8 +1,8 @@
 import { useEffect, useReducer, useRef } from "react";
 import { CircleCheck, FileText, RotateCcw, Upload } from "lucide-react";
 import { Button, Card, Icon, Skeleton, Tag } from "../components/atoms";
-import { AIField, Alert, PageHeader, RadioCardGroup, SectionCard, SummaryList, useToast } from "../components/molecules";
-import { FileUpload, FileViewer, ReadingProgress, Stepper, ValidationSummary, type ReadingStep, type Step } from "../components/organisms";
+import { AIField, Alert, PageHeader, RadioCardGroup, SectionCard, Stepper, SummaryList, useToast, type Step } from "../components/molecules";
+import { FileUpload, FileViewer, ReadingProgress, ValidationSummary, type ReadingStep } from "../components/organisms";
 import {
   caseForFile,
   caseResponse,

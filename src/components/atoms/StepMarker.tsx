@@ -1,7 +1,7 @@
 import { Check, CircleAlert } from "lucide-react";
 import { cx } from "../../lib/cx";
-import { Icon } from "../atoms/Icon";
-import { Spinner } from "../atoms/Spinner";
+import { Icon } from "./Icon";
+import { Spinner } from "./Spinner";
 import "./StepMarker.css";
 
 export type StepMarkerState = "done" | "active" | "pending" | "failed";
@@ -12,7 +12,7 @@ type StepMarkerProps = {
 };
 
 /**
- * Molecule. The 20 px round mark of one step: a check when done, a Spinner while active,
+ * Atom. The 20 px round mark of one step: a check when done, a Spinner while active,
  * an empty ring while pending and an alert when it failed. It is decorative: the step's
  * text always sits next to it and carries the state for assistive tech.
  */

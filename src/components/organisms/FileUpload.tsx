@@ -1,7 +1,7 @@
 import { useId, useState, type DragEvent, type ReactNode } from "react";
 import { Upload } from "lucide-react";
 import { cx } from "../../lib/cx";
-import { IconBadge } from "../molecules/IconBadge";
+import { IconBadge } from "../atoms/IconBadge";
 import "./FileUpload.css";
 
 export type RejectReason = "type" | "size";

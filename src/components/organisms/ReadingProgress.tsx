@@ -2,7 +2,7 @@ import { useId } from "react";
 import { cx } from "../../lib/cx";
 import { Halo } from "../atoms/Halo";
 import { AILightChip } from "../atoms/AILightChip";
-import { StepMarker } from "../molecules/StepMarker";
+import { StepMarker } from "../atoms/StepMarker";
 import "./ReadingProgress.css";
 
 export type ReadingStepState = "pending" | "active" | "done" | "error";

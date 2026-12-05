@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Upload, Users, Wallet } from "lucide-react";
-import { AILightChip, Button, Card, ConfidenceMarker, Count, CurrencyInput, Halo, Icon, IconButton, Input, LumenSpark, Checkbox, Radio, Segment, ProgressBar, Select, Skeleton, Spinner, Tab, Tag, Toggle, ThemeScope, type HaloMode } from "../components/atoms";
-import { AIField, Alert, Field, FileItem, IconBadge, PageHeader, RadioCardGroup, SectionCard, SegmentedControl, Switch, ProgressMeter, StatCard, StepMarker, SummaryList, Tabs, useToast } from "../components/molecules";
-import { Banner, BarChart, AILightCard, FileUpload, FileViewer, ReadingProgress, ReadingRing, SideNav, Stepper, StoryTimeline, Table, TaskList, ThemeSwitch, TopBar, ValidationSummary, type Beat, type BarDatum, type Task } from "../components/organisms";
+import { AILightChip, Button, Card, ConfidenceMarker, Count, CurrencyInput, Halo, Icon, IconButton, Input, IconBadge, LumenSpark, Checkbox, Radio, Segment, ProgressBar, Select, Skeleton, Spinner, StepMarker, Tab, Tag, Toggle, ThemeScope, type HaloMode } from "../components/atoms";
+import { AIField, Alert, Field, FileItem, PageHeader, RadioCardGroup, ReadingRing, SectionCard, SegmentedControl, Stepper, StoryTimeline, Switch, ProgressMeter, StatCard, SummaryList, Tabs, useToast, type Beat } from "../components/molecules";
+import { Banner, BarChart, AILightCard, FileUpload, FileViewer, ReadingProgress, SideNav, Table, TaskList, ThemeSwitch, TopBar, ValidationSummary, type BarDatum, type Task } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, ReadingSpecimen, type Tone } from "../demos/AILightSpecimens";
 import { formatMoney } from "../lib/format";
 import tokens from "../../tokens/tokens.json";
@@ -869,6 +869,30 @@ export function Catalog() {
             ]}
           />
         </Specimen>
+        <Specimen title="StepMarker" isNew note="The 20 px mark of one step: a check when done, a spinner while active, an empty ring while pending and an alert when it failed. It is decorative, so the step's text always sits next to it and says the state.">
+          <SpecTable
+            wide
+            title="States"
+            nameHeader="State"
+            rows={[
+              { name: "Done", code: 'state="done"', preview: <StepMarker state="done" />, description: "A check in ai.light.fg on an ai.light.bg circle." },
+              { name: "Active", code: 'state="active"', preview: <StepMarker state="active" />, description: "The Spinner in ai.light.fg. It freezes under reduced motion." },
+              { name: "Pending", code: 'state="pending"', preview: <StepMarker state="pending" />, description: "An empty ring in border.subtle." },
+              { name: "Failed", code: 'state="failed"', preview: <StepMarker state="failed" />, description: "An alert icon in fg.critical." },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="IconBadge" isNew note="The 48 px circle that holds one 24 px icon. The circle takes the opposite of the zone it sits on, so it never disappears into it. It is decorative: the text next to it says what it means.">
+          <SpecTable
+            wide
+            title="Surface"
+            nameHeader="Surface"
+            rows={[
+              { name: "On a surface", code: 'surface="surface"', preview: <div className="spec-table__zone spec-table__zone--surface"><IconBadge icon={Upload} /></div>, description: "The default. The circle is bg.selected, on a bg.surface zone." },
+              { name: "On a selected surface", code: 'surface="selected"', preview: <div className="spec-table__zone spec-table__zone--selected"><IconBadge icon={Upload} surface="selected" /></div>, description: "The circle is bg.surface, on a bg.selected zone, like the drop zone while a file is dragged over it." },
+            ]}
+          />
+        </Specimen>
         <Specimen title="Input and Select" note="The box a value lives in. They have no label of their own: wrap them in a Field.">
           <SpecTable
             title="Status"
@@ -1090,27 +1114,44 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="StepMarker" isNew note="The 20 px mark of one step: a check when done, a spinner while active, an empty ring while pending and an alert when it failed. It is decorative, so the step's text always sits next to it and says the state.">
+        <Specimen title="Stepper" note="Shows where the user is in a multi-step flow. Completed steps can be revisited; on mobile it collapses to “Paso 2 de 3”.">
           <SpecTable
             wide
             title="States"
             nameHeader="State"
             rows={[
-              { name: "Done", code: 'state="done"', preview: <StepMarker state="done" />, description: "A check in ai.light.fg on an ai.light.bg circle." },
-              { name: "Active", code: 'state="active"', preview: <StepMarker state="active" />, description: "The Spinner in ai.light.fg. It freezes under reduced motion." },
-              { name: "Pending", code: 'state="pending"', preview: <StepMarker state="pending" />, description: "An empty ring in border.subtle." },
-              { name: "Failed", code: 'state="failed"', preview: <StepMarker state="failed" />, description: "An alert icon in fg.critical." },
-            ]}
-          />
-        </Specimen>
-        <Specimen title="IconBadge" isNew note="The 48 px circle that holds one 24 px icon. The circle takes the opposite of the zone it sits on, so it never disappears into it. It is decorative: the text next to it says what it means.">
-          <SpecTable
-            wide
-            title="Surface"
-            nameHeader="Surface"
-            rows={[
-              { name: "On a surface", code: 'surface="surface"', preview: <div className="spec-table__zone spec-table__zone--surface"><IconBadge icon={Upload} /></div>, description: "The default. The circle is bg.selected, on a bg.surface zone." },
-              { name: "On a selected surface", code: 'surface="selected"', preview: <div className="spec-table__zone spec-table__zone--selected"><IconBadge icon={Upload} surface="selected" /></div>, description: "The circle is bg.surface, on a bg.selected zone, like the drop zone while a file is dragged over it." },
+              {
+                name: "In progress",
+                code: "completed, current, upcoming",
+                preview: (
+                  <Stepper
+                    onStepClick={() => {}}
+                    steps={[
+                      { id: "upload", label: "Subir factura", state: "completed" },
+                      { id: "review", label: "Revisar datos", state: "current" },
+                      { id: "confirm", label: "Confirmar", state: "upcoming" },
+                      { id: "done", label: "Listo", state: "upcoming" },
+                    ]}
+                  />
+                ),
+                description: "A completed step shows a check and can be revisited, the current one is filled, and upcoming ones show their number.",
+              },
+              {
+                name: "With an error",
+                code: 'state="error"',
+                preview: (
+                  <Stepper
+                    onStepClick={() => {}}
+                    steps={[
+                      { id: "upload", label: "Subir factura", state: "completed" },
+                      { id: "review", label: "Revisar datos", state: "error" },
+                      { id: "confirm", label: "Confirmar", state: "upcoming" },
+                      { id: "done", label: "Listo", state: "upcoming" },
+                    ]}
+                  />
+                ),
+                description: "The step that needs attention shows an alert icon, not only a color.",
+              },
             ]}
           />
         </Specimen>
@@ -1503,47 +1544,6 @@ export function Catalog() {
                   />
                 ),
                 description: "Bars fade downward under solid cap lines (3:1 contrast), with dashed guides every 25% and a tooltip on the active month.",
-              },
-            ]}
-          />
-        </Specimen>
-        <Specimen title="Stepper" note="Shows where the user is in a multi-step flow. Completed steps can be revisited; on mobile it collapses to “Paso 2 de 3”.">
-          <SpecTable
-            wide
-            title="States"
-            nameHeader="State"
-            rows={[
-              {
-                name: "In progress",
-                code: "completed, current, upcoming",
-                preview: (
-                  <Stepper
-                    onStepClick={() => {}}
-                    steps={[
-                      { id: "upload", label: "Subir factura", state: "completed" },
-                      { id: "review", label: "Revisar datos", state: "current" },
-                      { id: "confirm", label: "Confirmar", state: "upcoming" },
-                      { id: "done", label: "Listo", state: "upcoming" },
-                    ]}
-                  />
-                ),
-                description: "A completed step shows a check and can be revisited, the current one is filled, and upcoming ones show their number.",
-              },
-              {
-                name: "With an error",
-                code: 'state="error"',
-                preview: (
-                  <Stepper
-                    onStepClick={() => {}}
-                    steps={[
-                      { id: "upload", label: "Subir factura", state: "completed" },
-                      { id: "review", label: "Revisar datos", state: "error" },
-                      { id: "confirm", label: "Confirmar", state: "upcoming" },
-                      { id: "done", label: "Listo", state: "upcoming" },
-                    ]}
-                  />
-                ),
-                description: "The step that needs attention shows an alert icon, not only a color.",
               },
             ]}
           />

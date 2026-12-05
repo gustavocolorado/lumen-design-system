@@ -13,7 +13,7 @@ type StepperProps = {
   label?: string;
 };
 
-/** Organism. Where the user is in a 3-5 step flow. Collapses to "Paso 2 de 4" on small screens. */
+/** Molecule. Where the user is in a 3-5 step flow. Collapses to "Paso 2 de 4" on small screens. */
 export function Stepper({ steps, onStepClick, label = "Progreso" }: StepperProps) {
   const currentIndex = steps.findIndex((s) => s.state === "current" || s.state === "error");
   return (
