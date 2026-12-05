@@ -20,3 +20,5 @@ export { Segment, type SegmentProps } from "./Segment";
 export { Tab, type TabProps } from "./Tab";
 export { Radio, type RadioProps } from "./Radio";
 export { Checkbox, type CheckboxProps } from "./Checkbox";
+export { StepMarker, type StepMarkerState } from "./StepMarker";
+export { IconBadge, type IconBadgeSurface } from "./IconBadge";

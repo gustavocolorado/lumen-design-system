@@ -1,5 +1,5 @@
 import { cx } from "../../lib/cx";
-import { Icon, type IconComponent } from "../atoms/Icon";
+import { Icon, type IconComponent } from "./Icon";
 import "./IconBadge.css";
 
 export type IconBadgeSurface = "surface" | "selected";
@@ -12,7 +12,7 @@ type IconBadgeProps = {
 };
 
 /**
- * Molecule. The 48 px circle that holds one 24 px icon, such as the Upload icon of FileUpload.
+ * Atom. The 48 px circle that holds one 24 px icon, such as the Upload icon of FileUpload.
  * It is decorative: the text next to it says what it means.
  */
 export function IconBadge({ icon, surface = "surface", className }: IconBadgeProps) {

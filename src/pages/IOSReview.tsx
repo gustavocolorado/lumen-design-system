@@ -2,7 +2,8 @@ import { ChevronLeft, ChevronRight, CircleAlert, FileText, TriangleAlert } from 
 import { useState } from "react";
 import { ConfidenceMarker, Icon, LumenMark, Tag, type TagStatus } from "../components/atoms";
 import { Switch } from "../components/molecules";
-import { StoryTimeline, ThemeSwitch, type Beat } from "../components/organisms";
+import { StoryTimeline, type Beat } from "../components/molecules";
+import { ThemeSwitch } from "../components/organisms";
 import { sortBySeverity, summaryMeta, summaryTitle } from "../components/organisms/ValidationSummary";
 import { fieldMessage, fieldSuggestion, summaryDetail } from "../flow/copy";
 import { fieldLabels, fieldOrder, fieldStatus, initialState, issues, reducer, samples, type CaseId, type FieldKey, type FlowState } from "../flow/invoice";

@@ -10,7 +10,7 @@ export type Beat = {
 };
 
 /**
- * Organism, new in Lux. The beats of a flow told left to right: what happened, who did it.
+ * Molecule, new in Lux. The beats of a flow told left to right: what happened, who did it.
  * The user's beats fill in the action green, Lumen's in the AI light gradient. The active
  * bar fills as it plays; state is also in words for screen readers (ordered list + aria-current).
  */

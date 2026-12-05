@@ -3,7 +3,8 @@ import { Check, RotateCcw } from "lucide-react";
 import processing from "../../data/ocr/processing.json";
 import { Button, ConfidenceMarker, Halo, Input, type ButtonVariant } from "../components/atoms";
 import { Field } from "../components/molecules";
-import { Banner, ReadingRing } from "../components/organisms";
+import { Banner } from "../components/organisms";
+import { ReadingRing } from "../components/molecules";
 import "./AILightSpecimens.css";
 
 /*

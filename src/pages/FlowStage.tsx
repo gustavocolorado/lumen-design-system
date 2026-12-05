@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { Button } from "../components/atoms";
 import { Tabs, type SegmentOption } from "../components/molecules";
-import { StoryTimeline, type Beat } from "../components/organisms";
+import { StoryTimeline, type Beat } from "../components/molecules";
 import "./FlowStage.css";
 
 const W = 1440;

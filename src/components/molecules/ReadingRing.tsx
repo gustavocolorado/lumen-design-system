@@ -15,7 +15,7 @@ type ReadingRingProps = {
 };
 
 /**
- * Organism, new in Lux (exploration for the invoice flow). The compact form of ReadingProgress:
+ * Molecule, new in Lux (exploration for the invoice flow). The compact form of ReadingProgress:
  * the gradient fills a ring as Lumen reads, inside a Halo whose light orbits in a loop; when it finishes
  * the light sweeps once and stops. The number and the status are text, so nothing depends on the ring.
  */
