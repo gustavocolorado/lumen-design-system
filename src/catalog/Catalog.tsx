@@ -1223,7 +1223,7 @@ export function Catalog() {
                       meta="Cuenta Lumen •• 4417"
                       insight={{ focus: "top-right" }}
                       actions={
-                        <Button variant="secondary" size="sm">
+                        <Button variant="secondary" size="sm" iconStart={Wallet}>
                           Agregar fondos
                         </Button>
                       }
