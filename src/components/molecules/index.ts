@@ -11,3 +11,4 @@ export { SectionCard } from "./SectionCard";
 export { SummaryList, type SummaryItem } from "./SummaryList";
 export { SegmentedControl, type Segment } from "./SegmentedControl";
 export { Tabs, type TabItem, type TabsProps } from "./Tabs";
+export { ProgressMeter, type ProgressMeterProps } from "./ProgressMeter";
