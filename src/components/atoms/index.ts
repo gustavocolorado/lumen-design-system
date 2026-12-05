@@ -18,3 +18,5 @@ export { LumenMark } from "./LumenMark";
 export { CurrencyInput } from "./CurrencyInput";
 export { Segment, type SegmentProps } from "./Segment";
 export { Tab, type TabProps } from "./Tab";
+export { Radio, type RadioProps } from "./Radio";
+export { Checkbox, type CheckboxProps } from "./Checkbox";
