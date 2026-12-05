@@ -71,6 +71,7 @@ export function FlowStage() {
         </div>
         <Tabs
           width="hug"
+          status="dot"
           label="Invoice case"
           items={cases.map((c) => ({ id: c.value, label: c.label, tone: c.tone }))}
           value={caseId}

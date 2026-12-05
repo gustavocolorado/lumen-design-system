@@ -4,7 +4,9 @@ Switches between views. Each tab stands for a section of the page, and the selec
 
 ## Status dots
 
-A tab can carry a status dot in a semantic color: `success`, `warning`, `critical` or `neutral`. The dot is decoration; the label carries the meaning (R12). Used by the invoice cases on Scan flows.
+A tab bar shows a status dot on **all** its tabs or on **none**, never mixed. This is the bar-level `status` prop: `none` (default) or `dot`. With `dot`, each item's `tone` (`success`, `warning`, `critical` or `neutral`) picks the color of its dot; an item without a tone gets the neutral dot. With `none`, no dots are drawn even if items carry a `tone`. The dot is decoration; the label carries the meaning (R12). Used by the invoice cases on Scan flows.
+
+Status and width are independent: choose Status (`none` | `dot`), then Width (`hug` | `fill`).
 
 ## Widths
 
