@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Icon } from "../components/atoms";
-import { SegmentedControl } from "../components/atoms";
+import { SegmentedControl } from "../components/molecules";
 import { ThemeSwitch } from "../components/organisms";
 import before from "../../screens/home-lumen.png";
 import "./BeforeAfter.css";

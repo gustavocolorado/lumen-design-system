@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { Button } from "../components/atoms";
-import { Tabs, type Segment } from "../components/atoms";
+import { Tabs, type SegmentOption } from "../components/molecules";
 import { StoryTimeline, type Beat } from "../components/organisms";
 import "./FlowStage.css";
 
@@ -13,7 +13,7 @@ const CROP = 0.8;
 const CHROME = 380;
 
 type CaseId = "a" | "b" | "c" | "unreadable";
-const cases: Array<Segment & { value: CaseId; note: string }> = [
+const cases: Array<SegmentOption & { value: CaseId; note: string }> = [
   { value: "a", label: "Correct", tone: "success", note: "Digital PDF. Lumen reads all 8 fields with high confidence and the totals add up." },
   { value: "b", label: "Unsure", tone: "warning", note: "A crooked scan. The tax ID comes in incomplete and the date is blurry: Lumen flags both and suggests the tax ID saved for this supplier. This way we validate the set of new key components and their variants." },
   { value: "c", label: "Misread", tone: "critical", note: "Lumen read $2,900.00 with confidence, but subtotal plus VAT is $29,000.00. The totals check catches it." },

@@ -1,0 +1,30 @@
+/* SegmentedControl: the group. Each option is the Segment atom (src/components/atoms/Segment.css). */
+.segmented {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  max-width: 100%;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-surface);
+}
+
+/* inverse: glass on a dark stage. */
+.segmented--inverse { border-color: var(--color-inverse-border); background: var(--color-inverse-ghost-hover); }
+
+/* Optional visible label above the control. */
+.segmented-field { display: inline-flex; flex-direction: column; gap: var(--space-2); max-width: 100%; }
+.segmented__label { font: var(--font-label-md); color: var(--color-fg-medium-emphasis); }
+.segmented__label--inverse { color: var(--color-ai-light-on-surface-low); }
+
+/* The selection slides: one thumb moves to the chosen option with the same timing as the switches.
+   The selected option itself stays transparent so the thumb shows through. */
+.segmented__thumb { position: absolute; top: var(--space-1); bottom: var(--space-1); left: 0; z-index: 0; border-radius: var(--radius-pill); background: var(--color-bg-inverse); pointer-events: none; }
+.segmented--animated .segmented__thumb { transition: transform var(--motion-duration-fast) var(--motion-easing-standard), width var(--motion-duration-fast) var(--motion-easing-standard); }
+.segmented--inverse .segmented__thumb { background: var(--color-inverse-bg); }
+.segmented .segment { z-index: 1; }
+.segmented .segment--selected, .segmented .segment--inverse.segment--selected { background: none; }
+.segmented--animated .segment { transition: color var(--motion-duration-fast) var(--motion-easing-standard); }

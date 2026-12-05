@@ -1,15 +1,16 @@
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { useReducedMotion } from "../../lib/motion";
 import { cx } from "../../lib/cx";
+import { Segment } from "../atoms/Segment";
 import "./SegmentedControl.css";
 
-export type Segment = { value: string; label: string; /** Status dot, always paired with the label. */ tone?: "success" | "warning" | "critical" | "neutral" };
+export type SegmentOption = { value: string; label: string; /** Status dot, always paired with the label. */ tone?: "success" | "warning" | "critical" | "neutral" };
 
 type SegmentedControlProps = {
   legend: string;
   value: string;
   onChange: (value: string) => void;
-  segments: Segment[];
+  segments: SegmentOption[];
   /** inverse: on a dark stage. */
   tone?: "default" | "inverse";
   /** Optional visible label above the control, e.g. "Label". Without it, the control shows no text of its own. */
@@ -20,8 +21,8 @@ type SegmentedControlProps = {
 };
 
 /**
- * Atom, new in Lux. A small set of mutually exclusive views. Built on native radios, so arrow
- * keys move between segments and the group has a name. The dot is decoration: the label says it all.
+ * Molecule. A small set of mutually exclusive views. Built on native radios, so arrow
+ * keys move between segments and the group has a name. Each option is a Segment atom with a native radio inside. The dot is decoration: the label says it all.
  */
 export function SegmentedControl({ legend, value, onChange, segments, tone = "default", label, size = "md", className }: SegmentedControlProps) {
   const name = useId();
@@ -33,7 +34,7 @@ export function SegmentedControl({ legend, value, onChange, segments, tone = "de
   const [reduced] = useReducedMotion();
   useLayoutEffect(() => {
     const measure = () => {
-      const sel = groupRef.current?.querySelector<HTMLElement>(".segmented__option--selected");
+      const sel = groupRef.current?.querySelector<HTMLElement>(".segment--selected");
       if (sel) setThumb({ x: sel.offsetLeft, w: sel.offsetWidth });
     };
     measure();
@@ -55,11 +56,9 @@ export function SegmentedControl({ legend, value, onChange, segments, tone = "de
       <legend className="visually-hidden">{legend}</legend>
       {thumb && <span className="segmented__thumb" aria-hidden="true" style={{ transform: `translateX(${thumb.x}px)`, width: thumb.w }} />}
       {segments.map((s) => (
-        <label key={s.value} className={cx("segmented__option", s.value === value && "segmented__option--selected")}>
-          <input type="radio" className="segmented__input" name={name} value={s.value} checked={s.value === value} onChange={() => onChange(s.value)} />
-          {s.tone && <span className={cx("segmented__dot", `segmented__dot--${s.tone}`)} aria-hidden="true" />}
-          {s.label}
-        </label>
+        <Segment key={s.value} label={s.label} dot={s.tone} tone={tone} size={size} state={s.value === value ? "selected" : "default"}>
+          <input type="radio" className="segment__input" name={name} value={s.value} checked={s.value === value} onChange={() => onChange(s.value)} />
+        </Segment>
       ))}
     </fieldset>
     </div>

@@ -2,6 +2,8 @@
 
 A small set of mutually exclusive views. Every option is visible; the selected one is filled, and the fill slides to it. Built on native radios, so arrow keys move between options and the group has a name.
 
+A Molecule: the group renders one [Segment](segment.md) atom per option and adds the legend, the radios and the sliding selection.
+
 ## Sizes
 
 The same sizes as [Button](button.md): same height, text and horizontal padding.

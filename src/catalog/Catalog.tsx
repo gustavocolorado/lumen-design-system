@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Upload, Users, Wallet } from "lucide-react";
-import { AILightChip, Button, Card, ConfidenceMarker, Count, CurrencyInput, Halo, Icon, IconButton, Input, LumenSpark, SegmentedControl, Switch, ProgressBar, Select, Skeleton, Spinner, Tabs, Tag, ThemeScope, type HaloMode } from "../components/atoms";
-import { AIField, Alert, Field, FileItem, IconBadge, PageHeader, RadioCardGroup, SectionCard, ProgressMeter, StatCard, StepMarker, SummaryList, useToast } from "../components/molecules";
+import { AILightChip, Button, Card, ConfidenceMarker, Count, CurrencyInput, Halo, Icon, IconButton, Input, LumenSpark, Segment, Switch, ProgressBar, Select, Skeleton, Spinner, Tab, Tag, ThemeScope, type HaloMode } from "../components/atoms";
+import { AIField, Alert, Field, FileItem, IconBadge, PageHeader, RadioCardGroup, SectionCard, SegmentedControl, ProgressMeter, StatCard, StepMarker, SummaryList, Tabs, useToast } from "../components/molecules";
 import { Banner, BarChart, AILightCard, FileUpload, FileViewer, ReadingProgress, ReadingRing, SideNav, Stepper, StoryTimeline, Table, TaskList, ThemeSwitch, TopBar, ValidationSummary, type Beat, type BarDatum, type Task } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, ReadingSpecimen, type Tone } from "../demos/AILightSpecimens";
 import { formatMoney } from "../lib/format";
@@ -611,48 +611,57 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="SegmentedControl" isNew note="A small set of mutually exclusive views. Every option is visible and the selected one is filled. Built on native radios, so arrow keys move between options.">
-          <SpecGroup title="Sizes" description="Same heights as Button. Pick one size per group; don't mix sizes in one row.">
-            <div className="stack">
-              <SegmentedControl size="sm" legend="Opciones sm" label="Small · 32 px" value={segA} onChange={setSegA} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} />
-              <SegmentedControl size="md" legend="Opciones md" label="Medium · 40 px (default)" value={segA} onChange={setSegA} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} />
-              <SegmentedControl size="lg" legend="Opciones lg" label="Large · 48 px" value={segA} onChange={setSegA} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} />
-            </div>
-          </SpecGroup>
-          <SpecGroup title="Tones" description="Default sits on page surfaces. Inverse sits on a dark stage, such as the flow's presentation stage.">
-            <ThemeScope theme="dark" className="row row--inverse">
-              <SegmentedControl tone="inverse" legend="Opciones inversas" label="Inverse" value={segA} onChange={setSegA} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} />
-            </ThemeScope>
-          </SpecGroup>
+        <Specimen title="Segment" isNew note="One option of a SegmentedControl: a label in a pill, with its tone, size and state. The group, with its legend and its sliding selection, is the SegmentedControl molecule.">
           <SpecTable
-            wide
-            title="States"
+            title="State"
             nameHeader="State"
             rows={[
-              { name: "Hover", preview: <ForcedState state="hover" index={1}><SegmentedControl legend="Ejemplo con el cursor encima" value="one" onChange={() => {}} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} /></ForcedState>, description: "An unselected option takes the hover background." },
-              { name: "Focus", preview: <ForcedState state="focus" index={1}><SegmentedControl legend="Ejemplo con foco" value="one" onChange={() => {}} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} /></ForcedState>, description: "A 2 px ring in border.focus around the option. Arrow keys move the selection." },
+              { name: "Default", code: 'state="default"', preview: <Segment label="Todas" state="default" />, description: "An unselected option in medium emphasis." },
+              { name: "Hover", code: 'state="hover"', preview: <Segment label="Todas" state="hover" />, description: "An unselected option takes the hover background." },
+              { name: "Selected", code: 'state="selected"', preview: <Segment label="Todas" state="selected" />, description: "The selected option is filled with bg.inverse and its label takes fg.onInverse." },
+            ]}
+          />
+          <SpecTable
+            title="Size"
+            nameHeader="Size"
+            rows={[
+              { name: "Small", code: 'size="sm"', preview: <Segment label="Todas" size="sm" state="selected" />, description: "32 px high, the same as Button sm." },
+              { name: "Medium", code: 'size="md"', preview: <Segment label="Todas" size="md" state="selected" />, description: "40 px high. The default." },
+              { name: "Large", code: 'size="lg"', preview: <Segment label="Todas" size="lg" state="selected" />, description: "48 px high, the same as Button lg." },
+            ]}
+          />
+          <SpecTable
+            title="Tone"
+            nameHeader="Tone"
+            rows={[
+              { name: "Default", code: 'tone="default"', preview: <Segment label="Todas" tone="default" state="selected" />, description: "Sits on page surfaces." },
+              { name: "Inverse", code: 'tone="inverse"', preview: (
+                  <ThemeScope theme="dark" className="spec-table__dark">
+                    <Segment label="Todas" tone="inverse" state="selected" />
+                  </ThemeScope>
+                ), description: "Sits on a dark stage. The selected option becomes the light surface." },
             ]}
           />
         </Specimen>
-        <Specimen title="Tabs" note="Switches between sections of content in the same place. The selected tab is marked in text and style; a status dot is decoration, the label carries the meaning. Status is a bar-level choice (all tabs show a dot or none do), and then the bar hugs or fills.">
+        <Specimen title="Tab" isNew note="One tab: a label, a 3 px line when it is selected and an optional status dot. The bar that groups them, with its arrow-key navigation, is the Tabs molecule.">
           <SpecTable
-            wide
-            title="Variants"
-            nameHeader="Variant"
+            title="State"
+            nameHeader="State"
             rows={[
-              { name: "Hug", code: 'width="hug"', preview: <Tabs width="hug" label="Ejemplo ajustado" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value={tabA} onChange={setTabA} />, description: "Each tab is as wide as its label. Use it when the sections have different names and lengths, such as the five levels of this catalog." },
-              { name: "Fill", code: 'width="fill"', preview: <Tabs width="fill" label="Ejemplo ancho completo" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value={tabB} onChange={setTabB} />, description: "The tabs share the row width equally, with the label centred. Use it for two to four views of the same kind, such as the views of the tokens page." },
-              { name: "With status", code: 'status="dot"', preview: <Tabs width="hug" status="dot" label="Estado de la factura" items={[{ id: "ok", label: "Correcto", tone: "success" }, { id: "doubt", label: "Dudoso", tone: "warning" }, { id: "bad", label: "Mala lectura", tone: "critical" }, { id: "none", label: "Sin lectura", tone: "neutral" }]} value={tabC} onChange={setTabC} />, description: "Every tab shows a status dot, colored by its tone: all tabs or none, never mixed. The dot is decoration. Used for the invoice cases on Scan flows." },
+              { name: "Default", preview: <div role="tablist" aria-label="Ejemplo de pestaña"><Tab label="Pendientes" /></div>, description: "A label in medium emphasis." },
+              { name: "Hover", preview: <div role="tablist" aria-label="Ejemplo de pestaña"><ForcedState state="hover"><Tab label="Pendientes" /></ForcedState></div>, description: "The label moves to high emphasis." },
+              { name: "Selected", code: "selected", preview: <div role="tablist" aria-label="Ejemplo de pestaña"><Tab label="Pendientes" selected /></div>, description: "The label and a 3 px line take the link color." },
+              { name: "Focus", preview: <div role="tablist" aria-label="Ejemplo de pestaña"><ForcedState state="focus"><Tab label="Pendientes" /></ForcedState></div>, description: "A 2 px ring in border.focus, drawn inside the tab." },
             ]}
           />
           <SpecTable
-            wide
-            title="States"
-            nameHeader="State"
+            title="Status"
+            nameHeader="Status"
             rows={[
-              { name: "Hover", preview: <ForcedState state="hover" index={1}><Tabs width="hug" label="Ejemplo con el cursor encima" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value="one" onChange={() => {}} /></ForcedState>, description: "The label of an unselected tab moves to high emphasis." },
-              { name: "Focus", preview: <ForcedState state="focus" index={1}><Tabs width="hug" label="Ejemplo con foco" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value="one" onChange={() => {}} /></ForcedState>, description: "A 2 px ring in border.focus, drawn inside the tab. Arrow keys move between tabs." },
-              { name: "Selected", code: "value", preview: <Tabs width="hug" label="Ejemplo con la pestaña elegida" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value="one" onChange={() => {}} />, description: "The label and a 3 px line take the link color." },
+              { name: "Success", code: 'tone="success"', preview: <div role="tablist" aria-label="Ejemplo de pestaña"><Tab label="Pendientes" tone="success" /></div>, description: "A dot in a semantic color. Decoration: the label carries the meaning." },
+              { name: "Warning", code: 'tone="warning"', preview: <div role="tablist" aria-label="Ejemplo de pestaña"><Tab label="Pendientes" tone="warning" /></div>, description: "A dot in the warning color." },
+              { name: "Critical", code: 'tone="critical"', preview: <div role="tablist" aria-label="Ejemplo de pestaña"><Tab label="Pendientes" tone="critical" /></div>, description: "A dot in the critical color." },
+              { name: "Neutral", code: 'tone="neutral"', preview: <div role="tablist" aria-label="Ejemplo de pestaña"><Tab label="Pendientes" tone="neutral" /></div>, description: "A dot in the neutral color." },
             ]}
           />
         </Specimen>
@@ -949,6 +958,51 @@ export function Catalog() {
       </Level>
 
       <Level id="molecules" title="Molecules" intro="Atoms working as a unit with one responsibility.">
+        <Specimen title="SegmentedControl" isNew note="A group of Segment atoms: a small set of mutually exclusive views. Every option is visible and the selected one is filled. Built on native radios, so arrow keys move between options.">
+          <SpecGroup title="Sizes" description="Same heights as Button. Pick one size per group; don't mix sizes in one row.">
+            <div className="stack">
+              <SegmentedControl size="sm" legend="Opciones sm" label="Small · 32 px" value={segA} onChange={setSegA} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} />
+              <SegmentedControl size="md" legend="Opciones md" label="Medium · 40 px (default)" value={segA} onChange={setSegA} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} />
+              <SegmentedControl size="lg" legend="Opciones lg" label="Large · 48 px" value={segA} onChange={setSegA} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} />
+            </div>
+          </SpecGroup>
+          <SpecGroup title="Tones" description="Default sits on page surfaces. Inverse sits on a dark stage, such as the flow's presentation stage.">
+            <ThemeScope theme="dark" className="row row--inverse">
+              <SegmentedControl tone="inverse" legend="Opciones inversas" label="Inverse" value={segA} onChange={setSegA} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} />
+            </ThemeScope>
+          </SpecGroup>
+          <SpecTable
+            wide
+            title="States"
+            nameHeader="State"
+            rows={[
+              { name: "Hover", preview: <ForcedState state="hover" index={1}><SegmentedControl legend="Ejemplo con el cursor encima" value="one" onChange={() => {}} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} /></ForcedState>, description: "An unselected option takes the hover background." },
+              { name: "Focus", preview: <ForcedState state="focus" index={1}><SegmentedControl legend="Ejemplo con foco" value="one" onChange={() => {}} segments={[{ value: "one", label: "Label" }, { value: "two", label: "Label" }, { value: "three", label: "Label" }]} /></ForcedState>, description: "A 2 px ring in border.focus around the option. Arrow keys move the selection." },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="Tabs" note="Switches between sections of content in the same place. The selected tab is marked in text and style; a status dot is decoration, the label carries the meaning. Status is a bar-level choice (all tabs show a dot or none do), and then the bar hugs or fills.">
+          <SpecTable
+            wide
+            title="Variants"
+            nameHeader="Variant"
+            rows={[
+              { name: "Hug", code: 'width="hug"', preview: <Tabs width="hug" label="Ejemplo ajustado" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value={tabA} onChange={setTabA} />, description: "Each tab is as wide as its label. Use it when the sections have different names and lengths, such as the five levels of this catalog." },
+              { name: "Fill", code: 'width="fill"', preview: <Tabs width="fill" label="Ejemplo ancho completo" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value={tabB} onChange={setTabB} />, description: "The tabs share the row width equally, with the label centred. Use it for two to four views of the same kind, such as the views of the tokens page." },
+              { name: "With status", code: 'status="dot"', preview: <Tabs width="hug" status="dot" label="Estado de la factura" items={[{ id: "ok", label: "Correcto", tone: "success" }, { id: "doubt", label: "Dudoso", tone: "warning" }, { id: "bad", label: "Mala lectura", tone: "critical" }, { id: "none", label: "Sin lectura", tone: "neutral" }]} value={tabC} onChange={setTabC} />, description: "Every tab shows a status dot, colored by its tone: all tabs or none, never mixed. The dot is decoration. Used for the invoice cases on Scan flows." },
+            ]}
+          />
+          <SpecTable
+            wide
+            title="States"
+            nameHeader="State"
+            rows={[
+              { name: "Hover", preview: <ForcedState state="hover" index={1}><Tabs width="hug" label="Ejemplo con el cursor encima" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value="one" onChange={() => {}} /></ForcedState>, description: "The label of an unselected tab moves to high emphasis." },
+              { name: "Focus", preview: <ForcedState state="focus" index={1}><Tabs width="hug" label="Ejemplo con foco" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value="one" onChange={() => {}} /></ForcedState>, description: "A 2 px ring in border.focus, drawn inside the tab. Arrow keys move between tabs." },
+              { name: "Selected", code: "value", preview: <Tabs width="hug" label="Ejemplo con la pestaña elegida" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value="one" onChange={() => {}} />, description: "The label and a 3 px line take the link color." },
+            ]}
+          />
+        </Specimen>
         <Specimen title="ProgressMeter" isNew note="A ProgressBar with its text: the label on the left, the numbers on the right and the bar underneath. The numbers stay in text, so the bar never carries the information alone.">
           <SpecTable
             wide

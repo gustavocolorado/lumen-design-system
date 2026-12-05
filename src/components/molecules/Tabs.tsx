@@ -1,5 +1,6 @@
 import { useRef, type KeyboardEvent } from "react";
 import { cx } from "../../lib/cx";
+import { Tab } from "../atoms/Tab";
 import "./Tabs.css";
 
 export type TabItem = {
@@ -23,9 +24,9 @@ export type TabsProps = {
 };
 
 /**
- * Atom. Switches between views: each tab stands for a section of the page. The selected tab is marked
+ * Molecule. Switches between views: each tab stands for a section of the page. The selected tab is marked
  * with an indicator and a heavier label. Keyboard: Left and Right move between tabs (wrapping), Home and End
- * go to the first and last, and the focused tab is the only Tab stop (roving focus).
+ * go to the first and last, and the focused tab is the only Tab stop (roving focus). Each tab is a Tab atom.
  * For choosing one value among options on the same screen, use SegmentedControl instead.
  */
 export function Tabs({ label, items, value, onChange, width = "hug", status = "none", className }: TabsProps) {
@@ -51,23 +52,19 @@ export function Tabs({ label, items, value, onChange, width = "hug", status = "n
       {items.map((item, i) => {
         const selected = item.id === value;
         return (
-          <button
+          <Tab
             key={item.id}
             ref={(el) => {
               if (el) refs.current.set(item.id, el);
               else refs.current.delete(item.id);
             }}
-            type="button"
-            role="tab"
-            aria-selected={selected}
+            label={item.label}
+            tone={status === "dot" ? (item.tone ?? "neutral") : undefined}
+            selected={selected}
             tabIndex={selected ? 0 : -1}
-            className={cx("tabs__tab", selected && "tabs__tab--selected")}
             onClick={() => onChange(item.id)}
             onKeyDown={(e) => onKeyDown(e, i)}
-          >
-            {status === "dot" && <span className={cx("tabs__dot", `tabs__dot--${item.tone ?? "neutral"}`)} aria-hidden="true" />}
-            {item.label}
-          </button>
+          />
         );
       })}
     </div>
