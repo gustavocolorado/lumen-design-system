@@ -18,7 +18,7 @@
     },
     {
       "fg": "fg.link",
-      "bg": ["bg.base", "bg.surface"],
+      "bg": ["bg.base", "bg.surface", "bg.selected"],
       "level": "text"
     },
     {

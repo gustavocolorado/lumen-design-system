@@ -1,10 +1,8 @@
 import { useId } from "react";
-import { Check, CircleAlert } from "lucide-react";
 import { cx } from "../../lib/cx";
 import { Halo } from "../atoms/Halo";
-import { Icon } from "../atoms/Icon";
 import { AILightChip } from "../atoms/AILightChip";
-import { Spinner } from "../atoms/Spinner";
+import { StepMarker } from "../molecules/StepMarker";
 import "./ReadingProgress.css";
 
 export type ReadingStepState = "pending" | "active" | "done" | "error";
@@ -66,12 +64,10 @@ export function ReadingProgress({ title, steps, percent, hint, found, className 
         <ol className="reading-progress__steps">
           {steps.map((step) => (
             <li key={step.id} className={cx("reading-progress__step", `reading-progress__step--${step.state}`)}>
-              <span className="reading-progress__step-icon">
-                {step.state === "done" && <Icon icon={Check} size="sm" label="Hecho" />}
-                {step.state === "active" && <Spinner size="sm" label={null} />}
-                {step.state === "error" && <Icon icon={CircleAlert} size="sm" label="Falló" />}
-              </span>
+              <StepMarker state={step.state === "error" ? "failed" : step.state} />
               <span>{step.label}</span>
+              {step.state === "done" && <span className="visually-hidden">Hecho</span>}
+              {step.state === "error" && <span className="visually-hidden">Falló</span>}
             </li>
           ))}
         </ol>

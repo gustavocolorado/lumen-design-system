@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Users, Wallet } from "lucide-react";
+import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Upload, Users, Wallet } from "lucide-react";
 import { AILightChip, Button, Card, ConfidenceMarker, Count, Halo, Icon, IconButton, Input, LumenSpark, Switch, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
-import { AIField, Alert, CurrencyInput, Field, FileItem, PageHeader, RadioCardGroup, SectionCard, ProgressMeter, SegmentedControl, StatCard, SummaryList, Tabs, useToast } from "../components/molecules";
+import { AIField, Alert, CurrencyInput, Field, FileItem, IconBadge, PageHeader, RadioCardGroup, SectionCard, ProgressMeter, SegmentedControl, StatCard, StepMarker, SummaryList, Tabs, useToast } from "../components/molecules";
 import { Banner, BarChart, AILightCard, FileUpload, FileViewer, ReadingProgress, ReadingRing, SideNav, Stepper, StoryTimeline, Table, TaskList, ThemeSwitch, TopBar, ValidationSummary, type Beat, type BarDatum, type Task } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, ReadingSpecimen, type Tone } from "../demos/AILightSpecimens";
 import { formatMoney } from "../lib/format";
@@ -945,6 +945,30 @@ export function Catalog() {
             rows={[
               { name: "In progress", code: "value, max", preview: <ProgressMeter label="Línea de crédito utilizada" valueText="$380,000.00 de $500,000.00" value={75} />, description: "The label names the bar and the value text is read as its value. The row is 8 px above the bar." },
               { name: "Complete", code: "value=max", preview: <ProgressMeter label="Facturas conciliadas" valueText="48 de 48" value={48} max={48} />, description: "A full bar still says it in text." },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="StepMarker" isNew note="The 20 px mark of one step: a check when done, a spinner while active, an empty ring while pending and an alert when it failed. It is decorative, so the step's text always sits next to it and says the state.">
+          <SpecTable
+            wide
+            title="States"
+            nameHeader="State"
+            rows={[
+              { name: "Done", code: 'state="done"', preview: <StepMarker state="done" />, description: "A check in ai.light.fg on an ai.light.bg circle." },
+              { name: "Active", code: 'state="active"', preview: <StepMarker state="active" />, description: "The Spinner in ai.light.fg. It freezes under reduced motion." },
+              { name: "Pending", code: 'state="pending"', preview: <StepMarker state="pending" />, description: "An empty ring in border.subtle." },
+              { name: "Failed", code: 'state="failed"', preview: <StepMarker state="failed" />, description: "An alert icon in fg.critical." },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="IconBadge" isNew note="The 48 px circle that holds one 24 px icon. The circle takes the opposite of the zone it sits on, so it never disappears into it. It is decorative: the text next to it says what it means.">
+          <SpecTable
+            wide
+            title="Surface"
+            nameHeader="Surface"
+            rows={[
+              { name: "On a surface", code: 'surface="surface"', preview: <div className="spec-table__zone spec-table__zone--surface"><IconBadge icon={Upload} /></div>, description: "The default. The circle is bg.selected, on a bg.surface zone." },
+              { name: "On a selected surface", code: 'surface="selected"', preview: <div className="spec-table__zone spec-table__zone--selected"><IconBadge icon={Upload} surface="selected" /></div>, description: "The circle is bg.surface, on a bg.selected zone, like the drop zone while a file is dragged over it." },
             ]}
           />
         </Specimen>

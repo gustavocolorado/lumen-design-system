@@ -12,3 +12,5 @@ export { SummaryList, type SummaryItem } from "./SummaryList";
 export { SegmentedControl, type Segment } from "./SegmentedControl";
 export { Tabs, type TabItem, type TabsProps } from "./Tabs";
 export { ProgressMeter, type ProgressMeterProps } from "./ProgressMeter";
+export { StepMarker, type StepMarkerState } from "./StepMarker";
+export { IconBadge, type IconBadgeSurface } from "./IconBadge";

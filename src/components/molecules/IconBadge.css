@@ -1,0 +1,12 @@
+.icon-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-pill);
+  color: var(--color-fg-link);
+}
+/* The circle takes the opposite of its zone, so it never disappears into it. */
+.icon-badge--on-surface { background: var(--color-bg-selected); }
+.icon-badge--on-selected { background: var(--color-bg-surface); }
