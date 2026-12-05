@@ -5,7 +5,7 @@ import "./Tabs.css";
 export type TabItem = {
   id: string;
   label: string;
-  /** Optional status dot in a semantic color. Decoration only: the label carries the meaning. */
+  /** Color of the status dot when the bar has `status="dot"`. Ignored with `status="none"`. Decoration only: the label carries the meaning. */
   tone?: "success" | "warning" | "critical" | "neutral";
 };
 
@@ -17,6 +17,8 @@ export type TabsProps = {
   onChange: (id: string) => void;
   /** hug: each tab is as wide as its label (default). fill: the tabs share the row width equally. */
   width?: "hug" | "fill";
+  /** none: no dots (default). dot: every tab shows a status dot, colored by its `tone`. All tabs or none, never mixed. */
+  status?: "none" | "dot";
   className?: string;
 };
 
@@ -26,7 +28,7 @@ export type TabsProps = {
  * go to the first and last, and the focused tab is the only Tab stop (roving focus).
  * For choosing one value among options on the same screen, use SegmentedControl instead.
  */
-export function Tabs({ label, items, value, onChange, width = "hug", className }: TabsProps) {
+export function Tabs({ label, items, value, onChange, width = "hug", status = "none", className }: TabsProps) {
   const refs = useRef(new Map<string, HTMLButtonElement>());
 
   const move = (index: number) => {
@@ -63,7 +65,7 @@ export function Tabs({ label, items, value, onChange, width = "hug", className }
             onClick={() => onChange(item.id)}
             onKeyDown={(e) => onKeyDown(e, i)}
           >
-            {item.tone && <span className={cx("tabs__dot", `tabs__dot--${item.tone}`)} aria-hidden="true" />}
+            {status === "dot" && <span className={cx("tabs__dot", `tabs__dot--${item.tone ?? "neutral"}`)} aria-hidden="true" />}
             {item.label}
           </button>
         );

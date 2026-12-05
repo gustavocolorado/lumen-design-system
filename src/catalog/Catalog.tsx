@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Users, Wallet } from "lucide-react";
 import { AILightChip, Button, Card, ConfidenceMarker, Count, Halo, Icon, IconButton, Input, LumenSpark, Switch, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope, type HaloMode } from "../components/atoms";
-import { AIField, Alert, CurrencyInput, Field, FileItem, PageHeader, RadioCardGroup, SectionCard, SegmentedControl, StatCard, SummaryList, Tabs, useToast } from "../components/molecules";
+import { AIField, Alert, CurrencyInput, Field, FileItem, PageHeader, RadioCardGroup, SectionCard, ProgressMeter, SegmentedControl, StatCard, SummaryList, Tabs, useToast } from "../components/molecules";
 import { Banner, BarChart, AILightCard, FileUpload, FileViewer, ReadingProgress, ReadingRing, SideNav, Stepper, StoryTimeline, Table, TaskList, ThemeSwitch, TopBar, ValidationSummary, type Beat, type BarDatum, type Task } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, ReadingSpecimen, type Tone } from "../demos/AILightSpecimens";
 import { formatMoney } from "../lib/format";
@@ -915,15 +915,15 @@ export function Catalog() {
       </Level>
 
       <Level id="molecules" title="Molecules" intro="Atoms working as a unit with one responsibility.">
-        <Specimen title="Tabs" note="Switches between sections of content in the same place. The selected tab is marked in text and style. A bar has a status dot on all its tabs or on none, and from there it hugs or fills. The dot is decoration; the label carries the meaning.">
+        <Specimen title="Tabs" note="Switches between sections of content in the same place. The selected tab is marked in text and style; a status dot is decoration, the label carries the meaning. Status is a bar-level choice (all tabs show a dot or none do), and then the bar hugs or fills.">
           <SpecTable
             wide
             title="Variants"
             nameHeader="Variant"
             rows={[
               { name: "Hug", code: 'width="hug"', preview: <Tabs width="hug" label="Ejemplo ajustado" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value={tabA} onChange={setTabA} />, description: "Each tab is as wide as its label. Use it when the sections have different names and lengths, such as the five levels of this catalog." },
-              { name: "Hug with status", code: "tone", preview: <Tabs width="hug" label="Estado de la factura" items={[{ id: "ok", label: "Correcto", tone: "success" }, { id: "doubt", label: "Dudoso", tone: "warning" }, { id: "bad", label: "Mala lectura", tone: "critical" }, { id: "none", label: "Sin lectura", tone: "neutral" }]} value={tabC} onChange={setTabC} />, description: "Adds a status dot in a semantic color: every tab in the bar carries one, or none does, never mixed. Hug or fill still applies. The dot is decoration. Used for the invoice cases on Scan flows." },
               { name: "Fill", code: 'width="fill"', preview: <Tabs width="fill" label="Ejemplo ancho completo" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value={tabB} onChange={setTabB} />, description: "The tabs share the row width equally, with the label centred. Use it for two to four views of the same kind, such as the views of the tokens page." },
+              { name: "With status", code: 'status="dot"', preview: <Tabs width="hug" status="dot" label="Estado de la factura" items={[{ id: "ok", label: "Correcto", tone: "success" }, { id: "doubt", label: "Dudoso", tone: "warning" }, { id: "bad", label: "Mala lectura", tone: "critical" }, { id: "none", label: "Sin lectura", tone: "neutral" }]} value={tabC} onChange={setTabC} />, description: "Every tab shows a status dot, colored by its tone: all tabs or none, never mixed. The dot is decoration. Used for the invoice cases on Scan flows." },
             ]}
           />
           <SpecTable
@@ -934,6 +934,17 @@ export function Catalog() {
               { name: "Hover", preview: <ForcedState state="hover" index={1}><Tabs width="hug" label="Ejemplo con el cursor encima" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value="one" onChange={() => {}} /></ForcedState>, description: "The label of an unselected tab moves to high emphasis." },
               { name: "Focus", preview: <ForcedState state="focus" index={1}><Tabs width="hug" label="Ejemplo con foco" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value="one" onChange={() => {}} /></ForcedState>, description: "A 2 px ring in border.focus, drawn inside the tab. Arrow keys move between tabs." },
               { name: "Selected", code: "value", preview: <Tabs width="hug" label="Ejemplo con la pestaña elegida" items={[{ id: "one", label: "Label" }, { id: "two", label: "Label" }, { id: "three", label: "Label" }]} value="one" onChange={() => {}} />, description: "The label and a 3 px line take the link color." },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="ProgressMeter" isNew note="A ProgressBar with its text: the label on the left, the numbers on the right and the bar underneath. The numbers stay in text, so the bar never carries the information alone.">
+          <SpecTable
+            wide
+            title="Examples"
+            nameHeader="Example"
+            rows={[
+              { name: "In progress", code: "value, max", preview: <ProgressMeter label="Línea de crédito utilizada" valueText="$380,000.00 de $500,000.00" value={75} />, description: "The label names the bar and the value text is read as its value. The row is 8 px above the bar." },
+              { name: "Complete", code: "value=max", preview: <ProgressMeter label="Facturas conciliadas" valueText="48 de 48" value={48} max={48} />, description: "A full bar still says it in text." },
             ]}
           />
         </Specimen>
