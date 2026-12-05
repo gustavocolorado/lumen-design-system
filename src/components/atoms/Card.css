@@ -65,17 +65,6 @@
   to { transform: translate(calc(-50% - var(--space-5)), calc(-50% - var(--space-2))); }
 }
 
-/* Sparkles: decorative, twinkle slowly and out of step. */
-.card__sparkle {
-  position: absolute;
-  color: var(--color-effect-sparkle);
-  fill: currentColor;
-  stroke: none;
-  transform: translate(-50%, -50%);
-  animation: card-twinkle var(--motion-effect-sparkle) var(--motion-easing-standard) infinite;
-}
-.card__sparkle--sm { width: var(--space-2); height: var(--space-2); }
-.card__sparkle--md { width: var(--space-3); height: var(--space-3); }
 /* Circles: the same decoration as an orb, a small dot inside a soft disc. Quiet on purpose.
    They sit on a crossing of the grid lines: round() snaps the requested position to the 32px cells. */
 .card__circle {
@@ -101,10 +90,6 @@
 @keyframes card-glint {
   0%, 100% { opacity: 0.12; }
   50% { opacity: 0.55; }
-}
-@keyframes card-twinkle {
-  0%, 100% { opacity: 0.25; transform: translate(-50%, -50%) scale(0.7); }
-  50% { opacity: 0.95; transform: translate(-50%, -50%) scale(1); }
 }
 
 /* Corner action: sits in the cut-out, space-2 from the edges. */
@@ -132,7 +117,7 @@
 
 
 @media (prefers-reduced-motion: reduce) {
-  .card__glow, .card__sparkle, .card__circle { animation: none; }
+  .card__glow, .card__circle { animation: none; }
 }
 /* Beats the dark-mode hairline rules above, whatever mode the page is in. */
 :root .card.card--insight { background: none; box-shadow: none; }

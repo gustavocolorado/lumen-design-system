@@ -1,11 +1,10 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
-import { Sparkle } from "lucide-react";
 import { cx } from "../../lib/cx";
 import "./Card.css";
 
 /** Where the insight decor gathers: the grid fades out from here and the halo sits here. */
 export type InsightFocus = "top-right" | "bottom-right" | "bottom-left" | "top-left";
-/** A decorative sparkle: position in % of the card, size, and a delay so they don't twinkle together. */
+/** A decorative circle: position in % of the card, size, and a delay so they don't twinkle together. */
 export type InsightSparkle = { x: number; y: number; size?: "sm" | "md"; delay?: number };
 
 type Insight = {
@@ -13,9 +12,6 @@ type Insight = {
   /** strong: the halo of the main card on a page; soft: the others. */
   glow?: "strong" | "soft";
   sparkles?: InsightSparkle[];
-  /** What the decorations are drawn as. circles (default): three small dots inside soft discs, Lumen's orb: the positions in `sparkles` first, then the focus point's presets to make three,
-   *  snapped to the nearest crossing of the grid lines and kept inside the card. sparkle: the four-point stars at the positions in `sparkles`. */
-  mark?: "sparkle" | "circles";
   /** Lumen's light orbiting the card's outline, cut-out corner included. */
   orbit?: boolean;
   /** Actions in a corner cut out of the card; the cut follows their size. */
@@ -72,13 +68,9 @@ export function Card({ as: Tag = "div", padding = "lg", variant = "default", ins
   const [x, y] = focusAt[insight?.focus ?? "bottom-right"];
   const corner = insight?.corner;
   // Circles by default, always three: the caller's positions first, completed from the focus point's presets. An explicit empty `sparkles` list means no decoration at all.
-  const circles = (insight?.mark ?? "circles") === "circles";
   const own = insight?.sparkles ?? [];
-  const marks = circles
-    ? own.length === 0 && insight?.sparkles
-      ? []
-      : [...own, ...circleMarks[insight?.focus ?? "bottom-right"]].slice(0, 3)
-    : own;
+  const marks =
+    own.length === 0 && insight?.sparkles ? [] : [...own, ...circleMarks[insight?.focus ?? "bottom-right"]].slice(0, 3);
   return (
     <Tag
       className={cx("card", "card--insight", `card--glow-${insight?.glow ?? "soft"}`, Boolean(corner) && "card--cut", insight?.orbit && "card--orbit", `card--pad-${padding}`, className)}
@@ -88,18 +80,13 @@ export function Card({ as: Tag = "div", padding = "lg", variant = "default", ins
       <span ref={surfaceRef} className="card__surface" aria-hidden="true" style={clip ? { clipPath: clip } : undefined}>
         <span className="card__glow" />
         <span className="card__grid" />
-        {marks.map((s, i) => {
-          const place = { left: `${s.x}%`, top: `${s.y}%`, animationDelay: `${s.delay ?? 0}ms` };
-          return circles ? (
-            <span
-              key={i}
-              className={cx("card__circle", `card__circle--${s.size ?? "md"}`)}
-              style={{ "--at-x": `${s.x}%`, "--at-y": `${s.y}%`, animationDelay: place.animationDelay } as CSSProperties}
-            />
-          ) : (
-            <Sparkle key={i} className={cx("card__sparkle", `card__sparkle--${s.size ?? "md"}`)} style={place} />
-          );
-        })}
+        {marks.map((s, i) => (
+          <span
+            key={i}
+            className={cx("card__circle", `card__circle--${s.size ?? "md"}`)}
+            style={{ "--at-x": `${s.x}%`, "--at-y": `${s.y}%`, animationDelay: `${s.delay ?? 0}ms` } as CSSProperties}
+          />
+        ))}
       </span>
       {insight?.orbit && ring && (
         <>
