@@ -17,8 +17,10 @@ Don't mix the two in one row.
 
 ## Anatomy
 
+A Molecule: the bar groups [Tab](tab.md) atoms and adds the arrow-key navigation.
+
 - **Divider:** a full-width line under the tab row.
-- **Tab:** text label (`label.md`), 48 px high, no pill.
+- **Tab:** the [Tab](tab.md) atom: text label (`label.md`), 48 px high, no pill.
 - **Indicator:** 3 px under the selected tab. The selected label uses the link color.
 
 ## Behavior

@@ -1,0 +1,14 @@
+/* One tab: a label and a 3px line under it when selected. */
+.tab { white-space: nowrap; position: relative; display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--size-control-lg); padding: 0 var(--space-4); border: 0; border-radius: 0; background: none; color: var(--color-fg-medium-emphasis); font: var(--font-label-md); cursor: pointer; }
+.tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: transparent; transition: background-color var(--motion-duration-fast) var(--motion-easing-standard); }
+.tab:hover { color: var(--color-fg-high-emphasis); }
+.tab--selected { color: var(--color-fg-link); }
+.tab--selected::after { background: var(--color-fg-link); }
+.tab:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }
+
+/* Status dot, in the same semantic colors as Segment's dots. */
+.tab__dot { width: var(--space-2); height: var(--space-2); border-radius: var(--radius-pill); flex: none; }
+.tab__dot--success { background: var(--color-border-success); }
+.tab__dot--warning { background: var(--color-border-warning); }
+.tab__dot--critical { background: var(--color-border-critical); }
+.tab__dot--neutral { background: var(--color-border-control); }

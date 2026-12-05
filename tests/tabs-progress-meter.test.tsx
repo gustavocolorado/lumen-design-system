@@ -1,8 +1,7 @@
 // Tabs draws status dots on all tabs or on none; ProgressMeter names its bar and reads the numbers.
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { Tabs } from "../src/components/atoms";
-import { ProgressMeter } from "../src/components/molecules";
+import { ProgressMeter, Tabs } from "../src/components/molecules";
 
 afterEach(cleanup);
 
@@ -15,12 +14,12 @@ const items = [
 describe("Tabs status", () => {
   it("draws no dots by default, even when items carry a tone", () => {
     const { container } = render(<Tabs label="Caso" items={items} value="a" onChange={() => {}} />);
-    expect(container.querySelectorAll(".tabs__dot")).toHaveLength(0);
+    expect(container.querySelectorAll(".tab__dot")).toHaveLength(0);
   });
   it('draws a dot on every tab with status="dot"', () => {
     const { container } = render(<Tabs label="Caso" status="dot" items={items} value="a" onChange={() => {}} />);
-    expect(container.querySelectorAll(".tabs__dot")).toHaveLength(3);
-    expect(container.querySelectorAll(".tabs__dot--neutral")).toHaveLength(1);
+    expect(container.querySelectorAll(".tab__dot")).toHaveLength(3);
+    expect(container.querySelectorAll(".tab__dot--neutral")).toHaveLength(1);
   });
 });
 

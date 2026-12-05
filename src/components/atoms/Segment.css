@@ -1,0 +1,35 @@
+/* One option of a SegmentedControl: a label in a pill. Sizes match Button (sm 32, md 40, lg 48). */
+.segment {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-control-md);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  color: var(--color-fg-medium-emphasis);
+  font: var(--font-label-md);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-normal) var(--motion-easing-standard), color var(--motion-duration-normal) var(--motion-easing-standard);
+}
+.segment__input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.segment:hover, .segment--hover { background: var(--color-bg-hover); }
+.segment--selected { background: var(--color-bg-inverse); color: var(--color-fg-on-inverse); }
+.segment:has(.segment__input:focus-visible) { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+
+.segment--sm { min-height: var(--size-control-sm); padding: 0 var(--space-4); font: var(--font-label-sm); }
+.segment--md { min-height: var(--size-control-md); padding: 0 var(--space-5); font: var(--font-label-md); }
+.segment--lg { min-height: var(--size-control-lg); padding: 0 var(--space-6); font: var(--font-label-lg); }
+
+.segment__dot { width: var(--space-2); height: var(--space-2); border-radius: var(--radius-pill); flex: none; }
+.segment__dot--success { background: var(--color-border-success); }
+.segment__dot--warning { background: var(--color-border-warning); }
+.segment__dot--critical { background: var(--color-border-critical); }
+.segment__dot--neutral { background: var(--color-border-control); }
+
+/* inverse: on a dark stage; the selected option becomes the light surface. */
+.segment--inverse { color: var(--color-ai-light-on-surface); }
+.segment--inverse:hover, .segment--inverse.segment--hover { background: var(--color-inverse-ghost-hover); }
+.segment--inverse.segment--selected { background: var(--color-inverse-bg); color: var(--color-inverse-fg); }
+.segment--inverse:has(.segment__input:focus-visible) { outline-color: var(--color-inverse-bg); }
