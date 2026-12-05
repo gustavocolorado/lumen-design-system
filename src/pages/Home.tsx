@@ -97,7 +97,6 @@ function SpendCard({ expanded, onExpand }: { expanded: boolean; onExpand: () => 
         data={months}
         activeIndex={months.length - 1}
         format={formatMoney}
-        look="fade"
         dashed
         tooltip
         explore
