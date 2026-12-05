@@ -1,4 +1,4 @@
-# Radio Card
+# RadioCardGroup
 
 Choose one option when each option needs more than a label: a description, an amount or an icon.
 
