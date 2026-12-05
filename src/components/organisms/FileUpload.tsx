@@ -1,7 +1,7 @@
 import { useId, useState, type DragEvent, type ReactNode } from "react";
 import { Upload } from "lucide-react";
 import { cx } from "../../lib/cx";
-import { Icon } from "../atoms/Icon";
+import { IconBadge } from "../molecules/IconBadge";
 import "./FileUpload.css";
 
 export type RejectReason = "type" | "size";
@@ -69,9 +69,7 @@ export function FileUpload({ accept, maxBytes, hint, onSelect, onReject, disable
         onDragLeave={() => setDragOver(false)}
         onDrop={onDrop}
       >
-        <span className="file-upload__icon">
-          <Icon icon={Upload} size="lg" />
-        </span>
+        <IconBadge icon={Upload} surface={dragOver ? "selected" : "surface"} className="file-upload__icon" />
         <span className="file-upload__prompt">
           Arrastra tu archivo o <span className="file-upload__browse">explora</span>
         </span>
