@@ -23,6 +23,8 @@
   transition: transform var(--motion-duration-normal) var(--motion-easing-emphasized);
 }
 .file-upload__dropzone--over .file-upload__icon { transform: translateY(-4px); }
+/* Same as IconBadge surface="selected": the zone is bg.selected, so the circle takes bg.surface. Also lets the catalog's forced drag-over class show it. */
+.file-upload__dropzone--over .icon-badge { background: var(--color-bg-surface); }
 .file-upload__prompt { font: var(--font-label-lg); color: var(--color-fg-high-emphasis); }
 .file-upload__browse { color: var(--color-fg-link); text-decoration: underline; text-underline-offset: 2px; }
 .file-upload__hint { font: var(--font-body-sm); color: var(--color-fg-low-emphasis); }
