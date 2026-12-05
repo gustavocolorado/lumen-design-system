@@ -1,5 +1,5 @@
 import { useState, type ComponentProps } from "react";
-import { Input } from "../atoms/Control";
+import { Input } from "./Control";
 
 const display = new Intl.NumberFormat("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const raw = (value: number | null) => (value === null ? "" : String(value));
@@ -12,7 +12,7 @@ type CurrencyInputProps = Omit<ComponentProps<typeof Input>, "value" | "onChange
 };
 
 /**
- * Molecule. Money in a Field. Shows "$18,336.40 MXN" at rest, plain digits while editing,
+ * Atom. An Input for money, to place in a Field. Shows "$18,336.40 MXN" at rest, plain digits while editing,
  * blocks negatives and stores the number, not the text.
  *
  * The draft remembers which value it was typed for. If the value changes from outside while

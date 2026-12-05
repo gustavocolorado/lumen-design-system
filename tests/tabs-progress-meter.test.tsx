@@ -1,7 +1,8 @@
 // Tabs draws status dots on all tabs or on none; ProgressMeter names its bar and reads the numbers.
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { ProgressMeter, Tabs } from "../src/components/molecules";
+import { Tabs } from "../src/components/atoms";
+import { ProgressMeter } from "../src/components/molecules";
 
 afterEach(cleanup);
 
