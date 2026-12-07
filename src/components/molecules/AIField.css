@@ -24,3 +24,10 @@
 }
 .ai-field__suggestion-icon { flex: none; color: var(--color-ai-light-fg); }
 .ai-field__suggestion-text { flex: 1; margin: 0; font: var(--font-body-sm); color: var(--color-fg-high-emphasis); }
+
+/* On a phone the suggestion's button goes under its text. */
+@media (max-width: 720px) {
+  .ai-field__suggestion { flex-wrap: wrap; }
+  .ai-field__suggestion-text { flex-basis: calc(100% - var(--size-icon-md) - var(--space-2)); }
+  .ai-field__suggestion > :last-child { margin-left: auto; }
+}

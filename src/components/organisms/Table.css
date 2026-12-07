@@ -21,3 +21,21 @@
 
 /* Keyboard position in a table body: the focused record (row) shows the focus ring around the whole row. */
 .table tbody tr:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: -2px; }
+
+/* Stacked rows on a narrow screen. The header stays for screen readers; the roles in the markup keep
+   the table semantics that changing `display` would otherwise drop. */
+@media (max-width: 720px) {
+  .table--stacked,
+  .table--stacked tbody { display: block; }
+  .table--stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .table--stacked tbody tr { display: flex; flex-wrap: wrap; align-items: center; row-gap: var(--space-2); padding: var(--space-4); border-bottom: 1px solid var(--color-border-subtle); }
+  .table--stacked tbody tr:last-child { border-bottom: 0; }
+  .table--stacked td { padding: 0; border-bottom: 0; }
+  .table--stacked .table__cell--title { order: 0; flex: 1 1 0; min-width: 0; }
+  .table--stacked .table__cell--value { order: 1; margin-left: var(--space-4); }
+  /* Line break between the two lines. */
+  .table--stacked tbody tr::after { content: ""; order: 2; flex-basis: 100%; }
+  .table--stacked .table__cell--meta { order: 3; color: var(--color-fg-medium-emphasis); }
+  .table--stacked .table__cell--meta ~ .table__cell--meta::before { content: "·"; padding: 0 var(--space-2); }
+  .table--stacked .table__cell--status { order: 4; margin-left: auto; padding-left: var(--space-3); }
+}

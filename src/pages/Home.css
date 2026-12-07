@@ -1,48 +1,23 @@
 /* Layout measured from screens/home.png at 1440px. Only spacing tokens; every visual comes from components. */
 .home { display: flex; flex-direction: column; gap: var(--space-6); }
 .home__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
-.home__middle { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--space-4); }
+.home__middle { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-4); }
 .home__merchant { display: flex; flex-direction: column; }
 .home__category { font: var(--font-body-sm); color: var(--color-fg-low-emphasis); }
-.home__amount {
-  font-family: var(--font-family-heading);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  /* Fluid type: it steps down more aggressively so it always fits the card. */
-  font-size: clamp(0.875rem, 1.8vw - 0.3rem, 1.15rem);
-  line-height: 1.4;
-}
+.home__amount { font: var(--font-amount-sm); font-variant-numeric: var(--numeric-amount-sm); white-space: nowrap; }
 
 /* Spend card: actions and expanded layout */
 .home__middle--expanded { grid-template-columns: 1fr; }
 .home__chart-actions { display: flex; align-items: center; gap: var(--space-2); }
 
 
-/* Grid de 3 columnas en desktop, 2 en tablet, 1 en mobile */
-.home__figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin: 0 0 var(--space-8); }
-.home__figure { padding-left: var(--space-3); border-left: 2px solid var(--color-border-subtle); }
-.home__figure dt { font: var(--font-body-sm); color: var(--color-fg-medium-emphasis); }
-.home__figure dd {
-  margin: var(--space-1) 0 0;
-  font-family: var(--font-family-heading);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  /* Tipografía fluida con jerarquía: escala del 16px al 20px */
-  font-size: clamp(1rem, 1.8vw + 0.2rem, 1.25rem);
-  line-height: 1.4;
-}
-
 /* Media queries for the layout change. */
 @media (max-width: 1023px) {
-  /* Tablet: stats en 2 columnas, figuras en 2 columnas */
   .home__stats { grid-template-columns: repeat(2, 1fr); }
-  .home__figures { grid-template-columns: repeat(2, 1fr); }
+  .home__middle { grid-template-columns: minmax(0, 1fr); }
+  .home__expand { display: none; }
 }
 
 @media (max-width: 639px) {
-  /* Mobile: todo en 1 columna, espacios más compactos */
   .home__stats { grid-template-columns: 1fr; gap: var(--space-3); }
-  .home__figures { grid-template-columns: 1fr; gap: var(--space-3); margin: 0 0 var(--space-6); }
-  .home__figure { padding-left: var(--space-2); }
-  .home__chart-actions { flex-wrap: wrap; gap: var(--space-1); }
 }

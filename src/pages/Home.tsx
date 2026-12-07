@@ -69,7 +69,8 @@ function ChartActions({ expanded, onExpand }: { expanded: boolean; onExpand: () 
         <option value="12">Últimos 12 meses</option>
         <option value="6">Últimos 6 meses</option>
       </Select>
-      <IconButton icon={expanded ? Minimize2 : Maximize2} label={expanded ? "Reducir gráfica" : "Ampliar gráfica"} aria-pressed={expanded} onClick={onExpand} />
+      {/* With one column there is nothing to expand into, so the button leaves. */}
+      <IconButton className="home__expand" icon={expanded ? Minimize2 : Maximize2} label={expanded ? "Reducir gráfica" : "Ampliar gráfica"} aria-pressed={expanded} onClick={onExpand} />
       <IconButton icon={MoreHorizontal} label="Más opciones de la gráfica" onClick={() => toast({ message: "Pronto: exportar CSV y comparar con el año anterior." })} />
     </div>
   );
@@ -83,15 +84,7 @@ function SpendCard({ expanded, onExpand }: { expanded: boolean; onExpand: () => 
     { label: `Mes más alto · ${peak.label}`, value: formatMoney(peak.value) },
   ];
   return (
-    <SectionCard title="Gasto por mes" action={<ChartActions expanded={expanded} onExpand={onExpand} />}>
-      <dl className="home__figures">
-        {figures.map((f) => (
-          <div key={f.label} className="home__figure">
-            <dt>{f.label}</dt>
-            <dd>{f.value}</dd>
-          </div>
-        ))}
-      </dl>
+    <SectionCard title="Gasto por mes" figures={figures} action={<ChartActions expanded={expanded} onExpand={onExpand} />}>
       <BarChart
         title="Gasto por mes, últimos 12 meses"
         data={months}
@@ -189,12 +182,14 @@ export function Home() {
           <Table
             caption="Últimas transacciones"
             captionHidden
+            stacked
             rowKey={(r) => r.merchant}
             rows={transactions}
             columns={[
               {
                 key: "merchant",
                 header: "Comercio",
+                stack: "title",
                 render: (r) => (
                   <span className="home__merchant">
                     <span>{r.merchant}</span>
@@ -202,10 +197,10 @@ export function Home() {
                   </span>
                 ),
               },
-              { key: "person", header: "Persona", render: (r) => r.person },
-              { key: "date", header: "Fecha", render: (r) => r.date },
-              { key: "status", header: "Estatus", render: (r) => <Tag status={r.tone} variant="glass-light">{r.status}</Tag> },
-              { key: "amount", header: "Monto", align: "end", render: (r) => <span className="home__amount">{formatMoney(r.amount)}</span> },
+              { key: "person", header: "Persona", stack: "meta", render: (r) => r.person },
+              { key: "date", header: "Fecha", stack: "meta", render: (r) => r.date },
+              { key: "status", header: "Estatus", stack: "status", render: (r) => <Tag status={r.tone} variant="glass-light">{r.status}</Tag> },
+              { key: "amount", header: "Monto", align: "end", stack: "value", render: (r) => <span className="home__amount">{formatMoney(r.amount)}</span> },
             ]}
           />
         </SectionCard>
