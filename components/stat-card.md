@@ -23,6 +23,7 @@ Label (and an optional aside such as a `Tag`), value (`amount.lg`), then in any 
 - The value sits right under the label, so values line up across a row of cards whatever follows them.
 - `amount.lg` shrinks on mobile through the token; the component has no type rules of its own.
 - At 639px or less the card is shorter, since nothing sits beside it.
+- At 639px or less the suffix (`body.sm`) sits beside the value on its baseline, and wraps under it if the pair does not fit.
 
 ## Accessibility
 

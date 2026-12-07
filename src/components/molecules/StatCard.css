@@ -26,4 +26,8 @@
 /* One card per row: nothing to line up beside it, so it takes less height. */
 @media (max-width: 639px) {
   .stat-card--insight { min-height: calc(var(--size-control-lg) * 4 - var(--space-2)); }
+  /* The limit sits beside the value, on its baseline; a long pair wraps under it. */
+  .stat-card__value { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-2); }
+  .stat-card__suffix { font: var(--font-body-sm); }
+  .stat-card__actions { margin-top: var(--space-2); }
 }

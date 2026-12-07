@@ -38,6 +38,18 @@
 .ai-light-card__description { margin: var(--space-1) 0 0; font: var(--font-body-md); color: var(--color-fg-medium-emphasis); }
 /* Narrower, a title or paragraph can take two lines: reserve both so rotating never moves the page. */
 @media (max-width: 1023px) { .ai-light-card__title, .ai-light-card__description { min-height: 2lh; } }
+/* Phones: the text takes the whole width. The cut-out sits bottom right, so the dots go down to its row,
+   leaving the paragraph above it; the row is only as wide as its dots, to stay clear of the corner action. */
+@media (max-width: 639px) {
+  .ai-light-card__body { max-width: none; }
+  .ai-light-card__dots { width: fit-content; margin-top: var(--space-10); }
+}
+/* Under 360px the dots and the corner action don't fit side by side: the dots stay under the paragraph,
+   and the card keeps room below them for the cut-out. */
+@media (max-width: 359px) {
+  .card.ai-light-card { padding-bottom: var(--space-20); }
+  .ai-light-card__dots { margin-top: var(--space-3); }
+}
 .ai-light-card__toggle { justify-content: center; padding: 0; margin-left: var(--space-1); color: var(--color-fg-medium-emphasis); }
 /* Rule: 12px (size.icon.xs) is only for these small controls, and they use filled glyphs, not line icons.
    The glyph is solid with no stroke, so it stays legible at 12px. The target is still 24px. */
