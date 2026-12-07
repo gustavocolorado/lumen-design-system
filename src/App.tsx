@@ -16,7 +16,7 @@ type Route = "welcome" | "components" | "tokens" | "home" | "before-after" | "ai
 
 // Hash routes that start with "#/" are pages. Plain anchors belong to a page: catalog levels (#atoms) and the
 // welcome case study sections (#w-…). With no route, the site opens on Welcome.
-const catalogAnchors = ["#foundations", "#atoms", "#molecules", "#organisms", "#ai-light"];
+const catalogAnchors = ["#library", "#foundations", "#atoms", "#molecules", "#organisms", "#ai-light"];
 const readRoute = (): Route => {
   const hash = window.location.hash;
   if (hash.startsWith("#/ios")) return "ios";

@@ -9,6 +9,7 @@ import tokens from "../../tokens/tokens.json";
 import { interactionGroups, statusLabel } from "./interactionRules";
 import { ForcedState } from "./ForcedState";
 import { SpecGroup, SpecTable, type SpecRow } from "./SpecTable";
+import { ComponentLibrary } from "../library/ComponentLibrary";
 import "./Catalog.css";
 
 /** Typography rows come from tokens/tokens.json, so the numbers here never drift from the source. */
@@ -283,13 +284,13 @@ function Level({ id, title, intro, children }: { id: string; title: string; intr
   );
 }
 
-const levelIds = ["foundations", "atoms", "molecules", "organisms", "ai-light"] as const;
+const levelIds = ["library", "foundations", "atoms", "molecules", "organisms", "ai-light"] as const;
 type LevelId = (typeof levelIds)[number];
 
-/** The level named in the hash, or Foundations. Plain anchors only: the app's own #/ routes are ignored here. */
+/** The view named in the hash, or the library. Plain anchors only: the app's own #/ routes are ignored here. */
 function levelFromHash(): LevelId {
   const h = window.location.hash.slice(1);
-  return (levelIds as readonly string[]).includes(h) ? (h as LevelId) : "foundations";
+  return (levelIds as readonly string[]).includes(h) ? (h as LevelId) : "library";
 }
 
 const spendMonths: BarDatum[] = [
@@ -377,15 +378,16 @@ export function Catalog() {
       <header className="catalog__header">
         <h1 className="catalog__title">Lux components</h1>
         <p className="catalog__lede">
-          Organized with atomic design: atoms combine into molecules, molecules into organisms. Every piece reads semantic tokens only.{" "}
+          Search the library, or browse by atomic design level: atoms combine into molecules, molecules into organisms. Every piece reads semantic tokens only.{" "}
           <strong>New</strong> marks components the invoice flow asked for.
         </p>
         <ThemeSwitch className="page-theme" locale="en" />
         <div className="catalog__toc">
           <Tabs
             width="hug"
-            label="Levels"
+            label="Views"
             items={[
+              { id: "library", label: "Library" },
               { id: "foundations", label: "Foundations" },
               { id: "atoms", label: "Atoms" },
               { id: "molecules", label: "Molecules" },
@@ -399,6 +401,8 @@ export function Catalog() {
           />
         </div>
       </header>
+
+      {current === "library" && <ComponentLibrary />}
 
       <Level id="foundations" title="Foundations" intro="The raw decisions every atom reads: sizes come from tokens, never from pixel values.">
         <Specimen title="Typography" note="Two families and one scale. Headings and amounts use DM Sans; the product interface uses Inter; code uses JetBrains Mono. Every style is a token, so a size never appears as a loose number.">
