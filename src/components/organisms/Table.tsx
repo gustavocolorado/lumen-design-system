@@ -19,7 +19,7 @@ type TableProps<Row> = {
   columns: Column<Row>[];
   rows: Row[];
   rowKey: (row: Row) => string;
-  /** At 720px or less each row becomes a block: title and value, then meta and status. */
+  /** At 720px or less each row becomes a block: title and value, then the first meta with the status, then the other meta. */
   stacked?: boolean;
   className?: string;
 };
