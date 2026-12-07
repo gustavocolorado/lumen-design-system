@@ -1,10 +1,12 @@
 import type { LucideIcon } from "lucide-react";
-import { ChevronDown, ChevronUp, Moon, Sun } from "lucide-react";
-import { useState } from "react";
+import { ChevronDown, ChevronUp, Menu, Moon, Sun, X } from "lucide-react";
+import { useId, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent } from "react";
 import { cx } from "../../lib/cx";
 import { Icon } from "../atoms/Icon";
+import { IconButton } from "../atoms/IconButton";
 import { Switch } from "../molecules/Switch";
 import { useReducedMotion } from "../../lib/motion";
+import { useMediaQuery } from "../../lib/media";
 import { resolvedTheme, useTheme } from "../../lib/theme";
 import logo from "../../../brand/logo-horizontal.svg";
 import logoWhite from "../../../brand/logo-horizontal-white.svg";
@@ -19,6 +21,8 @@ type SideNavProps = {
   footerItem?: NavItem;
   /** Product screens only: the site's "reduce motion" switch sits above the footer item. */
   motionSwitch?: boolean;
+  /** Forces a layout. Left out, it follows the screen: mobile at 720px and below. */
+  breakpoint?: "desktop" | "mobile";
 };
 
 /** Configuración's sections. Their destinations are placeholders until those screens exist. */
@@ -118,18 +122,27 @@ export function ThemeSwitch({
 }
 
 /** Organism, new in Lux's kit (it existed only as a screenshot). The product's navy navigation. */
-export function SideNav({ company, companyMeta, items, footerItem, motionSwitch }: SideNavProps) {
+export function SideNav({ company, companyMeta, items, footerItem, motionSwitch, breakpoint }: SideNavProps) {
+  const narrow = useMediaQuery("(max-width: 720px)");
+  const compact = breakpoint ? breakpoint === "mobile" : narrow;
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+  const bar = useRef<HTMLDivElement>(null);
   const link = (item: NavItem) => (
     <a key={item.label} href={item.href} className={cx("side-nav__item", item.active && "side-nav__item--active")} aria-current={item.active ? "page" : undefined}>
       <Icon icon={item.icon} size="md" />
       {item.label}
     </a>
   );
-  return (
-    <aside className="side-nav">
-      {/* Both brand files, untouched: the theme decides which one shows. */}
+  /* Both brand files, untouched: the theme decides which one shows. */
+  const logos = (
+    <>
       <img src={logo} alt="Lumen" className="side-nav__logo side-nav__logo--on-light" />
       <img src={logoWhite} alt="Lumen" className="side-nav__logo side-nav__logo--on-dark" />
+    </>
+  );
+  const menu = (
+    <>
       <button type="button" className="side-nav__company">
         <span className="side-nav__company-text">
           <span className="side-nav__company-name">{company}</span>
@@ -142,6 +155,48 @@ export function SideNav({ company, companyMeta, items, footerItem, motionSwitch 
       </nav>
       {footerItem && motionSwitch && <SettingsGroup item={footerItem} />}
       {footerItem && !motionSwitch && <div className="side-nav__footer">{link(footerItem)}</div>}
+    </>
+  );
+
+  if (!compact) {
+    return (
+      <aside className="side-nav">
+        {logos}
+        {menu}
+      </aside>
+    );
+  }
+
+  // Compact: a disclosure, not a modal. It closes on Escape, on following a link and when focus leaves it,
+  // so focus never ends up behind the open menu.
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key !== "Escape" || !open) return;
+    setOpen(false);
+    bar.current?.querySelector("button")?.focus();
+  };
+  const onBlur = (event: FocusEvent) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+  };
+  const onFollow = (event: MouseEvent) => {
+    if ((event.target as HTMLElement).closest("a")) setOpen(false);
+  };
+  return (
+    <aside className="side-nav side-nav--compact" tabIndex={-1} onKeyDown={onKeyDown} onBlur={onBlur}>
+      <div className="side-nav__bar" ref={bar}>
+        {logos}
+        <IconButton
+          icon={open ? X : Menu}
+          label="Menú"
+          size="md"
+          className="side-nav__toggle"
+          aria-expanded={open}
+          aria-controls={menuId}
+          onClick={() => setOpen((o) => !o)}
+        />
+      </div>
+      <div id={menuId} className="side-nav__menu" hidden={!open} inert={!open} onClick={onFollow}>
+        {menu}
+      </div>
     </aside>
   );
 }
