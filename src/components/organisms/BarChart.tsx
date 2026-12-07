@@ -52,6 +52,7 @@ export function BarChart({
   const active = activeIndex !== undefined ? data[activeIndex] : undefined;
   const [pointed, setPointed] = useState<number | null>(null);
   const shown = pointed ?? activeIndex;
+  const shownDatum = shown !== undefined ? data[shown] : undefined;
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const at = shown ?? 0;
@@ -72,6 +73,14 @@ export function BarChart({
           <span className="bar-chart__summary-label">{active.fullLabel}</span>
           <span className="bar-chart__summary-value">{format(active.value)}</span>
         </figcaption>
+      )}
+      {/* On a narrow chart this line replaces the tooltip, which would cover the neighboring bars.
+          Screen readers already get the same values from the live region and the table. */}
+      {tooltip && !summary && shownDatum && (
+        <div className="bar-chart__summary bar-chart__readout" aria-hidden="true">
+          <span className="bar-chart__summary-label">{shownDatum.fullLabel}</span>
+          <span className="bar-chart__summary-value">{format(shownDatum.value)}</span>
+        </div>
       )}
       <div className="bar-chart__frame">
         {ticks && (

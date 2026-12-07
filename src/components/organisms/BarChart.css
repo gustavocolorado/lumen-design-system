@@ -5,6 +5,10 @@
 .bar-chart__summary-label { font: var(--font-body-md); color: var(--color-fg-medium-emphasis); }
 .bar-chart__summary-value { font: var(--font-amount-md); font-variant-numeric: var(--numeric-amount-md); color: var(--color-fg-high-emphasis); }
 
+/* The readout only shows on a narrow chart (see the container query below). */
+.bar-chart__readout { display: none; flex-wrap: wrap; justify-content: space-between; }
+.bar-chart__readout .bar-chart__summary-label::first-letter { text-transform: uppercase; }
+
 .bar-chart__frame { display: flex; gap: var(--space-3); }
 .bar-chart__area { flex: 1; min-width: 0; }
 /* Axis labels sit on the guides: centered on each 25% step from the top of the plot to its base. */
@@ -106,6 +110,8 @@
   .bar-chart__labels { gap: var(--space-1); }
   .bar-chart__label { justify-self: center; white-space: nowrap; }
   .bar-chart__label:nth-last-child(even) { visibility: hidden; }
+  .bar-chart__readout { display: flex; }
+  .bar-chart__tooltip { display: none; }
 }
 
 @keyframes bar-grow { from { transform: scaleY(0); } }

@@ -35,7 +35,9 @@
   .table--stacked .table__cell--value { order: 1; margin-left: var(--space-4); }
   /* Line break between the two lines. */
   .table--stacked tbody tr::after { content: ""; order: 2; flex-basis: 100%; }
-  .table--stacked .table__cell--meta { order: 3; color: var(--color-fg-medium-emphasis); }
-  .table--stacked .table__cell--meta ~ .table__cell--meta::before { content: "·"; padding: 0 var(--space-2); }
+  /* The first meta value shares its line with the status; the rest go below, so a long status never drops. */
+  /* A small non-zero basis: with 0 it would fit on the line-break pseudo-element's line. */
+  .table--stacked .table__cell--meta { order: 3; flex: 1 1 var(--space-1); min-width: 0; color: var(--color-fg-medium-emphasis); }
   .table--stacked .table__cell--status { order: 4; margin-left: auto; padding-left: var(--space-3); }
+  .table--stacked .table__cell--meta ~ .table__cell--meta { order: 5; flex-basis: 100%; }
 }
