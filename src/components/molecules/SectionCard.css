@@ -10,14 +10,18 @@
 }
 /* A long title wraps to its next line so the actions stay beside it; they only drop below when it can't. */
 .section-card__title { flex: 1 1 0; min-width: var(--space-20); margin: 0; font: var(--font-heading-sm); letter-spacing: var(--tracking-heading-sm); }
-.section-card__header a { color: var(--color-fg-link); font: var(--font-label-md); text-decoration: none; }
-.section-card__header a:hover { text-decoration: underline; text-underline-offset: 2px; }
+/* A ghost button has no visible box at rest: pull it out by its own padding so its label lines up with
+   the card's content edge. */
+.section-card__header > .button--ghost.button--md:last-child { margin-right: calc(var(--space-5) * -1); }
+.section-card__header > .button--ghost.button--sm:last-child { margin-right: calc(var(--space-4) * -1); }
 .section-card__body { flex: 1; }
 .section-card__body--padded { padding: var(--space-4) var(--space-6) var(--space-6); }
 .section-card__body--flush { padding-top: var(--space-3); }
 
-.section-card__figures { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); margin: 0 0 var(--space-6); }
+/* Figures are a block of their own: more air under the header and before the content they summarize. */
+.section-card__body:has(> .section-card__figures) { padding-top: var(--space-6); }
+.section-card__figures { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); margin: 0 0 var(--space-8); }
 .section-card__body--flush .section-card__figures { padding: 0 var(--space-6); }
 .section-card__figure { padding-left: var(--space-3); border-left: 2px solid var(--color-border-subtle); }
-.section-card__figure dt { font: var(--font-body-sm); color: var(--color-fg-medium-emphasis); }
+.section-card__figure dt { font: var(--font-caption-md); color: var(--color-fg-medium-emphasis); }
 .section-card__figure dd { margin: var(--space-1) 0 0; font: var(--font-amount-md); font-variant-numeric: var(--numeric-amount-md); }

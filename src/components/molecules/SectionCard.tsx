@@ -9,7 +9,7 @@ type SectionCardProps = {
   title: string;
   /** Key figures above the content, e.g. the totals over a chart. They wrap as the card narrows. */
   figures?: Figure[];
-  /** Right side of the header: a "Ver todos" link or a Select. */
+  /** Right side of the header: a ghost ButtonLink ("Ver todos") or a Select. */
   action?: ReactNode;
   /** "flush" lets tables and lists touch the card's edges. */
   body?: "padded" | "flush";

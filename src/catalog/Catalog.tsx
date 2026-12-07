@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Upload, Users, Wallet } from "lucide-react";
-import { AILightChip, Button, Card, ConfidenceMarker, Count, CurrencyInput, Halo, Icon, IconButton, Input, IconBadge, LumenSpark, Checkbox, Radio, Segment, ProgressBar, Select, Skeleton, Spinner, StepMarker, Tab, Tag, Toggle, ThemeScope, type HaloMode } from "../components/atoms";
+import { AILightChip, Button, ButtonLink, Card, ConfidenceMarker, Count, CurrencyInput, Halo, Icon, IconButton, Input, IconBadge, LumenSpark, Checkbox, Radio, Segment, ProgressBar, Select, Skeleton, Spinner, StepMarker, Tab, Tag, Toggle, ThemeScope, type HaloMode } from "../components/atoms";
 import { AIField, Alert, Field, FileItem, PageHeader, RadioCardGroup, ReadingRing, SectionCard, SegmentedControl, Stepper, StoryTimeline, Switch, ProgressMeter, StatCard, SummaryList, Tabs, useToast, type Beat } from "../components/molecules";
 import { Banner, BarChart, AILightCard, FileUpload, FileViewer, ReadingProgress, SideNav, Table, TaskList, ThemeSwitch, TopBar, ValidationSummary, type BarDatum, type Task } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, ReadingSpecimen, type Tone } from "../demos/AILightSpecimens";
@@ -1518,6 +1518,18 @@ export function Catalog() {
                   </div>
                 ),
                 description: "The body has no side padding, so a Table or a list runs edge to edge.",
+              },
+              {
+                name: "Link action",
+                code: "action={<ButtonLink>}",
+                preview: (
+                  <div className="spec-table__narrow">
+                    <SectionCard title="Pendientes" action={<ButtonLink href="#/components">Ver todos</ButtonLink>}>
+                      <SummaryList items={[{ label: "Por aprobar", value: "4" }]} />
+                    </SectionCard>
+                  </div>
+                ),
+                description: "A ghost ButtonLink, medium. Its label lines up with the content edge.",
               },
               {
                 name: "Figures",
