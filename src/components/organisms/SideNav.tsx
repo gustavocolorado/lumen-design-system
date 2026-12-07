@@ -194,7 +194,7 @@ export function SideNav({ company, companyMeta, items, footerItem, motionSwitch,
           onClick={() => setOpen((o) => !o)}
         />
       </div>
-      <div id={menuId} className="side-nav__menu" hidden={!open} onClick={onFollow}>
+      <div id={menuId} className="side-nav__menu" hidden={!open} inert={!open} onClick={onFollow}>
         {menu}
       </div>
     </aside>

@@ -29,7 +29,8 @@ Default, hover, focus, current page. Compact: menu closed and open.
 - The menu closes on Escape (focus goes back to the button), on following a link, and when focus leaves the navigation.
 - It is a disclosure, not a modal: nothing is trapped, and focus never stays behind the open menu.
 - In the `AppShell` the bar stays at the top while the page scrolls, and a long menu scrolls inside itself.
-- The menu fades in with `motion.duration.fast`; reduced motion removes the fade.
+- The menu unrolls from the bar in `motion.duration.slow` with `easing.emphasized`, and rolls back in `motion.duration.normal` with `easing.exit`. While closing it is `inert`.
+- Reduced motion (system or the site switch) opens and closes it at once. Browsers without discrete transitions close it at once.
 
 ## Where it is used
 

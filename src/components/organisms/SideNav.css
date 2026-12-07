@@ -123,10 +123,31 @@
   overscroll-behavior: contain;
   background: var(--color-nav-bg);
   box-shadow: var(--shadow-overlay);
-  animation: side-nav-menu-in var(--motion-duration-fast) var(--motion-easing-standard);
+  /* Open: it unrolls from the bar while its content settles. The negative bottom inset keeps the shadow. */
+  clip-path: inset(0 0 calc(var(--space-12) * -1) 0);
+  opacity: 1;
+  transition:
+    clip-path var(--motion-duration-slow) var(--motion-easing-emphasized),
+    opacity var(--motion-duration-normal) var(--motion-easing-enter),
+    display var(--motion-duration-slow) allow-discrete;
 }
-.side-nav__menu[hidden] { display: none; }
+.side-nav__menu > * { transition: translate var(--motion-duration-slow) var(--motion-easing-emphasized); }
+/* Closed. These timings are the ones used on the way out: shorter than the way in. */
+.side-nav__menu[hidden] {
+  display: none;
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transition:
+    clip-path var(--motion-duration-normal) var(--motion-easing-exit),
+    opacity var(--motion-duration-normal) var(--motion-easing-exit),
+    display var(--motion-duration-normal) allow-discrete;
+}
+.side-nav__menu[hidden] > * { translate: 0 calc(var(--space-3) * -1); transition: translate var(--motion-duration-normal) var(--motion-easing-exit); }
+/* Where the way in starts: the menu was not displayed the frame before. */
+@starting-style {
+  .side-nav__menu:not([hidden]) { clip-path: inset(0 0 100% 0); opacity: 0; }
+  .side-nav__menu:not([hidden]) > * { translate: 0 calc(var(--space-3) * -1); }
+}
 .side-nav__menu > * { flex: none; }
 .side-nav--compact .side-nav__item--active::before { left: calc(var(--space-4) * -1); }
 .side-nav--compact .side-nav__group-items { max-height: none; }
-@keyframes side-nav-menu-in { from { opacity: 0; } }
