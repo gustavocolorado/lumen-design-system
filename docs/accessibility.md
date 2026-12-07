@@ -8,6 +8,8 @@ Checked on 2026-11-29, in the local dev build (`npm run dev`), in Chrome, deskto
 
 - **Reflow, 2026-11-29:** eight pages at 320 px. Fixes made: the product top bar shrinks its search, the side navigation stacks above content on narrow screens, the flow case tabs wrap, the comparison frame takes the full width with its labels above it, the iOS phone mockups fill the screen, and page header actions wrap.
 
+- **Compact navigation, 2026-12-06:** at 720 px and below the side navigation is now a bar with a menu button instead of stacking above the content (508 px of menu before the page at 375 px). Spec: [side-nav.md](../components/side-nav.md). Not tested with a screen reader or on a real device.
+
 - **Contrast of new and changed color tokens:** 165 of 165 pairs pass the gate in `scripts/check-contrast.mjs` (text 4.5:1, large text and non-text UI 3:1). Report: [contrast.md](contrast.md). Exceptions are recorded in [color-decisions.md](color-decisions.md): the comparison divider in demo chrome.
 - **Keyboard, comparison (Before and after):**
   - The theme switch is outside the iframe, so it is reachable with Tab in both modes.

@@ -158,6 +158,22 @@ function OpenSettings({ children }: { children: ReactNode }) {
   );
 }
 
+/** Catalog only. Opens the compact side bar's menu, which only opens on a click. */
+function OpenMenu({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const opened = useRef(false);
+  useEffect(() => {
+    if (opened.current) return;
+    opened.current = true;
+    ref.current?.querySelector<HTMLButtonElement>(".side-nav__toggle")?.click();
+  }, []);
+  return (
+    <span ref={ref} className="forced-state">
+      {children}
+    </span>
+  );
+}
+
 /** A text style from tokens, as the inline style that applies it (the same way the typography rows do). */
 function textStyle(key: string): CSSProperties {
   const slug = key.replace(".", "-");
@@ -1737,6 +1753,18 @@ export function Catalog() {
                 code: "open",
                 preview: <div className="nav-states"><OpenSettings><SideNav company="Transportes del Norte" companyMeta="Plan Empresas" items={navItems} footerItem={settingsItem} motionSwitch /></OpenSettings></div>,
                 description: "Settings opens Account links and the Accessibility switches: Theme and Reduce motion.",
+              },
+              {
+                name: "Compact bar",
+                code: 'breakpoint="mobile"',
+                preview: <div className="nav-compact"><SideNav breakpoint="mobile" company="Transportes del Norte" companyMeta="Plan Empresas" items={navItems} footerItem={settingsItem} /></div>,
+                description: "At 720 px and below the navigation is a bar with the logo and a menu button.",
+              },
+              {
+                name: "Compact, menu open",
+                code: "open",
+                preview: <div className="nav-compact nav-compact--open"><OpenMenu><SideNav breakpoint="mobile" company="Transportes del Norte" companyMeta="Plan Empresas" items={navItems} footerItem={settingsItem} /></OpenMenu></div>,
+                description: "The menu opens over the content. It closes on Escape, on following a link and when focus leaves it.",
               },
               {
                 name: "Top bar",
