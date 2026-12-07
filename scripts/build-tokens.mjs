@@ -21,6 +21,8 @@ const args = Object.fromEntries(
 const IN = args.in ?? "tokens/tokens.json";
 const OUT = args.out ?? "src/styles/tokens.css";
 const SCOPE = args.scope ?? ":root";
+// The width where components switch to their mobile layout.
+const MOBILE_MAX = 720;
 
 const { tokens, resolve } = loadTokens(IN);
 const { primitive, semantic } = tokens;
@@ -30,6 +32,8 @@ const px = (n) => (typeof n === "number" ? `${n}px` : n);
 const light = [];
 const dark = [];
 const fixed = [];
+// Type styles that change on narrow screens: same variable name, smaller value.
+const mobile = [];
 
 // Semantic colors: { light, dark } pairs or single values (nav, gradient).
 function walkColors(node, path) {
@@ -67,6 +71,7 @@ const fallback = { heading: "system-ui, sans-serif", body: "system-ui, sans-seri
 for (const [k, t] of Object.entries(semantic.typography ?? {})) {
   const family = `var(--font-family-${t.family}), ${fallback[t.family] ?? "sans-serif"}`;
   fixed.push([`--font-${kebab(k)}`, `${t.weight} ${px(t.size)}/${px(t.lineHeight)} ${family}`]);
+  if (t.mobile) mobile.push([`--font-${kebab(k)}`, `${t.weight} ${px(t.mobile.size)}/${px(t.mobile.lineHeight)} ${family}`]);
   // The font shorthand cannot carry these, so they get their own variables.
   if (t.letterSpacing) fixed.push([`--tracking-${kebab(k)}`, t.letterSpacing]);
   if (t.numeric) fixed.push([`--numeric-${kebab(k)}`, t.numeric]);
@@ -104,8 +109,10 @@ const css = [
   `@media (prefers-color-scheme: dark) {\n${block(darkSelector, dark).replace(/^/gm, "  ").trimEnd()}\n}\n`,
   block(scopedDark, dark),
   block(scopedLight, light),
+  // A media query cannot read a custom property, so the width is written here.
+  ...(mobile.length ? [`@media (max-width: ${MOBILE_MAX}px) {\n${block(SCOPE, mobile).replace(/^/gm, "  ").trimEnd()}\n}\n`] : []),
 ].join("\n");
 
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, css);
-console.log(`tokens: ${fixed.length + light.length} variables (${dark.length} with dark values) -> ${OUT}`);
+console.log(`tokens: ${fixed.length + light.length} variables (${dark.length} with dark values, ${mobile.length} with mobile values) -> ${OUT}`);

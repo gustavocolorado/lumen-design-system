@@ -41,3 +41,22 @@ Shadows that follow a cut-out shape are filter values (`drop-shadow`). They are 
 A value can be a list, to stack several drops (for example the orbit glow). `scripts/build-tokens.mjs` builds the CSS string from these parts, so changing the base color or the alpha happens in one place.
 
 Current drops: `shadow.dropElevation` (insight card elevation, used by `StatCard` and `AILightCard`) and `shadow.dropGlow` (the AI light orbit glow). Both are reusable by any shape that is cut out.
+
+## Type on mobile: rule
+
+- **One name, two values.** A text style keeps its name on every screen. There are no `-mobile` styles.
+- **Which styles change.** Only the large ones, at 720px or less:
+
+  | Style | Desktop | Mobile |
+  |---|---|---|
+  | `display.lg` | 40/48 | 32/40 |
+  | `heading.lg` | 32/40 | 24/32 |
+  | `amount.xl` | 40/44 | 32/40 |
+  | `amount.lg` | 32/40 | 24/32 |
+
+  Body, label, caption and the smaller headings and amounts stay the same, so reading text never shrinks on a phone.
+- **In `tokens.json`:** a style that changes carries `"mobile": { "size", "lineHeight" }`. Family, weight and tracking are shared.
+- **On the web:** `npm run tokens` overrides the same `--font-*` variable inside `@media (max-width: 720px)`. Components keep using the variable; they don't write their own `clamp()` or media query for type.
+- **In Figma:** the size and line height of those four text styles are bound to variables with `Desktop` and `Mobile` modes. Set the mode on the mobile frame, not on each layer.
+- **iOS:** not affected. It scales with Dynamic Type.
+- **Open:** `Home.css` still sizes two amounts with its own `clamp()` (table amounts and the figures above the chart). They belong to the Home mobile change.
