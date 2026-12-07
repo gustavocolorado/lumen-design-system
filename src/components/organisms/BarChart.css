@@ -1,4 +1,4 @@
-.bar-chart { --bar-chart-h: 168px; margin: 0; display: flex; flex-direction: column; }
+.bar-chart { --bar-chart-h: 168px; margin: 0; display: flex; flex-direction: column; container-type: inline-size; }
 .bar-chart--sm { --bar-chart-h: calc(var(--size-control-lg) * 3); }
 .bar-chart--lg { --bar-chart-h: calc(var(--size-control-lg) * 4.5); }
 .bar-chart__summary { display: flex; align-items: baseline; gap: var(--space-2); margin-bottom: var(--space-4); }
@@ -21,7 +21,7 @@
 .bar-chart__ticks span + span { margin-top: calc(var(--bar-chart-h) / 4 - 1lh); }
 
 .bar-chart__plot,
-.bar-chart__labels { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-3); justify-items: center; }
+.bar-chart__labels { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-3); justify-items: center; }
 .bar-chart__plot {
   position: relative;
   grid-template-rows: 100%;
@@ -97,5 +97,15 @@
 /* Near the edges the tooltip opens inward so it never leaves the card. */
 .bar-chart__col:nth-child(-n + 3 of .bar-chart__col) .bar-chart__tooltip { left: 0; transform: none; }
 .bar-chart__col:nth-last-child(-n + 3) .bar-chart__tooltip { left: auto; right: 0; transform: none; }
+
+/* Narrow chart: all the bars stay, thinner, and every other month is named. Counting from the end keeps
+   the current period labelled. */
+@container (max-width: 400px) {
+  .bar-chart__frame { gap: var(--space-2); }
+  .bar-chart__plot,
+  .bar-chart__labels { gap: var(--space-1); }
+  .bar-chart__label { justify-self: center; white-space: nowrap; }
+  .bar-chart__label:nth-last-child(even) { visibility: hidden; }
+}
 
 @keyframes bar-grow { from { transform: scaleY(0); } }

@@ -1503,6 +1503,18 @@ export function Catalog() {
                 ),
                 description: "The body has no side padding, so a Table or a list runs edge to edge.",
               },
+              {
+                name: "Figures",
+                code: "figures={[…]}",
+                preview: (
+                  <div className="spec-table__narrow">
+                    <SectionCard title="Gasto por mes" figures={[{ label: "Total 12 meses", value: formatMoney(16904560.4) }, { label: "Promedio mensual", value: formatMoney(1408713.37) }, { label: "Mes más alto · jun", value: formatMoney(1856000) }]}>
+                      <SummaryList items={[{ label: "Noviembre 2026", value: formatMoney(1284560.4) }]} />
+                    </SectionCard>
+                  </div>
+                ),
+                description: "Key figures above the content. They sit in a row and wrap as the card narrows.",
+              },
             ]}
           />
         </Specimen>

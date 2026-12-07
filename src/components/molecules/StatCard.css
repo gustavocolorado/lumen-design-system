@@ -17,7 +17,13 @@
 .stat-card__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
 .stat-card__meta { display: flex; align-items: center; gap: var(--space-2); font: var(--font-body-sm); color: var(--color-fg-low-emphasis); }
 
-/* insight: label on top, the number and its context pushed to the bottom, like the handoff reference. */
+/* insight: label on top and the value right under it, so values line up across cards whatever follows them. */
 .stat-card--insight { min-height: calc(var(--size-control-lg) * 4.5); }
-.stat-card--insight .card__content { justify-content: space-between; gap: var(--space-6); }
+.stat-card--insight .card__content { justify-content: flex-start; gap: var(--space-2); }
+.stat-card--insight .stat-card__head { min-height: var(--space-6); }
 .stat-card--insight .stat-card__meta { color: var(--color-fg-medium-emphasis); }
+
+/* One card per row: nothing to line up beside it, so it takes less height. */
+@media (max-width: 639px) {
+  .stat-card--insight { min-height: calc(var(--size-control-lg) * 4 - var(--space-2)); }
+}

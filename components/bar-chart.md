@@ -47,7 +47,8 @@ Bars fade downward (40% → 4% opacity) under a solid cap line. The cap carries 
 - Plot height shrinks on mobile (via `--bar-chart-h` CSS variable)
 - Bars stay visible at all widths
 - Tooltip opens inward near edges (never clipped)
-- Axis labels (ticks) wrap on narrow screens
+- Below 400px of chart width every bar stays, thinner, with a 4px gap, and every other month is named, counting from the last one
+- The columns can shrink below their label (`minmax(0, 1fr)`), so the chart never overflows its card
 
 ## Accessibility
 

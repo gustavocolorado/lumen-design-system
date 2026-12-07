@@ -7,6 +7,8 @@ export type Column<Row> = {
   header: string;
   /** Amounts align right in tables. */
   align?: "start" | "end";
+  /** Where the value goes when rows stack on a narrow screen. Only used with `stacked`. */
+  stack?: "title" | "value" | "meta" | "status";
   render: (row: Row) => ReactNode;
 };
 
@@ -17,6 +19,8 @@ type TableProps<Row> = {
   columns: Column<Row>[];
   rows: Row[];
   rowKey: (row: Row) => string;
+  /** At 720px or less each row becomes a block: title and value, then meta and status. */
+  stacked?: boolean;
   className?: string;
 };
 
@@ -26,7 +30,7 @@ type TableProps<Row> = {
  * Home and End go to the first and last row. The focused row shows the focus ring, so a record is selected as a whole.
  * Selection and pinned columns from the full spec are cut: Home doesn't use them.
  */
-export function Table<Row>({ caption, captionHidden, columns, rows, rowKey, className }: TableProps<Row>) {
+export function Table<Row>({ caption, captionHidden, columns, rows, rowKey, stacked, className }: TableProps<Row>) {
   const [active, setActive] = useState(0);
   const rowEls = useRef(new Map<number, HTMLTableRowElement>());
   const lastRow = Math.max(rows.length - 1, 0);
@@ -52,18 +56,18 @@ export function Table<Row>({ caption, captionHidden, columns, rows, rowKey, clas
 
   return (
     <div className={cx("table-wrap", className)}>
-      <table className="table">
+      <table className={cx("table", stacked && "table--stacked")} role="table">
         <caption className={captionHidden ? "visually-hidden" : "table__caption"}>{caption}</caption>
-        <thead>
-          <tr>
+        <thead role="rowgroup">
+          <tr role="row">
             {columns.map((c) => (
-              <th key={c.key} scope="col" className={cx(c.align === "end" && "table__cell--end")}>
+              <th key={c.key} scope="col" role="columnheader" className={cx(c.align === "end" && "table__cell--end")}>
                 {c.header}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody onKeyDown={onKeyDown}>
+        <tbody role="rowgroup" onKeyDown={onKeyDown}>
           {rows.map((row, r) => (
             <tr
               key={rowKey(row)}
@@ -71,11 +75,12 @@ export function Table<Row>({ caption, captionHidden, columns, rows, rowKey, clas
                 if (el) rowEls.current.set(r, el);
                 else rowEls.current.delete(r);
               }}
+              role="row"
               tabIndex={active === r ? 0 : -1}
               onFocus={() => setActive(r)}
             >
               {columns.map((c) => (
-                <td key={c.key} className={cx(c.align === "end" && "table__cell--end")}>
+                <td key={c.key} role="cell" className={cx(c.align === "end" && "table__cell--end", c.stack && `table__cell--${c.stack}`)}>
                   {c.render(row)}
                 </td>
               ))}
