@@ -28,16 +28,18 @@
   .table--stacked,
   .table--stacked tbody { display: block; }
   .table--stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .table--stacked tbody tr { display: flex; flex-wrap: wrap; align-items: center; row-gap: var(--space-2); padding: var(--space-4); border-bottom: 1px solid var(--color-border-subtle); }
-  .table--stacked tbody tr:last-child { border-bottom: 0; }
+  /* Same inset as a card's title, and a divider that stops at that inset, like TaskList. The row itself
+     stays edge to edge so hover and the focus ring cover it whole. */
+  .table--stacked tbody tr { position: relative; display: flex; flex-wrap: wrap; align-items: center; padding: var(--space-4) var(--space-6); }
+  .table--stacked tbody tr:not(:last-child)::before { content: ""; position: absolute; right: var(--space-6); bottom: 0; left: var(--space-6); border-bottom: 1px solid var(--color-border-subtle); }
   .table--stacked td { padding: 0; border-bottom: 0; }
-  .table--stacked .table__cell--title { order: 0; flex: 1 1 0; min-width: 0; }
+  /* Title and detail use TaskList's styles, so the two lists read the same on a phone. */
+  .table--stacked .table__cell--title { order: 0; flex: 1 1 0; min-width: 0; font: var(--font-label-lg); }
   .table--stacked .table__cell--value { order: 1; margin-left: var(--space-4); }
-  /* Line break between the two lines. */
+  /* Line break between the two lines. The lines are spaced with margins: a row gap would count this empty one too. */
   .table--stacked tbody tr::after { content: ""; order: 2; flex-basis: 100%; }
-  /* The first meta value shares its line with the status; the rest go below, so a long status never drops. */
-  /* A small non-zero basis: with 0 it would fit on the line-break pseudo-element's line. */
-  .table--stacked .table__cell--meta { order: 3; flex: 1 1 var(--space-1); min-width: 0; color: var(--color-fg-medium-emphasis); }
-  .table--stacked .table__cell--status { order: 4; margin-left: auto; padding-left: var(--space-3); }
-  .table--stacked .table__cell--meta ~ .table__cell--meta { order: 5; flex-basis: 100%; }
+  /* Meta values share a line; the status goes under them, as in TaskList. */
+  .table--stacked .table__cell--meta { order: 3; margin-top: var(--space-2); color: var(--color-fg-low-emphasis); font-variant-numeric: tabular-nums; }
+  .table--stacked .table__cell--meta ~ .table__cell--meta::before { content: "·"; padding: 0 var(--space-2); }
+  .table--stacked .table__cell--status { order: 4; flex-basis: 100%; margin-top: var(--space-2); }
 }

@@ -44,7 +44,7 @@ Bars fade downward (40% → 4% opacity) under a solid cap line. The cap carries 
 
 ## Responsiveness
 
-- Plot height shrinks on mobile (via `--bar-chart-h` CSS variable)
+- At 639px or less `size="lg"` takes the `md` plot height (168px)
 - Bars stay visible at all widths
 - Tooltip opens inward near edges (never clipped)
 - Below 400px of chart width a line above the plot (period and amount) replaces the tooltip, so it never covers the bars; it follows the same month the tooltip would

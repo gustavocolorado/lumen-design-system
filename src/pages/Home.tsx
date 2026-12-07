@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Maximize2, Minimize2, MoreHorizontal, Plus, Wallet } from "lucide-react";
 import account from "../../data/account.json";
-import { Button, IconButton, ProgressBar, Select, Sequence, Tag, type TagStatus } from "../components/atoms";
+import { Button, ButtonLink, IconButton, ProgressBar, Select, Sequence, Tag, type TagStatus } from "../components/atoms";
 import { BarChart, AILightCard, Table, TaskList, type BarDatum, type Insight, type Task } from "../components/organisms";
 import { PageHeader, SectionCard, StatCard, useToast } from "../components/molecules";
 import { formatMoney } from "../lib/format";
@@ -173,12 +173,12 @@ export function Home() {
 
         <div className={chartExpanded ? "home__middle home__middle--expanded" : "home__middle"}>
           <SpendCard expanded={chartExpanded} onExpand={() => setChartExpanded((e) => !e)} />
-          <SectionCard title="Pendientes" action={<a href="#/home">Ver todos</a>}>
+          <SectionCard title="Pendientes" action={<ButtonLink href="#/home">Ver todos</ButtonLink>}>
             <TaskList tasks={tasks} />
           </SectionCard>
         </div>
 
-        <SectionCard title="Últimas transacciones" action={<a href="#/home">Ver todas</a>} body="flush">
+        <SectionCard title="Últimas transacciones" action={<ButtonLink href="#/home">Ver todas</ButtonLink>} body="flush">
           <Table
             caption="Últimas transacciones"
             captionHidden

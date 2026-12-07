@@ -1,4 +1,4 @@
-import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { cx } from "../../lib/cx";
 import { Icon } from "./Icon";
@@ -32,6 +32,24 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   loading?: boolean;
   children: ReactNode;
 };
+
+type ButtonLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
+  href: string;
+  variant?: ButtonVariant;
+  size?: "sm" | "md" | "lg";
+  children: ReactNode;
+};
+
+/** A link that looks like a Button: for going somewhere ("Ver todos"). Actions stay a Button. */
+export function ButtonLink({ variant = "ghost", size = "md", className, children, ...rest }: ButtonLinkProps) {
+  return (
+    <a className={cx("button", `button--${variant}`, `button--${size}`, className)} {...rest}>
+      <span className="button__content">
+        <span>{children}</span>
+      </span>
+    </a>
+  );
+}
 
 /** Atom. Infinitive verb, 3 words max: "Pagar factura". One high-emphasis (primary) action per view. */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
