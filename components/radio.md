@@ -1,6 +1,6 @@
 # Radio
 
-A round option on its own, with no label. It needs a visible label or a legend next to it. For several options with one choice use a group of Radios with the same `name`; for choices that can be on together use [Checkbox](checkbox.md). [RadioCard](radio-card.md) and [SegmentedControl](segmented-control.md) are built on native radios too.
+A round option on its own, with no label. It needs a visible label or a legend next to it. For several options with one choice use a group of Radios with the same `name`; for choices that can be on together use [Checkbox](checkbox.md). With a label, use [RadioField](radio-field.md). [RadioCard](radio-card.md) and [SegmentedControl](segmented-control.md) are built on native radios too.
 
 ## Anatomy
 

@@ -1,18 +1,16 @@
-import { forwardRef, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
-import { ChevronDown } from "lucide-react";
+import { forwardRef, type InputHTMLAttributes, type ReactNode } from "react";
 import { cx } from "../../lib/cx";
-import { Icon } from "./Icon";
 import "./Control.css";
 
+/** What Input and Select share: the sizes and statuses of a control box. */
 export type ControlStatus = "default" | "error" | "warning" | "success" | "aiLight";
-
-type Shared = {
+export type ControlShared = {
   controlSize?: "sm" | "md" | "lg";
   status?: ControlStatus;
 };
 
 type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "prefix"> &
-  Shared & {
+  ControlShared & {
     /** Text or symbol before the value, like "$". */
     prefix?: ReactNode;
     /** Text after the value, like "MXN". */
@@ -41,23 +39,6 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       {prefix && <span className="control__affix" aria-hidden="true">{prefix}</span>}
       <input ref={ref} className="control__input" readOnly={readOnly} {...rest} />
       {suffix && <span className="control__affix" aria-hidden="true">{suffix}</span>}
-    </span>
-  );
-});
-
-type SelectProps = SelectHTMLAttributes<HTMLSelectElement> & Shared;
-
-/** Atom. Native select styled as a control: keyboard and screen-reader behavior come from the platform. */
-export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
-  { controlSize = "md", status = "default", className, children, ...rest },
-  ref,
-) {
-  return (
-    <span className={cx("control", "control--select", `control--${controlSize}`, `control--${status}`, rest.disabled && "control--disabled", className)}>
-      <select ref={ref} className="control__input" {...rest}>
-        {children}
-      </select>
-      <Icon icon={ChevronDown} size="sm" className="control__chevron" />
     </span>
   );
 });

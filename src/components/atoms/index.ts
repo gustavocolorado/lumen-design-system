@@ -1,6 +1,7 @@
 export { Button, ButtonLink, type ButtonVariant } from "./Button";
 export { ConfidenceMarker, type Provenance } from "./ConfidenceMarker";
-export { Input, Select, type ControlStatus } from "./Control";
+export { Input, type ControlStatus } from "./Input";
+export { Select } from "./Select";
 export { Icon, type IconSize } from "./Icon";
 export { Skeleton } from "./Skeleton";
 export { Spinner } from "./Spinner";
