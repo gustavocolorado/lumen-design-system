@@ -1,9 +1,9 @@
-import type { LucideIcon } from "lucide-react";
 import { ChevronDown, ChevronUp, Menu, Moon, Sun, X } from "lucide-react";
 import { useId, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent } from "react";
 import { cx } from "../../lib/cx";
 import { Icon } from "../atoms/Icon";
 import { IconButton } from "../atoms/IconButton";
+import { NavItem, type NavItemProps } from "../molecules/NavItem";
 import { Switch } from "../molecules/Switch";
 import { useReducedMotion } from "../../lib/motion";
 import { useMediaQuery } from "../../lib/media";
@@ -12,13 +12,11 @@ import logo from "../../../brand/logo-horizontal.svg";
 import logoWhite from "../../../brand/logo-horizontal-white.svg";
 import "./SideNav.css";
 
-export type NavItem = { label: string; icon: LucideIcon; href: string; active?: boolean };
-
 type SideNavProps = {
   company: string;
   companyMeta: string;
-  items: NavItem[];
-  footerItem?: NavItem;
+  items: NavItemProps[];
+  footerItem?: NavItemProps;
   /** Product screens only: the site's "reduce motion" switch sits above the footer item. */
   motionSwitch?: boolean;
   /** Forces a layout. Left out, it follows the screen: mobile at 720px and below. */
@@ -33,7 +31,7 @@ const settingsLinks = [
 ];
 
 /** Configuración: an expandable group in the sidebar footer. Its sections and settings sit inside it. */
-function SettingsGroup({ item }: { item: NavItem }) {
+function SettingsGroup({ item }: { item: NavItemProps }) {
   const [open, setOpen] = useState(false);
   const Icon_ = item.icon;
   return (
@@ -128,12 +126,7 @@ export function SideNav({ company, companyMeta, items, footerItem, motionSwitch,
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const bar = useRef<HTMLDivElement>(null);
-  const link = (item: NavItem) => (
-    <a key={item.label} href={item.href} className={cx("side-nav__item", item.active && "side-nav__item--active")} aria-current={item.active ? "page" : undefined}>
-      <Icon icon={item.icon} size="md" />
-      {item.label}
-    </a>
-  );
+  const link = (item: NavItemProps) => <NavItem key={item.label} {...item} />;
   /* Both brand files, untouched: the theme decides which one shows. */
   const logos = (
     <>

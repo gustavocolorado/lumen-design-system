@@ -1,0 +1,13 @@
+/* RadioField and CheckboxField: the control, then its label and an optional second line. The whole line is
+   clickable and at least 24 px high. */
+.choice-field { display: inline-flex; align-items: flex-start; gap: var(--space-3); min-height: var(--space-6); padding: var(--space-0_5) 0; cursor: pointer; }
+.choice-field__text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.choice-field__label { font: var(--font-label-md); color: var(--color-fg-high-emphasis); }
+.choice-field__description { font: var(--font-body-sm); color: var(--color-fg-low-emphasis); }
+
+/* Pointing at the label does what pointing at the control does. */
+.choice-field:hover .radio:not(:checked):not(:disabled),
+.choice-field:hover .checkbox__input:not(:checked):not(:indeterminate):not(:disabled) { border-color: var(--color-border-hover); }
+
+.choice-field--disabled { cursor: not-allowed; }
+.choice-field--disabled .choice-field__label { color: var(--color-fg-disabled); }

@@ -1,6 +1,6 @@
 # Field and inputs, iOS
 
-**Version:** 0.1 · **Status:** draft · **Parity:** adapted · **Based on:** `Field.tsx`, `Control.tsx`, `CurrencyInput.tsx`, `input.md`
+**Version:** 0.1 · **Status:** draft · **Parity:** adapted · **Based on:** `Field.tsx`, `Input.tsx`, `Select.tsx`, `CurrencyInput.tsx`, `input.md`
 
 ## Composition
 

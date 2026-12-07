@@ -1,6 +1,6 @@
 # Checkbox
 
-A square option on its own, with no label. It needs a visible label next to it. Use it for choices that can be on together; use [Radio](radio.md) when only one can be.
+A square option on its own, with no label. It needs a visible label next to it: [CheckboxField](checkbox-field.md) adds it. Use it for choices that can be on together; use [Radio](radio.md) when only one can be.
 
 ## Anatomy
 

@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { BarChart3, CreditCard, Home, Receipt, Settings, Users, Wallet } from "lucide-react";
-import { SideNav, TopBar, type NavItem } from "../components/organisms";
+import type { NavItemProps } from "../components/molecules";
+import { SideNav, TopBar } from "../components/organisms";
 import "./AppShell.css";
 
 export type Section = "inicio" | "tarjetas" | "gastos" | "pagos" | "proveedores" | "reportes";
 
-const items: Array<NavItem & { id: Section }> = [
+const items: Array<NavItemProps & { id: Section }> = [
   { id: "inicio", label: "Inicio", icon: Home, href: "#/home" },
   { id: "tarjetas", label: "Tarjetas", icon: CreditCard, href: "#/home" },
   { id: "gastos", label: "Gastos", icon: Receipt, href: "#/home" },

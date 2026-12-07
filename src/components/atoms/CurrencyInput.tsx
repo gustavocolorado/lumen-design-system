@@ -1,5 +1,5 @@
 import { useState, type ComponentProps } from "react";
-import { Input } from "./Control";
+import { Input } from "./Input";
 
 const display = new Intl.NumberFormat("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const raw = (value: number | null) => (value === null ? "" : String(value));

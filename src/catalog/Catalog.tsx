@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Upload, Users, Wallet } from "lucide-react";
 import { AILightChip, Button, ButtonLink, Card, ConfidenceMarker, Count, CurrencyInput, Halo, Icon, IconButton, Input, IconBadge, LumenSpark, Checkbox, Radio, Segment, ProgressBar, Select, Skeleton, Spinner, StepMarker, Tab, Tag, Toggle, ThemeScope, type HaloMode } from "../components/atoms";
-import { AIField, Alert, Field, FileItem, PageHeader, RadioCardGroup, ReadingRing, SectionCard, SegmentedControl, Stepper, StoryTimeline, Switch, ProgressMeter, StatCard, SummaryList, Tabs, useToast, type Beat } from "../components/molecules";
+import { AIField, Alert, CheckboxField, Field, FileItem, NavItem, PageHeader, RadioCard, RadioCardGroup, RadioField, SummaryRow, ReadingRing, SectionCard, SegmentedControl, Stepper, StoryTimeline, Switch, ProgressMeter, StatCard, SummaryList, Tabs, useToast, type Beat } from "../components/molecules";
 import { Banner, BarChart, AILightCard, FileUpload, FileViewer, ReadingProgress, SideNav, Table, TaskList, ThemeSwitch, TopBar, ValidationSummary, type BarDatum, type Task } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, ReadingSpecimen, type Tone } from "../demos/AILightSpecimens";
 import { formatMoney } from "../lib/format";
@@ -633,7 +633,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Radio" isNew note="A round option on its own, with no label. It needs a visible label or a legend next to it. RadioCard and SegmentedControl are built on native radios.">
+        <Specimen title="Radio" isNew note="A round option on its own, with no label. With a label, use RadioField or RadioCard. SegmentedControl is built on native radios too.">
           <SpecTable
             title="Checked"
             nameHeader="Checked"
@@ -652,7 +652,7 @@ export function Catalog() {
             ]}
           />
         </Specimen>
-        <Specimen title="Checkbox" isNew note="A square option on its own, with no label. It needs a visible label next to it. Use it for choices that can be on together; use Radio when only one can be.">
+        <Specimen title="Checkbox" isNew note="A square option on its own, with no label. With a label, use CheckboxField. Use it for choices that can be on together; use Radio when only one can be.">
           <SpecTable
             title="Checked"
             nameHeader="Checked"
@@ -1074,6 +1074,35 @@ export function Catalog() {
             ]}
           />
         </Specimen>
+        <Specimen title="RadioField" isNew note="A Radio atom with its label: one option of a choice where only one can be picked. For an option with a figure, use RadioCard.">
+          <SpecTable
+            title="States"
+            nameHeader="State"
+            rows={[
+              { name: "Off", code: "checked={false}", preview: <RadioField label="Pago único" name="cat-radio-off" checked={false} onChange={() => {}} />, description: "The label names the option. The whole line is clickable." },
+              { name: "On", code: "checked", preview: <RadioField label="Pago único" name="cat-radio-on" checked onChange={() => {}} />, description: "The chosen option." },
+              { name: "With description", code: "description", preview: <RadioField label="Pago programado" description="Se envía en la fecha que elijas" name="cat-radio-desc" checked={false} onChange={() => {}} />, description: "A second line in low emphasis, read as the option's description." },
+              { name: "Hover", preview: <ForcedState state="hover"><RadioField label="Pago único" name="cat-radio-hover" checked={false} onChange={() => {}} /></ForcedState>, description: "The ring moves to border.hover." },
+              { name: "Focus", preview: <ForcedState state="focus"><RadioField label="Pago único" name="cat-radio-focus" checked onChange={() => {}} /></ForcedState>, description: "A 2 px ring in border.focus around the radio." },
+              { name: "Disabled", code: "disabled", preview: <RadioField label="Cheque" description="No disponible para este proveedor" name="cat-radio-disabled" checked={false} disabled onChange={() => {}} />, description: "Visible and inactive. The description says why." },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="CheckboxField" isNew note="A Checkbox atom with its label: choices that can be on together, or one thing to accept. For a setting that takes effect at once, use Switch.">
+          <SpecTable
+            title="States"
+            nameHeader="State"
+            rows={[
+              { name: "Off", code: "checked={false}", preview: <CheckboxField label="Guardar proveedor" checked={false} onChange={() => {}} />, description: "The label says what is included. The whole line is clickable." },
+              { name: "On", code: "checked", preview: <CheckboxField label="Guardar proveedor" checked onChange={() => {}} />, description: "Filled with selection.base and a check." },
+              { name: "Mixed", code: "indeterminate", preview: <CheckboxField label="Todas las facturas" indeterminate onChange={() => {}} />, description: "Some of the options it controls are on, not all." },
+              { name: "With description", code: "description", preview: <CheckboxField label="Avisarme al pagar" description="Te enviamos el comprobante por correo" checked={false} onChange={() => {}} />, description: "A second line in low emphasis, read as the option's description." },
+              { name: "Hover", preview: <ForcedState state="hover"><CheckboxField label="Guardar proveedor" checked={false} onChange={() => {}} /></ForcedState>, description: "The outline moves to border.hover." },
+              { name: "Focus", preview: <ForcedState state="focus"><CheckboxField label="Guardar proveedor" checked onChange={() => {}} /></ForcedState>, description: "A 2 px ring in border.focus around the box." },
+              { name: "Disabled", code: "disabled", preview: <CheckboxField label="Avisarme por SMS" description="Agrega un teléfono en tu perfil" checked={false} disabled onChange={() => {}} />, description: "Visible and inactive. The description says why." },
+            ]}
+          />
+        </Specimen>
         <Specimen title="SegmentedControl" isNew note="A group of Segment atoms: a small set of mutually exclusive views. Every option is visible and the selected one is filled. Built on native radios, so arrow keys move between options.">
           <SpecGroup title="Sizes" description="Same heights as Button. Pick one size per group; don't mix sizes in one row.">
             <div className="stack">
@@ -1303,6 +1332,18 @@ export function Catalog() {
             ]}
           />
         </Specimen>
+        <Specimen title="RadioCard" isNew note="One option that needs more than a label, as a card. Use it inside a RadioCardGroup, which names the choice.">
+          <SpecTable
+            wide
+            title="States"
+            nameHeader="State"
+            rows={[
+              { name: "Off", code: "checked={false}", preview: <RadioCard name="cat-card-off" value="a" title="Cuenta Lumen •• 4417" description="Disponible hoy" aside={formatMoney(485320.18)} checked={false} onChange={() => {}} />, description: "A radio, a title, a line of context and a figure." },
+              { name: "On", code: "checked", preview: <RadioCard name="cat-card-on" value="a" title="Cuenta Lumen •• 4417" description="Disponible hoy" aside={formatMoney(485320.18)} checked onChange={() => {}} />, description: "A 2 px ring in selection.base and the selected background." },
+              { name: "Disabled", code: "disabled", preview: <RadioCard name="cat-card-disabled" value="a" title="Cheque" description="No disponible para este proveedor" checked={false} disabled onChange={() => {}} />, description: "Visible and inactive. The description says why." },
+            ]}
+          />
+        </Specimen>
         <Specimen title="RadioCardGroup" note="A choice between a few options that need a title, a description and a figure. Built on native radios, so arrow keys move between cards.">
           <SpecTable
             wide
@@ -1460,6 +1501,30 @@ export function Catalog() {
                 preview: <div className="spec-table__narrow"><SummaryList items={[{ label: "Proveedor", value: "Transportes Cerro Alto" }, { label: "Vence", value: "05 nov 2026" }, { label: "Subtotal", value: formatMoney(15807.24) }, { label: "Total", value: formatMoney(18336.4), emphasis: true }]} /></div>,
                 description: "Four rows, the last one emphasized and without a divider.",
               },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="SummaryRow" isNew note="One label and value pair of a SummaryList. It renders a term and its description, so it sits inside a description list.">
+          <SpecTable
+            wide
+            title="Variants"
+            nameHeader="Row"
+            rows={[
+              { name: "Row", code: "emphasis={false}", preview: <dl className="summary-list spec-table__narrow"><SummaryRow label="Vence" value="05 nov 2026" /></dl>, description: "Label in medium emphasis, value in label.md." },
+              { name: "Emphasized", code: "emphasis", preview: <dl className="summary-list spec-table__narrow"><SummaryRow label="Total" value={formatMoney(18336.4)} emphasis /></dl>, description: "The value takes the amount style. Use it once, for the total." },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="NavItem" isNew note="One destination of the side navigation. It uses the navigation colors, so it only goes on that surface.">
+          <SpecTable
+            wide
+            title="States"
+            nameHeader="State"
+            rows={[
+              { name: "Default", preview: <div className="nav-item-demo"><NavItem label="Tarjetas" icon={CreditCard} href="#molecules" /></div>, description: "An icon and the name of the destination." },
+              { name: "Current", code: "active", preview: <div className="nav-item-demo"><NavItem label="Inicio" icon={Home} href="#molecules" active /></div>, description: "Active background, colored icon and a bar at the start." },
+              { name: "Hover", preview: <div className="nav-item-demo"><ForcedState state="hover"><NavItem label="Tarjetas" icon={CreditCard} href="#molecules" /></ForcedState></div>, description: "The navigation hover background." },
+              { name: "Focus", preview: <div className="nav-item-demo"><ForcedState state="focus"><NavItem label="Tarjetas" icon={CreditCard} href="#molecules" /></ForcedState></div>, description: "A 2 px ring inside the item. It is a link in the tab order." },
             ]}
           />
         </Specimen>

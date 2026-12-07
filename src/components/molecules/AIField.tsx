@@ -3,7 +3,7 @@ import { LumenMark } from "../atoms/LumenMark";
 import { cx } from "../../lib/cx";
 import { Button } from "../atoms/Button";
 import { ConfidenceMarker, type Provenance } from "../atoms/ConfidenceMarker";
-import { Input, type ControlStatus } from "../atoms/Control";
+import { Input, type ControlStatus } from "../atoms/Input";
 import { CurrencyInput } from "../atoms/CurrencyInput";
 import { Field, type FieldStatus } from "./Field";
 import "./AIField.css";

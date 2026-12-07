@@ -2,7 +2,7 @@ export { Banner } from "./Banner";
 export { FileUpload, type RejectReason } from "./FileUpload";
 export { FileViewer } from "./FileViewer";
 export { ReadingProgress, type ReadingStep, type ReadingStepState } from "./ReadingProgress";
-export { SideNav, ThemeSwitch, type NavItem } from "./SideNav";
+export { SideNav, ThemeSwitch } from "./SideNav";
 export { Table, type Column } from "./Table";
 export { TopBar } from "./TopBar";
 export { ValidationSummary, type ValidationItem } from "./ValidationSummary";
