@@ -12,7 +12,7 @@ import { SpecGroup, SpecTable, type SpecRow } from "./SpecTable";
 import "./Catalog.css";
 
 /** Typography rows come from tokens/tokens.json, so the numbers here never drift from the source. */
-type TypeToken = { family: string; size: number; lineHeight: number; weight: number; letterSpacing?: string; numeric?: string };
+type TypeToken = { family: string; size: number; lineHeight: number; weight: number; letterSpacing?: string; numeric?: string; mobile?: { size: number; lineHeight: number } };
 const typography = tokens.semantic.typography as Record<string, TypeToken>;
 const familyName = tokens.primitive.fontFamily as Record<string, string>;
 
@@ -44,7 +44,7 @@ function typeRows(keys: string[]): SpecRow[] {
     const { sample, use } = typeUse[key];
     return {
       name: key,
-      code: `${t.size}/${t.lineHeight} · ${t.weight}${t.letterSpacing ? ` · ${t.letterSpacing}` : ""}`,
+      code: `${t.size}/${t.lineHeight} · ${t.weight}${t.letterSpacing ? ` · ${t.letterSpacing}` : ""}${t.mobile ? ` · mobile ${t.mobile.size}/${t.mobile.lineHeight}` : ""}`,
       preview: (
         <span className="type-sample" style={{ font: `var(--font-${slug})`, letterSpacing: `var(--tracking-${slug}, normal)`, fontVariantNumeric: `var(--numeric-${slug}, normal)` }}>
           {sample}

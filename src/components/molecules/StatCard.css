@@ -4,17 +4,13 @@
 .stat-card__label { margin: 0; font: var(--font-label-md); color: var(--color-fg-medium-emphasis); }
 .stat-card__value {
   margin: 0;
-  font-family: var(--font-family-heading);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  font-variant-numeric: var(--numeric-amount-xl);
+  font: var(--font-amount-lg);
+  letter-spacing: var(--tracking-amount-lg);
+  font-variant-numeric: var(--numeric-amount-lg);
   color: var(--color-fg-high-emphasis);
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  /* Tipografía responsiva con jerarquía visual: escala fluidamente del 20px al 32px */
-  font-size: clamp(1.25rem, 2.5vw + 0.5rem, 2rem);
-  line-height: 1.3;
 }
 .stat-card__suffix { font: var(--font-body-md); letter-spacing: 0; color: var(--color-fg-medium-emphasis); display: block; }
 .stat-card__footer { margin-top: var(--space-2); }

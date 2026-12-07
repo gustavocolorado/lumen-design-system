@@ -480,3 +480,12 @@
   --color-glass-light-ai-light: #E0EED8;
   --color-overlay: rgba(113, 117, 122, 0.64);
 }
+
+@media (max-width: 720px) {
+  :root {
+    --font-display-lg: 600 32px/40px var(--font-family-heading), system-ui, sans-serif;
+    --font-heading-lg: 600 24px/32px var(--font-family-heading), system-ui, sans-serif;
+    --font-amount-xl: 600 32px/40px var(--font-family-heading), system-ui, sans-serif;
+    --font-amount-lg: 600 24px/32px var(--font-family-heading), system-ui, sans-serif;
+  }
+}

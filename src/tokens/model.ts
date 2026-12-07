@@ -128,12 +128,12 @@ function shadowValue(raw: unknown): Value {
 
 const shadows = Object.entries(semantic.shadow).map(([k, v]) => row({ id: `shadow.${k}`, category: "shadow", light: shadowValue(v), web: `--shadow-${kebab(k)}` }));
 
-type TypeStyle = { family: string; size: number; lineHeight: number; weight: number };
+type TypeStyle = { family: string; size: number; lineHeight: number; weight: number; mobile?: { size: number; lineHeight: number } };
 const textStyle: Record<string, string> = ios.textStyle;
 const typography: TokenRow[] = Object.entries(semantic.typography as Record<string, TypeStyle>).map(([k, t]) => ({
   id: `typography.${k}`,
   category: "typography",
-  light: { origin: `fontFamily.${t.family}`, css: `${t.size}/${t.lineHeight} · ${t.weight}` },
+  light: { origin: `fontFamily.${t.family}`, css: `${t.size}/${t.lineHeight} · ${t.weight}${t.mobile ? ` · mobile ${t.mobile.size}/${t.mobile.lineHeight}` : ""}` },
   web: `--font-${kebab(k)}`,
   swift: `Lux.Typography.${camel([k])}`,
   ios: "differs",
