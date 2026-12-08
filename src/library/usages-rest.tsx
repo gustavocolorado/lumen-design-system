@@ -1,9 +1,9 @@
 /* Uses in context of navigation, progress, Lumen AI and the remaining parts. */
-import { CreditCard, FileText, Home, Receipt, Upload } from "lucide-react";
-import { AILightChip, Button, Card, ConfidenceMarker, Halo, Icon, IconBadge, LumenMark, Segment, Skeleton, Spinner, StepMarker, Tab, Tag, ThemeScope } from "../components/atoms";
+import { CreditCard, FileText, Home, Receipt, Upload, X } from "lucide-react";
+import { AILightChip, Button, Card, ConfidenceMarker, Halo, Icon, IconBadge, IconButton, LumenMark, Segment, Skeleton, Spinner, StepMarker, Tab, Tag, ThemeScope } from "../components/atoms";
 import { Accordion, AIField, FileItem, NavItem, PageHeader, ReadingRing, Stepper, StoryTimeline, SummaryRow } from "../components/molecules";
 import { AILightCard, FileViewer, ReadingProgress, SideNav, TopBar, ValidationSummary } from "../components/organisms";
-import { beats, insights, none, readingSteps, reviewItems, steps } from "./sample-rest";
+import { beats, insights, none, reading, reviewItems, steps } from "./sample-rest";
 import type { Usage } from "./usages";
 
 const nav = [
@@ -24,7 +24,7 @@ export const moreUsages: Record<string, Usage[]> = {
   Spinner: [{ title: "Something small is working", product: "Button loading and files uploading", node: <div className="lib__row lib__row--start"><Spinner size="sm" label={null} /><span>Subiendo factura.pdf</span></div> }],
   Skeleton: [{ title: "Fields that Lumen has not found yet", product: "Pay invoice, reading", node: <div className="lib__stack lib__stack--fill"><Skeleton width="32%" /><Skeleton shape="control" /></div> }],
   ReadingRing: [{ title: "How far Lumen is, in one ring", node: <ReadingRing percent={56} status="Leyendo los conceptos" label="Lectura de la factura" /> }],
-  ReadingProgress: [{ title: "Reading an invoice step by step", product: "Pay invoice, reading", node: <ReadingProgress title="Leyendo tu factura" steps={readingSteps} percent={56} hint="Suele tardar menos de 10 segundos." /> }],
+  ReadingProgress: [{ title: "Reading an invoice step by step", product: "Pay invoice, reading", node: <ReadingProgress {...reading} /> }],
   StoryTimeline: [{ title: "Who does what in the flow", product: "Scan flows", node: <ThemeScope theme="dark" className="lib__dark"><StoryTimeline label="Historia de la factura" beats={beats} /></ThemeScope> }],
   AIField: [
     { title: "A value Lumen read", product: "Pay invoice, review", node: <AIField label="Proveedor" provenance="read" value="Transportes Cerro Alto" onChange={none} /> },
@@ -49,7 +49,7 @@ export const moreUsages: Record<string, Usage[]> = {
       product: "This library, component details",
       node: (
         <div className="dialog__panel lib__dialog-picture">
-          <div className="dialog__header"><span className="dialog__title">Resumen del pago</span></div>
+          <div className="dialog__header"><span className="dialog__title">Resumen del pago</span><IconButton icon={X} label="Cerrar" size="md" /></div>
           <div className="dialog__body">Pagas $18,336.40 a Transportes Cerro Alto.</div>
         </div>
       ),

@@ -1,50 +1,49 @@
 /* Previews of navigation, progress, Lumen AI and the remaining parts. */
-import { CreditCard, Home, Receipt, Upload } from "lucide-react";
-import { AILightChip, Card, ConfidenceMarker, Halo, Icon, IconBadge, LumenMark, Segment, Skeleton, Spinner, StepMarker, Tab, ThemeScope } from "../components/atoms";
+import { CreditCard, Home, Receipt, Upload, X } from "lucide-react";
+import { AILightChip, Card, ConfidenceMarker, Halo, Icon, IconBadge, IconButton, LumenMark, Segment, Skeleton, Spinner, StepMarker, Tab, ThemeScope } from "../components/atoms";
 import { Accordion, AIField, FileItem, NavItem, PageHeader, ReadingRing, Stepper, StoryTimeline, SummaryRow } from "../components/molecules";
 import { AILightCard, FileViewer, ReadingProgress, SideNav, TopBar, ValidationSummary } from "../components/organisms";
 import type { Preview } from "./previews";
-import { beats, insights, none, readingSteps, reviewItems, steps } from "./sample-rest";
+import { beats, insights, none, reading, reviewItems, steps } from "./sample-rest";
 
 const nav = [{ label: "Inicio", icon: Home, href: "#library", active: true }];
 
 export const morePreviews: Record<string, Preview> = {
-  SideNav: { node: <SideNav breakpoint="mobile" company="Transportes del Norte" companyMeta="Plan Empresas" items={nav} />, wide: true },
-  TopBar: { node: <TopBar userInitials="LG" userName="Laura García" hasNotifications />, wide: true, tall: true },
+  SideNav: { node: <div className="lib__nav"><SideNav breakpoint="desktop" company="Transportes del Norte" companyMeta="Plan Empresas" items={nav} /></div> },
+  TopBar: { node: <TopBar userInitials="LG" userName="Laura García" hasNotifications />, width: "large" },
   NavItem: { node: <div className="lib__nav-surface"><NavItem label="Tarjetas" icon={CreditCard} href="#library" active /></div> },
-  PageHeader: { node: <PageHeader headingLevel={3} title="Pagos" description="Facturas por pagar" />, wide: true, tall: true },
+  PageHeader: { node: <PageHeader headingLevel={3} title="Pagos" description="Facturas por pagar" />, width: "large" },
   Tab: { node: <Tab label="Pagos" selected /> },
   Segment: { node: <Segment label="Mes" state="selected" /> },
-  Stepper: { node: <Stepper steps={steps} />, wide: true, tall: true },
+  Stepper: { node: <Stepper steps={steps} />, width: "large" },
   StepMarker: { node: <StepMarker state="done" /> },
   Spinner: { node: <Spinner size="lg" label={null} /> },
-  Skeleton: { node: <div className="lib__stack lib__stack--fill"><Skeleton width="60%" /><Skeleton shape="control" /></div>, wide: true },
-  ReadingRing: { node: <ReadingRing percent={56} status="Leyendo los conceptos" label="Muestra" />, wide: true, huge: true },
-  ReadingProgress: { node: <ReadingProgress title="Leyendo tu factura" steps={readingSteps} percent={56} />, wide: true, tall: true },
-  StoryTimeline: { node: <ThemeScope theme="dark" className="lib__dark"><StoryTimeline label="Muestra" beats={beats} /></ThemeScope>, wide: true, tall: true },
-  AIField: { node: <AIField label="RFC del proveedor" provenance="read" value="TCA210407Q52" onChange={none} />, wide: true },
+  Skeleton: { node: <div className="lib__stack lib__stack--fill"><Skeleton width="60%" /><Skeleton shape="control" /></div>, width: "medium" },
+  ReadingRing: { node: <ReadingRing percent={56} status="Leyendo los conceptos" label="Muestra" />, width: "medium" },
+  ReadingProgress: { node: <ReadingProgress {...reading} />, width: "large" },
+  StoryTimeline: { node: <ThemeScope theme="dark" className="lib__dark"><StoryTimeline label="Muestra" beats={beats} /></ThemeScope>, width: "large" },
+  AIField: { node: <AIField label="RFC del proveedor" provenance="read" value="TCA210407Q52" onChange={none} />, width: "medium" },
   ConfidenceMarker: { node: <ConfidenceMarker provenance="suggested" /> },
-  ValidationSummary: { node: <ValidationSummary items={reviewItems} confidentCount={9} onSelect={none} />, wide: true, huge: true },
-  AILightCard: { node: <AILightCard insights={insights} />, wide: true, huge: true },
+  ValidationSummary: { node: <ValidationSummary items={reviewItems} confidentCount={9} onSelect={none} />, width: "large" },
+  AILightCard: { node: <AILightCard insights={insights} />, width: "large" },
   AILightChip: { node: <AILightChip /> },
   Halo: { node: <Halo mode="rest" glow><Card padding="md">Lumen</Card></Halo> },
   Card: { node: <Card padding="md">Contenido agrupado</Card> },
-  SummaryRow: { node: <dl className="summary-list"><SummaryRow label="Total" value="$18,336.40" /></dl>, wide: true },
-  FileItem: { node: <ul className="lib__files"><FileItem name="factura.pdf" size={245760} status="success" /></ul>, wide: true },
-  FileViewer: { node: <FileViewer kind="xml" src="" fileName="factura.xml" text={'<cfdi:Comprobante Total="18336.40">'} />, wide: true, huge: true },
+  SummaryRow: { node: <dl className="summary-list"><SummaryRow label="Total" value="$18,336.40" /></dl>, width: "medium" },
+  FileItem: { node: <ul className="lib__files"><FileItem name="factura.pdf" size={245760} status="success" /></ul>, width: "medium" },
+  FileViewer: { node: <FileViewer kind="xml" src="" fileName="factura.xml" text={'<cfdi:Comprobante Total="18336.40">'} />, width: "large" },
   IconBadge: { node: <IconBadge icon={Upload} /> },
   Icon: { node: <span className="lib__icons"><Icon icon={Home} size="lg" /><Icon icon={Receipt} size="lg" /><Icon icon={CreditCard} size="lg" /></span> },
   LumenMark: { node: <span className="lib__icons"><Icon icon={LumenMark} size="lg" /></span> },
-  Accordion: { node: <Accordion items={[{ id: "a", title: "Datos fiscales", content: "" }, { id: "b", title: "Cuentas", content: "" }]} />, wide: true },
+  Accordion: { node: <Accordion items={[{ id: "a", title: "Datos fiscales", content: "" }, { id: "b", title: "Cuentas", content: "" }]} />, width: "medium" },
   // A dialog opens over the page, so its picture is drawn with its own styles instead of opening one.
   Dialog: {
     node: (
       <div className="dialog__panel lib__dialog-picture">
-        <div className="dialog__header"><span className="dialog__title">Resumen del pago</span></div>
+        <div className="dialog__header"><span className="dialog__title">Resumen del pago</span><IconButton icon={X} label="Cerrar" size="md" /></div>
         <div className="dialog__body">$18,336.40</div>
       </div>
     ),
-    wide: true,
-    tall: true,
+    width: "medium",
   },
 };

@@ -10,11 +10,19 @@ export const steps: Step[] = [
   { id: "3", label: "Pagar", state: "upcoming" },
 ];
 
-export const readingSteps: ReadingStep[] = [
-  { id: "1", label: "Archivo recibido", state: "done" },
-  { id: "2", label: "Leyendo los datos", state: "active" },
-  { id: "3", label: "Comparando con tus proveedores", state: "pending" },
-];
+/* The same content the catalog shows for ReadingProgress, so its picture is the component as it really looks. */
+export const reading = {
+  title: "Lumen está leyendo tu factura",
+  hint: "Esto toma unos segundos. Puedes seguir en otra pestaña.",
+  percent: 62,
+  found: "Encontré 11 datos de 12 hasta ahora.",
+  steps: [
+    { id: "uploading", label: "Subiendo archivo", state: "done" },
+    { id: "reading_document", label: "Leyendo el documento", state: "active" },
+    { id: "validating_data", label: "Validando datos", state: "pending" },
+    { id: "ready", label: "Listo", state: "pending" },
+  ] satisfies ReadingStep[],
+};
 
 export const beats: Beat[] = [
   { title: "Subes tu factura", actor: "user", actorLabel: "Tú", state: "done" },

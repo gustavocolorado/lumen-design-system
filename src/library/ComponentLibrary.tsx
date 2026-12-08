@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { SquarePlay } from "lucide-react";
 import { Button, Card, IconButton, Input, Select, Tag } from "../components/atoms";
 import { Accordion, Dialog, Field, SegmentedControl, type AccordionItem } from "../components/molecules";
 import { cx } from "../lib/cx";
-import { previews } from "./previews";
+import { previews, type Preview } from "./previews";
 import { usages } from "./usages";
 import { figmaCheckedOn, platforms, platformsOf, webComponents, type Platform } from "./availability";
 import { search, type Match } from "./search";
@@ -143,6 +143,35 @@ function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layou
   );
 }
 
+/** Draws a component at its own size and scales it whole to fit the tile: nothing is restyled, removed or cut. */
+function Fit({ width, children }: { width: Preview["width"]; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    const box = ref.current;
+    const stage = box?.parentElement;
+    if (!box || !stage) return;
+    const measure = () => {
+      // offsetWidth and offsetHeight ignore the scale already applied.
+      if (!box.offsetWidth || !box.offsetHeight) return;
+      const { paddingLeft, paddingTop } = getComputedStyle(stage);
+      const free = { w: stage.clientWidth - 2 * parseFloat(paddingLeft), h: stage.clientHeight - 2 * parseFloat(paddingTop) };
+      setScale(Math.min(1, free.w / box.offsetWidth, free.h / box.offsetHeight));
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className={cx("lib__preview", width && `lib__preview--${width}`)} style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
+      {children}
+    </div>
+  );
+}
+
 function Result({ match, onOpen }: { match: Match; onOpen: (name: string) => void }) {
   const { sheet } = match;
   const preview = previews[sheet.name];
@@ -151,7 +180,7 @@ function Result({ match, onOpen }: { match: Match; onOpen: (name: string) => voi
       <Card as="article" className="lib__card" aria-label={sheet.name}>
         {/* A picture of the component: not announced and not operable. The name below says what it is. */}
         <div className="lib__stage" aria-hidden="true" inert>
-          <div className={cx("lib__preview", preview.wide && "lib__preview--wide", preview.tall && "lib__preview--tall", preview.huge && "lib__preview--huge")}>{preview.node}</div>
+          <Fit width={preview.width}>{preview.node}</Fit>
         </div>
         <h2 className="lib__name">
           <button type="button" className="lib__open" aria-haspopup="dialog" onClick={() => onOpen(sheet.name)}>
