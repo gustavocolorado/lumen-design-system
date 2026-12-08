@@ -1581,6 +1581,7 @@ export function Catalog() {
               { name: "Current", code: "active", preview: <div className="nav-item-demo"><NavItem label="Inicio" icon={Home} href="#molecules" active /></div>, description: "Active background, colored icon and a bar at the start." },
               { name: "Hover", preview: <div className="nav-item-demo"><ForcedState state="hover"><NavItem label="Tarjetas" icon={CreditCard} href="#molecules" /></ForcedState></div>, description: "The navigation hover background." },
               { name: "Focus", preview: <div className="nav-item-demo"><ForcedState state="focus"><NavItem label="Tarjetas" icon={CreditCard} href="#molecules" /></ForcedState></div>, description: "A 2 px ring inside the item. It is a link in the tab order." },
+              { name: "Collapsed", code: "collapsed", preview: <div className="nav-item-demo"><NavItem label="Tarjetas" icon={CreditCard} href="#molecules" collapsed /></div>, description: "The icon alone, for a collapsed navigation. The name stays for screen readers." },
             ]}
           />
         </Specimen>

@@ -27,3 +27,6 @@
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   background: var(--color-nav-active-accent);
 }
+/* Collapsed: the icon alone, centered in a square target. */
+.side-nav__item--collapsed { justify-content: center; width: var(--size-control-md); padding: 0; }
+.side-nav__item { white-space: nowrap; }

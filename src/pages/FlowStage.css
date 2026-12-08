@@ -2,7 +2,7 @@
 .flow-stage {
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - var(--size-control-lg));
+  min-height: calc(100vh - var(--dev-bar-height));
   padding: var(--space-10) max(var(--space-6), calc((100% - 1120px) / 2 + var(--space-6)));
   background: var(--color-bg-base);
   color: var(--color-fg-high-emphasis);
