@@ -39,7 +39,7 @@
 .lib__use { display: flex; justify-content: center; width: 100%; max-width: calc(var(--space-24) * 4); min-width: 0; }
 .lib__use > * { max-width: 100%; margin: 0; }
 /* Block components take the width of the stage. A chart measures its own width, so shrunk to fit it would be empty. */
-.lib__use > :is(.bar-chart, .table-wrap, .summary-list, .task-list, .progress-meter, .section-card, .card, .alert, .banner, .toast) { width: 100%; }
+.lib__use > :is(.field, .file-upload, .radio-card-group, .radio-card, .bar-chart, .table-wrap, .summary-list, .task-list, .progress-meter, .section-card, .card, .alert, .banner, .toast) { width: 100%; }
 @media (max-width: 639px) { .lib__stage--usage { padding: var(--space-2); } }
 .lib__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%; }
 .lib__row--start { justify-content: flex-start; }

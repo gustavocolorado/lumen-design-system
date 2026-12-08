@@ -68,6 +68,19 @@ describe("search", () => {
     expect(first("tabla")).toBe("Table");
     expect(first("pendientes")).toBe("TaskList");
   });
+  it.each(["formulario", "capturar datos", "form"])("“%s” brings the form components, Field first", (query) => {
+    expect(search(sheets, query).slice(0, 4).map((m) => m.sheet.name)).toEqual(["Field", "Input", "Select", "CurrencyInput"]);
+  });
+  it.each([
+    ["button", "Button"],
+    ["botón", "Button"],
+    ["dropdown", "Select"],
+    ["subir archivo", "FileUpload"],
+    ["monto", "CurrencyInput"],
+    ["input", "Input"],
+  ])("“%s” finds %s first", (query, name) => {
+    expect(first(query)).toBe(name);
+  });
   it("returns nothing for words that match nothing", () => {
     expect(search(sheets, "zzzzqqq")).toEqual([]);
   });
@@ -124,8 +137,8 @@ describe("ComponentLibrary", () => {
   });
   it("points at a component that has no sheet yet", () => {
     render(<ComponentLibrary />);
-    type("button");
-    expect(screen.getByRole("link", { name: "Button (see it in atoms)" }).getAttribute("href")).toBe("#atoms");
+    type("spinner");
+    expect(screen.getByRole("link", { name: "Spinner (see it in atoms)" }).getAttribute("href")).toBe("#atoms");
   });
   it("moves to a component it is confused with, without leaving the dialog", () => {
     render(<ComponentLibrary />);

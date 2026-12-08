@@ -3,10 +3,11 @@
  * has today; the rest are examples of where it would go. Amounts, names and copy follow the product's.
  */
 import type { ReactNode } from "react";
-import { Button, ButtonLink, Checkbox, ProgressBar, Radio, Tag, Toggle } from "../components/atoms";
+import { Maximize2, MoreHorizontal, RotateCcw } from "lucide-react";
+import { Button, ButtonLink, Checkbox, CurrencyInput, IconButton, Input, ProgressBar, Radio, Select, Tag, Toggle } from "../components/atoms";
 import { Count } from "../components/atoms/Count";
-import { Alert, CheckboxField, ProgressMeter, RadioField, SectionCard, SegmentedControl, StatCard, SummaryList, Switch, Tabs, ToastMessage } from "../components/molecules";
-import { Banner, BarChart, Table, TaskList, type Task } from "../components/organisms";
+import { Alert, CheckboxField, Field, ProgressMeter, RadioCard, RadioCardGroup, RadioField, SectionCard, SegmentedControl, StatCard, SummaryList, Switch, Tabs, ToastMessage } from "../components/molecules";
+import { Banner, BarChart, FileUpload, Table, TaskList, type Task } from "../components/organisms";
 import { months, thousands } from "./sample";
 
 export type Usage = {
@@ -17,12 +18,111 @@ export type Usage = {
 };
 
 const none = () => {};
+const sources = [
+  { value: "a", title: "Cuenta Lumen •• 4417", description: "Disponible $485,320.18" },
+  { value: "b", title: "Línea de crédito Lumen", description: "Saldo insuficiente para esta factura", disabled: true },
+];
 const tasks: Task[] = [
   { id: "1", title: "Pagar factura de Cerro Alto", detail: "Vence 05 nov 2026 · $18,336.40", status: "Por pagar", tone: "warning" },
   { id: "2", title: "Revisar CFDI de Grupo Norte", detail: "Lumen leyó 11 de 12 datos", status: "En revisión", tone: "info" },
 ];
 
 export const usages: Record<string, Usage[]> = {
+  Button: [
+    {
+      title: "The way forward and the way back of a step",
+      product: "Pay invoice, confirm",
+      node: (
+        <div className="lib__row">
+          <Button variant="secondary">Regresar</Button>
+          <Button>Pagar $18,336.40</Button>
+        </div>
+      ),
+    },
+    {
+      title: "What to do after something failed",
+      product: "Pay invoice, a file that can't be read",
+      node: (
+        <div className="lib__row lib__row--start">
+          <Button variant="secondary" iconStart={RotateCcw}>Intentar de nuevo</Button>
+          <Button>Subir otro archivo</Button>
+        </div>
+      ),
+    },
+  ],
+  IconButton: [
+    {
+      title: "Secondary actions of a card",
+      product: "Home, Gasto por mes",
+      node: (
+        <div className="lib__row">
+          <span>Gasto por mes</span>
+          <span>
+            <IconButton icon={Maximize2} label="Ampliar gráfica" />
+            <IconButton icon={MoreHorizontal} label="Más opciones" />
+          </span>
+        </div>
+      ),
+    },
+  ],
+  Field: [
+    {
+      title: "A value that needs a second look",
+      product: "Pay invoice, review (inside AIField)",
+      node: (
+        <Field label="RFC del proveedor" status="warning" message="Revisa este dato">
+          {(control) => <Input {...control} status="warning" defaultValue="TCA210407" />}
+        </Field>
+      ),
+    },
+  ],
+  Input: [
+    {
+      title: "Typing a value, always inside a Field",
+      product: "Pay invoice, review",
+      node: <Field label="Folio" helper="Como aparece en la factura">{(control) => <Input {...control} defaultValue="A-1042" />}</Field>,
+    },
+  ],
+  Select: [
+    {
+      title: "Choosing the period of a chart",
+      product: "Home, Gasto por mes",
+      node: (
+        <Select aria-label="Periodo de la gráfica" controlSize="sm" defaultValue="12">
+          <option value="12">Últimos 12 meses</option>
+          <option value="6">Últimos 6 meses</option>
+        </Select>
+      ),
+    },
+  ],
+  CurrencyInput: [
+    {
+      title: "The total of an invoice",
+      product: "Pay invoice, review",
+      node: <Field label="Total">{(control) => <CurrencyInput {...control} value={18336.4} onValueChange={none} />}</Field>,
+    },
+  ],
+  FileUpload: [
+    {
+      title: "Giving the invoice to Lumen",
+      product: "Pay invoice, upload",
+      node: <FileUpload accept={["pdf", "xml", "jpg", "png"]} maxBytes={10485760} hint="PDF, XML, JPG o PNG. Máximo 10 MB." onSelect={none} onReject={none} />,
+    },
+  ],
+  RadioCard: [
+    {
+      title: "One source of funds with its balance",
+      product: "Pay invoice, Paga desde",
+      node: <RadioCard name="library-use-card" {...sources[0]} checked onChange={none} />,
+    },
+  ],
+  RadioCardGroup: [
+    {
+      title: "Choosing where the money comes from",
+      product: "Pay invoice, Paga desde",
+      node: <RadioCardGroup legend="Origen de los fondos" value="a" onChange={none} options={sources} />,
+    },
+  ],
   StatCard: [
     {
       title: "A total with its comparison",
