@@ -2,7 +2,7 @@
  * Search over the sheets, without a library: match by name, other names, intent and properties, forgive typing
  * mistakes, and say why each result is there.
  */
-import { topics, type Sheet } from "./sheets";
+import { synonyms, topics, type Sheet } from "./sheets";
 
 export type Match = {
   sheet: Sheet;
@@ -50,6 +50,9 @@ function likeness(query: string, word: string): number {
   return Math.abs(query.length - word.length) <= allowed && distance(query, word) <= allowed ? 0.5 : 0;
 }
 
+/** The word and the other ways of writing it. */
+const ways = (term: string) => synonyms.find((group) => group.includes(term)) ?? [term];
+
 type Source = { weight: number; text: string; reason: string };
 
 function sources(sheet: Sheet): Source[] {
@@ -79,7 +82,7 @@ export function search(all: Sheet[], query: string): Match[] {
       for (const term of wanted) {
         let top = { score: 0, quality: 0, reason: "" };
         for (const source of list) {
-          const quality = Math.max(0, ...source.words.map((w) => likeness(term, w)));
+          const quality = Math.max(0, ...ways(term).flatMap((way) => source.words.map((w) => likeness(way, w))));
           if (source.weight * quality > top.score) top = { score: source.weight * quality, quality, reason: source.reason };
         }
         if (!top.score) continue;
@@ -91,7 +94,7 @@ export function search(all: Sheet[], query: string): Match[] {
       // A long sentence only needs half of its words to point at a component.
       if (matched < Math.ceil(wanted.length / 2)) return [];
       // The exact name or other name, typed whole, wins over scattered words.
-      const exact = list.find((s) => s.weight >= 60 && s.phrase === whole);
+      const exact = list.find((s) => s.weight >= 60 && ways(whole).includes(s.phrase));
       if (exact) {
         score += exact.weight * 5;
         best = { score, reason: exact.reason };

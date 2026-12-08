@@ -20,6 +20,12 @@ export const purposes = {
 export type Purpose = keyof typeof purposes;
 
 /**
+ * Ways of writing the same word: abbreviations, the other language and plurals. Typing any of them searches for all,
+ * so "btn" brings what "botón" and "button" bring. Written without accents.
+ */
+export const synonyms = [["btn", "boton", "botones", "button", "buttons"]];
+
+/**
  * A topic is the kind of work someone is doing. Its words are written once, and a search made only of them brings its
  * components, most useful first.
  */

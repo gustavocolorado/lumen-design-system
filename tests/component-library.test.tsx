@@ -81,6 +81,14 @@ describe("search", () => {
   ])("“%s” finds %s first", (query, name) => {
     expect(first(query)).toBe(name);
   });
+  it.each(["btn", "botón", "botones", "button", "buttons", "BTN"])("“%s” brings every component that is a kind of button, Button first", (query) => {
+    const found = search(sheets, query).map((m) => m.sheet.name);
+    expect(found[0]).toBe("Button");
+    expect([...found].sort()).toEqual(["Button", "IconButton", "Radio", "RadioField", "SegmentedControl", "Switch"]);
+  });
+  it("understands the abbreviation next to another word", () => {
+    expect(first("icon btn")).toBe("IconButton");
+  });
   it("returns nothing for words that match nothing", () => {
     expect(search(sheets, "zzzzqqq")).toEqual([]);
   });
