@@ -161,6 +161,13 @@ describe("ComponentLibrary", () => {
     }
     expect([...leaks]).toEqual([]);
   }, 30000);
+  it("shows the ways of using an icon, not the places where it appears", () => {
+    render(<ComponentLibrary />);
+    open("Icon");
+    expect(usages.Icon.map((u) => u.title)).toEqual(["Alone", "With a label", "In a button", "On a background", "With a status", "Inside a control"]);
+    const dialog = screen.getByRole("dialog", { name: "Icon" });
+    expect(dialog.textContent).not.toContain("In the product:");
+  });
   it("opens a dialog with the uses and the long information closed", () => {
     render(<ComponentLibrary />);
     open("Alert");

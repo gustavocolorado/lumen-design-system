@@ -124,7 +124,7 @@ function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layou
         {uses.map((u) => (
           <li key={u.title}>
             <p className="lib__usage-title">{u.title}</p>
-            <p className="lib__meta">{u.product ? `In the product: ${u.product}` : "Example: not on a screen yet"}</p>
+            <p className="lib__meta">{u.note ?? (u.product ? `In the product: ${u.product}` : "Example: not on a screen yet")}</p>
             {/* A picture of the use: not announced and not operable. The two lines above describe it. */}
             <div className="lib__stage lib__stage--usage" aria-hidden="true" inert>
               <div className="lib__use">{u.node}</div>
