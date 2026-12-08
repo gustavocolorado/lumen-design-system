@@ -15,6 +15,8 @@ export type Usage = {
   title: string;
   /** Where it is today, e.g. "Home, latest transactions". Left out for an example that no screen has yet. */
   product?: string;
+  /** Said instead of where it is, when the use is a way of using it and not a place. */
+  note?: string;
   node: ReactNode;
 };
 

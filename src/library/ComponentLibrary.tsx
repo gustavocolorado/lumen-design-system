@@ -1,9 +1,8 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { SquarePlay } from "lucide-react";
-import { Button, Card, Icon, IconButton, Input, Select, Tag } from "../components/atoms";
+import { Button, Card, IconButton, Input, Select, Tag } from "../components/atoms";
 import { Accordion, Dialog, Field, SegmentedControl, type AccordionItem } from "../components/molecules";
 import { cx } from "../lib/cx";
-import { iconGroups } from "./icons";
 import { previews, type Preview } from "./previews";
 import { usages } from "./usages";
 import { figmaCheckedOn, platforms, platformsOf, webComponents, type Platform } from "./availability";
@@ -20,30 +19,6 @@ const usedPurposes = (Object.keys(purposes) as Purpose[]).filter((p) => sheets.s
 const values = (p: Prop) => (p.options ? p.options.join(" · ") : { boolean: "true · false", text: "text", content: "content", event: "function" }[p.kind as Exclude<Prop["kind"], "options">]);
 
 type Layout = "list" | "grid";
-
-/** Every icon of Lux and what it is for: with an icon, the use is what someone comes to find. */
-function IconUses() {
-  return (
-    <>
-      {iconGroups.map((group) => (
-        <section key={group.title} className="lib__icon-group" aria-label={group.title}>
-          <h3 className="lib__h3">{group.title}</h3>
-          <ul className="lib__icon-list">
-            {group.icons.map((item) => (
-              <li key={item.name} className="lib__icon-use">
-                <Icon icon={item.icon} size="md" />
-                <span>
-                  <code className="lib__icon-name">{item.name}</code>
-                  <span className="lib__meta">{item.use}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </>
-  );
-}
 
 /** Everything about one component: first the context, then the long information, each part closed until asked for. */
 function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layout; onLayout: (layout: Layout) => void; onSee: (name: string) => void }) {
@@ -149,7 +124,7 @@ function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layou
         {uses.map((u) => (
           <li key={u.title}>
             <p className="lib__usage-title">{u.title}</p>
-            <p className="lib__meta">{u.product ? `In the product: ${u.product}` : "Example: not on a screen yet"}</p>
+            <p className="lib__meta">{u.note ?? (u.product ? `In the product: ${u.product}` : "Example: not on a screen yet")}</p>
             {/* A picture of the use: not announced and not operable. The two lines above describe it. */}
             <div className="lib__stage lib__stage--usage" aria-hidden="true" inert>
               <div className="lib__use">{u.node}</div>
@@ -157,8 +132,6 @@ function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layou
           </li>
         ))}
       </ul>
-
-      {sheet.name === "Icon" && <IconUses />}
 
       <Accordion className="lib__folds" items={folds} />
       {level && (

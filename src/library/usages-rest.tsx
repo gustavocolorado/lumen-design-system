@@ -1,7 +1,7 @@
 /* Uses in context of navigation, progress, Lumen AI and the remaining parts. */
-import { CreditCard, FileText, Home, Receipt, Upload, X } from "lucide-react";
-import { AILightChip, Button, Card, ConfidenceMarker, Halo, Icon, IconBadge, IconButton, LumenMark, Segment, Skeleton, Spinner, StepMarker, Tab, Tag, ThemeScope } from "../components/atoms";
-import { Accordion, AIField, FileItem, NavItem, PageHeader, ReadingRing, Stepper, StoryTimeline, SummaryRow } from "../components/molecules";
+import { AlertTriangle, ArrowRight, CheckCircle2, CircleAlert, CreditCard, FileText, Home, Maximize2, Moon, MoreHorizontal, Receipt, Upload, Wallet, X } from "lucide-react";
+import { AILightChip, Button, Card, ConfidenceMarker, Halo, Icon, IconBadge, IconButton, LumenMark, Segment, Select, Skeleton, Spinner, StepMarker, Tab, Tag, ThemeScope } from "../components/atoms";
+import { Accordion, AIField, FileItem, NavItem, PageHeader, ReadingRing, Stepper, StoryTimeline, SummaryRow, Switch } from "../components/molecules";
 import { AILightCard, FileViewer, ReadingProgress, SideNav, TopBar, ValidationSummary } from "../components/organisms";
 import { beats, insights, none, reading, reviewItems, steps } from "./sample-rest";
 import type { Usage } from "./usages";
@@ -39,8 +39,75 @@ export const moreUsages: Record<string, Usage[]> = {
   SummaryRow: [{ title: "The total at the end of a summary", product: "Pay invoice, confirm", node: <dl className="summary-list"><SummaryRow label="Vence" value="05 nov 2026" /><SummaryRow label="Total a pagar" value="$18,336.40" emphasis /></dl> }],
   FileItem: [{ title: "A file and what happened to it", node: <ul className="lib__files"><FileItem name="factura-cerro-alto.pdf" size={245760} status="success" onRemove={none} /><FileItem name="foto.jpg" status="invalid" message="Este archivo pesa más de 10 MB." onRemove={none} /></ul> }],
   FileViewer: [{ title: "The document next to its data", product: "Pay invoice, review", node: <FileViewer kind="xml" src="" fileName="factura.xml" text={'<cfdi:Comprobante Total="18336.40" Moneda="MXN">\n  <cfdi:Emisor Rfc="TCA210407Q52" />\n</cfdi:Comprobante>'} /> }],
-  IconBadge: [{ title: "The anchor of a drop zone", product: "FileUpload", node: <div className="lib__row lib__row--start"><IconBadge icon={Upload} /><span>Arrastra tu factura aquí</span></div> }],
-  Icon: [{ title: "Reinforcing a label", product: "Side navigation and buttons", node: <div className="lib__row lib__row--start"><Icon icon={FileText} /><span>Facturas</span></div> }],
+  IconBadge: [{ title: "The anchor of a drop zone", product: "FileUpload", node: <div className="lib__surface lib__row lib__row--start"><IconBadge icon={Upload} /><span>Arrastra tu factura aquí</span></div> }],
+  // The ways an icon is used, not the places: alone, with a label, in a button, on a background, with a status
+  // and inside a control.
+  Icon: [
+    {
+      title: "Alone",
+      note: "Only for actions everyone recognizes. The button gives it a name.",
+      node: (
+        <div className="lib__icons">
+          <IconButton icon={X} label="Cerrar" size="md" />
+          <IconButton icon={MoreHorizontal} label="Más opciones" size="md" />
+          <IconButton icon={Maximize2} label="Ampliar" size="md" />
+        </div>
+      ),
+    },
+    {
+      title: "With a label",
+      note: "The text carries the meaning; the icon helps to find it.",
+      node: (
+        <div className="lib__row lib__row--center lib__row--tight">
+          <Icon icon={FileText} />
+          <span>Facturas</span>
+        </div>
+      ),
+    },
+    {
+      title: "In a button",
+      note: "Before the label to say what it is; after it to say where it leads.",
+      node: (
+        <div className="lib__row lib__row--center">
+          <Button variant="secondary" iconStart={Wallet}>Agregar fondos</Button>
+          <Button variant="ghost" iconEnd={ArrowRight}>Continuar</Button>
+        </div>
+      ),
+    },
+    {
+      title: "On a background",
+      note: "A circle to anchor an empty or drop zone. It can't be pressed: that is IconBadge.",
+      node: (
+        <div className="lib__surface lib__row lib__row--center">
+          <IconBadge icon={Upload} />
+          <span>Arrastra tu factura aquí</span>
+        </div>
+      ),
+    },
+    {
+      title: "With a status",
+      note: "The color reinforces; the words say the status.",
+      node: (
+        <div className="lib__row lib__row--center">
+          <Tag status="success" icon={CheckCircle2}>Pagada</Tag>
+          <Tag status="warning" icon={AlertTriangle}>Por revisar</Tag>
+          <Tag status="critical" icon={CircleAlert}>Rechazada</Tag>
+        </div>
+      ),
+    },
+    {
+      title: "Inside a control",
+      note: "It shows what the control does or which state it is in.",
+      node: (
+        <div className="lib__row lib__row--center">
+          <Select aria-label="Periodo" defaultValue="12">
+            <option value="12">Últimos 12 meses</option>
+          </Select>
+          <Switch label="Tema" checked onToggle={none} icon={<Icon icon={Moon} size="sm" />} />
+        </div>
+      ),
+    },
+  ],
   LumenMark: [{ title: "Lumen in a small place", product: "AIField", node: <div className="lib__row lib__row--start"><Icon icon={LumenMark} /><span>Sugerencia de Lumen</span></div> }],
   Accordion: [{ title: "Long information that waits closed", product: "This library, component details", node: <Accordion items={[{ id: "a", title: "Datos fiscales", content: "RFC TCA210407Q52." }, { id: "b", title: "Cuentas bancarias", content: "Cuenta •• 4417." }]} /> }],
   Dialog: [

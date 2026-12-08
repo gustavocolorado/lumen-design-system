@@ -4,7 +4,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { platformsOf, webComponents } from "../src/library/availability";
 import { ComponentLibrary } from "../src/library/ComponentLibrary";
 import styles from "../src/library/ComponentLibrary.css?raw";
-import { iconGroups } from "../src/library/icons";
 import { previews } from "../src/library/previews";
 import { search } from "../src/library/search";
 import { internal, sheets } from "../src/library/sheets";
@@ -41,20 +40,6 @@ describe("component sheets", () => {
     const messages = errors.mock.calls.map((call) => call.join(" "));
     errors.mockRestore();
     expect(messages).toEqual([]);
-  });
-  it("lists every icon the product uses, with its use", () => {
-    const code = import.meta.glob<string>("../src/{components,pages,templates}/**/*.{ts,tsx}", { query: "?raw", import: "default", eager: true });
-    // Two icons have a second name in Lucide.
-    const other: Record<string, string> = { TriangleAlert: "AlertTriangle", CircleCheck: "CheckCircle2" };
-    const used = Object.values(code).flatMap((text) =>
-      [...text.matchAll(/import \{([^}]+)\} from "lucide-react"/g)]
-        .flatMap((m) => m[1].split(","))
-        .map((n) => n.trim())
-        .filter((n) => n && n !== "LucideIcon" && !n.startsWith("type ")),
-    );
-    expect(used.length).toBeGreaterThan(30);
-    const listed = new Set(iconGroups.flatMap((g) => g.icons.map((i) => i.name)));
-    expect([...new Set(used.map((n) => other[n] ?? n))].filter((n) => !listed.has(n))).toEqual([]);
   });
   it("reads iOS availability from the native files", () => {
     expect(platformsOf("Tag")).toEqual(["web", "figma", "ios"]);
@@ -176,12 +161,12 @@ describe("ComponentLibrary", () => {
     }
     expect([...leaks]).toEqual([]);
   }, 30000);
-  it("shows every icon and its use in the Icon dialog", () => {
+  it("shows the ways of using an icon, not the places where it appears", () => {
     render(<ComponentLibrary />);
     open("Icon");
+    expect(usages.Icon.map((u) => u.title)).toEqual(["Alone", "With a label", "In a button", "On a background", "With a status", "Inside a control"]);
     const dialog = screen.getByRole("dialog", { name: "Icon" });
-    expect(dialog.querySelectorAll(".lib__icon-use")).toHaveLength(iconGroups.flatMap((g) => g.icons).length);
-    expect(dialog.textContent).toContain("Notifications. A red dot means there are new ones.");
+    expect(dialog.textContent).not.toContain("In the product:");
   });
   it("opens a dialog with the uses and the long information closed", () => {
     render(<ComponentLibrary />);

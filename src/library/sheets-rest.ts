@@ -375,7 +375,7 @@ export const moreSheets: Sheet[] = [
     summary: "A Lucide icon in one of Lux's sizes.",
     aliases: ["icono", "ícono", "pictograma", "glifo", "lucide"],
     intents: ["poner un icono"],
-    useWhen: "Any icon in the interface.",
+    useWhen: "Any icon in the interface. It can be alone, with a label, on a background, with a status or inside a control.",
     avoid: [{ when: "The icon is a control", use: "IconButton" }],
     confusedWith: [{ name: "IconBadge", difference: "The icon inside a circle." }],
     props: [

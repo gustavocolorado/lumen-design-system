@@ -48,6 +48,11 @@
 @media (max-width: 639px) { .lib__stage--usage { padding: var(--space-2); } }
 .lib__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%; }
 .lib__row--start { justify-content: flex-start; }
+.lib__row--center { justify-content: center; }
+/* The surface IconBadge expects: on the page color its circle can't be seen. */
+.lib__surface { padding: var(--space-3) var(--space-4); border-radius: var(--radius-card); background: var(--color-bg-surface); }
+/* An icon and its label sit close, as they do in the product. */
+.lib__row--tight { gap: var(--space-2); }
 .lib__stack { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
 .lib__stack--fill { align-items: stretch; width: 100%; }
 
@@ -82,12 +87,3 @@
 .lib__files { display: flex; flex-direction: column; gap: var(--space-2); width: 100%; margin: 0; padding: 0; list-style: none; }
 .lib__icons { display: inline-flex; gap: var(--space-4); }
 .lib__dialog-picture { border-radius: var(--radius-overlay); background: var(--color-bg-surface); box-shadow: var(--shadow-overlay); }
-
-/* The icon inventory: the glyph, its name in code and what it is for. */
-.lib__icon-group { align-self: stretch; }
-.lib__icon-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--space-24) * 2.5)), 1fr)); gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; }
-.lib__icon-use { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-2) 0; border-top: 1px solid var(--color-border-subtle); }
-/* The glyph is 20 px and the name line 16 px: pull it up 2 px so their centers meet. */
-.lib__icon-use > svg { flex: none; margin-top: calc(var(--space-0_5) * -1); }
-.lib__icon-use > span { display: flex; flex-direction: column; min-width: 0; }
-.lib__icon-name { font: var(--font-label-sm); font-family: var(--font-family-mono), monospace; overflow-wrap: anywhere; }

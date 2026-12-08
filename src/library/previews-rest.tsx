@@ -32,7 +32,7 @@ export const morePreviews: Record<string, Preview> = {
   SummaryRow: { node: <dl className="summary-list"><SummaryRow label="Total" value="$18,336.40" /></dl>, width: "medium" },
   FileItem: { node: <ul className="lib__files"><FileItem name="factura.pdf" size={245760} status="success" /></ul>, width: "medium" },
   FileViewer: { node: <FileViewer kind="xml" src="" fileName="factura.xml" text={'<cfdi:Comprobante Total="18336.40">'} />, width: "large" },
-  IconBadge: { node: <IconBadge icon={Upload} /> },
+  IconBadge: { node: <span className="lib__surface"><IconBadge icon={Upload} /></span> },
   Icon: { node: <span className="lib__icons"><Icon icon={Home} size="lg" /><Icon icon={Receipt} size="lg" /><Icon icon={CreditCard} size="lg" /></span> },
   LumenMark: { node: <span className="lib__icons"><Icon icon={LumenMark} size="lg" /></span> },
   Accordion: { node: <Accordion items={[{ id: "a", title: "Datos fiscales", content: "" }, { id: "b", title: "Cuentas", content: "" }]} />, width: "medium" },
