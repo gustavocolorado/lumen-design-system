@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { platformsOf, webComponents } from "../src/library/availability";
 import { ComponentLibrary } from "../src/library/ComponentLibrary";
 import styles from "../src/library/ComponentLibrary.css?raw";
+import { coverage, kinds, type Kind } from "../src/library/coverage";
 import { previews } from "../src/library/previews";
 import { search } from "../src/library/search";
 import { internal, sheets } from "../src/library/sheets";
@@ -40,6 +41,32 @@ describe("component sheets", () => {
     const messages = errors.mock.calls.map((call) => call.join(" "));
     errors.mockRestore();
     expect(messages).toEqual([]);
+  });
+  it("every component answers the five questions about its use, with an example or a reason", () => {
+    const missing: string[] = [];
+    for (const { name } of sheets) {
+      const entry = coverage[name];
+      if (!entry) {
+        missing.push(`${name}: not in coverage.ts`);
+        continue;
+      }
+      if (entry.partOf) {
+        if (!sheets.some((s) => s.name === entry.partOf)) missing.push(`${name}: part of an unknown component`);
+        continue;
+      }
+      for (const kind of Object.keys(kinds) as Kind[]) {
+        const shown = usages[name].some((u) => u.kind === kind);
+        const reason = entry.skipped?.[kind];
+        if (!shown && !reason) missing.push(`${name}: nothing for "${kinds[kind]}"`);
+        if (shown && reason) missing.push(`${name}: "${kinds[kind]}" has an example and a reason not to`);
+      }
+    }
+    expect(missing).toEqual([]);
+    expect(Object.keys(coverage).sort()).toEqual(sheets.map((s) => s.name).sort());
+  });
+  it("no two uses of a component share a title", () => {
+    const repeated = sheets.filter((s) => new Set(usages[s.name].map((u) => u.title)).size !== usages[s.name].length);
+    expect(repeated.map((s) => s.name)).toEqual([]);
   });
   it("reads iOS availability from the native files", () => {
     expect(platformsOf("Tag")).toEqual(["web", "figma", "ios"]);
@@ -164,7 +191,7 @@ describe("ComponentLibrary", () => {
   it("shows the ways of using an icon, not the places where it appears", () => {
     render(<ComponentLibrary />);
     open("Icon");
-    expect(usages.Icon.map((u) => u.title)).toEqual(["Alone", "With a label", "In a button", "On a background", "With a status", "Inside a control"]);
+    expect(usages.Icon.map((u) => u.title).sort()).toEqual(["Alone", "In a button", "Inside a control", "On a background", "With a label", "With a status"]);
     const dialog = screen.getByRole("dialog", { name: "Icon" });
     expect(dialog.textContent).not.toContain("In the product:");
   });
@@ -180,7 +207,7 @@ describe("ComponentLibrary", () => {
   });
   it("offers list or grid only when there is more than one use, and keeps the choice", () => {
     render(<ComponentLibrary />);
-    open("Switch");
+    open("Radio");
     expect(screen.queryByRole("radio", { name: "Grid" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     open("Tag");

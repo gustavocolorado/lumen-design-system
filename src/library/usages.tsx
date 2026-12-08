@@ -8,15 +8,21 @@ import { Button, ButtonLink, Checkbox, CurrencyInput, Halo, IconButton, Input, P
 import { Count } from "../components/atoms/Count";
 import { Alert, CheckboxField, Field, ProgressMeter, RadioCard, RadioCardGroup, RadioField, SectionCard, SegmentedControl, StatCard, SummaryList, Switch, Tabs, ToastMessage } from "../components/molecules";
 import { AILightCard, Banner, BarChart, FileUpload, Table, TaskList, type Task } from "../components/organisms";
+import { kinds, type Kind } from "./coverage";
 import { insights } from "./sample-rest";
+import { addedUsages } from "./usages-more";
 import { months, thousands } from "./sample";
 import { moreUsages } from "./usages-rest";
 
 export type Usage = {
+  /** Which of the standard questions it answers: see coverage.ts. */
+  kind: Kind;
   title: string;
+  /** No screen of the case has it yet. */
+  proposed?: boolean;
   /** Where it is today, e.g. "Home, latest transactions". Left out for an example that no screen has yet. */
   product?: string;
-  /** Said instead of where it is, when the use is a way of using it and not a place. */
+  /** When to use it this way. */
   note?: string;
   node: ReactNode;
 };
@@ -31,12 +37,12 @@ const tasks: Task[] = [
   { id: "2", title: "Revisar CFDI de Grupo Norte", detail: "Lumen leyó 11 de 12 datos", status: "En revisión", tone: "info" },
 ];
 
-export const usages: Record<string, Usage[]> = {
+const written: Record<string, Usage[]> = {
   ...moreUsages,
   // How buttons are used: alone, in company, inside cards and with Lumen. Rows align as they do on the screens.
   Button: [
     {
-      title: "Alone",
+      kind: "alone", title: "Alone",
       note: "The one main action of a view. One primary per view.",
       node: (
         <div className="lib__row lib__row--center">
@@ -45,7 +51,7 @@ export const usages: Record<string, Usage[]> = {
       ),
     },
     {
-      title: "Main and secondary",
+      kind: "group", title: "Main and secondary",
       note: "At the top of a page: the secondary goes first, the primary last.",
       node: (
         <div className="lib__row lib__row--end">
@@ -55,7 +61,7 @@ export const usages: Record<string, Usage[]> = {
       ),
     },
     {
-      title: "Back and forward",
+      kind: "group", title: "Back and forward",
       note: "At the end of a step, aligned to the right.",
       node: (
         <div className="lib__row lib__row--end">
@@ -65,7 +71,7 @@ export const usages: Record<string, Usage[]> = {
       ),
     },
     {
-      title: "After something failed",
+      kind: "moment", title: "After something failed",
       note: "Try again, or take another way.",
       node: (
         <div className="lib__row lib__row--end">
@@ -75,7 +81,7 @@ export const usages: Record<string, Usage[]> = {
       ),
     },
     {
-      title: "Inside a card",
+      kind: "inside", title: "Inside a card",
       note: "Small, secondary and ghost: the card never competes with the page's primary action.",
       node: (
         <StatCard
@@ -93,7 +99,7 @@ export const usages: Record<string, Usage[]> = {
       ),
     },
     {
-      title: "In a card header",
+      kind: "inside", title: "In a card header",
       note: "A ghost link to see everything. It goes somewhere, so it is a ButtonLink.",
       node: (
         <SectionCard title="Pendientes" action={<ButtonLink href="#library">Ver todos</ButtonLink>}>
@@ -102,12 +108,12 @@ export const usages: Record<string, Usage[]> = {
       ),
     },
     {
-      title: "In the corner of Lumen's card",
+      kind: "inside", title: "In the corner of Lumen's card",
       note: "The card brings its own action: you only give it the label.",
       node: <AILightCard insights={insights} />,
     },
     {
-      title: "With Lumen's work",
+      kind: "special", title: "With Lumen's work",
       note: "aiLight confirms everything Lumen did; aiLightSecondary accepts one suggestion.",
       node: (
         <div className="lib__row lib__row--center">
@@ -119,7 +125,7 @@ export const usages: Record<string, Usage[]> = {
       ),
     },
     {
-      title: "Something that can't be undone",
+      kind: "special", title: "Something that can't be undone",
       note: "destructive replaces the primary. No screen of the case has one yet.",
       node: (
         <div className="lib__row lib__row--end">
@@ -131,7 +137,7 @@ export const usages: Record<string, Usage[]> = {
   ],
   IconButton: [
     {
-      title: "Secondary actions of a card",
+      kind: "inside", title: "Secondary actions of a card",
       product: "Home, Gasto por mes",
       node: (
         <div className="lib__row">
@@ -146,7 +152,7 @@ export const usages: Record<string, Usage[]> = {
   ],
   Field: [
     {
-      title: "A value that needs a second look",
+      kind: "moment", title: "A value that needs a second look",
       product: "Pay invoice, review (inside AIField)",
       node: (
         <Field label="RFC del proveedor" status="warning" message="Revisa este dato">
@@ -157,14 +163,14 @@ export const usages: Record<string, Usage[]> = {
   ],
   Input: [
     {
-      title: "Typing a value, always inside a Field",
+      kind: "inside", title: "Typing a value, always inside a Field",
       product: "Pay invoice, review",
       node: <Field label="Folio" helper="Como aparece en la factura">{(control) => <Input {...control} defaultValue="A-1042" />}</Field>,
     },
   ],
   Select: [
     {
-      title: "Choosing the period of a chart",
+      kind: "inside", title: "Choosing the period of a chart",
       product: "Home, Gasto por mes",
       node: (
         <Select aria-label="Periodo de la gráfica" controlSize="sm" defaultValue="12">
@@ -176,54 +182,54 @@ export const usages: Record<string, Usage[]> = {
   ],
   CurrencyInput: [
     {
-      title: "The total of an invoice",
+      kind: "inside", title: "The total of an invoice",
       product: "Pay invoice, review",
       node: <Field label="Total">{(control) => <CurrencyInput {...control} value={18336.4} onValueChange={none} />}</Field>,
     },
   ],
   FileUpload: [
     {
-      title: "Giving the invoice to Lumen",
+      kind: "alone", title: "Giving the invoice to Lumen",
       product: "Pay invoice, upload",
       node: <FileUpload accept={["pdf", "xml", "jpg", "png"]} maxBytes={10485760} hint="PDF, XML, JPG o PNG. Máximo 10 MB." onSelect={none} onReject={none} />,
     },
   ],
   RadioCard: [
     {
-      title: "One source of funds with its balance",
+      kind: "alone", title: "One source of funds with its balance",
       product: "Pay invoice, Paga desde",
       node: <RadioCard name="library-use-card" {...sources[0]} checked onChange={none} />,
     },
   ],
   RadioCardGroup: [
     {
-      title: "Choosing where the money comes from",
+      kind: "alone", title: "Choosing where the money comes from",
       product: "Pay invoice, Paga desde",
       node: <RadioCardGroup legend="Origen de los fondos" value="a" onChange={none} options={sources} />,
     },
   ],
   StatCard: [
     {
-      title: "A total with its comparison",
+      kind: "alone", title: "A total with its comparison",
       product: "Home, stat cards",
       node: <StatCard label="Gasto de noviembre" value="$1,284,560.40" meta="Comparado con octubre" aside={<Tag status="critical" variant="glass">+12%</Tag>} insight={{ focus: "bottom-right" }} />,
     },
     {
-      title: "How much of a limit is used",
+      kind: "moment", title: "How much of a limit is used",
       product: "Home, stat cards",
       node: <StatCard label="Línea de crédito utilizada" value="$380,000.00" meta="Disponible $120,000.00" footer={<ProgressBar label="Línea de crédito utilizada" value={76} />} insight={{ focus: "bottom-left" }} />,
     },
   ],
   BarChart: [
     {
-      title: "Spend by month, with the current one highlighted",
+      kind: "alone", title: "Spend by month, with the current one highlighted",
       product: "Home, Gasto por mes",
       node: <BarChart title="Gasto por mes" size="sm" summary dashed data={months} activeIndex={months.length - 1} format={thousands} />,
     },
   ],
   Table: [
     {
-      title: "The latest transactions",
+      kind: "alone", title: "The latest transactions",
       product: "Home, latest transactions",
       node: (
         <Table
@@ -243,15 +249,15 @@ export const usages: Record<string, Usage[]> = {
   ],
   SummaryList: [
     {
-      title: "Checking a payment before sending it",
+      kind: "alone", title: "Checking a payment before sending it",
       product: "Pay invoice, confirm",
       node: <SummaryList items={[{ label: "Proveedor", value: "Transportes Cerro Alto" }, { label: "Vence", value: "05 nov 2026" }, { label: "Total a pagar", value: "$18,336.40", emphasis: true }]} />,
     },
   ],
-  ProgressMeter: [{ title: "A limit with its numbers written out", node: <ProgressMeter label="Línea de crédito utilizada" valueText="$380,000.00 de $500,000.00" value={76} /> }],
+  ProgressMeter: [{ kind: "alone", proposed: true, title: "A limit with its numbers written out", node: <ProgressMeter label="Línea de crédito utilizada" valueText="$380,000.00 de $500,000.00" value={76} /> }],
   ProgressBar: [
     {
-      title: "Under a figure that already says what it measures",
+      kind: "inside", title: "Under a figure that already says what it measures",
       product: "Home, credit line card",
       node: (
         <div className="lib__stack lib__stack--fill">
@@ -261,10 +267,10 @@ export const usages: Record<string, Usage[]> = {
       ),
     },
   ],
-  TaskList: [{ title: "What is waiting for the person", product: "Home, Pendientes", node: <TaskList tasks={tasks} /> }],
+  TaskList: [{ kind: "alone", title: "What is waiting for the person", product: "Home, Pendientes", node: <TaskList tasks={tasks} /> }],
   SectionCard: [
     {
-      title: "A list with a link to see all of it",
+      kind: "alone", title: "A list with a link to see all of it",
       product: "Home, Pendientes",
       node: (
         <SectionCard title="Pendientes" action={<ButtonLink href="#library">Ver todos</ButtonLink>}>
@@ -273,7 +279,7 @@ export const usages: Record<string, Usage[]> = {
       ),
     },
     {
-      title: "A step of a flow with its own title",
+      kind: "moment", title: "A step of a flow with its own title",
       product: "Pay invoice, confirm",
       node: (
         <SectionCard title="Confirma el pago">
@@ -284,7 +290,7 @@ export const usages: Record<string, Usage[]> = {
   ],
   Tag: [
     {
-      title: "The status of a record in a list",
+      kind: "inside", title: "The status of a record in a list",
       product: "Home, latest transactions",
       node: (
         <div className="lib__row">
@@ -294,7 +300,7 @@ export const usages: Record<string, Usage[]> = {
       ),
     },
     {
-      title: "What is happening to a document",
+      kind: "moment", title: "What is happening to a document",
       product: "Pay invoice, the file being read",
       node: (
         <div className="lib__row">
@@ -306,7 +312,7 @@ export const usages: Record<string, Usage[]> = {
   ],
   Count: [
     {
-      title: "The key figure of a card",
+      kind: "inside", title: "The key figure of a card",
       product: "Home, stat cards",
       node: (
         <div className="lib__stack">
@@ -318,13 +324,13 @@ export const usages: Record<string, Usage[]> = {
   ],
   Banner: [
     {
-      title: "Announcing something new at the top of a page",
+      kind: "alone", proposed: true, title: "Announcing something new at the top of a page",
       node: <Banner eyebrow="Novedad" title="Lumen ya lee tus facturas" description="Sube el PDF o el XML y revisa los datos." actions={<Button size="sm">Probar ahora</Button>} onDismiss={none} />,
     },
   ],
   Alert: [
     {
-      title: "Something failed: what happened and what to do",
+      kind: "moment", title: "Something failed: what happened and what to do",
       product: "Pay invoice, a file that can't be read",
       node: (
         <Alert status="critical" title="Este archivo no es una factura" action={<Button size="sm">Subir otro archivo</Button>}>
@@ -333,25 +339,25 @@ export const usages: Record<string, Usage[]> = {
       ),
     },
     {
-      title: "A warning before going on",
+      kind: "moment", title: "A warning before going on",
       product: "Pay invoice, review",
       node: <Alert status="warning" title="Revisa 2 datos antes de continuar">Selecciónalos en la lista de arriba para ir directo a cada uno.</Alert>,
     },
   ],
   Toast: [
     {
-      title: "A file was rejected",
+      kind: "moment", title: "A file was rejected",
       product: "Pay invoice, upload",
       node: <ToastMessage status="critical" message="foto.heic no es PDF, XML, JPG ni PNG." />,
     },
     {
-      title: "An action worked and can be undone",
+      kind: "alone", proposed: true, title: "An action worked and can be undone",
       node: <ToastMessage status="success" message="Pago programado." actionLabel="Deshacer" />,
     },
   ],
   Switch: [
     {
-      title: "Accessibility settings that apply at once",
+      kind: "group", title: "Accessibility settings that apply at once",
       product: "Side navigation, settings",
       node: (
         <div className="lib__stack">
@@ -363,7 +369,7 @@ export const usages: Record<string, Usage[]> = {
   ],
   Toggle: [
     {
-      title: "The moving part inside a Switch",
+      kind: "inside", title: "The moving part inside a Switch",
       product: "Every Switch",
       node: (
         <div className="lib__row">
@@ -375,7 +381,7 @@ export const usages: Record<string, Usage[]> = {
   ],
   Checkbox: [
     {
-      title: "Selecting rows of a list",
+      kind: "group", proposed: true, title: "Selecting rows of a list",
       node: (
         <div className="lib__stack">
           {["Aeroméxico", "Uber", "Office Depot"].map((name, i) => (
@@ -390,7 +396,7 @@ export const usages: Record<string, Usage[]> = {
   ],
   CheckboxField: [
     {
-      title: "Picking extras before confirming",
+      kind: "group", proposed: true, title: "Picking extras before confirming",
       node: (
         <div className="lib__stack">
           <CheckboxField label="Guardar proveedor" checked onChange={none} />
@@ -401,7 +407,7 @@ export const usages: Record<string, Usage[]> = {
   ],
   Radio: [
     {
-      title: "Inside an option that has its own content",
+      kind: "inside", title: "Inside an option that has its own content",
       product: "RadioCard, in Pay invoice",
       node: (
         <div className="lib__row lib__row--start">
@@ -413,7 +419,7 @@ export const usages: Record<string, Usage[]> = {
   ],
   RadioField: [
     {
-      title: "One answer out of a short list",
+      kind: "group", proposed: true, title: "One answer out of a short list",
       node: (
         <div className="lib__stack">
           <RadioField label="Pagar hoy" name="library-use-field" checked onChange={none} />
@@ -424,7 +430,7 @@ export const usages: Record<string, Usage[]> = {
   ],
   Tabs: [
     {
-      title: "Switching between cases on the same page",
+      kind: "alone", title: "Switching between cases on the same page",
       product: "Scan flows",
       node: (
         <Tabs
@@ -439,9 +445,16 @@ export const usages: Record<string, Usage[]> = {
   ],
   SegmentedControl: [
     {
-      title: "Changing how the same content is seen",
+      kind: "alone", title: "Changing how the same content is seen",
       product: "Before and after",
       node: <SegmentedControl size="sm" legend="Comparison mode" value="a" onChange={none} segments={[{ value: "a", label: "Split" }, { value: "b", label: "Compare" }]} />,
     },
   ],
 };
+
+const order = Object.keys(kinds);
+
+/** The uses of each component, in the order of the standard questions. */
+export const usages: Record<string, Usage[]> = Object.fromEntries(
+  Object.entries(written).map(([name, list]) => [name, [...list, ...(addedUsages[name] ?? [])].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind))]),
+);
