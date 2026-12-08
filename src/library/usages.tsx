@@ -3,10 +3,11 @@
  * has today; the rest are examples of where it would go. Amounts, names and copy follow the product's.
  */
 import type { ReactNode } from "react";
-import { Button, Checkbox, Radio, Tag, Toggle } from "../components/atoms";
+import { Button, ButtonLink, Checkbox, ProgressBar, Radio, Tag, Toggle } from "../components/atoms";
 import { Count } from "../components/atoms/Count";
-import { Alert, CheckboxField, RadioField, SegmentedControl, Switch, Tabs, ToastMessage } from "../components/molecules";
-import { Banner } from "../components/organisms";
+import { Alert, CheckboxField, ProgressMeter, RadioField, SectionCard, SegmentedControl, StatCard, SummaryList, Switch, Tabs, ToastMessage } from "../components/molecules";
+import { Banner, BarChart, Table, TaskList, type Task } from "../components/organisms";
+import { months, thousands } from "./sample";
 
 export type Usage = {
   title: string;
@@ -16,8 +17,92 @@ export type Usage = {
 };
 
 const none = () => {};
+const tasks: Task[] = [
+  { id: "1", title: "Pagar factura de Cerro Alto", detail: "Vence 05 nov 2026 · $18,336.40", status: "Por pagar", tone: "warning" },
+  { id: "2", title: "Revisar CFDI de Grupo Norte", detail: "Lumen leyó 11 de 12 datos", status: "En revisión", tone: "info" },
+];
 
 export const usages: Record<string, Usage[]> = {
+  StatCard: [
+    {
+      title: "A total with its comparison",
+      product: "Home, stat cards",
+      node: <StatCard label="Gasto de noviembre" value="$1,284,560.40" meta="Comparado con octubre" aside={<Tag status="critical" variant="glass">+12%</Tag>} insight={{ focus: "bottom-right" }} />,
+    },
+    {
+      title: "How much of a limit is used",
+      product: "Home, stat cards",
+      node: <StatCard label="Línea de crédito utilizada" value="$380,000.00" meta="Disponible $120,000.00" footer={<ProgressBar label="Línea de crédito utilizada" value={76} />} insight={{ focus: "bottom-left" }} />,
+    },
+  ],
+  BarChart: [
+    {
+      title: "Spend by month, with the current one highlighted",
+      product: "Home, Gasto por mes",
+      node: <BarChart title="Gasto por mes" size="sm" summary dashed data={months} activeIndex={months.length - 1} format={thousands} />,
+    },
+  ],
+  Table: [
+    {
+      title: "The latest transactions",
+      product: "Home, latest transactions",
+      node: (
+        <Table
+          caption="Últimas transacciones"
+          captionHidden
+          stacked
+          rowKey={(r) => r.merchant}
+          rows={[{ merchant: "Uber", amount: "$342.50", status: "Aprobada" }, { merchant: "Office Depot", amount: "$1,129.00", status: "En revisión" }]}
+          columns={[
+            { key: "merchant", header: "Comercio", stack: "title", render: (r) => r.merchant },
+            { key: "status", header: "Estatus", stack: "status", render: (r) => <Tag status={r.status === "Aprobada" ? "success" : "info"} variant="glass-light">{r.status}</Tag> },
+            { key: "amount", header: "Monto", align: "end", stack: "value", render: (r) => r.amount },
+          ]}
+        />
+      ),
+    },
+  ],
+  SummaryList: [
+    {
+      title: "Checking a payment before sending it",
+      product: "Pay invoice, confirm",
+      node: <SummaryList items={[{ label: "Proveedor", value: "Transportes Cerro Alto" }, { label: "Vence", value: "05 nov 2026" }, { label: "Total a pagar", value: "$18,336.40", emphasis: true }]} />,
+    },
+  ],
+  ProgressMeter: [{ title: "A limit with its numbers written out", node: <ProgressMeter label="Línea de crédito utilizada" valueText="$380,000.00 de $500,000.00" value={76} /> }],
+  ProgressBar: [
+    {
+      title: "Under a figure that already says what it measures",
+      product: "Home, credit line card",
+      node: (
+        <div className="lib__stack lib__stack--fill">
+          <span>$380,000.00 de $500,000.00</span>
+          <ProgressBar label="Línea de crédito utilizada" value={76} />
+        </div>
+      ),
+    },
+  ],
+  TaskList: [{ title: "What is waiting for the person", product: "Home, Pendientes", node: <TaskList tasks={tasks} /> }],
+  SectionCard: [
+    {
+      title: "A list with a link to see all of it",
+      product: "Home, Pendientes",
+      node: (
+        <SectionCard title="Pendientes" action={<ButtonLink href="#library">Ver todos</ButtonLink>}>
+          <TaskList tasks={tasks.slice(0, 1)} />
+        </SectionCard>
+      ),
+    },
+    {
+      title: "A step of a flow with its own title",
+      product: "Pay invoice, confirm",
+      node: (
+        <SectionCard title="Confirma el pago">
+          <SummaryList items={[{ label: "Total a pagar", value: "$18,336.40", emphasis: true }]} />
+        </SectionCard>
+      ),
+    },
+  ],
   Tag: [
     {
       title: "The status of a record in a list",

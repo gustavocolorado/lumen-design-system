@@ -58,6 +58,16 @@ describe("search", () => {
   it("drops guesses when something matches for sure", () => {
     expect(search(sheets, "casilla").map((m) => m.sheet.name)).toEqual(["Checkbox", "CheckboxField"]);
   });
+  it.each(["datos", "data", "números", "métricas", "kpi", "dashboard"])("“%s” brings the data components, StatCard first", (query) => {
+    const found = search(sheets, query);
+    expect(found.slice(0, 4).map((m) => m.sheet.name)).toEqual(["StatCard", "Count", "BarChart", "Table"]);
+    expect(found[0].reason).toBe(`Related to “${query}”`);
+  });
+  it("puts the component called exactly that before the rest", () => {
+    expect(first("gráfica")).toBe("BarChart");
+    expect(first("tabla")).toBe("Table");
+    expect(first("pendientes")).toBe("TaskList");
+  });
   it("returns nothing for words that match nothing", () => {
     expect(search(sheets, "zzzzqqq")).toEqual([]);
   });
