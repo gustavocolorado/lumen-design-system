@@ -2,6 +2,14 @@
 
 Decisions about color in Lux that depart from `brand/brand.md` or add to the palette. Each one says what changed, why, and how it meets WCAG 2.2 AA. Contrast values come from [contrast.md](contrast.md).
 
+## Advice: teal instead of purple
+
+- **Was:** a `purple` scale (`#EBE0FF` to `#221A3A`) used only by the `advice` status. It came with the kit.
+- **Now:** a `teal` scale made from the brand teal `#009497`, mixed with white for the light steps and with black for the dark ones: 100 `#D1ECEC`, 400 `#6BC1C3`, 500 `#009497`, 700 `#005153`, 900 `#002424`. The purple scale is removed.
+- **Why:** purple is not one of the brand families, and after retiring the purple AI light gradient a purple suggestion could still read as AI.
+- **Trade-off:** teal sits close to the info blue (19 degrees of hue), and in dark its surface is close to success. Both states are always told apart by their icon and words, not by color alone.
+- **Contrast:** text 7.35:1 on its surface and 9.12:1 on white in light, 7.86:1 on its surface in dark; the border 3.70:1 on white. All pairs are in `tokens/contrast-pairs.json`.
+
 ## Retired: the purple AI light gradient
 
 - **Was:** `#5353FA` → `#E122F6` (`brand.aiLightStart` / `brand.aiLightEnd`), with `#8618F1` (`brand.aiLightFlat`) for small sizes. `brand/brand.md` assigned it to "anything the AI does for the user".

@@ -48,8 +48,13 @@
     },
     {
       "fg": "fg.advice",
-      "bg": ["bg.advice", "bg.surface"],
+      "bg": ["bg.advice", "bg.surface", "glass-light.advice"],
       "level": "text"
+    },
+    {
+      "fg": "border.advice",
+      "bg": ["bg.surface"],
+      "level": "ui"
     },
     {
       "fg": "nav.fg",
