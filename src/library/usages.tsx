@@ -3,7 +3,7 @@
  * has today; the rest are examples of where it would go. Amounts, names and copy follow the product's.
  */
 import type { ReactNode } from "react";
-import { Maximize2, MoreHorizontal, Plus, RotateCcw, Wallet } from "lucide-react";
+import { FileText, Maximize2, MoreHorizontal, Plus, RotateCcw, Upload, Wallet } from "lucide-react";
 import { Button, ButtonLink, Checkbox, CurrencyInput, Halo, IconButton, Input, ProgressBar, Radio, Select, Tag, Toggle } from "../components/atoms";
 import { Count } from "../components/atoms/Count";
 import { Alert, CheckboxField, Field, ProgressMeter, RadioCard, RadioCardGroup, RadioField, SectionCard, SegmentedControl, StatCard, SummaryList, Switch, Tabs, ToastMessage, MultiSelect } from "../components/molecules";
@@ -43,6 +43,7 @@ const written: Record<string, Usage[]> = {
   Button: [
     {
       kind: "alone", title: "Alone",
+      product: "Home, page header",
       note: "The one main action of a view. One primary per view.",
       node: (
         <div className="lib__row lib__row--center">
@@ -52,6 +53,7 @@ const written: Record<string, Usage[]> = {
     },
     {
       kind: "group", title: "Main and secondary",
+      product: "Home, page header",
       note: "At the top of a page: the secondary goes first, the primary last.",
       node: (
         <div className="lib__row lib__row--end">
@@ -62,16 +64,32 @@ const written: Record<string, Usage[]> = {
     },
     {
       kind: "group", title: "Back and forward",
-      note: "At the end of a step, aligned to the right.",
+      product: "Pay invoice, confirm",
+      note: "At the end of a step, aligned to the right. The flow's steps use lg.",
       node: (
         <div className="lib__row lib__row--end">
-          <Button variant="secondary">Regresar</Button>
-          <Button>Pagar $18,336.40</Button>
+          <Button variant="secondary" size="lg">Regresar</Button>
+          <Button size="lg">Pagar $18,336.40</Button>
         </div>
       ),
     },
     {
+      kind: "group", title: "A list of choices",
+      product: "Pay invoice, sample invoices",
+      note: "Ghost and stacked when they weigh the same and none is the main action.",
+      node: (
+        <SectionCard title="O usa una factura de ejemplo">
+          <div className="lib__stack">
+            <Button variant="ghost" iconStart={FileText}>Papelería Lumbre · todo se lee bien</Button>
+            <Button variant="ghost" iconStart={FileText}>Agencia Brújula · un dato mal leído</Button>
+            <Button variant="ghost" iconStart={Upload}>Foto borrosa · no se puede leer</Button>
+          </div>
+        </SectionCard>
+      ),
+    },
+    {
       kind: "moment", title: "After something failed",
+      product: "Pay invoice, a photo too blurry to read",
       note: "Try again, or take another way.",
       node: (
         <div className="lib__row lib__row--end">
@@ -82,6 +100,7 @@ const written: Record<string, Usage[]> = {
     },
     {
       kind: "inside", title: "Inside a card",
+      product: "Home, Saldo disponible",
       note: "Small, secondary and ghost: the card never competes with the page's primary action.",
       node: (
         <StatCard
@@ -100,6 +119,7 @@ const written: Record<string, Usage[]> = {
     },
     {
       kind: "inside", title: "In a card header",
+      product: "Home, Pendientes",
       note: "A ghost link to see everything. It goes somewhere, so it is a ButtonLink.",
       node: (
         <SectionCard title="Pendientes" action={<ButtonLink href="#library">Ver todos</ButtonLink>}>
@@ -109,24 +129,36 @@ const written: Record<string, Usage[]> = {
     },
     {
       kind: "inside", title: "In the corner of Lumen's card",
+      product: "Home, Lumen's card",
       note: "The card brings its own action: you only give it the label.",
       node: <AILightCard insights={insights} />,
     },
     {
-      kind: "special", title: "With Lumen's work",
-      note: "aiLight confirms everything Lumen did; aiLightSecondary accepts one suggestion.",
+      kind: "special", title: "Accepting one of Lumen's suggestions",
+      product: "Pay invoice, a field Lumen isn't sure about",
+      note: "aiLightSecondary, small, next to the suggestion it accepts.",
+      node: (
+        <div className="lib__row lib__row--center">
+          <Button variant="aiLightSecondary" size="sm">Usar este RFC</Button>
+        </div>
+      ),
+    },
+    {
+      kind: "special", title: "Confirming everything Lumen did",
+      proposed: true,
+      note: "aiLight, with the orbit that marks Lumen's work. Once per view.",
       node: (
         <div className="lib__row lib__row--center">
           <Halo shape="pill" mode="orbit" glow>
             <Button variant="aiLight">Aplicar 6 sugerencias</Button>
           </Halo>
-          <Button variant="aiLightSecondary" size="sm">Usar este</Button>
         </div>
       ),
     },
     {
       kind: "special", title: "Something that can't be undone",
-      note: "destructive replaces the primary. No screen of the case has one yet.",
+      proposed: true,
+      note: "destructive replaces the primary.",
       node: (
         <div className="lib__row lib__row--end">
           <Button variant="secondary">Cancelar</Button>
@@ -332,7 +364,7 @@ const written: Record<string, Usage[]> = {
     {
       kind: "moment", title: "Something failed: what happened and what to do",
       product: "Pay invoice, a file that isn't an invoice",
-      note: "A button when the action is the only way out.",
+      note: "A button when the action is the only way out. Announced when it appears (live).",
       node: (
         <Alert status="critical" title="Este archivo no es una factura" action={<div className="lib__row lib__row--end"><Button>Subir otro archivo</Button></div>}>
           Parece una cotización. Pídele al proveedor la factura (CFDI) en PDF o XML y súbela aquí.
@@ -342,7 +374,7 @@ const written: Record<string, Usage[]> = {
     {
       kind: "moment", title: "It failed, but trying again may work",
       product: "Pay invoice, a photo too blurry to read",
-      note: "Retrying is secondary: another file is more likely to work.",
+      note: "Retrying is secondary: another file is more likely to work. Announced when it appears (live).",
       node: (
         <Alert
           status="critical"
@@ -356,6 +388,7 @@ const written: Record<string, Usage[]> = {
     {
       kind: "moment", title: "A warning before going on",
       product: "Pay invoice, review",
+      note: "Something is left to check before going on. Announced when it appears (live).",
       node: <Alert status="warning" title="Revisa 2 datos antes de continuar">Selecciónalos en la lista de arriba para ir directo a cada uno.</Alert>,
     },
   ],
@@ -492,8 +525,14 @@ export const shownAtFirst = 4;
  * The uses split into the ones shown at first and the rest. The first of each kind goes in before a second of any, so
  * what is on screen answers as many questions as it can; both halves keep the order of the questions.
  */
-export function splitUses(list: Usage[], max = shownAtFirst): { first: Usage[]; rest: Usage[] } {
+export function splitUses(list: Usage[], max = shownAtFirst, productLeads = false): { first: Usage[]; rest: Usage[] } {
   const opener = new Set(list.filter((u, i) => list.findIndex((o) => o.kind === u.kind) === i));
   const picked = new Set([...opener, ...list.filter((u) => !opener.has(u))].slice(0, max));
-  return { first: list.filter((u) => picked.has(u)), rest: list.filter((u) => !picked.has(u)) };
+  const first = list.filter((u) => picked.has(u));
+  // Same picks; only what a screen has today moves to the front.
+  if (productLeads) first.sort((a, b) => Number(!a.product) - Number(!b.product));
+  return { first, rest: list.filter((u) => !picked.has(u)) };
 }
+
+/** Components whose first uses are mostly proposals, so the product's one leads. */
+export const productLeads = ["Alert"];
