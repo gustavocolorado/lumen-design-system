@@ -1,0 +1,13 @@
+{
+  "$description": "Components published in the Figma Components library. Refresh it after each publish; the library shows this date.",
+  "checkedOn": "2026-12-07",
+  "components": [
+    "AIField", "AILightCard", "AILightChip", "Alert", "Banner", "BarChart", "Button", "Button inverse and AI", "Card",
+    "Checkbox", "CheckboxField", "ConfidenceMarker", "Count", "CurrencyInput", "Field", "FileItem", "FileUpload",
+    "FileViewer", "Halo", "IconBadge", "IconButton", "Input", "LumenSpark", "NavItem", "PageHeader", "ProgressBar",
+    "ProgressMeter", "Radio", "RadioCard", "RadioCardGroup", "RadioField", "ReadingProgress", "ReadingRing",
+    "SectionCard", "Segment", "SegmentedControl", "Select", "SideNav", "Skeleton", "Spinner", "StatCard", "StepMarker",
+    "Stepper", "StoryTimeline", "SummaryList", "SummaryRow", "Switch", "Tab", "Table", "TableRow", "Tabs", "Tag",
+    "TaskList", "Toast", "Toggle", "TopBar", "ValidationSummary"
+  ]
+}

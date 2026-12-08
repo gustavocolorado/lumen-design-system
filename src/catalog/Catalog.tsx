@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Upload, Users, Wallet } from "lucide-react";
 import { AILightChip, Button, ButtonLink, Card, ConfidenceMarker, Count, CurrencyInput, Halo, Icon, IconButton, Input, IconBadge, LumenSpark, Checkbox, Radio, Segment, ProgressBar, Select, Skeleton, Spinner, StepMarker, Tab, Tag, Toggle, ThemeScope, type HaloMode } from "../components/atoms";
-import { AIField, Alert, CheckboxField, Field, FileItem, NavItem, PageHeader, RadioCard, RadioCardGroup, RadioField, SummaryRow, ReadingRing, SectionCard, SegmentedControl, Stepper, StoryTimeline, Switch, ProgressMeter, StatCard, SummaryList, Tabs, useToast, type Beat } from "../components/molecules";
+import { Accordion, AIField, Alert, CheckboxField, Dialog, Field, FileItem, NavItem, PageHeader, RadioCard, RadioCardGroup, RadioField, SummaryRow, ReadingRing, SectionCard, SegmentedControl, Stepper, StoryTimeline, Switch, ProgressMeter, StatCard, SummaryList, Tabs, useToast, type Beat } from "../components/molecules";
 import { Banner, BarChart, AILightCard, FileUpload, FileViewer, ReadingProgress, SideNav, Table, TaskList, ThemeSwitch, TopBar, ValidationSummary, type BarDatum, type Task } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, ReadingSpecimen, type Tone } from "../demos/AILightSpecimens";
 import { formatMoney } from "../lib/format";
@@ -9,6 +9,7 @@ import tokens from "../../tokens/tokens.json";
 import { interactionGroups, statusLabel } from "./interactionRules";
 import { ForcedState } from "./ForcedState";
 import { SpecGroup, SpecTable, type SpecRow } from "./SpecTable";
+import { ComponentLibrary } from "../library/ComponentLibrary";
 import "./Catalog.css";
 
 /** Typography rows come from tokens/tokens.json, so the numbers here never drift from the source. */
@@ -283,13 +284,13 @@ function Level({ id, title, intro, children }: { id: string; title: string; intr
   );
 }
 
-const levelIds = ["foundations", "atoms", "molecules", "organisms", "ai-light"] as const;
+const levelIds = ["library", "foundations", "atoms", "molecules", "organisms", "ai-light"] as const;
 type LevelId = (typeof levelIds)[number];
 
-/** The level named in the hash, or Foundations. Plain anchors only: the app's own #/ routes are ignored here. */
+/** The view named in the hash, or the library. Plain anchors only: the app's own #/ routes are ignored here. */
 function levelFromHash(): LevelId {
   const h = window.location.hash.slice(1);
-  return (levelIds as readonly string[]).includes(h) ? (h as LevelId) : "foundations";
+  return (levelIds as readonly string[]).includes(h) ? (h as LevelId) : "library";
 }
 
 const spendMonths: BarDatum[] = [
@@ -354,6 +355,18 @@ function storyBeats(active: 1 | 2 | 3): Beat[] {
   return base.map((b, i) => ({ ...b, state: i + 1 < active ? "done" : i + 1 === active ? "active" : "upcoming" }));
 }
 
+function DialogDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>Abrir ventana</Button>
+      <Dialog open={open} title="Resumen del pago" onClose={() => setOpen(false)}>
+        <p>Pagas $18,336.40 a Transportes Cerro Alto el 05 nov 2026.</p>
+      </Dialog>
+    </>
+  );
+}
+
 export function Catalog() {
   const toast = useToast();
   const [current, setCurrent] = useState<LevelId>(levelFromHash);
@@ -377,15 +390,16 @@ export function Catalog() {
       <header className="catalog__header">
         <h1 className="catalog__title">Lux components</h1>
         <p className="catalog__lede">
-          Organized with atomic design: atoms combine into molecules, molecules into organisms. Every piece reads semantic tokens only.{" "}
+          Search the library, or browse by atomic design level: atoms combine into molecules, molecules into organisms. Every piece reads semantic tokens only.{" "}
           <strong>New</strong> marks components the invoice flow asked for.
         </p>
         <ThemeSwitch className="page-theme" locale="en" />
         <div className="catalog__toc">
           <Tabs
             width="hug"
-            label="Levels"
+            label="Views"
             items={[
+              { id: "library", label: "Library" },
               { id: "foundations", label: "Foundations" },
               { id: "atoms", label: "Atoms" },
               { id: "molecules", label: "Molecules" },
@@ -399,6 +413,8 @@ export function Catalog() {
           />
         </div>
       </header>
+
+      {current === "library" && <ComponentLibrary />}
 
       <Level id="foundations" title="Foundations" intro="The raw decisions every atom reads: sizes come from tokens, never from pixel values.">
         <Specimen title="Typography" note="Two families and one scale. Headings and amounts use DM Sans; the product interface uses Inter; code uses JetBrains Mono. Every style is a token, so a size never appears as a loose number.">
@@ -1330,6 +1346,24 @@ export function Catalog() {
               { name: "Critical", code: 'status="critical"', preview: <Button variant="secondary" size="sm" onClick={() => toast({ message: "No pudimos enviar el pago. Inténtalo de nuevo.", status: "critical" })}>Mostrar</Button>, description: "Something failed. Say what to do." },
               { name: "With action", code: "action", preview: <Button variant="secondary" size="sm" onClick={() => toast({ message: "Pago programado.", status: "success", action: { label: "Deshacer", onClick: () => {} } })}>Mostrar</Button>, description: "One action, such as undoing what just happened." },
             ]}
+          />
+        </Specimen>
+        <Specimen title="Accordion" isNew note="Sections that open and close one by one, for long information that most people skip. Several can be open at once.">
+          <SpecTable
+            wide
+            title="States"
+            nameHeader="State"
+            rows={[
+              { name: "Closed and open", code: "items", preview: <div className="spec-table__narrow"><Accordion items={[{ id: "a", title: "Datos fiscales", content: "RFC TCA210405XX0. Régimen general." }, { id: "b", title: "Cuentas bancarias", content: "Cuenta Lumen •• 4417." }]} /></div>, description: "A plus opens a section and becomes a minus. A hairline separates sections." },
+              { name: "Focus", preview: <div className="spec-table__narrow"><ForcedState state="focus" target=".accordion__summary"><Accordion items={[{ id: "a", title: "Datos fiscales", content: "RFC TCA210405XX0." }]} /></ForcedState></div>, description: "A 2 px ring around the title. Enter and Space open it." },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="Dialog" isNew note="A window over the page for something that is looked at and closed. Escape, the close button and a click outside close it, and focus goes back to what opened it. For a record's detail or a form, Lux uses a side sheet.">
+          <SpecTable
+            title="Open"
+            nameHeader="Part"
+            rows={[{ name: "Dialog", code: "open", preview: <DialogDemo />, description: "A title, a close button and a body that scrolls. It takes the whole screen on a phone." }]}
           />
         </Specimen>
         <Specimen title="RadioCard" isNew note="One option that needs more than a label, as a card. Use it inside a RadioCardGroup, which names the choice.">

@@ -3,6 +3,7 @@
 .catalog__lede { max-width: 800px; margin: var(--space-3) 0 var(--space-4); font: var(--font-body-lg); color: var(--color-fg-medium-emphasis); }
 .catalog__toc { margin-top: var(--space-4); }
 /* Only the level in the hash is shown. */
+.catalog[data-level="library"] .level,
 .catalog[data-level="foundations"] .level:not(#foundations),
 .catalog[data-level="atoms"] .level:not(#atoms),
 .catalog[data-level="molecules"] .level:not(#molecules),
