@@ -5,7 +5,7 @@ import { Accordion, Dialog, Field, MultiSelect, SegmentedControl, type Accordion
 import { cx } from "../lib/cx";
 import { coverage, kinds, type Kind } from "./coverage";
 import { previews, type Preview } from "./previews";
-import { splitUses, usages } from "./usages";
+import { productLeads, shownAtFirst, splitUses, usages } from "./usages";
 import { figmaCheckedOn, platforms, platformsOf, webComponents, type Platform } from "./availability";
 import { search, type Match } from "./search";
 import { purposes, sheets, type Prop, type Purpose, type Sheet } from "./sheets";
@@ -23,7 +23,7 @@ type Layout = "list" | "grid";
 function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layout; onLayout: (layout: Layout) => void; onSee: (name: string) => void }) {
   const level = webComponents.get(sheet.name);
   const uses = usages[sheet.name];
-  const { first, rest } = splitUses(uses);
+  const { first, rest } = splitUses(uses, shownAtFirst, productLeads.includes(sheet.name));
   const [all, setAll] = useState(false);
   // The rest comes after what is already on screen, so asking for more never moves what was being read.
   const shown = all ? [...first, ...rest] : first;

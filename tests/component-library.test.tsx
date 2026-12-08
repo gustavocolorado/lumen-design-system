@@ -9,7 +9,7 @@ import { coverage, kinds, type Kind } from "../src/library/coverage";
 import { previews } from "../src/library/previews";
 import { search } from "../src/library/search";
 import { internal, sheets } from "../src/library/sheets";
-import { shownAtFirst, splitUses, usages } from "../src/library/usages";
+import { productLeads, shownAtFirst, splitUses, usages } from "../src/library/usages";
 
 afterEach(cleanup);
 
@@ -242,6 +242,14 @@ describe("ComponentLibrary", () => {
       const kindsInList = new Set(list.map((u) => u.kind)).size;
       expect(new Set(first.map((u) => u.kind)).size).toBe(Math.min(shownAtFirst, kindsInList));
     }
+  });
+  it("lets the product's use lead where most of the first ones are proposals", () => {
+    for (const name of productLeads) {
+      expect(splitUses(usages[name], shownAtFirst, true).first[0].product).toBeTruthy();
+    }
+  });
+  it("says of every Button use whether a screen has it", () => {
+    for (const use of usages.Button) expect(Boolean(use.product) !== Boolean(use.proposed), use.title).toBe(true);
   });
   it("opens a dialog with the uses and the long information closed", () => {
     render(<ComponentLibrary />);

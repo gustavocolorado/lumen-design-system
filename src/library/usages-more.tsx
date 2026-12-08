@@ -36,7 +36,7 @@ const dialogPicture = (title: string, body: string, actions?: ReactNode) => (
 );
 
 export const addedUsages: Record<string, Usage[]> = {
-  Button: [use("moment", "While it works", "A spinner replaces the label and the button keeps its width, so nothing jumps.", row(<Button key="a" loading>Pagar $18,336.40</Button>))],
+  Button: [use("moment", "While it works", "A spinner replaces the label and the button keeps its width, so nothing jumps.", row(<Button key="a" loading>Pagar $18,336.40</Button>), proposal)],
   IconButton: [
     use("alone", "One action in a corner", "Closing is understood by its icon alone.", end(<IconButton key="a" icon={X} label="Cerrar" size="md" />), { product: "Alerts and toasts" }),
     use("group", "A small toolbar", "Related secondary actions, together.", end(<IconButton key="a" icon={Download} label="Descargar" size="md" />, <IconButton key="b" icon={Maximize2} label="Ampliar" size="md" />, <IconButton key="c" icon={MoreHorizontal} label="Más opciones" size="md" />)),

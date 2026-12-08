@@ -8,9 +8,9 @@ Change a row to `Reviewed` when its uses are approved. A test fails if a compone
 
 | Component | Uses | Notes |
 |---|---|---|
-| Button | Pending | Proposed adjustments not decided yet. |
+| Button | Reviewed |  |
 | Tag | Reviewed |  |
-| Alert | Pending | Adjustments applied; waiting for the design lead's OK. |
+| Alert | Reviewed |  |
 | Field | Pending |  |
 | Card | Pending |  |
 | Icon | Pending |  |
