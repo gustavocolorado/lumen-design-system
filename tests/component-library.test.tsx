@@ -198,7 +198,7 @@ describe("ComponentLibrary", () => {
     const dialog = screen.getByRole("dialog", { name: "Icon" });
     expect(dialog.textContent).not.toContain("In the product:");
   });
-  it("shows six uses at most, and the rest on request", () => {
+  it("shows four uses at most, and the rest on request", () => {
     render(<ComponentLibrary />);
     open("Button");
     const dialog = screen.getByRole("dialog", { name: "Button" });
@@ -213,18 +213,19 @@ describe("ComponentLibrary", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "Show fewer", hidden: true }));
     expect(items()).toEqual(before);
   });
-  it("keeps one of every kind among the first ones", () => {
+  it("puts different kinds among the first ones before repeating any", () => {
     for (const list of Object.values(usages)) {
       const { first, rest } = splitUses(list);
       expect(first.length + rest.length).toBe(list.length);
-      expect(new Set(first.map((u) => u.kind))).toEqual(new Set(list.map((u) => u.kind)));
+      const kindsInList = new Set(list.map((u) => u.kind)).size;
+      expect(new Set(first.map((u) => u.kind)).size).toBe(Math.min(shownAtFirst, kindsInList));
     }
   });
   it("opens a dialog with the uses and the long information closed", () => {
     render(<ComponentLibrary />);
     open("Alert");
     const dialog = screen.getByRole("dialog", { name: "Alert" });
-    expect(dialog.textContent).toContain("In the product: Pay invoice, review");
+    expect(dialog.textContent).toContain("In the product: Pay invoice, a file that can't be read");
     expect(document.activeElement?.getAttribute("aria-label")).toBe("Close");
     expect([...dialog.querySelectorAll("details")].every((d) => !d.open)).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "Close" }));

@@ -460,11 +460,11 @@ export const usages: Record<string, Usage[]> = Object.fromEntries(
 );
 
 /** How many uses a component shows before the rest are asked for. */
-export const shownAtFirst = 6;
+export const shownAtFirst = 4;
 
 /**
  * The uses split into the ones shown at first and the rest. The first of each kind goes in before a second of any, so
- * what is on screen still answers every question; both halves keep the order of the questions.
+ * what is on screen answers as many questions as it can; both halves keep the order of the questions.
  */
 export function splitUses(list: Usage[], max = shownAtFirst): { first: Usage[]; rest: Usage[] } {
   const opener = new Set(list.filter((u, i) => list.findIndex((o) => o.kind === u.kind) === i));
