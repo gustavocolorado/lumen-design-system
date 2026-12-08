@@ -1,5 +1,41 @@
-/* The project bar's height, so the product sidebar can fill the rest of the window. */
-:root { --dev-bar-height: 49px; }
+/* The project bar's height, so screens can fill the rest of the window. Only phones have the bar. */
+:root { --dev-bar-height: 0px; }
+@media (max-width: 720px) { :root { --dev-bar-height: 49px; } }
+.site--embedded { --dev-bar-height: 0px; }
+
+/* The project menu beside the screen; on phones, above it. */
+.site { display: flex; align-items: flex-start; }
+.site__content { position: relative; flex: 1; min-width: 0; }
+@media (max-width: 720px) { .site { display: block; } }
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: calc(var(--space-24) * 2 + var(--space-8));
+  height: 100vh;
+  padding: var(--space-4) var(--space-3);
+  overflow: hidden auto;
+  background: var(--color-nav-bg);
+  color: var(--color-nav-fg);
+  box-shadow: inset -1px 0 0 var(--color-border-subtle);
+  transition: width var(--motion-duration-normal) var(--motion-easing-standard);
+}
+.site-nav--collapsed { width: var(--space-16); }
+.site-nav:focus { outline: none; }
+/* Less room: open, it takes the rail's space only and lies over the screen. */
+@media (max-width: 1099px) {
+  .site-nav:not(.site-nav--collapsed) { margin-right: calc(var(--space-16) - var(--space-24) * 2 - var(--space-8)); box-shadow: var(--shadow-overlay); }
+}
+.site-nav__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.site-nav__title { padding-left: var(--space-3); font: var(--font-label-md); }
+.site-nav__pages { display: flex; flex-direction: column; gap: var(--space-1); }
+.site-nav__section { display: flex; flex-direction: column; gap: var(--space-1); margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-border-subtle); }
+.site-nav__section-title { margin: 0; padding: 0 var(--space-3) var(--space-1); font: var(--font-label-sm); color: var(--color-nav-fg-low); white-space: nowrap; }
 .dev-bar {
   height: var(--dev-bar-height);
   box-sizing: border-box;
