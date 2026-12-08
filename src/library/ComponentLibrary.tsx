@@ -1,8 +1,9 @@
-import { useRef, useState, type RefObject } from "react";
+import { useState, type ReactNode } from "react";
 import { Button, Card, Input, Select, Tag } from "../components/atoms";
-import { Field } from "../components/molecules";
+import { Dialog, Field } from "../components/molecules";
 import { cx } from "../lib/cx";
 import { previews } from "./previews";
+import { usages } from "./usages";
 import { figmaCheckedOn, platforms, platformsOf, webComponents, type Platform } from "./availability";
 import { named, search, type Match } from "./search";
 import { pending, purposes, sheets, type Prop, type Purpose, type Sheet } from "./sheets";
@@ -16,114 +17,126 @@ const usedPurposes = (Object.keys(purposes) as Purpose[]).filter((p) => sheets.s
 
 const values = (p: Prop) => (p.options ? p.options.join(" · ") : { boolean: "true · false", text: "text", content: "content", event: "function" }[p.kind as Exclude<Prop["kind"], "options">]);
 
-function Details({ sheet, onSee, ref }: { sheet: Sheet; onSee: (name: string) => void; ref: RefObject<HTMLDetailsElement | null> }) {
-  const level = webComponents.get(sheet.name);
+function Fold({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <details ref={ref} className="lib__details">
-      <summary>
-        Details<span className="visually-hidden">: {sheet.name}</span>
-      </summary>
-      <div className="lib__sheet">
-        <p className="lib__summary">{sheet.summary}</p>
-        <ul className="lib__tags" aria-label="Purpose">
-          {sheet.purposes.map((p) => (
-            <li key={p}>
-              <Tag>{purposes[p]}</Tag>
-            </li>
-          ))}
-        </ul>
-        <p className="lib__meta">Available in: {platformsOf(sheet.name).map((p) => platforms[p]).join(", ")}</p>
-        <div>
-          <h3 className="lib__h3">Use it when</h3>
-          <p>{sheet.useWhen}</p>
-        </div>
-        <div>
-          <h3 className="lib__h3">Use something else when</h3>
-          <ul>
-            {sheet.avoid.map((a) => (
-              <li key={a.when}>
-                {a.when}: <strong>{a.use}</strong>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h3 className="lib__h3">Often confused with</h3>
-          <ul>
-            {sheet.confusedWith.map((c) => (
-              <li key={c.name}>
-                {sheets.some((s) => s.name === c.name) ? (
-                  <button type="button" className="lib__link" onClick={() => onSee(c.name)}>
-                    {c.name}
-                  </button>
-                ) : (
-                  <strong>{c.name}</strong>
-                )}
-                . {c.difference}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h3 className="lib__h3">Properties</h3>
-          <dl className="lib__props">
-            {sheet.props.map((p) => (
-              <div key={p.name}>
-                <dt>
-                  <code>{p.name}</code>
-                  {p.figma && <span className="lib__meta">Figma: {p.figma}</span>}
-                </dt>
-                <dd>
-                  {p.about}
-                  <span className="lib__meta">
-                    {values(p)}
-                    {p.default && ` · default ${p.default}`}
-                  </span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <div>
-          <h3 className="lib__h3">Also called</h3>
-          <p>{sheet.aliases.join(", ")}</p>
-        </div>
-        {sheet.figmaNote && (
-          <div>
-            <h3 className="lib__h3">Web and Figma differ</h3>
-            <p>{sheet.figmaNote}</p>
-          </div>
-        )}
-        {level && (
-          <p>
-            Level: {level.slice(0, -1)}. <a href={`#${level}`}>See every state in {level}</a>
-          </p>
-        )}
-      </div>
+    <details className="lib__fold">
+      <summary>{title}</summary>
+      <div className="lib__fold-body">{children}</div>
     </details>
   );
 }
 
-function Result({ match, onSee }: { match: Match; onSee: (name: string) => void }) {
+/** Everything about one component: first the context, then the long information, each part closed until asked for. */
+function Entry({ sheet, onSee }: { sheet: Sheet; onSee: (name: string) => void }) {
+  const level = webComponents.get(sheet.name);
+  return (
+    <div className="lib__sheet">
+      <p className="lib__summary">{sheet.summary}</p>
+      <ul className="lib__tags" aria-label="Purpose">
+        {sheet.purposes.map((p) => (
+          <li key={p}>
+            <Tag>{purposes[p]}</Tag>
+          </li>
+        ))}
+      </ul>
+      <p className="lib__meta">
+        Available in: {platformsOf(sheet.name).map((p) => platforms[p]).join(", ")}
+        {level && ` · Level: ${level.slice(0, -1)}`}
+      </p>
+
+      <h3 className="lib__h3">In context</h3>
+      <ul className="lib__usages">
+        {usages[sheet.name].map((u) => (
+          <li key={u.title}>
+            <p className="lib__usage-title">{u.title}</p>
+            <p className="lib__meta">{u.product ? `In the product: ${u.product}` : "Example: not on a screen yet"}</p>
+            {/* A picture of the use: not announced and not operable. The two lines above describe it. */}
+            <div className="lib__stage lib__stage--usage" aria-hidden="true" inert>
+              <div className="lib__use">{u.node}</div>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <Fold title="When to use it">
+        <p>{sheet.useWhen}</p>
+        <p className="lib__meta">Use something else when:</p>
+        <ul>
+          {sheet.avoid.map((a) => (
+            <li key={a.when}>
+              {a.when}: <strong>{a.use}</strong>
+            </li>
+          ))}
+        </ul>
+      </Fold>
+      <Fold title="Often confused with">
+        <ul>
+          {sheet.confusedWith.map((c) => (
+            <li key={c.name}>
+              {sheets.some((s) => s.name === c.name) ? (
+                <button type="button" className="lib__link" onClick={() => onSee(c.name)}>
+                  {c.name}
+                </button>
+              ) : (
+                <strong>{c.name}</strong>
+              )}
+              . {c.difference}
+            </li>
+          ))}
+        </ul>
+      </Fold>
+      <Fold title="Properties">
+        <dl className="lib__props">
+          {sheet.props.map((p) => (
+            <div key={p.name}>
+              <dt>
+                <code>{p.name}</code>
+                {p.figma && <span className="lib__meta">Figma: {p.figma}</span>}
+              </dt>
+              <dd>
+                {p.about}
+                <span className="lib__meta">
+                  {values(p)}
+                  {p.default && ` · default ${p.default}`}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Fold>
+      <Fold title="Also called">
+        <p>{sheet.aliases.join(", ")}</p>
+      </Fold>
+      {sheet.figmaNote && (
+        <Fold title="Web and Figma differ">
+          <p>{sheet.figmaNote}</p>
+        </Fold>
+      )}
+      {level && (
+        <p>
+          <a href={`#${level}`}>See every state in {level}</a>
+        </p>
+      )}
+    </div>
+  );
+}
+
+function Result({ match, onOpen }: { match: Match; onOpen: (name: string) => void }) {
   const { sheet } = match;
   const preview = previews[sheet.name];
-  const details = useRef<HTMLDetailsElement>(null);
-  // A shortcut for the pointer, so the preview closes what it opened. The keyboard uses Details.
-  const toggle = () => {
-    if (details.current) details.current.open = !details.current.open;
-  };
   return (
     <li>
       <Card as="article" className="lib__card" aria-label={sheet.name}>
         {/* A picture of the component: not announced and not operable. The name below says what it is. */}
-        <div className="lib__toggle" onClick={toggle}>
-          <div className="lib__stage" aria-hidden="true" inert>
-            <div className={cx("lib__preview", preview.wide && "lib__preview--wide")}>{preview.node}</div>
-          </div>
+        <div className="lib__stage" aria-hidden="true" inert>
+          <div className={cx("lib__preview", preview.wide && "lib__preview--wide")}>{preview.node}</div>
         </div>
-        <h2 className="lib__name">{sheet.name}</h2>
+        <h2 className="lib__name">
+          <button type="button" className="lib__open" aria-haspopup="dialog" onClick={() => onOpen(sheet.name)}>
+            {sheet.name}
+          </button>
+        </h2>
         {match.reason && <p className="lib__reason">{match.reason}</p>}
-        <Details ref={details} sheet={sheet} onSee={onSee} />
       </Card>
     </li>
   );
@@ -134,6 +147,8 @@ export function ComponentLibrary() {
   const [query, setQuery] = useState("");
   const [purpose, setPurpose] = useState<Purpose | "all">("all");
   const [platform, setPlatform] = useState<Platform | "all">("all");
+  const [opened, setOpened] = useState<string | null>(null);
+  const entry = sheets.find((s) => s.name === opened);
 
   const allowed = sheets.filter((s) => (purpose === "all" || s.purposes.includes(purpose)) && (platform === "all" || platformsOf(s.name).includes(platform)));
   const found = search(allowed, query);
@@ -142,13 +157,12 @@ export function ComponentLibrary() {
   const filtered = purpose !== "all" || platform !== "all";
   const undocumented = named(pending, asked);
 
-  const see = (name: string) => {
+  const searchFor = (text: string) => {
     setPurpose("all");
     setPlatform("all");
-    setQuery(name);
+    setQuery(text);
     document.getElementById("library-search")?.focus();
   };
-  const clear = () => see("");
 
   const summary = !found.length
     ? `Nothing matches${asked ? ` “${asked}”` : ""}${filtered ? " with these filters" : ""}. Try what you need to do, such as “avisar que algo falló”.`
@@ -193,12 +207,12 @@ export function ComponentLibrary() {
       <div className="lib__examples">
         <span className="lib__meta">Try:</span>
         {examples.map((e) => (
-          <Button key={e} variant="ghost" size="sm" onClick={() => see(e)}>
+          <Button key={e} variant="ghost" size="sm" onClick={() => searchFor(e)}>
             {e}
           </Button>
         ))}
         {(asked || filtered) && (
-          <Button variant="secondary" size="sm" onClick={clear}>
+          <Button variant="secondary" size="sm" onClick={() => searchFor("")}>
             Clear all
           </Button>
         )}
@@ -221,10 +235,14 @@ export function ComponentLibrary() {
       )}
       <ul className="lib__results">
         {found.map((m) => (
-          <Result key={m.sheet.name} match={m} onSee={see} />
+          <Result key={m.sheet.name} match={m} onOpen={setOpened} />
         ))}
       </ul>
       <p className="lib__meta">Web and iOS availability are read from the repository. Figma was last checked on {checkedOn}.</p>
+      <Dialog open={!!entry} title={entry?.name ?? ""} closeLabel="Close" onClose={() => setOpened(null)}>
+        {/* Keyed, so moving to another component starts with everything closed. */}
+        {entry && <Entry key={entry.name} sheet={entry} onSee={setOpened} />}
+      </Dialog>
     </section>
   );
 }

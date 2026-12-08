@@ -1,11 +1,12 @@
 // The library: sheets stay in step with the code, and people find components by their own words.
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { platformsOf, webComponents } from "../src/library/availability";
 import { ComponentLibrary } from "../src/library/ComponentLibrary";
 import { previews } from "../src/library/previews";
 import { search } from "../src/library/search";
 import { pending, sheets } from "../src/library/sheets";
+import { usages } from "../src/library/usages";
 
 afterEach(cleanup);
 
@@ -19,8 +20,11 @@ describe("component sheets", () => {
   it("every sheet with a web component is also in Figma", () => {
     expect(sheets.filter((s) => !platformsOf(s.name).includes("figma")).map((s) => s.name)).toEqual([]);
   });
-  it("every sheet has a preview", () => {
-    expect(Object.keys(previews).sort()).toEqual(sheets.map((s) => s.name).sort());
+  it("every sheet has a preview and at least one use in context", () => {
+    const names = sheets.map((s) => s.name).sort();
+    expect(Object.keys(previews).sort()).toEqual(names);
+    expect(Object.keys(usages).sort()).toEqual(names);
+    expect(Object.values(usages).every((list) => list.length > 0)).toBe(true);
   });
   it("reads iOS availability from the native files", () => {
     expect(platformsOf("Tag")).toEqual(["web", "figma", "ios"]);
@@ -75,30 +79,34 @@ describe("ComponentLibrary", () => {
     expect(names()).toEqual([]);
     expect(screen.getByRole("status").textContent).toContain("Nothing matches");
   });
-  it("shows a preview and the name, and keeps the rest closed", () => {
+  const open = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+
+  it("shows only a preview and the name until a card is opened", () => {
     render(<ComponentLibrary />);
     const card = screen.getByRole("article", { name: "Switch" });
     expect(card.querySelector("[inert]")?.getAttribute("aria-hidden")).toBe("true");
-    expect(card.querySelector("details")?.open).toBe(false);
+    expect(screen.queryByRole("dialog")).toBeNull();
     expect(screen.queryAllByRole("switch")).toEqual([]);
   });
-  it("a click on the preview of an open card closes it again", () => {
+  it("opens a dialog with the uses and the long information closed", () => {
     render(<ComponentLibrary />);
-    const card = screen.getByRole("article", { name: "Tag" });
-    const details = card.querySelector("details")!;
-    details.open = true;
-    fireEvent.click(card.querySelector(".lib__toggle")!);
-    expect(details.open).toBe(false);
+    open("Alert");
+    const dialog = screen.getByRole("dialog", { name: "Alert" });
+    expect(dialog.textContent).toContain("In the product: Pay invoice, review");
+    expect([...dialog.querySelectorAll("details")].every((d) => !d.open)).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
   it("points at a component that has no sheet yet", () => {
     render(<ComponentLibrary />);
     type("button");
     expect(screen.getByRole("link", { name: "Button (see it in atoms)" }).getAttribute("href")).toBe("#atoms");
   });
-  it("jumps to a component it is confused with", () => {
+  it("moves to a component it is confused with, without leaving the dialog", () => {
     render(<ComponentLibrary />);
-    type("toast");
-    fireEvent.click(screen.getAllByRole("button", { name: "Alert" })[0]);
-    expect(names()[0]).toBe("Alert");
+    open("Toast");
+    // jsdom has no inert background, so look inside the dialog.
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Alert", hidden: true }));
+    expect(screen.getByRole("dialog", { name: "Alert" })).toBeTruthy();
   });
 });

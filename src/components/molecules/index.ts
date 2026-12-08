@@ -1,4 +1,5 @@
 export { AIField } from "./AIField";
+export { Dialog } from "./Dialog";
 export { Alert, type AlertStatus } from "./Alert";
 export { Field, type ControlProps, type FieldStatus } from "./Field";
 export { FileItem, type FileStatus } from "./FileItem";

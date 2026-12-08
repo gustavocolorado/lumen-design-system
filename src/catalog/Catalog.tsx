@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Upload, Users, Wallet } from "lucide-react";
 import { AILightChip, Button, ButtonLink, Card, ConfidenceMarker, Count, CurrencyInput, Halo, Icon, IconButton, Input, IconBadge, LumenSpark, Checkbox, Radio, Segment, ProgressBar, Select, Skeleton, Spinner, StepMarker, Tab, Tag, Toggle, ThemeScope, type HaloMode } from "../components/atoms";
-import { AIField, Alert, CheckboxField, Field, FileItem, NavItem, PageHeader, RadioCard, RadioCardGroup, RadioField, SummaryRow, ReadingRing, SectionCard, SegmentedControl, Stepper, StoryTimeline, Switch, ProgressMeter, StatCard, SummaryList, Tabs, useToast, type Beat } from "../components/molecules";
+import { AIField, Alert, CheckboxField, Dialog, Field, FileItem, NavItem, PageHeader, RadioCard, RadioCardGroup, RadioField, SummaryRow, ReadingRing, SectionCard, SegmentedControl, Stepper, StoryTimeline, Switch, ProgressMeter, StatCard, SummaryList, Tabs, useToast, type Beat } from "../components/molecules";
 import { Banner, BarChart, AILightCard, FileUpload, FileViewer, ReadingProgress, SideNav, Table, TaskList, ThemeSwitch, TopBar, ValidationSummary, type BarDatum, type Task } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, ReadingSpecimen, type Tone } from "../demos/AILightSpecimens";
 import { formatMoney } from "../lib/format";
@@ -353,6 +353,18 @@ function storyBeats(active: 1 | 2 | 3): Beat[] {
     { title: "Confirmas y pagas", actor: "user", actorLabel: "Tú" },
   ];
   return base.map((b, i) => ({ ...b, state: i + 1 < active ? "done" : i + 1 === active ? "active" : "upcoming" }));
+}
+
+function DialogDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>Abrir ventana</Button>
+      <Dialog open={open} title="Resumen del pago" onClose={() => setOpen(false)}>
+        <p>Pagas $18,336.40 a Transportes Cerro Alto el 05 nov 2026.</p>
+      </Dialog>
+    </>
+  );
 }
 
 export function Catalog() {
@@ -1334,6 +1346,13 @@ export function Catalog() {
               { name: "Critical", code: 'status="critical"', preview: <Button variant="secondary" size="sm" onClick={() => toast({ message: "No pudimos enviar el pago. Inténtalo de nuevo.", status: "critical" })}>Mostrar</Button>, description: "Something failed. Say what to do." },
               { name: "With action", code: "action", preview: <Button variant="secondary" size="sm" onClick={() => toast({ message: "Pago programado.", status: "success", action: { label: "Deshacer", onClick: () => {} } })}>Mostrar</Button>, description: "One action, such as undoing what just happened." },
             ]}
+          />
+        </Specimen>
+        <Specimen title="Dialog" isNew note="A window over the page for something that is looked at and closed. Escape, the close button and a click outside close it, and focus goes back to what opened it. For a record's detail or a form, Lux uses a side sheet.">
+          <SpecTable
+            title="Open"
+            nameHeader="Part"
+            rows={[{ name: "Dialog", code: "open", preview: <DialogDemo />, description: "A title, a close button and a body that scrolls. It takes the whole screen on a phone." }]}
           />
         </Specimen>
         <Specimen title="RadioCard" isNew note="One option that needs more than a label, as a card. Use it inside a RadioCardGroup, which names the choice.">

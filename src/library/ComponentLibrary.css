@@ -7,18 +7,11 @@
 .lib__pending a { display: inline-block; min-height: var(--space-6); color: var(--color-fg-link); }
 .lib__results { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--space-24) * 3)), 1fr)); align-items: start; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
 /* The tile: the component on the page color, then its name. The rest waits behind Details. */
-.lib__stage { display: flex; align-items: center; justify-content: center; height: calc(var(--space-24) + var(--space-8)); padding: var(--space-3); overflow: hidden; border-radius: var(--radius-control); background: var(--color-bg-base); }
-/* Open, the preview closes the card again. */
-.lib__toggle { align-self: stretch; border-radius: var(--radius-control); cursor: pointer; }
-.lib__card:has(details[open]) .lib__toggle:hover { outline: 1px solid var(--color-border-hover); }
+.lib__stage { display: flex; align-items: center; justify-content: center; align-self: stretch; height: calc(var(--space-24) + var(--space-8)); padding: var(--space-3); overflow: hidden; border-radius: var(--radius-control); background: var(--color-bg-base); }
 .lib__preview { display: flex; justify-content: center; min-width: 0; max-width: 100%; }
 .lib__preview--wide { flex: none; width: 100%; zoom: 0.75; }
 .lib__preview--wide > * { width: 100%; margin: 0; }
 .lib__figure { font: var(--font-amount-lg); font-variant-numeric: var(--numeric-amount-lg); }
-/* Closed, the whole card opens the details; the summary stays the one control for the keyboard. */
-.lib__details:not([open]) summary::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-card); }
-/* An outline, not a new background, so the text keeps its checked contrast. */
-.lib__card:not(:has(details[open])):hover { outline: 1px solid var(--color-border-hover); }
 .lib__card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); min-width: 0; overflow-wrap: anywhere; }
 .lib__name { margin: 0; font: var(--font-heading-sm); }
 .lib__reason { margin: 0; font: var(--font-label-sm); color: var(--color-fg-link); }
@@ -26,14 +19,34 @@
 .lib__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 .lib__meta { margin: 0; font: var(--font-body-sm); color: var(--color-fg-low-emphasis); }
 
-.lib__details { align-self: stretch; }
-.lib__details summary { display: inline-flex; align-items: center; min-height: var(--space-6); font: var(--font-label-sm); color: var(--color-fg-link); cursor: pointer; }
-.lib__details summary:focus-visible,
-.lib__link:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
-.lib__sheet { display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-3); font: var(--font-body-sm); }
+/* The whole card opens the component; the name is the one control. */
+.lib__card:hover { outline: 1px solid var(--color-border-hover); }
+.lib__open { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.lib__open::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-card); }
+.lib__open:focus-visible { outline: none; }
+.lib__open:focus-visible::after { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+
+.lib__sheet { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); font: var(--font-body-sm); }
 .lib__sheet p, .lib__sheet ul, .lib__sheet dl, .lib__sheet dd { margin: 0; }
 .lib__sheet ul { display: flex; flex-direction: column; gap: var(--space-1); padding-left: var(--space-4); }
-.lib__sheet a { color: var(--color-fg-link); }
+.lib__sheet a { display: inline-flex; align-items: center; min-height: var(--space-6); color: var(--color-fg-link); }
+.lib__sheet .lib__tags { flex-direction: row; padding: 0; }
+.lib__sheet .lib__usages { align-self: stretch; gap: var(--space-4); padding: 0; list-style: none; }
+.lib__usages li { display: flex; flex-direction: column; gap: var(--space-1); }
+.lib__usage-title { font: var(--font-label-md); }
+.lib__stage--usage { height: auto; min-height: var(--space-24); padding: var(--space-4); margin-top: var(--space-1); }
+.lib__use { display: flex; justify-content: center; width: 100%; max-width: calc(var(--space-24) * 4); min-width: 0; }
+.lib__use > * { max-width: 100%; margin: 0; }
+.lib__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%; }
+.lib__row--start { justify-content: flex-start; }
+.lib__stack { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+
+/* Long information waits closed, one part at a time. */
+.lib__fold { align-self: stretch; border-top: 1px solid var(--color-border-subtle); }
+.lib__fold summary { min-height: var(--size-control-md); padding: var(--space-3) 0; font: var(--font-label-md); cursor: pointer; }
+.lib__fold summary:focus-visible,
+.lib__link:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.lib__fold-body { display: flex; flex-direction: column; gap: var(--space-2); padding-bottom: var(--space-3); }
 .lib__h3 { margin: 0 0 var(--space-1); font: var(--font-label-sm); color: var(--color-fg-medium-emphasis); }
 .lib__link { display: inline-flex; align-items: center; min-height: var(--space-6); padding: 0; border: 0; background: none; font: var(--font-label-sm); color: var(--color-fg-link); text-decoration: underline; cursor: pointer; }
 .lib__props { display: flex; flex-direction: column; gap: var(--space-3); }
