@@ -1,10 +1,11 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { SquarePlay } from "lucide-react";
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { ChevronDown, ChevronUp, SquarePlay } from "lucide-react";
 import { Button, Card, IconButton, Input, Select, Tag } from "../components/atoms";
 import { Accordion, Dialog, Field, SegmentedControl, type AccordionItem } from "../components/molecules";
 import { cx } from "../lib/cx";
+import { coverage, kinds, reviewed, type Kind } from "./coverage";
 import { previews, type Preview } from "./previews";
-import { usages } from "./usages";
+import { splitUses, usages } from "./usages";
 import { figmaCheckedOn, platforms, platformsOf, webComponents, type Platform } from "./availability";
 import { search, type Match } from "./search";
 import { purposes, sheets, type Prop, type Purpose, type Sheet } from "./sheets";
@@ -24,6 +25,13 @@ type Layout = "list" | "grid";
 function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layout; onLayout: (layout: Layout) => void; onSee: (name: string) => void }) {
   const level = webComponents.get(sheet.name);
   const uses = usages[sheet.name];
+  const { first, rest } = splitUses(uses);
+  const [all, setAll] = useState(false);
+  // The rest comes after what is already on screen, so asking for more never moves what was being read.
+  const shown = all ? [...first, ...rest] : first;
+  const listId = useId();
+  const { partOf, skipped = {} } = coverage[sheet.name];
+  const notShown = Object.entries(skipped) as [Kind, string][];
   const folds: AccordionItem[] = [
     {
       id: "when",
@@ -86,6 +94,23 @@ function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layou
       ),
     },
     { id: "aliases", title: "Also called", content: <p>{sheet.aliases.join(", ")}</p> },
+    ...(notShown.length
+      ? [
+          {
+            id: "skipped",
+            title: "Ways not shown, and why",
+            content: (
+              <ul>
+                {notShown.map(([kind, why]) => (
+                  <li key={kind}>
+                    <strong>{kinds[kind]}:</strong> {why}
+                  </li>
+                ))}
+              </ul>
+            ),
+          },
+        ]
+      : []),
     ...(sheet.figmaNote ? [{ id: "figma", title: "Web and Figma differ", content: <p>{sheet.figmaNote}</p> }] : []),
   ];
   return (
@@ -105,6 +130,7 @@ function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layou
 
       <div className="lib__context">
         <h3 className="lib__h3">In context</h3>
+        {!reviewed.includes(sheet.name) && <Tag status="warning">Draft</Tag>}
         {/* With one use there is nothing to arrange. */}
         {uses.length > 1 && (
           <SegmentedControl
@@ -120,11 +146,23 @@ function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layou
           />
         )}
       </div>
-      <ul className={cx("lib__usages", layout === "grid" && uses.length > 1 && "lib__usages--grid")}>
-        {uses.map((u) => (
+      {partOf && (
+        <p className="lib__meta">
+          A part of{" "}
+          <button type="button" className="lib__link" onClick={() => onSee(partOf)}>
+            {partOf}
+          </button>
+          : see there how it is used.
+        </p>
+      )}
+      <ul id={listId} className={cx("lib__usages", layout === "grid" && uses.length > 1 && "lib__usages--grid")}>
+        {shown.map((u) => (
           <li key={u.title}>
+            <p className="lib__meta">{kinds[u.kind]}</p>
             <p className="lib__usage-title">{u.title}</p>
-            <p className="lib__meta">{u.note ?? (u.product ? `In the product: ${u.product}` : "Example: not on a screen yet")}</p>
+            {u.note && <p className="lib__meta">{u.note}</p>}
+            {u.product && <p className="lib__meta">In the product: {u.product}</p>}
+            {u.proposed && <p className="lib__meta">Proposal: no screen has it yet</p>}
             {/* A picture of the use: not announced and not operable. The two lines above describe it. */}
             <div className="lib__stage lib__stage--usage" aria-hidden="true" inert>
               <div className="lib__use">{u.node}</div>
@@ -132,6 +170,11 @@ function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layou
           </li>
         ))}
       </ul>
+      {rest.length > 0 && (
+        <Button className="lib__more" variant="ghost" size="sm" iconEnd={all ? ChevronUp : ChevronDown} aria-expanded={all} aria-controls={listId} onClick={() => setAll((v) => !v)}>
+          {all ? "Show fewer" : `Show ${rest.length} more`}
+        </Button>
+      )}
 
       <Accordion className="lib__folds" items={folds} />
       {level && (

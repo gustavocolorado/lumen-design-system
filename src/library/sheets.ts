@@ -76,10 +76,10 @@ export const sheets: Sheet[] = [
   {
     name: "Tag",
     purposes: ["feedback", "display"],
-    summary: "A short label that shows the status of a record.",
+    summary: "A short label for a status, a category or a change.",
     aliases: ["chip", "badge", "etiqueta", "pastilla", "píldora", "pill", "label", "estatus", "estado", "distintivo"],
-    intents: ["mostrar el estado de una factura", "marcar un pago como pagado o rechazado", "show the status of a row", "categorizar un registro"],
-    useWhen: "A record needs its status or category in one or two words.",
+    intents: ["mostrar cuánto subió o bajó una cifra", "mostrar el estado de una factura", "marcar un pago como pagado o rechazado", "show the status of a row", "categorizar un registro"],
+    useWhen: "A record needs its status or category in one or two words, or a figure needs its change against another period.",
     avoid: [{ when: "It has to be pressed", use: "Button" }, { when: "The message explains what happened", use: "Alert" }],
     confusedWith: [{ name: "Count", difference: "Count is an animated number, not a status." }, { name: "ConfidenceMarker", difference: "It says how Lumen got a value, not the status of a record." }],
     props: [

@@ -4,10 +4,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { platformsOf, webComponents } from "../src/library/availability";
 import { ComponentLibrary } from "../src/library/ComponentLibrary";
 import styles from "../src/library/ComponentLibrary.css?raw";
+import { coverage, kinds, type Kind } from "../src/library/coverage";
 import { previews } from "../src/library/previews";
 import { search } from "../src/library/search";
 import { internal, sheets } from "../src/library/sheets";
-import { usages } from "../src/library/usages";
+import { shownAtFirst, splitUses, usages } from "../src/library/usages";
 
 afterEach(cleanup);
 
@@ -40,6 +41,32 @@ describe("component sheets", () => {
     const messages = errors.mock.calls.map((call) => call.join(" "));
     errors.mockRestore();
     expect(messages).toEqual([]);
+  });
+  it("every component answers the five questions about its use, with an example or a reason", () => {
+    const missing: string[] = [];
+    for (const { name } of sheets) {
+      const entry = coverage[name];
+      if (!entry) {
+        missing.push(`${name}: not in coverage.ts`);
+        continue;
+      }
+      if (entry.partOf) {
+        if (!sheets.some((s) => s.name === entry.partOf)) missing.push(`${name}: part of an unknown component`);
+        continue;
+      }
+      for (const kind of Object.keys(kinds) as Kind[]) {
+        const shown = usages[name].some((u) => u.kind === kind);
+        const reason = entry.skipped?.[kind];
+        if (!shown && !reason) missing.push(`${name}: nothing for "${kinds[kind]}"`);
+        if (shown && reason) missing.push(`${name}: "${kinds[kind]}" has an example and a reason not to`);
+      }
+    }
+    expect(missing).toEqual([]);
+    expect(Object.keys(coverage).sort()).toEqual(sheets.map((s) => s.name).sort());
+  });
+  it("no two uses of a component share a title", () => {
+    const repeated = sheets.filter((s) => new Set(usages[s.name].map((u) => u.title)).size !== usages[s.name].length);
+    expect(repeated.map((s) => s.name)).toEqual([]);
   });
   it("reads iOS availability from the native files", () => {
     expect(platformsOf("Tag")).toEqual(["web", "figma", "ios"]);
@@ -151,6 +178,9 @@ describe("ComponentLibrary", () => {
     for (const sheet of sheets) {
       open(sheet.name);
       const dialog = screen.getByRole("dialog", { name: sheet.name });
+      const more = within(dialog).queryByRole("button", { name: /^Show \d+ more$/, hidden: true });
+      if (more) fireEvent.click(more);
+      expect(dialog.querySelectorAll(".lib__use")).toHaveLength(usages[sheet.name].length);
       for (const stage of dialog.querySelectorAll(".lib__use")) {
         for (const el of stage.querySelectorAll("*")) {
           if (/(^|\s)lib__/.test(el.getAttribute("class") ?? "")) continue;
@@ -164,15 +194,38 @@ describe("ComponentLibrary", () => {
   it("shows the ways of using an icon, not the places where it appears", () => {
     render(<ComponentLibrary />);
     open("Icon");
-    expect(usages.Icon.map((u) => u.title)).toEqual(["Alone", "With a label", "In a button", "On a background", "With a status", "Inside a control"]);
+    expect(usages.Icon.map((u) => u.title).sort()).toEqual(["Alone", "In a button", "Inside a control", "On a background", "With a label", "With a status"]);
     const dialog = screen.getByRole("dialog", { name: "Icon" });
     expect(dialog.textContent).not.toContain("In the product:");
+  });
+  it("shows four uses at most, and the rest on request", () => {
+    render(<ComponentLibrary />);
+    open("Button");
+    const dialog = screen.getByRole("dialog", { name: "Button" });
+    const items = () => [...dialog.querySelectorAll(".lib__usage-title")].map((p) => p.textContent);
+    expect(items()).toHaveLength(shownAtFirst);
+    const before = items();
+    const toggle = within(dialog).getByRole("button", { name: `Show ${usages.Button.length - shownAtFirst} more`, hidden: true });
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(toggle);
+    expect(items()).toHaveLength(usages.Button.length);
+    expect(items().slice(0, shownAtFirst)).toEqual(before);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Show fewer", hidden: true }));
+    expect(items()).toEqual(before);
+  });
+  it("puts different kinds among the first ones before repeating any", () => {
+    for (const list of Object.values(usages)) {
+      const { first, rest } = splitUses(list);
+      expect(first.length + rest.length).toBe(list.length);
+      const kindsInList = new Set(list.map((u) => u.kind)).size;
+      expect(new Set(first.map((u) => u.kind)).size).toBe(Math.min(shownAtFirst, kindsInList));
+    }
   });
   it("opens a dialog with the uses and the long information closed", () => {
     render(<ComponentLibrary />);
     open("Alert");
     const dialog = screen.getByRole("dialog", { name: "Alert" });
-    expect(dialog.textContent).toContain("In the product: Pay invoice, review");
+    expect(dialog.textContent).toContain("In the product: Pay invoice, a file that isn't an invoice");
     expect(document.activeElement?.getAttribute("aria-label")).toBe("Close");
     expect([...dialog.querySelectorAll("details")].every((d) => !d.open)).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
@@ -180,7 +233,7 @@ describe("ComponentLibrary", () => {
   });
   it("offers list or grid only when there is more than one use, and keeps the choice", () => {
     render(<ComponentLibrary />);
-    open("Switch");
+    open("Radio");
     expect(screen.queryByRole("radio", { name: "Grid" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     open("Tag");
