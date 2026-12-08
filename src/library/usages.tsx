@@ -3,11 +3,12 @@
  * has today; the rest are examples of where it would go. Amounts, names and copy follow the product's.
  */
 import type { ReactNode } from "react";
-import { Maximize2, MoreHorizontal, RotateCcw } from "lucide-react";
-import { Button, ButtonLink, Checkbox, CurrencyInput, IconButton, Input, ProgressBar, Radio, Select, Tag, Toggle } from "../components/atoms";
+import { Maximize2, MoreHorizontal, Plus, RotateCcw, Wallet } from "lucide-react";
+import { Button, ButtonLink, Checkbox, CurrencyInput, Halo, IconButton, Input, ProgressBar, Radio, Select, Tag, Toggle } from "../components/atoms";
 import { Count } from "../components/atoms/Count";
 import { Alert, CheckboxField, Field, ProgressMeter, RadioCard, RadioCardGroup, RadioField, SectionCard, SegmentedControl, StatCard, SummaryList, Switch, Tabs, ToastMessage } from "../components/molecules";
-import { Banner, BarChart, FileUpload, Table, TaskList, type Task } from "../components/organisms";
+import { AILightCard, Banner, BarChart, FileUpload, Table, TaskList, type Task } from "../components/organisms";
+import { insights } from "./sample-rest";
 import { months, thousands } from "./sample";
 import { moreUsages } from "./usages-rest";
 
@@ -32,24 +33,98 @@ const tasks: Task[] = [
 
 export const usages: Record<string, Usage[]> = {
   ...moreUsages,
+  // How buttons are used: alone, in company, inside cards and with Lumen. Rows align as they do on the screens.
   Button: [
     {
-      title: "The way forward and the way back of a step",
-      product: "Pay invoice, confirm",
+      title: "Alone",
+      note: "The one main action of a view. One primary per view.",
       node: (
-        <div className="lib__row">
+        <div className="lib__row lib__row--center">
+          <Button>Pagar a proveedor</Button>
+        </div>
+      ),
+    },
+    {
+      title: "Main and secondary",
+      note: "At the top of a page: the secondary goes first, the primary last.",
+      node: (
+        <div className="lib__row lib__row--end">
+          <Button variant="secondary" iconStart={Plus}>Nueva tarjeta</Button>
+          <Button>Pagar a proveedor</Button>
+        </div>
+      ),
+    },
+    {
+      title: "Back and forward",
+      note: "At the end of a step, aligned to the right.",
+      node: (
+        <div className="lib__row lib__row--end">
           <Button variant="secondary">Regresar</Button>
           <Button>Pagar $18,336.40</Button>
         </div>
       ),
     },
     {
-      title: "What to do after something failed",
-      product: "Pay invoice, a file that can't be read",
+      title: "After something failed",
+      note: "Try again, or take another way.",
       node: (
-        <div className="lib__row lib__row--start">
+        <div className="lib__row lib__row--end">
           <Button variant="secondary" iconStart={RotateCcw}>Intentar de nuevo</Button>
           <Button>Subir otro archivo</Button>
+        </div>
+      ),
+    },
+    {
+      title: "Inside a card",
+      note: "Small, secondary and ghost: the card never competes with the page's primary action.",
+      node: (
+        <StatCard
+          label="Saldo disponible"
+          value="$485,320.18"
+          meta="Cuenta Lumen •• 4417"
+          insight={{ focus: "top-right" }}
+          actions={
+            <>
+              <Button variant="secondary" size="sm" iconStart={Wallet}>Agregar fondos</Button>
+              <Button variant="ghost" size="sm">Ver movimientos</Button>
+            </>
+          }
+        />
+      ),
+    },
+    {
+      title: "In a card header",
+      note: "A ghost link to see everything. It goes somewhere, so it is a ButtonLink.",
+      node: (
+        <SectionCard title="Pendientes" action={<ButtonLink href="#library">Ver todos</ButtonLink>}>
+          <TaskList tasks={tasks.slice(0, 1)} />
+        </SectionCard>
+      ),
+    },
+    {
+      title: "In the corner of Lumen's card",
+      note: "The card brings its own action: you only give it the label.",
+      node: <AILightCard insights={insights} />,
+    },
+    {
+      title: "With Lumen's work",
+      note: "aiLight confirms everything Lumen did; aiLightSecondary accepts one suggestion.",
+      node: (
+        <div className="lib__row lib__row--center">
+          <Halo shape="pill" mode="orbit" glow>
+            <Button variant="aiLight">Aplicar 6 sugerencias</Button>
+          </Halo>
+          <Button variant="aiLightSecondary" size="sm">Usar este</Button>
+        </div>
+      ),
+    },
+    {
+      title: "Something that can't be undone",
+      note: "destructive replaces the primary. No screen of the case has one yet.",
+      node: (
+        <div className="lib__row lib__row--end">
+          <Button variant="secondary">Cancelar</Button>
+          <Button variant="destructive">Eliminar tarjeta</Button>
         </div>
       ),
     },

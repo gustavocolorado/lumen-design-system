@@ -49,6 +49,9 @@
 .lib__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%; }
 .lib__row--start { justify-content: flex-start; }
 .lib__row--center { justify-content: center; }
+.lib__row--end { justify-content: flex-end; }
+/* Actions that sit at the right on a screen reach the right edge of the stage, so the alignment reads. */
+.lib__use:has(> .lib__row--end) { max-width: none; }
 /* The surface IconBadge expects: on the page color its circle can't be seen. */
 .lib__surface { padding: var(--space-3) var(--space-4); border-radius: var(--radius-card); background: var(--color-bg-surface); }
 /* An icon and its label sit close, as they do in the product. */
