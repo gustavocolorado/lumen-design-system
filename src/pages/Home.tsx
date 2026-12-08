@@ -5,10 +5,10 @@ import { Button, ButtonLink, IconButton, ProgressBar, Select, Sequence, Tag, typ
 import { BarChart, AILightCard, Table, TaskList, type BarDatum, type Insight, type Task } from "../components/organisms";
 import { PageHeader, SectionCard, StatCard, useToast } from "../components/molecules";
 import { formatMoney } from "../lib/format";
-import { AppShell } from "../templates/AppShell";
+import { AppShell, session } from "../templates/AppShell";
 import "./Home.css";
 
-// Content mirrors screens/home.png so the before/after compares the system, not the copy.
+// Content mirrors screens/home-lumen.png so the before/after compares the system, not the copy.
 const lumen = account.funding_sources.find((s) => s.type === "lumen_account")!;
 const credit = account.funding_sources.find((s) => s.type === "credit_line")!;
 const creditLimit = 500000;
@@ -51,10 +51,10 @@ const tasks: Task[] = [
 
 type Txn = { merchant: string; category: string; person: string; date: string; status: string; tone: TagStatus; amount: number };
 const transactions: Txn[] = [
-  { merchant: "Amazon Web Services", category: "Tecnología", person: "Daniel Ruiz", date: "04 nov 2026", status: "Conciliado", tone: "success", amount: 18420 },
-  { merchant: "Aeroméxico", category: "Viajes", person: "Sofía Márquez", date: "04 nov 2026", status: "Sin comprobante", tone: "warning", amount: 7836 },
-  { merchant: "Uber", category: "Transporte", person: "Luis Herrera", date: "03 nov 2026", status: "Conciliado", tone: "success", amount: 312.5 },
-  { merchant: "Office Depot", category: "Papelería", person: "Ana Torres", date: "03 nov 2026", status: "Pendiente", tone: "neutral", amount: 2145.9 },
+  { merchant: "Amazon Web Services", category: "Tecnología", person: "Diego Ríos", date: "04 nov 2026", status: "Conciliado", tone: "success", amount: 18420 },
+  { merchant: "Aeroméxico", category: "Viajes", person: "Sofía Lara", date: "04 nov 2026", status: "Sin comprobante", tone: "warning", amount: 7836 },
+  { merchant: "Rappi", category: "Comidas", person: "Luis Mora", date: "03 nov 2026", status: "Conciliado", tone: "success", amount: 312.5 },
+  { merchant: "Figma", category: "Software", person: "Ana Cruz", date: "03 nov 2026", status: "Pendiente", tone: "neutral", amount: 2145.9 },
 ];
 
 const total12 = months.reduce((sum, m) => sum + m.value, 0);
@@ -104,13 +104,12 @@ function SpendCard({ expanded, onExpand }: { expanded: boolean; onExpand: () => 
 /** Page. Home with real content, assembled only from Lux components on the AppShell template. */
 export function Home() {
   const [chartExpanded, setChartExpanded] = useState(false);
-  const first = account.user.name.split(" ")[0];
   return (
     <AppShell active="inicio">
       <Sequence className="home">
         <PageHeader
-          title={`Hola, ${first}`}
-          description="Esto es lo que pasa hoy en Grupo Andino Comercial."
+          title={`Hola, ${session.userName}`}
+          description={`Esto es lo que pasa hoy en ${session.company}.`}
           actions={
             <>
               <Button variant="secondary" iconStart={Plus}>
@@ -146,7 +145,7 @@ export function Home() {
           <StatCard
             label="Gasto de noviembre"
             value={formatMoney(1284560.4)}
-            meta="Comparado con octubre"
+            meta="Comparado con el mismo periodo de octubre"
             aside={
               <Tag status="critical" variant="glass">
                 +12% vs. octubre

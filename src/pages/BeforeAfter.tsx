@@ -12,7 +12,8 @@ const H = 1100;
 type Mode = "slider" | "side";
 
 /**
- * The before/after deliverable. "Antes" is screens/home-lumen.png: the kit's Home screenshot with the Lumen name and logo swapped in.
+ * The before/after deliverable. "Antes" is screens/home-lumen.png: the kit's Home screenshot with the Lumen
+ * name and logo swapped in, the same sample names as the live page and a stronger gradient on the AI banner.
  * "Después" is the live #/home page in an iframe at the same 1440px width, so it's the real
  * product built from Lux, not a picture of it.
  */
@@ -59,7 +60,7 @@ export function BeforeAfter() {
 
   const frame = (kind: "before" | "after") =>
     kind === "before" ? (
-      <img src={before} alt="Lux Home today, the original screenshot from the kit" width={W} height={H} className="ba__img" />
+      <img src={before} alt="Lux Home before the evolution, based on the kit's screenshot" width={W} height={H} className="ba__img" />
     ) : (
       <iframe key={afterTheme} src={`/#/home?theme=${afterTheme}`} title="Home with the evolved Lux, live" width={W} height={H} className="ba__iframe" tabIndex={mode === "slider" ? -1 : 0} />
     );
