@@ -6,8 +6,8 @@ import { cx } from "../lib/cx";
 import { previews } from "./previews";
 import { usages } from "./usages";
 import { figmaCheckedOn, platforms, platformsOf, webComponents, type Platform } from "./availability";
-import { named, search, type Match } from "./search";
-import { pending, purposes, sheets, type Prop, type Purpose, type Sheet } from "./sheets";
+import { search, type Match } from "./search";
+import { purposes, sheets, type Prop, type Purpose, type Sheet } from "./sheets";
 import "./ComponentLibrary.css";
 
 const examples = ["chip", "avisar que algo falló", "encender o apagar", "dashboard"];
@@ -151,7 +151,7 @@ function Result({ match, onOpen }: { match: Match; onOpen: (name: string) => voi
       <Card as="article" className="lib__card" aria-label={sheet.name}>
         {/* A picture of the component: not announced and not operable. The name below says what it is. */}
         <div className="lib__stage" aria-hidden="true" inert>
-          <div className={cx("lib__preview", preview.wide && "lib__preview--wide", preview.tall && "lib__preview--tall")}>{preview.node}</div>
+          <div className={cx("lib__preview", preview.wide && "lib__preview--wide", preview.tall && "lib__preview--tall", preview.huge && "lib__preview--huge")}>{preview.node}</div>
         </div>
         <h2 className="lib__name">
           <button type="button" className="lib__open" aria-haspopup="dialog" onClick={() => onOpen(sheet.name)}>
@@ -179,7 +179,6 @@ export function ComponentLibrary() {
   const onlyGuesses = found.length > 0 && found.every((m) => m.approximate);
   const asked = query.trim();
   const filtered = purpose !== "all" || platform !== "all";
-  const undocumented = named(pending, asked);
 
   const searchFor = (text: string) => {
     setPurpose("all");
@@ -197,7 +196,7 @@ export function ComponentLibrary() {
   return (
     <section className="lib" aria-label="Component library">
       <p className="lib__intro">
-        Search by any name you know, in Spanish or English, or by what you need to do. This is a first set of {sheets.length} components; the level tabs show all of them.
+        Search by any name you know, in Spanish or English, or by what you need to do. There are {sheets.length} components; the level tabs also show every state of each one.
       </p>
       <div className="lib__filters">
         <Field id="library-search" label="Search components">
@@ -244,19 +243,6 @@ export function ComponentLibrary() {
       <p className="lib__count" role="status">
         {summary}
       </p>
-      {undocumented.length > 0 && (
-        <p className="lib__pending">
-          Not documented yet:{" "}
-          {undocumented.map((name, i) => (
-            <span key={name}>
-              {i > 0 && ", "}
-              <a href={`#${webComponents.get(name)}`}>
-                {name} (see it in {webComponents.get(name)})
-              </a>
-            </span>
-          ))}
-        </p>
-      )}
       <ul className="lib__results">
         {found.map((m) => (
           <Result key={m.sheet.name} match={m} onOpen={setOpened} />

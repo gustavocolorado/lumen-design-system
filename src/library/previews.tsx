@@ -6,6 +6,7 @@ import { Count } from "../components/atoms/Count";
 import { Alert, CheckboxField, Field, ProgressMeter, RadioCard, RadioCardGroup, RadioField, SectionCard, SegmentedControl, StatCard, SummaryList, Switch, Tabs, ToastMessage } from "../components/molecules";
 import { Banner, BarChart, FileUpload, Table, TaskList } from "../components/organisms";
 import { months, thousands } from "./sample";
+import { morePreviews } from "./previews-rest";
 
 export type Preview = {
   node: ReactNode;
@@ -13,12 +14,15 @@ export type Preview = {
   wide?: boolean;
   /** Tall ones are drawn smaller still. */
   tall?: boolean;
+  /** Whole sections of a screen. */
+  huge?: boolean;
 };
 
 const none = () => {};
 const rows = [["Uber", "$342.50"], ["Aeroméxico", "$6,480.00"]];
 
 export const previews: Record<string, Preview> = {
+  ...morePreviews,
   Button: { node: <Button>Pagar factura</Button> },
   IconButton: { node: <IconButton icon={MoreHorizontal} label="Muestra" size="md" /> },
   Field: { node: <Field label="Proveedor">{(control) => <Input {...control} defaultValue="Transportes Cerro Alto" />}</Field>, wide: true },

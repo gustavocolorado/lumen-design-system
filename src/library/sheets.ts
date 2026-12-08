@@ -6,6 +6,8 @@
  * purpose: they are the words someone types before knowing the official name.
  */
 
+import { moreSheets } from "./sheets-rest";
+
 export const purposes = {
   action: "Run an action",
   input: "Capture data",
@@ -578,13 +580,8 @@ export const sheets: Sheet[] = [
       { name: "onChange", kind: "event", about: "Called with the chosen one" },
     ],
   },
+  ...moreSheets,
 ];
 
-/** Components that don't have a sheet yet. A new component has to be added here or get a sheet: a test checks it. */
-export const pending = [
-  "Accordion", "AIField", "AILightCard", "AILightChip", "Card", "ConfidenceMarker", "Dialog", "FileItem",
-  "FileViewer", "Halo", "Icon", "IconBadge", "LumenMark", "NavItem",
-  "PageHeader", "ReadingProgress", "ReadingRing",
-  "Segment", "Sequence", "SideNav", "Skeleton", "Spinner", "StepMarker", "Stepper",
-  "StoryTimeline", "SummaryRow", "Tab", "ThemeScope", "TopBar", "ValidationSummary",
-];
+/** Wrappers with nothing to look at: left out of the library on purpose. A test checks every other component has a sheet. */
+export const internal = ["Sequence", "ThemeScope"];

@@ -129,10 +129,3 @@ function withTopic(all: Sheet[], direct: Match[], wanted: string[], whole: strin
   const rest = direct.filter((m) => !m.approximate && !exact.includes(m) && !topic.components.includes(m.sheet.name));
   return [...exact, ...related, ...rest];
 }
-
-/** Names without a sheet that the query points at, so the search never suggests that they don't exist. */
-export function named(names: string[], query: string): string[] {
-  const whole = words(query).join("");
-  if (whole.length < 3) return [];
-  return names.filter((name) => words(name).join("").startsWith(whole));
-}

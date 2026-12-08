@@ -1,11 +1,11 @@
 // The library: sheets stay in step with the code, and people find components by their own words.
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { platformsOf, webComponents } from "../src/library/availability";
 import { ComponentLibrary } from "../src/library/ComponentLibrary";
 import { previews } from "../src/library/previews";
 import { search } from "../src/library/search";
-import { pending, sheets } from "../src/library/sheets";
+import { internal, sheets } from "../src/library/sheets";
 import { usages } from "../src/library/usages";
 
 afterEach(cleanup);
@@ -13,18 +13,32 @@ afterEach(cleanup);
 const first = (query: string) => search(sheets, query)[0]?.sheet.name;
 
 describe("component sheets", () => {
-  it("every component has a sheet or is listed as pending, and nothing points at a missing component", () => {
-    const listed = [...sheets.map((s) => s.name), ...pending];
+  it("every component has a sheet unless it is an internal wrapper, and nothing points at a missing component", () => {
+    const listed = [...sheets.map((s) => s.name), ...internal];
     expect([...listed].sort()).toEqual([...webComponents.keys()].sort());
   });
-  it("every sheet with a web component is also in Figma", () => {
-    expect(sheets.filter((s) => !platformsOf(s.name).includes("figma")).map((s) => s.name)).toEqual([]);
+  it("only these are missing in Figma, and each one says why", () => {
+    const missing = sheets.filter((s) => !platformsOf(s.name).includes("figma"));
+    expect(missing.map((s) => s.name).sort()).toEqual(["Accordion", "Dialog", "Icon", "LumenMark"]);
+    expect(missing.every((s) => s.figmaNote)).toBe(true);
   });
   it("every sheet has a preview and at least one use in context", () => {
     const names = sheets.map((s) => s.name).sort();
     expect(Object.keys(previews).sort()).toEqual(names);
     expect(Object.keys(usages).sort()).toEqual(names);
     expect(Object.values(usages).every((list) => list.length > 0)).toBe(true);
+  });
+  it("every preview and use draws without errors, such as a list item outside a list", () => {
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    for (const sheet of sheets) {
+      // Inside a list item, as in the library, so invalid nesting shows up.
+      render(<ul><li>{previews[sheet.name].node}</li></ul>);
+      for (const use of usages[sheet.name]) render(<ul><li>{use.node}</li></ul>);
+      cleanup();
+    }
+    const messages = errors.mock.calls.map((call) => call.join(" "));
+    errors.mockRestore();
+    expect(messages).toEqual([]);
   });
   it("reads iOS availability from the native files", () => {
     expect(platformsOf("Tag")).toEqual(["web", "figma", "ios"]);
@@ -105,8 +119,11 @@ describe("ComponentLibrary", () => {
     expect(names()[0]).toBe("Tag");
     type("");
     fireEvent.change(screen.getByRole("combobox", { name: "Purpose" }), { target: { value: "navigation" } });
-    expect(names()).toEqual(["Tabs", "SegmentedControl"]);
+    const navigation = sheets.filter((x) => x.purposes.includes("navigation")).map((x) => x.name);
+    expect(names()).toEqual(navigation);
     fireEvent.change(screen.getByRole("combobox", { name: "Available in" }), { target: { value: "ios" } });
+    expect(names()).toEqual(navigation.filter((n) => platformsOf(n).includes("ios")));
+    type("zzzzqqq");
     expect(names()).toEqual([]);
     expect(screen.getByRole("status").textContent).toContain("Nothing matches");
   });
@@ -142,11 +159,6 @@ describe("ComponentLibrary", () => {
     render(<ComponentLibrary />);
     open("Tag");
     expect(screen.getByRole("button", { name: "Playground, coming soon" }).getAttribute("aria-disabled")).toBe("true");
-  });
-  it("points at a component that has no sheet yet", () => {
-    render(<ComponentLibrary />);
-    type("spinner");
-    expect(screen.getByRole("link", { name: "Spinner (see it in atoms)" }).getAttribute("href")).toBe("#atoms");
   });
   it("moves to a component it is confused with, without leaving the dialog", () => {
     render(<ComponentLibrary />);
