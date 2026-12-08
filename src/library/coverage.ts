@@ -22,7 +22,7 @@ export type Coverage = {
 };
 
 /** Components whose uses the design lead has reviewed. The rest are shown as drafts. */
-export const reviewed: string[] = [];
+export const reviewed: string[] = ["Tag"];
 
 const noSpecial = "No Lumen, destructive or dark-surface form.";
 const noStates = "It has no empty or loading state yet.";
