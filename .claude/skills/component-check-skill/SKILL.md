@@ -57,6 +57,7 @@ Run `npm run dev` and check the specimen and every screen that uses the componen
 - 320 px wide: no horizontal scroll, nothing cut off.
 - Long labels, and a narrow container such as the sidebar.
 - Hover, focus, active, disabled, selected.
+- **Alignment and styles, element by element**, wherever the component is shown inside something else (a preview, a dialog, a catalog row, a card). Fitting without overflow is not enough: compare direction, alignment, spacing, type and color with the component on its own, with [scripts/compare-in-browser.js](scripts/compare-in-browser.js), and look at it. A container never styles by tag name (`li`, `a`, `p`, `ul`): a plain `li` rule once restacked the steps of ReadingProgress inside the library.
 - That what should be visible **is** visible. An element in the DOM can still be invisible: a theme icon once shipped navy on navy after a check that only looked at the DOM. Compare computed colors or look at the pixels.
 
 ## 7. Run the checks

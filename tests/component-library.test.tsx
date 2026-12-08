@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { platformsOf, webComponents } from "../src/library/availability";
 import { ComponentLibrary } from "../src/library/ComponentLibrary";
+import styles from "../src/library/ComponentLibrary.css?raw";
 import { previews } from "../src/library/previews";
 import { search } from "../src/library/search";
 import { internal, sheets } from "../src/library/sheets";
@@ -136,6 +137,30 @@ describe("ComponentLibrary", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(screen.queryAllByRole("switch")).toEqual([]);
   });
+  it("no library style reaches inside a component it is showing", () => {
+    const selectors = [...styles.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@media[^{]+\{/g, "").matchAll(/([^{}]+)\{/g)]
+      .flatMap((m) => m[1].split(/,(?![^(]*\))/))
+      .map((x) => x.trim())
+      .filter((x) => x.startsWith(".") && !/:(hover|focus|after)/.test(x))
+      // These size the component's root on purpose.
+      .filter((x) => !/^\.lib__(use|preview--\w+) > /.test(x) && x !== ".lib__nav .side-nav");
+    // An empty stylesheet would make this pass for nothing.
+    expect(selectors.length).toBeGreaterThan(30);
+    const leaks = new Set<string>();
+    render(<ComponentLibrary />);
+    for (const sheet of sheets) {
+      open(sheet.name);
+      const dialog = screen.getByRole("dialog", { name: sheet.name });
+      for (const stage of dialog.querySelectorAll(".lib__use")) {
+        for (const el of stage.querySelectorAll("*")) {
+          if (/(^|\s)lib__/.test(el.getAttribute("class") ?? "")) continue;
+          for (const selector of selectors) if (el.matches(selector)) leaks.add(`${selector} reaches ${sheet.name}`);
+        }
+      }
+      fireEvent.click(within(dialog).getAllByRole("button", { name: "Close", hidden: true })[0]);
+    }
+    expect([...leaks]).toEqual([]);
+  }, 30000);
   it("opens a dialog with the uses and the long information closed", () => {
     render(<ComponentLibrary />);
     open("Alert");
