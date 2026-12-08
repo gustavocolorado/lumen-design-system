@@ -1,6 +1,7 @@
 // The library: sheets stay in step with the code, and people find components by their own words.
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import review from "../docs/library-review.md?raw";
 import { platformsOf, webComponents } from "../src/library/availability";
 import { ComponentLibrary } from "../src/library/ComponentLibrary";
 import styles from "../src/library/ComponentLibrary.css?raw";
@@ -63,6 +64,13 @@ describe("component sheets", () => {
     }
     expect(missing).toEqual([]);
     expect(Object.keys(coverage).sort()).toEqual(sheets.map((s) => s.name).sort());
+  });
+  it("tracks the review of every component in docs, and shows none of it", () => {
+    const tracked = [...review.matchAll(/^\| (\w+) \| (?:Reviewed|Pending) \|/gm)].map((m) => m[1]);
+    expect([...tracked].sort()).toEqual(sheets.map((s) => s.name).sort());
+    render(<ComponentLibrary />);
+    fireEvent.click(screen.getByRole("button", { name: "Alert" }));
+    expect(screen.getByRole("dialog").textContent).not.toContain("Draft");
   });
   it("no two uses of a component share a title", () => {
     const repeated = sheets.filter((s) => new Set(usages[s.name].map((u) => u.title)).size !== usages[s.name].length);

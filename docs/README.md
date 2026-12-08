@@ -18,6 +18,7 @@ Start here to find things. The [root README](../README.md) covers what Lux is an
 | [interaction-rules.md](interaction-rules.md) | How components behave and how screens arrange them |
 | [color-decisions.md](color-decisions.md) | Where color departs from the brand palette, and why |
 | [token-documentation.md](token-documentation.md) | How tokens are documented and governed |
+| [library-review.md](library-review.md) | Whose examples in the component library have been reviewed (internal) |
 
 ## Accessibility
 
