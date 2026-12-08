@@ -3,7 +3,7 @@
  * has today, and "proposed" for what no screen has.
  */
 import type { ReactNode } from "react";
-import { Download, Maximize2, Minimize2, MoreHorizontal, Search, X } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Download, Maximize2, Minimize2, MoreHorizontal, Search, X } from "lucide-react";
 import { AILightChip, Button, ButtonLink, Card, Checkbox, ConfidenceMarker, CurrencyInput, Halo, Icon, IconBadge, IconButton, Input, LumenMark, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope } from "../components/atoms";
 import { Count } from "../components/atoms/Count";
 import { Accordion, AIField, Alert, CheckboxField, Field, FileItem, PageHeader, ProgressMeter, RadioCardGroup, RadioField, ReadingRing, SectionCard, SegmentedControl, StatCard, Stepper, StoryTimeline, SummaryList, Switch, Tabs, ToastMessage } from "../components/molecules";
@@ -99,10 +99,15 @@ export const addedUsages: Record<string, Usage[]> = {
     use("group", "Blocks of a page", "Each block has its title; space separates them.", stack(<SectionCard key="a" title="Gasto por mes">Gráfica</SectionCard>, <SectionCard key="b" title="Pendientes">Lista</SectionCard>), { product: "Home" }),
     use("special", "With key figures on top", "The totals come before the detail.", <SectionCard title="Gasto por mes" figures={[{ label: "Total", value: "$1,284,560.40" }, { label: "Promedio", value: "$214,093.40" }]}>Gráfica</SectionCard>, { product: "Home" }),
   ],
+  // The labels, tones and variant are the product's: glass-light for statuses in lists, glass over a stat card.
   Tag: [
-    use("alone", "One status", "One or two words. The words carry the meaning.", row(<Tag key="a" status="success">Pagada</Tag>)),
-    use("group", "The statuses of a list", "Each status keeps its color everywhere.", row(<Tag key="a" status="success">Pagada</Tag>, <Tag key="b" status="warning">Por pagar</Tag>, <Tag key="c" status="critical">Rechazada</Tag>)),
+    use("alone", "One status", "One or two words. The words carry the meaning.", row(<Tag key="a" status="success" variant="glass-light">Conciliado</Tag>), { product: "Home, latest transactions" }),
+    use("group", "The statuses of a list", "Each status keeps its color everywhere.", row(<Tag key="a" status="success" variant="glass-light">Conciliado</Tag>, <Tag key="b" status="warning" variant="glass-light">Sin comprobante</Tag>, <Tag key="c" status="critical" variant="glass-light">Vencido</Tag>, <Tag key="d" status="neutral" variant="glass-light">Pendiente</Tag>), { product: "Home, transactions and Pendientes" }),
+    use("group", "A set of categories", "neutral, when the labels say what something is about and not how it is.", row(<Tag key="a">Tokens</Tag>, <Tag key="b">Accessibility</Tag>, <Tag key="c">Motion</Tag>), { product: "Welcome page" }),
+    use("inside", "In a list of tasks", "At the end of each task, so the statuses line up.", <TaskList tasks={[task, { id: "2", title: "3 gastos sin comprobante", detail: "Equipo de Ventas", status: "Vencido", tone: "critical" }]} />, { product: "Home, Pendientes" }),
+    use("inside", "A change over a stat card", "The sign and the comparison say it: color only reinforces. glass over the card's light.", <StatCard label="Gasto de noviembre" value="$1,284,560.40" insight={{ focus: "bottom-right" }} aside={<Tag status="critical" variant="glass">+12% vs. octubre</Tag>} />, { product: "Home, stat cards" }),
     use("special", "On Lumen's work", "aiLight for what Lumen is doing.", row(<Tag key="a" status="aiLight" variant="glass-light">Leyendo</Tag>), { product: "Pay invoice, reading" }),
+    use("special", "With an icon", "An icon repeats the status for whoever scans by shape.", row(<Tag key="a" status="success" variant="glass-light" icon={CheckCircle2}>Conciliado</Tag>, <Tag key="b" status="warning" variant="glass-light" icon={AlertTriangle}>Por revisar</Tag>), proposal),
   ],
   Banner: [
     use("moment", "Until the person closes it", "With a close button, for news that can be dismissed.", <Banner title="Ahora puedes pagar en USD" onDismiss={none} />, proposal),
