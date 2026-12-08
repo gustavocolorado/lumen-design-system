@@ -115,7 +115,9 @@ export const addedUsages: Record<string, Usage[]> = {
   ],
   Alert: [
     use("alone", "A note for this screen", "Information that helps, with nothing to press.", <Alert status="info" title="Los pagos se envían en horario bancario" />, proposal),
-    use("inside", "In the block it talks about", "Next to what has the problem.", <SectionCard title="Documento"><Alert status="critical" title="No pudimos mostrar el archivo">Descárgalo para verlo.</Alert></SectionCard>, { product: "Pay invoice, file viewer" }),
+    use("inside", "In the block it talks about", "Next to what has the problem.", <SectionCard title="Documento"><Alert status="critical" title="No pudimos mostrar el archivo">Descárgalo para verlo.</Alert></SectionCard>, proposal),
+    use("alone", "With a link to more", "The default action: a link, when reading more is optional.", <Alert status="info" title="Tu pago sale el siguiente día hábil" action={<button type="button" className="link-button">Ver horarios</button>}>Lo programaste después del horario bancario.</Alert>, proposal),
+    use("moment", "Until the person closes it", "With a close button, when nothing needs solving.", <Alert status="info" title="Los montos se muestran en pesos mexicanos" onDismiss={none} />, proposal),
     use("special", "Advice", "advice suggests something better; nothing is wrong.", <Alert status="advice" title="Programa el pago y conserva liquidez" />, proposal),
   ],
   Toast: [use("group", "More than one", "They stack and each one leaves on its own.", stack(<ToastMessage key="a" status="success" message="Pago programado." />, <ToastMessage key="b" message="Proveedor guardado." />), proposal)],
@@ -198,7 +200,7 @@ export const addedUsages: Record<string, Usage[]> = {
     use("special", "A key card", "insight adds the grid and light, for what matters most.", <Card variant="insight" insight={{ focus: "bottom-right" }}><div className="lib__stack"><span>Gasto de noviembre</span><span className="lib__figure">$1,284,560.40</span><span>Comparado con octubre</span></div></Card>, { product: "Home" }),
   ],
   FileViewer: [
-    use("moment", "It can't be shown", "It says what happened and what to do.", <FileViewer kind="pdf" src="" fileName="factura.pdf" state="error" errorTitle="No pudimos mostrar el archivo" errorMessage="Descárgalo para verlo." />, { product: "Pay invoice" }),
+    use("moment", "It can't be shown", "It says what happened and what to do.", <FileViewer kind="pdf" src="" fileName="factura.pdf" state="error" errorTitle="No pudimos mostrar el archivo" errorMessage="Descárgalo para verlo." />, proposal),
   ],
   IconBadge: [
     use("alone", "A visual anchor", "Over an empty or drop zone.", row(<span key="a" className="lib__surface"><IconBadge icon={Download} /></span>)),

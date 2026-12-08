@@ -225,7 +225,7 @@ describe("ComponentLibrary", () => {
     render(<ComponentLibrary />);
     open("Alert");
     const dialog = screen.getByRole("dialog", { name: "Alert" });
-    expect(dialog.textContent).toContain("In the product: Pay invoice, a file that can't be read");
+    expect(dialog.textContent).toContain("In the product: Pay invoice, a file that isn't an invoice");
     expect(document.activeElement?.getAttribute("aria-label")).toBe("Close");
     expect([...dialog.querySelectorAll("details")].every((d) => !d.open)).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "Close" }));

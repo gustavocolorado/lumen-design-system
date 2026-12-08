@@ -13,6 +13,10 @@
 .alert__action { margin-top: var(--space-2); }
 .alert__action a,
 .alert__action .link-button {
+  display: inline-flex;
+  align-items: center;
+  /* The smallest target the project allows: the text alone is 20px tall. */
+  min-height: var(--space-6);
   padding: 0;
   border: 0;
   background: none;

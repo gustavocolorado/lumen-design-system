@@ -331,10 +331,25 @@ const written: Record<string, Usage[]> = {
   Alert: [
     {
       kind: "moment", title: "Something failed: what happened and what to do",
-      product: "Pay invoice, a file that can't be read",
+      product: "Pay invoice, a file that isn't an invoice",
+      note: "A button when the action is the only way out.",
       node: (
-        <Alert status="critical" title="Este archivo no es una factura" action={<Button size="sm">Subir otro archivo</Button>}>
-          Parece una cotización. Pídele al proveedor la factura (CFDI) y súbela aquí.
+        <Alert status="critical" title="Este archivo no es una factura" action={<div className="lib__row lib__row--end"><Button>Subir otro archivo</Button></div>}>
+          Parece una cotización. Pídele al proveedor la factura (CFDI) en PDF o XML y súbela aquí.
+        </Alert>
+      ),
+    },
+    {
+      kind: "moment", title: "It failed, but trying again may work",
+      product: "Pay invoice, a photo too blurry to read",
+      note: "Retrying is secondary: another file is more likely to work.",
+      node: (
+        <Alert
+          status="critical"
+          title="No pudimos leer la foto"
+          action={<div className="lib__row lib__row--end"><Button variant="secondary" iconStart={RotateCcw}>Intentar de nuevo</Button><Button>Subir otro archivo</Button></div>}
+        >
+          Está demasiado borrosa. Toma otra con buena luz y la hoja derecha, o sube el PDF de la factura.
         </Alert>
       ),
     },
