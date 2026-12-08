@@ -270,9 +270,9 @@ describe("ComponentLibrary", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Grid" }));
     expect(screen.getByRole("dialog").querySelector(".lib__usages--grid")).toBeTruthy();
   });
-  it("shows the playground as not available yet", () => {
+  it("shows the playground as not available yet where there is none", () => {
     render(<ComponentLibrary />);
-    open("Tag");
+    open("Banner");
     expect(screen.getByRole("button", { name: "Playground, coming soon" }).getAttribute("aria-disabled")).toBe("true");
   });
   it("moves to a component it is confused with, without leaving the dialog", () => {

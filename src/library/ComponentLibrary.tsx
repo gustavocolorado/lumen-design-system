@@ -5,6 +5,8 @@ import { Accordion, Dialog, Field, MultiSelect, SegmentedControl, type Accordion
 import { cx } from "../lib/cx";
 import { coverage, kinds, type Kind } from "./coverage";
 import { previews, type Preview } from "./previews";
+import { Playground } from "./Playground";
+import { playgrounds } from "./playground-config";
 import { productLeads, shownAtFirst, splitUses, usages } from "./usages";
 import { figmaCheckedOn, platforms, platformsOf, webComponents, type Platform } from "./availability";
 import { search, type Match } from "./search";
@@ -239,6 +241,12 @@ export function ComponentLibrary() {
   const [chosenPurposes, setPurposes] = useState<Purpose[]>([]);
   const [chosenPlatforms, setPlatforms] = useState<Platform[]>([]);
   const [opened, setOpened] = useState<string | null>(null);
+  const [playing, setPlaying] = useState(false);
+  // Opening or moving to a component always starts on its uses.
+  const see = (name: string | null) => {
+    setOpened(name);
+    setPlaying(false);
+  };
   const entry = sheets.find((s) => s.name === opened);
   // Kept here, so the choice holds while moving between components.
   const [layout, setLayout] = useState<Layout>("list");
@@ -305,7 +313,7 @@ export function ComponentLibrary() {
       </div>
       <ul className="lib__results">
         {found.map((m) => (
-          <Result key={m.sheet.name} match={m} onOpen={setOpened} />
+          <Result key={m.sheet.name} match={m} onOpen={see} />
         ))}
       </ul>
       <p className="lib__meta">Web and iOS availability are read from the repository. Figma was last checked on {checkedOn}.</p>
@@ -313,12 +321,18 @@ export function ComponentLibrary() {
         open={!!entry}
         title={entry?.name ?? ""}
         closeLabel="Close"
-        onClose={() => setOpened(null)}
-        // Placeholder until the playground exists: focusable and announced, but it does nothing yet.
-        actions={<IconButton icon={SquarePlay} label="Playground, coming soon" size="md" className="lib__soon" aria-disabled="true" />}
+        onClose={() => see(null)}
+        // A pilot: where there is no playground yet, the button is focusable and announced, but does nothing.
+        actions={
+          entry && playgrounds[entry.name] ? (
+            <IconButton icon={SquarePlay} label="Playground" size="md" aria-pressed={playing} onClick={() => setPlaying((v) => !v)} />
+          ) : (
+            <IconButton icon={SquarePlay} label="Playground, coming soon" size="md" className="lib__soon" aria-disabled="true" />
+          )
+        }
       >
         {/* Keyed, so moving to another component starts with everything closed. */}
-        {entry && <Entry key={entry.name} sheet={entry} layout={layout} onLayout={setLayout} onSee={setOpened} />}
+        {entry && (playing ? <Playground key={entry.name} name={entry.name} /> : <Entry key={entry.name} sheet={entry} layout={layout} onLayout={setLayout} onSee={see} />)}
       </Dialog>
     </section>
   );
