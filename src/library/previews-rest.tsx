@@ -1,6 +1,6 @@
 /* Previews of navigation, progress, Lumen AI and the remaining parts. */
 import { CreditCard, Home, Receipt, Upload, X } from "lucide-react";
-import { AILightChip, Card, ConfidenceMarker, Halo, Icon, IconBadge, IconButton, LumenMark, Segment, Skeleton, Spinner, StepMarker, Tab, ThemeScope } from "../components/atoms";
+import { AILightChip, Card, ConfidenceMarker, Halo, Icon, IconBadge, IconButton, LumenMark, Segment, Skeleton, Spinner, StepMarker, Tab, Tag, ThemeScope } from "../components/atoms";
 import { Accordion, AIField, FileItem, NavItem, PageHeader, ReadingRing, Stepper, StoryTimeline, SummaryRow } from "../components/molecules";
 import { AILightCard, FileViewer, ReadingProgress, SideNav, TopBar, ValidationSummary } from "../components/organisms";
 import type { Preview } from "./previews";
@@ -27,8 +27,30 @@ export const morePreviews: Record<string, Preview> = {
   ValidationSummary: { node: <ValidationSummary items={reviewItems} confidentCount={9} onSelect={none} />, width: "large" },
   AILightCard: { node: <AILightCard insights={insights} />, width: "large" },
   AILightChip: { node: <AILightChip /> },
-  Halo: { node: <Halo mode="rest" glow><Card padding="md">Lumen</Card></Halo> },
-  Card: { node: <Card padding="md">Contenido agrupado</Card> },
+  Halo: {
+    node: (
+      <Halo mode="rest" glow>
+        <Card className="lib__card-sample">
+          <div className="lib__stack">
+            <strong>Lumen leyó tu factura</strong>
+            <span>11 de 12 datos encontrados</span>
+          </div>
+        </Card>
+      </Halo>
+    ),
+  },
+  // Several things grouped, with room around them: with one line it was as round as a pill.
+  Card: {
+    node: (
+      <Card className="lib__card-sample">
+        <div className="lib__stack">
+          <strong>Pago programado</strong>
+          <span>Se envía el 05 nov 2026</span>
+          <Tag status="success">Listo</Tag>
+        </div>
+      </Card>
+    ),
+  },
   SummaryRow: { node: <dl className="summary-list"><SummaryRow label="Total" value="$18,336.40" /></dl>, width: "medium" },
   FileItem: { node: <ul className="lib__files"><FileItem name="factura.pdf" size={245760} status="success" /></ul>, width: "medium" },
   FileViewer: { node: <FileViewer kind="xml" src="" fileName="factura.xml" text={'<cfdi:Comprobante Total="18336.40">'} />, width: "large" },

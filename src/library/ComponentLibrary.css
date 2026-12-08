@@ -85,5 +85,6 @@
 .lib__dark { padding: var(--space-3); border-radius: var(--radius-card); background: var(--color-bg-base); }
 .lib__fill { width: 100%; min-width: 0; }
 .lib__files { display: flex; flex-direction: column; gap: var(--space-2); width: 100%; margin: 0; padding: 0; list-style: none; }
+.lib__card-sample { width: calc(var(--space-24) * 2.5); }
 .lib__icons { display: inline-flex; gap: var(--space-4); }
 .lib__dialog-picture { border-radius: var(--radius-overlay); background: var(--color-bg-surface); box-shadow: var(--shadow-overlay); }
