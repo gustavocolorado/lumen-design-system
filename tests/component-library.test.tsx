@@ -200,6 +200,8 @@ describe("ComponentLibrary", () => {
     for (const sheet of sheets) {
       open(sheet.name);
       const dialog = screen.getByRole("dialog", { name: sheet.name });
+      const uses = within(dialog).queryByRole("button", { name: "Uses and details", hidden: true });
+      if (uses) fireEvent.click(uses);
       const more = within(dialog).queryByRole("button", { name: /^Show \d+ more$/, hidden: true });
       if (more) fireEvent.click(more);
       expect(dialog.querySelectorAll(".lib__use")).toHaveLength(usages[sheet.name].length);
@@ -224,6 +226,8 @@ describe("ComponentLibrary", () => {
     render(<ComponentLibrary />);
     open("Button");
     const dialog = screen.getByRole("dialog", { name: "Button" });
+    // Button opens on its playground.
+    fireEvent.click(within(dialog).getByRole("button", { name: "Uses and details", hidden: true }));
     const items = () => [...dialog.querySelectorAll(".lib__usage-title")].map((p) => p.textContent);
     expect(items()).toHaveLength(shownAtFirst);
     const before = items();

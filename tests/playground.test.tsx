@@ -59,6 +59,20 @@ describe("playground", () => {
     expect(screen.queryByRole("region", { name: "Live example", hidden: true })).toBeNull();
   });
 
+  it("opens Button on its playground, with the rest one button away, and keeps what was set", () => {
+    render(<ComponentLibrary />);
+    fireEvent.click(screen.getByRole("button", { name: "Button", hidden: true }));
+    const dialog = screen.getByRole("dialog", { name: "Button", hidden: true });
+    const variant = () => within(dialog).getByRole("combobox", { name: "variant", hidden: true }) as HTMLSelectElement;
+    expect(dialog.textContent).not.toContain("In context");
+    fireEvent.change(variant(), { target: { value: "ghost" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Uses and details", hidden: true }));
+    expect(dialog.textContent).toContain("In context");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Playground", hidden: true }));
+    expect(dialog.textContent).not.toContain("In context");
+    expect(variant().value).toBe("ghost");
+  });
+
   it("has no axe violations", async () => {
     for (const name of Object.keys(playgrounds)) {
       const { container } = render(<main><h1>x</h1><h2>x</h2><Playground name={name} /></main>);

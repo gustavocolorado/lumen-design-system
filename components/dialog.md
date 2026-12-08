@@ -19,7 +19,8 @@ A window over the page for something that is looked at and then closed.
 | `title` | `string` | required | Names and heads the dialog |
 | `onClose` | `() => void` | required | Escape, the close button and a click outside call it |
 | `closeLabel` | `string` | `"Cerrar"` | Name of the close button |
-| `actions` | `ReactNode` | — | Icon buttons before the close button |
+| `actions` | `ReactNode` | — | Buttons before the close button, centered with it; use the 40 px size so they match |
+| `size` | `"md" \| "lg"` | `"md"` | 672 or 960 px wide; use `lg` for two columns. On a phone both are full screen |
 
 ## When to use it
 
