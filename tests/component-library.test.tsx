@@ -1,11 +1,12 @@
 // The library: sheets stay in step with the code, and people find components by their own words.
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { platformsOf, webComponents } from "../src/library/availability";
 import { ComponentLibrary } from "../src/library/ComponentLibrary";
+import styles from "../src/library/ComponentLibrary.css?raw";
 import { previews } from "../src/library/previews";
 import { search } from "../src/library/search";
-import { pending, sheets } from "../src/library/sheets";
+import { internal, sheets } from "../src/library/sheets";
 import { usages } from "../src/library/usages";
 
 afterEach(cleanup);
@@ -13,18 +14,32 @@ afterEach(cleanup);
 const first = (query: string) => search(sheets, query)[0]?.sheet.name;
 
 describe("component sheets", () => {
-  it("every component has a sheet or is listed as pending, and nothing points at a missing component", () => {
-    const listed = [...sheets.map((s) => s.name), ...pending];
+  it("every component has a sheet unless it is an internal wrapper, and nothing points at a missing component", () => {
+    const listed = [...sheets.map((s) => s.name), ...internal];
     expect([...listed].sort()).toEqual([...webComponents.keys()].sort());
   });
-  it("every sheet with a web component is also in Figma", () => {
-    expect(sheets.filter((s) => !platformsOf(s.name).includes("figma")).map((s) => s.name)).toEqual([]);
+  it("only these are missing in Figma, and each one says why", () => {
+    const missing = sheets.filter((s) => !platformsOf(s.name).includes("figma"));
+    expect(missing.map((s) => s.name).sort()).toEqual(["Accordion", "Dialog", "Icon", "LumenMark"]);
+    expect(missing.every((s) => s.figmaNote)).toBe(true);
   });
   it("every sheet has a preview and at least one use in context", () => {
     const names = sheets.map((s) => s.name).sort();
     expect(Object.keys(previews).sort()).toEqual(names);
     expect(Object.keys(usages).sort()).toEqual(names);
     expect(Object.values(usages).every((list) => list.length > 0)).toBe(true);
+  });
+  it("every preview and use draws without errors, such as a list item outside a list", () => {
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    for (const sheet of sheets) {
+      // Inside a list item, as in the library, so invalid nesting shows up.
+      render(<ul><li>{previews[sheet.name].node}</li></ul>);
+      for (const use of usages[sheet.name]) render(<ul><li>{use.node}</li></ul>);
+      cleanup();
+    }
+    const messages = errors.mock.calls.map((call) => call.join(" "));
+    errors.mockRestore();
+    expect(messages).toEqual([]);
   });
   it("reads iOS availability from the native files", () => {
     expect(platformsOf("Tag")).toEqual(["web", "figma", "ios"]);
@@ -105,8 +120,11 @@ describe("ComponentLibrary", () => {
     expect(names()[0]).toBe("Tag");
     type("");
     fireEvent.change(screen.getByRole("combobox", { name: "Purpose" }), { target: { value: "navigation" } });
-    expect(names()).toEqual(["Tabs", "SegmentedControl"]);
+    const navigation = sheets.filter((x) => x.purposes.includes("navigation")).map((x) => x.name);
+    expect(names()).toEqual(navigation);
     fireEvent.change(screen.getByRole("combobox", { name: "Available in" }), { target: { value: "ios" } });
+    expect(names()).toEqual(navigation.filter((n) => platformsOf(n).includes("ios")));
+    type("zzzzqqq");
     expect(names()).toEqual([]);
     expect(screen.getByRole("status").textContent).toContain("Nothing matches");
   });
@@ -119,6 +137,30 @@ describe("ComponentLibrary", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(screen.queryAllByRole("switch")).toEqual([]);
   });
+  it("no library style reaches inside a component it is showing", () => {
+    const selectors = [...styles.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@media[^{]+\{/g, "").matchAll(/([^{}]+)\{/g)]
+      .flatMap((m) => m[1].split(/,(?![^(]*\))/))
+      .map((x) => x.trim())
+      .filter((x) => x.startsWith(".") && !/:(hover|focus|after)/.test(x))
+      // These size the component's root on purpose.
+      .filter((x) => !/^\.lib__(use|preview--\w+) > /.test(x) && x !== ".lib__nav .side-nav");
+    // An empty stylesheet would make this pass for nothing.
+    expect(selectors.length).toBeGreaterThan(30);
+    const leaks = new Set<string>();
+    render(<ComponentLibrary />);
+    for (const sheet of sheets) {
+      open(sheet.name);
+      const dialog = screen.getByRole("dialog", { name: sheet.name });
+      for (const stage of dialog.querySelectorAll(".lib__use")) {
+        for (const el of stage.querySelectorAll("*")) {
+          if (/(^|\s)lib__/.test(el.getAttribute("class") ?? "")) continue;
+          for (const selector of selectors) if (el.matches(selector)) leaks.add(`${selector} reaches ${sheet.name}`);
+        }
+      }
+      fireEvent.click(within(dialog).getAllByRole("button", { name: "Close", hidden: true })[0]);
+    }
+    expect([...leaks]).toEqual([]);
+  }, 30000);
   it("opens a dialog with the uses and the long information closed", () => {
     render(<ComponentLibrary />);
     open("Alert");
@@ -142,11 +184,6 @@ describe("ComponentLibrary", () => {
     render(<ComponentLibrary />);
     open("Tag");
     expect(screen.getByRole("button", { name: "Playground, coming soon" }).getAttribute("aria-disabled")).toBe("true");
-  });
-  it("points at a component that has no sheet yet", () => {
-    render(<ComponentLibrary />);
-    type("spinner");
-    expect(screen.getByRole("link", { name: "Spinner (see it in atoms)" }).getAttribute("href")).toBe("#atoms");
   });
   it("moves to a component it is confused with, without leaving the dialog", () => {
     render(<ComponentLibrary />);

@@ -9,6 +9,7 @@ import { Count } from "../components/atoms/Count";
 import { Alert, CheckboxField, Field, ProgressMeter, RadioCard, RadioCardGroup, RadioField, SectionCard, SegmentedControl, StatCard, SummaryList, Switch, Tabs, ToastMessage } from "../components/molecules";
 import { Banner, BarChart, FileUpload, Table, TaskList, type Task } from "../components/organisms";
 import { months, thousands } from "./sample";
+import { moreUsages } from "./usages-rest";
 
 export type Usage = {
   title: string;
@@ -28,6 +29,7 @@ const tasks: Task[] = [
 ];
 
 export const usages: Record<string, Usage[]> = {
+  ...moreUsages,
   Button: [
     {
       title: "The way forward and the way back of a step",
