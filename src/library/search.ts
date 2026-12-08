@@ -2,7 +2,7 @@
  * Search over the sheets, without a library: match by name, other names, intent and properties, forgive typing
  * mistakes, and say why each result is there.
  */
-import type { Sheet } from "./sheets";
+import { topics, type Sheet } from "./sheets";
 
 export type Match = {
   sheet: Sheet;
@@ -102,7 +102,29 @@ export function search(all: Sheet[], query: string): Match[] {
 
   // Guesses only help when nothing matched for sure: next to a real result they are noise.
   const sure = matches.filter((m) => !m.approximate);
-  return sure.length ? sure : matches;
+  const direct = sure.length ? sure : matches;
+  return withTopic(all, direct, wanted, whole, query.trim());
+}
+
+/**
+ * A search made only of a topic's words ("datos", "dashboard") brings the topic's components in their order of
+ * usefulness. A component called exactly that still goes first, and other direct matches stay after the topic.
+ */
+function withTopic(all: Sheet[], direct: Match[], wanted: string[], whole: string, asked: string): Match[] {
+  const topic = topics.find((t) => {
+    const known = t.words.flatMap(words);
+    return wanted.every((term) => known.some((w) => likeness(term, w) >= 0.8));
+  });
+  if (!topic) return direct;
+
+  const exact = direct.filter((m) => [m.sheet.name, ...m.sheet.aliases].some((a) => words(a).join(" ") === whole));
+  const related = topic.components.flatMap((name): Match[] => {
+    const sheet = all.find((s) => s.name === name);
+    if (!sheet || exact.some((m) => m.sheet === sheet)) return [];
+    return [{ sheet, score: 0, reason: `Related to “${asked}”`, approximate: false }];
+  });
+  const rest = direct.filter((m) => !m.approximate && !exact.includes(m) && !topic.components.includes(m.sheet.name));
+  return [...exact, ...related, ...rest];
 }
 
 /** Names without a sheet that the query points at, so the search never suggests that they don't exist. */

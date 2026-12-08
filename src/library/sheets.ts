@@ -19,6 +19,18 @@ export const purposes = {
 
 export type Purpose = keyof typeof purposes;
 
+/**
+ * A topic is the kind of work someone is doing. Its words are written once, and a search made only of them brings its
+ * components, most useful first.
+ */
+export const topics = [
+  {
+    label: "Data and dashboards",
+    words: ["data", "dato", "datos", "número", "números", "cifras", "métricas", "kpi", "indicadores", "reporte", "reportes", "estadísticas", "dashboard", "tablero", "analytics", "metrics", "numbers"],
+    components: ["StatCard", "Count", "BarChart", "Table", "SummaryList", "ProgressMeter", "ProgressBar", "TaskList", "SectionCard"],
+  },
+];
+
 export type Prop = {
   name: string;
   kind: "options" | "boolean" | "text" | "content" | "event";
@@ -266,13 +278,143 @@ export const sheets: Sheet[] = [
     ],
     figmaNote: "The default size is sm in Figma and md in web, and Figma has no visible label.",
   },
+  {
+    name: "StatCard",
+    purposes: ["display"],
+    summary: "A card with one key figure and its context.",
+    aliases: ["tarjeta de métrica", "tarjeta de cifra", "kpi card", "widget", "tarjeta de saldo", "indicador", "metric card", "stat"],
+    intents: ["mostrar el saldo disponible", "destacar un total del mes", "show a key metric"],
+    useWhen: "One figure matters enough to have its own card, with a line of context.",
+    avoid: [{ when: "You compare many periods", use: "BarChart" }, { when: "There are many records", use: "Table" }],
+    confusedWith: [{ name: "Count", difference: "Count is only the animated figure; StatCard is the whole card." }, { name: "SectionCard", difference: "A SectionCard holds a titled block of content, not one figure." }],
+    props: [
+      { name: "label", kind: "text", about: "What the figure is" },
+      { name: "value", kind: "text", about: "The figure, already formatted" },
+      { name: "valueSuffix", kind: "text", about: "Smaller text next to the figure" },
+      { name: "meta", kind: "content", about: "A line of context" },
+      { name: "aside", kind: "content", figma: "Content", about: "Top right, such as a Tag" },
+      { name: "footer", kind: "content", figma: "Content", about: "Under the figure, such as a ProgressBar" },
+      { name: "actions", kind: "content", figma: "Content", about: "Buttons at the bottom" },
+      { name: "insight", kind: "content", about: "Where the card's light gathers" },
+    ],
+  },
+  {
+    name: "BarChart",
+    purposes: ["display"],
+    summary: "Bars that compare an amount across periods.",
+    aliases: ["gráfica", "gráfico", "gráfica de barras", "chart", "barras", "histograma", "graph", "tendencia"],
+    intents: ["comparar el gasto por mes", "ver la tendencia de gastos", "compare spend by month"],
+    useWhen: "The person compares one measure across periods or categories.",
+    avoid: [{ when: "Only one figure matters", use: "StatCard" }, { when: "They need exact values of many fields", use: "Table" }],
+    confusedWith: [{ name: "ProgressBar", difference: "ProgressBar shows how much of one limit is used." }],
+    props: [
+      { name: "title", kind: "text", about: "Describes the chart for screen readers" },
+      { name: "data", kind: "content", about: "Label and value of each bar" },
+      { name: "format", kind: "event", about: "Writes a value, such as an amount" },
+      { name: "activeIndex", kind: "text", about: "The highlighted bar" },
+      { name: "size", kind: "options", options: ["sm", "md", "lg"], default: "md", figma: "Size", about: "Height of the plot" },
+      { name: "summary", kind: "boolean", default: "false", figma: "Summary", about: "The period and amount above the bars" },
+      { name: "tooltip", kind: "boolean", default: "false", figma: "Tooltip", about: "A label on the highlighted bar" },
+      { name: "explore", kind: "boolean", default: "false", about: "Move between bars with the mouse and arrows" },
+    ],
+    figmaNote: "The default size is sm in Figma and md in web.",
+  },
+  {
+    name: "Table",
+    purposes: ["display"],
+    summary: "Records in rows, with the same fields in each.",
+    aliases: ["tabla", "lista de datos", "data table", "grid", "rejilla", "listado", "transacciones", "datagrid"],
+    intents: ["listar las últimas transacciones", "comparar registros", "list records with columns"],
+    useWhen: "Several records share fields and the person scans or compares them.",
+    avoid: [{ when: "Each item is something to do", use: "TaskList" }, { when: "It is one record's label and value pairs", use: "SummaryList" }],
+    confusedWith: [{ name: "TaskList", difference: "TaskList is pending work that leads somewhere." }, { name: "SummaryList", difference: "SummaryList describes one thing, not many." }],
+    props: [
+      { name: "caption", kind: "text", figma: "Caption", about: "Names the table" },
+      { name: "captionHidden", kind: "boolean", default: "false", figma: "Caption", about: "Hides it when a heading already names it" },
+      { name: "columns", kind: "content", figma: "Columns", about: "Header, alignment and how to draw each value" },
+      { name: "rows", kind: "content", about: "The records" },
+      { name: "rowKey", kind: "event", about: "A unique key per row" },
+      { name: "stacked", kind: "boolean", default: "false", figma: "Breakpoint", about: "Rows become blocks on a phone" },
+    ],
+  },
+  {
+    name: "SummaryList",
+    purposes: ["display"],
+    summary: "Label and value pairs that describe one thing.",
+    aliases: ["resumen", "lista de resumen", "detalle", "desglose", "summary", "ficha de datos", "description list", "recibo"],
+    intents: ["revisar los datos antes de pagar", "mostrar el desglose de un total", "review before confirming"],
+    useWhen: "The person checks the details of one thing, often before confirming.",
+    avoid: [{ when: "There are many records", use: "Table" }, { when: "One figure stands alone", use: "StatCard" }],
+    confusedWith: [{ name: "SummaryRow", difference: "SummaryRow is one pair of this list." }, { name: "Table", difference: "Table compares many records." }],
+    props: [{ name: "items", kind: "content", about: "Label, value and whether it is the emphasized row" }],
+  },
+  {
+    name: "ProgressMeter",
+    purposes: ["progress", "display"],
+    summary: "A progress bar with its name and numbers written out.",
+    aliases: ["medidor", "barra de límite", "consumo", "meter", "barra con etiqueta", "uso de crédito"],
+    intents: ["mostrar cuánto se ha usado de un límite", "show how much of a limit is used"],
+    useWhen: "How much of a limit is used needs its name and numbers next to the bar.",
+    avoid: [{ when: "The card around it already says the name and numbers", use: "ProgressBar" }, { when: "You compare periods", use: "BarChart" }],
+    confusedWith: [{ name: "ProgressBar", difference: "ProgressBar is the bar alone." }],
+    props: [
+      { name: "label", kind: "text", figma: "Label", about: "Names the meter" },
+      { name: "valueText", kind: "text", figma: "Value text", about: "The numbers in words" },
+      { name: "value", kind: "text", about: "How much is used" },
+      { name: "max", kind: "text", default: "100", about: "The limit" },
+    ],
+  },
+  {
+    name: "ProgressBar",
+    purposes: ["progress"],
+    summary: "A bar that shows how much of a total is done or used.",
+    aliases: ["barra de progreso", "barra de avance", "porcentaje", "progress", "loader bar"],
+    intents: ["mostrar el avance", "mostrar el porcentaje usado", "show progress"],
+    useWhen: "The text around it already says what is measured.",
+    avoid: [{ when: "It needs its own name and numbers", use: "ProgressMeter" }, { when: "The wait has no known length", use: "Spinner" }],
+    confusedWith: [{ name: "ProgressMeter", difference: "It adds the label and the numbers." }],
+    props: [
+      { name: "label", kind: "text", about: "Names the bar for screen readers" },
+      { name: "value", kind: "text", figma: "Value", about: "How much is done" },
+      { name: "max", kind: "text", default: "100", about: "The total" },
+      { name: "valueText", kind: "text", about: "Read instead of the percentage" },
+    ],
+  },
+  {
+    name: "TaskList",
+    purposes: ["display"],
+    summary: "Pending things to do, each with its status.",
+    aliases: ["pendientes", "lista de tareas", "to do", "por hacer", "bandeja", "actividades"],
+    intents: ["ver lo que falta por hacer", "revisar pagos pendientes", "see what needs attention"],
+    useWhen: "The person needs to see what waits for them and go to it.",
+    avoid: [{ when: "Records have many fields to compare", use: "Table" }],
+    confusedWith: [{ name: "Table", difference: "Table is for reading records, not for pending work." }],
+    props: [{ name: "tasks", kind: "content", about: "Title, detail, status, tone and link of each one" }],
+  },
+  {
+    name: "SectionCard",
+    purposes: ["display"],
+    summary: "A titled block of a page, with an action and key figures.",
+    aliases: ["tarjeta de sección", "panel", "contenedor", "módulo", "bloque", "widget de dashboard", "card con título"],
+    intents: ["agrupar una gráfica con su título", "armar un módulo del tablero", "group content under a title"],
+    useWhen: "A page is made of blocks and each one needs a title and maybe an action.",
+    avoid: [{ when: "It holds one key figure", use: "StatCard" }],
+    confusedWith: [{ name: "Card", difference: "Card is the surface alone, with no title or structure." }, { name: "StatCard", difference: "StatCard is for one figure." }],
+    props: [
+      { name: "title", kind: "text", about: "Names the section" },
+      { name: "action", kind: "content", figma: "Link action", about: "A link, a select or icon buttons" },
+      { name: "figures", kind: "content", figma: "Figures", about: "Key figures above the content" },
+      { name: "body", kind: "options", options: ["padded", "flush"], default: "padded", figma: "Body", about: "flush for tables and lists" },
+      { name: "children", kind: "content", figma: "Content", about: "The content" },
+    ],
+  },
 ];
 
 /** Components that don't have a sheet yet. A new component has to be added here or get a sheet: a test checks it. */
 export const pending = [
-  "Accordion", "AIField", "AILightCard", "AILightChip", "BarChart", "Button", "Card", "ConfidenceMarker", "CurrencyInput", "Dialog", "FileItem",
+  "Accordion", "AIField", "AILightCard", "AILightChip", "Button", "Card", "ConfidenceMarker", "CurrencyInput", "Dialog", "FileItem",
   "FileUpload", "FileViewer", "Field", "Halo", "Icon", "IconBadge", "IconButton", "Input", "LumenMark", "NavItem",
-  "PageHeader", "ProgressBar", "ProgressMeter", "RadioCard", "RadioCardGroup", "ReadingProgress", "ReadingRing",
-  "SectionCard", "Segment", "Select", "Sequence", "SideNav", "Skeleton", "Spinner", "StatCard", "StepMarker", "Stepper",
-  "StoryTimeline", "SummaryList", "SummaryRow", "Tab", "Table", "TaskList", "ThemeScope", "TopBar", "ValidationSummary",
+  "PageHeader", "RadioCard", "RadioCardGroup", "ReadingProgress", "ReadingRing",
+  "Segment", "Select", "Sequence", "SideNav", "Skeleton", "Spinner", "StepMarker", "Stepper",
+  "StoryTimeline", "SummaryRow", "Tab", "ThemeScope", "TopBar", "ValidationSummary",
 ];

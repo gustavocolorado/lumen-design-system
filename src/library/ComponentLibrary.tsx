@@ -10,7 +10,7 @@ import { named, search, type Match } from "./search";
 import { pending, purposes, sheets, type Prop, type Purpose, type Sheet } from "./sheets";
 import "./ComponentLibrary.css";
 
-const examples = ["chip", "avisar que algo falló", "encender o apagar", "pestañas"];
+const examples = ["chip", "avisar que algo falló", "encender o apagar", "dashboard"];
 
 const checkedOn = new Date(`${figmaCheckedOn}T12:00:00`).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 
@@ -151,7 +151,7 @@ function Result({ match, onOpen }: { match: Match; onOpen: (name: string) => voi
       <Card as="article" className="lib__card" aria-label={sheet.name}>
         {/* A picture of the component: not announced and not operable. The name below says what it is. */}
         <div className="lib__stage" aria-hidden="true" inert>
-          <div className={cx("lib__preview", preview.wide && "lib__preview--wide")}>{preview.node}</div>
+          <div className={cx("lib__preview", preview.wide && "lib__preview--wide", preview.tall && "lib__preview--tall")}>{preview.node}</div>
         </div>
         <h2 className="lib__name">
           <button type="button" className="lib__open" aria-haspopup="dialog" onClick={() => onOpen(sheet.name)}>
