@@ -74,6 +74,7 @@
 /* A phone has room for one column only, so there is nothing to choose. */
 @media (max-width: 639px) { .lib__context .segmented-field { display: none; } }
 
+.lib__more { align-self: center; }
 .lib__soon { opacity: 0.5; cursor: default; }
 .lib__h3 { margin: 0 0 var(--space-1); font: var(--font-label-sm); color: var(--color-fg-medium-emphasis); }
 .lib__link { display: inline-flex; align-items: center; min-height: var(--space-6); padding: 0; border: 0; background: none; font: var(--font-label-sm); color: var(--color-fg-link); text-decoration: underline; cursor: pointer; }

@@ -1,11 +1,11 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { SquarePlay } from "lucide-react";
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { ChevronDown, ChevronUp, SquarePlay } from "lucide-react";
 import { Button, Card, IconButton, Input, Select, Tag } from "../components/atoms";
 import { Accordion, Dialog, Field, SegmentedControl, type AccordionItem } from "../components/molecules";
 import { cx } from "../lib/cx";
 import { coverage, kinds, reviewed, type Kind } from "./coverage";
 import { previews, type Preview } from "./previews";
-import { usages } from "./usages";
+import { splitUses, usages } from "./usages";
 import { figmaCheckedOn, platforms, platformsOf, webComponents, type Platform } from "./availability";
 import { search, type Match } from "./search";
 import { purposes, sheets, type Prop, type Purpose, type Sheet } from "./sheets";
@@ -25,6 +25,11 @@ type Layout = "list" | "grid";
 function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layout; onLayout: (layout: Layout) => void; onSee: (name: string) => void }) {
   const level = webComponents.get(sheet.name);
   const uses = usages[sheet.name];
+  const { first, rest } = splitUses(uses);
+  const [all, setAll] = useState(false);
+  // The rest comes after what is already on screen, so asking for more never moves what was being read.
+  const shown = all ? [...first, ...rest] : first;
+  const listId = useId();
   const { partOf, skipped = {} } = coverage[sheet.name];
   const notShown = Object.entries(skipped) as [Kind, string][];
   const folds: AccordionItem[] = [
@@ -150,8 +155,8 @@ function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layou
           : see there how it is used.
         </p>
       )}
-      <ul className={cx("lib__usages", layout === "grid" && uses.length > 1 && "lib__usages--grid")}>
-        {uses.map((u) => (
+      <ul id={listId} className={cx("lib__usages", layout === "grid" && uses.length > 1 && "lib__usages--grid")}>
+        {shown.map((u) => (
           <li key={u.title}>
             <p className="lib__meta">{kinds[u.kind]}</p>
             <p className="lib__usage-title">{u.title}</p>
@@ -165,6 +170,11 @@ function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layou
           </li>
         ))}
       </ul>
+      {rest.length > 0 && (
+        <Button className="lib__more" variant="ghost" size="sm" iconEnd={all ? ChevronUp : ChevronDown} aria-expanded={all} aria-controls={listId} onClick={() => setAll((v) => !v)}>
+          {all ? "Show fewer" : `Show ${rest.length} more`}
+        </Button>
+      )}
 
       <Accordion className="lib__folds" items={folds} />
       {level && (

@@ -8,7 +8,7 @@ import { coverage, kinds, type Kind } from "../src/library/coverage";
 import { previews } from "../src/library/previews";
 import { search } from "../src/library/search";
 import { internal, sheets } from "../src/library/sheets";
-import { usages } from "../src/library/usages";
+import { shownAtFirst, splitUses, usages } from "../src/library/usages";
 
 afterEach(cleanup);
 
@@ -178,6 +178,9 @@ describe("ComponentLibrary", () => {
     for (const sheet of sheets) {
       open(sheet.name);
       const dialog = screen.getByRole("dialog", { name: sheet.name });
+      const more = within(dialog).queryByRole("button", { name: /^Show \d+ more$/, hidden: true });
+      if (more) fireEvent.click(more);
+      expect(dialog.querySelectorAll(".lib__use")).toHaveLength(usages[sheet.name].length);
       for (const stage of dialog.querySelectorAll(".lib__use")) {
         for (const el of stage.querySelectorAll("*")) {
           if (/(^|\s)lib__/.test(el.getAttribute("class") ?? "")) continue;
@@ -194,6 +197,28 @@ describe("ComponentLibrary", () => {
     expect(usages.Icon.map((u) => u.title).sort()).toEqual(["Alone", "In a button", "Inside a control", "On a background", "With a label", "With a status"]);
     const dialog = screen.getByRole("dialog", { name: "Icon" });
     expect(dialog.textContent).not.toContain("In the product:");
+  });
+  it("shows six uses at most, and the rest on request", () => {
+    render(<ComponentLibrary />);
+    open("Button");
+    const dialog = screen.getByRole("dialog", { name: "Button" });
+    const items = () => [...dialog.querySelectorAll(".lib__usage-title")].map((p) => p.textContent);
+    expect(items()).toHaveLength(shownAtFirst);
+    const before = items();
+    const toggle = within(dialog).getByRole("button", { name: `Show ${usages.Button.length - shownAtFirst} more`, hidden: true });
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(toggle);
+    expect(items()).toHaveLength(usages.Button.length);
+    expect(items().slice(0, shownAtFirst)).toEqual(before);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Show fewer", hidden: true }));
+    expect(items()).toEqual(before);
+  });
+  it("keeps one of every kind among the first ones", () => {
+    for (const list of Object.values(usages)) {
+      const { first, rest } = splitUses(list);
+      expect(first.length + rest.length).toBe(list.length);
+      expect(new Set(first.map((u) => u.kind))).toEqual(new Set(list.map((u) => u.kind)));
+    }
   });
   it("opens a dialog with the uses and the long information closed", () => {
     render(<ComponentLibrary />);

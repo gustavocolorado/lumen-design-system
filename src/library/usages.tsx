@@ -458,3 +458,16 @@ const order = Object.keys(kinds);
 export const usages: Record<string, Usage[]> = Object.fromEntries(
   Object.entries(written).map(([name, list]) => [name, [...list, ...(addedUsages[name] ?? [])].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind))]),
 );
+
+/** How many uses a component shows before the rest are asked for. */
+export const shownAtFirst = 6;
+
+/**
+ * The uses split into the ones shown at first and the rest. The first of each kind goes in before a second of any, so
+ * what is on screen still answers every question; both halves keep the order of the questions.
+ */
+export function splitUses(list: Usage[], max = shownAtFirst): { first: Usage[]; rest: Usage[] } {
+  const opener = new Set(list.filter((u, i) => list.findIndex((o) => o.kind === u.kind) === i));
+  const picked = new Set([...opener, ...list.filter((u) => !opener.has(u))].slice(0, max));
+  return { first: list.filter((u) => picked.has(u)), rest: list.filter((u) => !picked.has(u)) };
+}
