@@ -82,6 +82,14 @@ describe("ComponentLibrary", () => {
     expect(card.querySelector("details")?.open).toBe(false);
     expect(screen.queryAllByRole("switch")).toEqual([]);
   });
+  it("a click on the preview of an open card closes it again", () => {
+    render(<ComponentLibrary />);
+    const card = screen.getByRole("article", { name: "Tag" });
+    const details = card.querySelector("details")!;
+    details.open = true;
+    fireEvent.click(card.querySelector(".lib__toggle")!);
+    expect(details.open).toBe(false);
+  });
   it("points at a component that has no sheet yet", () => {
     render(<ComponentLibrary />);
     type("button");

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState, type RefObject } from "react";
 import { Button, Card, Input, Select, Tag } from "../components/atoms";
 import { Field } from "../components/molecules";
 import { cx } from "../lib/cx";
@@ -16,10 +16,10 @@ const usedPurposes = (Object.keys(purposes) as Purpose[]).filter((p) => sheets.s
 
 const values = (p: Prop) => (p.options ? p.options.join(" · ") : { boolean: "true · false", text: "text", content: "content", event: "function" }[p.kind as Exclude<Prop["kind"], "options">]);
 
-function Details({ sheet, onSee }: { sheet: Sheet; onSee: (name: string) => void }) {
+function Details({ sheet, onSee, ref }: { sheet: Sheet; onSee: (name: string) => void; ref: RefObject<HTMLDetailsElement | null> }) {
   const level = webComponents.get(sheet.name);
   return (
-    <details className="lib__details">
+    <details ref={ref} className="lib__details">
       <summary>
         Details<span className="visually-hidden">: {sheet.name}</span>
       </summary>
@@ -107,16 +107,23 @@ function Details({ sheet, onSee }: { sheet: Sheet; onSee: (name: string) => void
 function Result({ match, onSee }: { match: Match; onSee: (name: string) => void }) {
   const { sheet } = match;
   const preview = previews[sheet.name];
+  const details = useRef<HTMLDetailsElement>(null);
+  // A shortcut for the pointer, so the preview closes what it opened. The keyboard uses Details.
+  const toggle = () => {
+    if (details.current) details.current.open = !details.current.open;
+  };
   return (
     <li>
       <Card as="article" className="lib__card" aria-label={sheet.name}>
         {/* A picture of the component: not announced and not operable. The name below says what it is. */}
-        <div className="lib__stage" aria-hidden="true" inert>
-          <div className={cx("lib__preview", preview.wide && "lib__preview--wide")}>{preview.node}</div>
+        <div className="lib__toggle" onClick={toggle}>
+          <div className="lib__stage" aria-hidden="true" inert>
+            <div className={cx("lib__preview", preview.wide && "lib__preview--wide")}>{preview.node}</div>
+          </div>
         </div>
         <h2 className="lib__name">{sheet.name}</h2>
         {match.reason && <p className="lib__reason">{match.reason}</p>}
-        <Details sheet={sheet} onSee={onSee} />
+        <Details ref={details} sheet={sheet} onSee={onSee} />
       </Card>
     </li>
   );
