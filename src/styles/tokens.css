@@ -121,7 +121,7 @@
   --color-bg-success: #CFF1CF;
   --color-bg-warning: #FFF5D0;
   --color-bg-critical: #FFDBDB;
-  --color-bg-advice: #EBE0FF;
+  --color-bg-advice: #D1ECEC;
   --color-bg-inverse: #13171C;
   --color-fg-high-emphasis: #011131;
   --color-fg-medium-emphasis: #3E4349;
@@ -135,7 +135,7 @@
   --color-fg-success: #125800;
   --color-fg-warning: #6B3B00;
   --color-fg-critical: #890619;
-  --color-fg-advice: #4E2F89;
+  --color-fg-advice: #005153;
   --color-border-base: #DDE0E4;
   --color-border-subtle: #E6EAF0;
   --color-border-control: #858A91;
@@ -145,7 +145,7 @@
   --color-border-success: #2D831A;
   --color-border-warning: #BE8213;
   --color-border-critical: #C40326;
-  --color-border-advice: #8B78C0;
+  --color-border-advice: #009497;
   --color-tonal-bg: #EEF4FF;
   --color-tonal-bg-hover: #DBE9FE;
   --color-tonal-fg: #003580;
@@ -190,14 +190,14 @@
   --color-glass-success: rgba(45, 131, 26, 0.10);
   --color-glass-warning: rgba(107, 59, 0, 0.10);
   --color-glass-critical: rgba(196, 3, 38, 0.08);
-  --color-glass-advice: rgba(78, 47, 137, 0.10);
+  --color-glass-advice: rgba(0, 81, 83, 0.10);
   --color-glass-ai-light: rgba(46, 107, 18, 0.10);
   --color-glass-light-neutral: #E8EAEC;
   --color-glass-light-info: #D0E5F5;
   --color-glass-light-success: #D7EED5;
   --color-glass-light-warning: #F5EDD0;
   --color-glass-light-critical: #FFD9E0;
-  --color-glass-light-advice: #E8DFF5;
+  --color-glass-light-advice: #D6EEEE;
   --color-glass-light-ai-light: #E0EED8;
   --color-overlay: rgba(113, 117, 122, 0.64);
 }
@@ -214,7 +214,7 @@
     --color-bg-success: #0F2A0B;
     --color-bg-warning: #2E1F05;
     --color-bg-critical: #3B1015;
-    --color-bg-advice: #221A3A;
+    --color-bg-advice: #002424;
     --color-bg-inverse: #F3F5F8;
     --color-fg-high-emphasis: #FFFFFF;
     --color-fg-medium-emphasis: #CFD0D3;
@@ -228,7 +228,7 @@
     --color-fg-success: #7EBA7A;
     --color-fg-warning: #FFD54A;
     --color-fg-critical: #E88383;
-    --color-fg-advice: #AEA1DA;
+    --color-fg-advice: #6BC1C3;
     --color-border-base: #19253E;
     --color-border-subtle: #19253E;
     --color-border-control: #8A919E;
@@ -238,7 +238,7 @@
     --color-border-success: #7EBA7A;
     --color-border-warning: #FFD54A;
     --color-border-critical: #E88383;
-    --color-border-advice: #AEA1DA;
+    --color-border-advice: #6BC1C3;
     --color-tonal-bg: #000D24;
     --color-tonal-bg-hover: #011A44;
     --color-tonal-fg: #DBE9FE;
@@ -283,14 +283,14 @@
     --color-glass-success: rgba(126, 186, 122, 0.16);
     --color-glass-warning: rgba(255, 213, 74, 0.16);
     --color-glass-critical: rgba(232, 131, 131, 0.16);
-    --color-glass-advice: rgba(174, 161, 218, 0.16);
+    --color-glass-advice: rgba(107, 193, 195, 0.16);
     --color-glass-ai-light: rgba(201, 162, 255, 0.16);
     --color-glass-light-neutral: rgba(207, 208, 211, 0.12);
     --color-glass-light-info: rgba(134, 177, 208, 0.16);
     --color-glass-light-success: rgba(126, 186, 122, 0.16);
     --color-glass-light-warning: rgba(255, 213, 74, 0.16);
     --color-glass-light-critical: rgba(232, 131, 131, 0.16);
-    --color-glass-light-advice: rgba(174, 161, 218, 0.16);
+    --color-glass-light-advice: rgba(107, 193, 195, 0.16);
     --color-glass-light-ai-light: rgba(201, 162, 255, 0.16);
     --color-overlay: rgba(0, 13, 36, 0.80);
   }
@@ -308,7 +308,7 @@
   --color-bg-success: #0F2A0B;
   --color-bg-warning: #2E1F05;
   --color-bg-critical: #3B1015;
-  --color-bg-advice: #221A3A;
+  --color-bg-advice: #002424;
   --color-bg-inverse: #F3F5F8;
   --color-fg-high-emphasis: #FFFFFF;
   --color-fg-medium-emphasis: #CFD0D3;
@@ -322,7 +322,7 @@
   --color-fg-success: #7EBA7A;
   --color-fg-warning: #FFD54A;
   --color-fg-critical: #E88383;
-  --color-fg-advice: #AEA1DA;
+  --color-fg-advice: #6BC1C3;
   --color-border-base: #19253E;
   --color-border-subtle: #19253E;
   --color-border-control: #8A919E;
@@ -332,7 +332,7 @@
   --color-border-success: #7EBA7A;
   --color-border-warning: #FFD54A;
   --color-border-critical: #E88383;
-  --color-border-advice: #AEA1DA;
+  --color-border-advice: #6BC1C3;
   --color-tonal-bg: #000D24;
   --color-tonal-bg-hover: #011A44;
   --color-tonal-fg: #DBE9FE;
@@ -377,14 +377,14 @@
   --color-glass-success: rgba(126, 186, 122, 0.16);
   --color-glass-warning: rgba(255, 213, 74, 0.16);
   --color-glass-critical: rgba(232, 131, 131, 0.16);
-  --color-glass-advice: rgba(174, 161, 218, 0.16);
+  --color-glass-advice: rgba(107, 193, 195, 0.16);
   --color-glass-ai-light: rgba(201, 162, 255, 0.16);
   --color-glass-light-neutral: rgba(207, 208, 211, 0.12);
   --color-glass-light-info: rgba(134, 177, 208, 0.16);
   --color-glass-light-success: rgba(126, 186, 122, 0.16);
   --color-glass-light-warning: rgba(255, 213, 74, 0.16);
   --color-glass-light-critical: rgba(232, 131, 131, 0.16);
-  --color-glass-light-advice: rgba(174, 161, 218, 0.16);
+  --color-glass-light-advice: rgba(107, 193, 195, 0.16);
   --color-glass-light-ai-light: rgba(201, 162, 255, 0.16);
   --color-overlay: rgba(0, 13, 36, 0.80);
 }
@@ -400,7 +400,7 @@
   --color-bg-success: #CFF1CF;
   --color-bg-warning: #FFF5D0;
   --color-bg-critical: #FFDBDB;
-  --color-bg-advice: #EBE0FF;
+  --color-bg-advice: #D1ECEC;
   --color-bg-inverse: #13171C;
   --color-fg-high-emphasis: #011131;
   --color-fg-medium-emphasis: #3E4349;
@@ -414,7 +414,7 @@
   --color-fg-success: #125800;
   --color-fg-warning: #6B3B00;
   --color-fg-critical: #890619;
-  --color-fg-advice: #4E2F89;
+  --color-fg-advice: #005153;
   --color-border-base: #DDE0E4;
   --color-border-subtle: #E6EAF0;
   --color-border-control: #858A91;
@@ -424,7 +424,7 @@
   --color-border-success: #2D831A;
   --color-border-warning: #BE8213;
   --color-border-critical: #C40326;
-  --color-border-advice: #8B78C0;
+  --color-border-advice: #009497;
   --color-tonal-bg: #EEF4FF;
   --color-tonal-bg-hover: #DBE9FE;
   --color-tonal-fg: #003580;
@@ -469,14 +469,14 @@
   --color-glass-success: rgba(45, 131, 26, 0.10);
   --color-glass-warning: rgba(107, 59, 0, 0.10);
   --color-glass-critical: rgba(196, 3, 38, 0.08);
-  --color-glass-advice: rgba(78, 47, 137, 0.10);
+  --color-glass-advice: rgba(0, 81, 83, 0.10);
   --color-glass-ai-light: rgba(46, 107, 18, 0.10);
   --color-glass-light-neutral: #E8EAEC;
   --color-glass-light-info: #D0E5F5;
   --color-glass-light-success: #D7EED5;
   --color-glass-light-warning: #F5EDD0;
   --color-glass-light-critical: #FFD9E0;
-  --color-glass-light-advice: #E8DFF5;
+  --color-glass-light-advice: #D6EEEE;
   --color-glass-light-ai-light: #E0EED8;
   --color-overlay: rgba(113, 117, 122, 0.64);
 }
