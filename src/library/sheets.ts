@@ -270,7 +270,7 @@ export const sheets: Sheet[] = [
 
 /** Components that don't have a sheet yet. A new component has to be added here or get a sheet: a test checks it. */
 export const pending = [
-  "AIField", "AILightCard", "AILightChip", "BarChart", "Button", "Card", "ConfidenceMarker", "CurrencyInput", "Dialog", "FileItem",
+  "Accordion", "AIField", "AILightCard", "AILightChip", "BarChart", "Button", "Card", "ConfidenceMarker", "CurrencyInput", "Dialog", "FileItem",
   "FileUpload", "FileViewer", "Field", "Halo", "Icon", "IconBadge", "IconButton", "Input", "LumenMark", "NavItem",
   "PageHeader", "ProgressBar", "ProgressMeter", "RadioCard", "RadioCardGroup", "ReadingProgress", "ReadingRing",
   "SectionCard", "Segment", "Select", "Sequence", "SideNav", "Skeleton", "Spinner", "StatCard", "StepMarker", "Stepper",

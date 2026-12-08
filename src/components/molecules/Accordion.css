@@ -1,0 +1,11 @@
+/* Minimal: a hairline between sections, the title, and a plus that turns into a minus. No boxes, no fills. */
+.accordion__item + .accordion__item { border-top: 1px solid var(--color-border-subtle); }
+.accordion__summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--size-control-md); padding: var(--space-2) 0; list-style: none; font: var(--font-label-md); color: var(--color-fg-high-emphasis); cursor: pointer; }
+.accordion__summary::-webkit-details-marker { display: none; }
+.accordion__summary:hover { color: var(--color-fg-link); }
+.accordion__summary:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+.accordion__icon { flex: none; color: var(--color-fg-low-emphasis); }
+.accordion__icon--close,
+.accordion__item[open] .accordion__icon--open { display: none; }
+.accordion__item[open] .accordion__icon--close { display: block; }
+.accordion__content { padding-bottom: var(--space-4); font: var(--font-body-sm); color: var(--color-fg-medium-emphasis); }

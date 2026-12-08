@@ -41,12 +41,20 @@
 .lib__row--start { justify-content: flex-start; }
 .lib__stack { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
 
-/* Long information waits closed, one part at a time. */
-.lib__fold { align-self: stretch; border-top: 1px solid var(--color-border-subtle); }
-.lib__fold summary { min-height: var(--size-control-md); padding: var(--space-3) 0; font: var(--font-label-md); cursor: pointer; }
-.lib__fold summary:focus-visible,
+/* Long information waits closed, in an Accordion. */
+.lib__folds { align-self: stretch; border-top: 1px solid var(--color-border-subtle); }
+.lib__folds .accordion__content { display: flex; flex-direction: column; gap: var(--space-2); }
 .lib__link:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
-.lib__fold-body { display: flex; flex-direction: column; gap: var(--space-2); padding-bottom: var(--space-3); }
+
+.lib__context { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); align-self: stretch; }
+.lib__context .lib__h3 { margin: 0; }
+.lib__sheet .lib__usages--grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--space-24) * 2.5)), 1fr)); }
+/* In a grid the two stages end at the same height. */
+.lib__usages--grid .lib__stage--usage { flex: 1; }
+/* A phone has room for one column only, so there is nothing to choose. */
+@media (max-width: 639px) { .lib__context .segmented-field { display: none; } }
+
+.lib__soon { opacity: 0.5; cursor: default; }
 .lib__h3 { margin: 0 0 var(--space-1); font: var(--font-label-sm); color: var(--color-fg-medium-emphasis); }
 .lib__link { display: inline-flex; align-items: center; min-height: var(--space-6); padding: 0; border: 0; background: none; font: var(--font-label-sm); color: var(--color-fg-link); text-decoration: underline; cursor: pointer; }
 .lib__props { display: flex; flex-direction: column; gap: var(--space-3); }

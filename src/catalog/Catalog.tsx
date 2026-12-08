@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Upload, Users, Wallet } from "lucide-react";
 import { AILightChip, Button, ButtonLink, Card, ConfidenceMarker, Count, CurrencyInput, Halo, Icon, IconButton, Input, IconBadge, LumenSpark, Checkbox, Radio, Segment, ProgressBar, Select, Skeleton, Spinner, StepMarker, Tab, Tag, Toggle, ThemeScope, type HaloMode } from "../components/atoms";
-import { AIField, Alert, CheckboxField, Dialog, Field, FileItem, NavItem, PageHeader, RadioCard, RadioCardGroup, RadioField, SummaryRow, ReadingRing, SectionCard, SegmentedControl, Stepper, StoryTimeline, Switch, ProgressMeter, StatCard, SummaryList, Tabs, useToast, type Beat } from "../components/molecules";
+import { Accordion, AIField, Alert, CheckboxField, Dialog, Field, FileItem, NavItem, PageHeader, RadioCard, RadioCardGroup, RadioField, SummaryRow, ReadingRing, SectionCard, SegmentedControl, Stepper, StoryTimeline, Switch, ProgressMeter, StatCard, SummaryList, Tabs, useToast, type Beat } from "../components/molecules";
 import { Banner, BarChart, AILightCard, FileUpload, FileViewer, ReadingProgress, SideNav, Table, TaskList, ThemeSwitch, TopBar, ValidationSummary, type BarDatum, type Task } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, ReadingSpecimen, type Tone } from "../demos/AILightSpecimens";
 import { formatMoney } from "../lib/format";
@@ -1345,6 +1345,17 @@ export function Catalog() {
               { name: "Warning", code: 'status="warning"', preview: <Button variant="secondary" size="sm" onClick={() => toast({ message: "Este pago vence hoy.", status: "warning" })}>Mostrar</Button>, description: "Something to watch." },
               { name: "Critical", code: 'status="critical"', preview: <Button variant="secondary" size="sm" onClick={() => toast({ message: "No pudimos enviar el pago. Inténtalo de nuevo.", status: "critical" })}>Mostrar</Button>, description: "Something failed. Say what to do." },
               { name: "With action", code: "action", preview: <Button variant="secondary" size="sm" onClick={() => toast({ message: "Pago programado.", status: "success", action: { label: "Deshacer", onClick: () => {} } })}>Mostrar</Button>, description: "One action, such as undoing what just happened." },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="Accordion" isNew note="Sections that open and close one by one, for long information that most people skip. Several can be open at once.">
+          <SpecTable
+            wide
+            title="States"
+            nameHeader="State"
+            rows={[
+              { name: "Closed and open", code: "items", preview: <div className="spec-table__narrow"><Accordion items={[{ id: "a", title: "Datos fiscales", content: "RFC TCA210405XX0. Régimen general." }, { id: "b", title: "Cuentas bancarias", content: "Cuenta Lumen •• 4417." }]} /></div>, description: "A plus opens a section and becomes a minus. A hairline separates sections." },
+              { name: "Focus", preview: <div className="spec-table__narrow"><ForcedState state="focus" target=".accordion__summary"><Accordion items={[{ id: "a", title: "Datos fiscales", content: "RFC TCA210405XX0." }]} /></ForcedState></div>, description: "A 2 px ring around the title. Enter and Space open it." },
             ]}
           />
         </Specimen>

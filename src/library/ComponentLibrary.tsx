@@ -1,6 +1,7 @@
-import { useState, type ReactNode } from "react";
-import { Button, Card, Input, Select, Tag } from "../components/atoms";
-import { Dialog, Field } from "../components/molecules";
+import { useState } from "react";
+import { SquarePlay } from "lucide-react";
+import { Button, Card, IconButton, Input, Select, Tag } from "../components/atoms";
+import { Accordion, Dialog, Field, SegmentedControl, type AccordionItem } from "../components/molecules";
 import { cx } from "../lib/cx";
 import { previews } from "./previews";
 import { usages } from "./usages";
@@ -17,59 +18,34 @@ const usedPurposes = (Object.keys(purposes) as Purpose[]).filter((p) => sheets.s
 
 const values = (p: Prop) => (p.options ? p.options.join(" · ") : { boolean: "true · false", text: "text", content: "content", event: "function" }[p.kind as Exclude<Prop["kind"], "options">]);
 
-function Fold({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <details className="lib__fold">
-      <summary>{title}</summary>
-      <div className="lib__fold-body">{children}</div>
-    </details>
-  );
-}
+type Layout = "list" | "grid";
 
 /** Everything about one component: first the context, then the long information, each part closed until asked for. */
-function Entry({ sheet, onSee }: { sheet: Sheet; onSee: (name: string) => void }) {
+function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layout; onLayout: (layout: Layout) => void; onSee: (name: string) => void }) {
   const level = webComponents.get(sheet.name);
-  return (
-    <div className="lib__sheet">
-      <p className="lib__summary">{sheet.summary}</p>
-      <ul className="lib__tags" aria-label="Purpose">
-        {sheet.purposes.map((p) => (
-          <li key={p}>
-            <Tag>{purposes[p]}</Tag>
-          </li>
-        ))}
-      </ul>
-      <p className="lib__meta">
-        Available in: {platformsOf(sheet.name).map((p) => platforms[p]).join(", ")}
-        {level && ` · Level: ${level.slice(0, -1)}`}
-      </p>
-
-      <h3 className="lib__h3">In context</h3>
-      <ul className="lib__usages">
-        {usages[sheet.name].map((u) => (
-          <li key={u.title}>
-            <p className="lib__usage-title">{u.title}</p>
-            <p className="lib__meta">{u.product ? `In the product: ${u.product}` : "Example: not on a screen yet"}</p>
-            {/* A picture of the use: not announced and not operable. The two lines above describe it. */}
-            <div className="lib__stage lib__stage--usage" aria-hidden="true" inert>
-              <div className="lib__use">{u.node}</div>
-            </div>
-          </li>
-        ))}
-      </ul>
-
-      <Fold title="When to use it">
-        <p>{sheet.useWhen}</p>
-        <p className="lib__meta">Use something else when:</p>
-        <ul>
-          {sheet.avoid.map((a) => (
-            <li key={a.when}>
-              {a.when}: <strong>{a.use}</strong>
-            </li>
-          ))}
-        </ul>
-      </Fold>
-      <Fold title="Often confused with">
+  const uses = usages[sheet.name];
+  const folds: AccordionItem[] = [
+    {
+      id: "when",
+      title: "When to use it",
+      content: (
+        <>
+          <p>{sheet.useWhen}</p>
+          <p className="lib__meta">Use something else when:</p>
+          <ul>
+            {sheet.avoid.map((a) => (
+              <li key={a.when}>
+                {a.when}: <strong>{a.use}</strong>
+              </li>
+            ))}
+          </ul>
+        </>
+      ),
+    },
+    {
+      id: "confused",
+      title: "Often confused with",
+      content: (
         <ul>
           {sheet.confusedWith.map((c) => (
             <li key={c.name}>
@@ -84,8 +60,12 @@ function Entry({ sheet, onSee }: { sheet: Sheet; onSee: (name: string) => void }
             </li>
           ))}
         </ul>
-      </Fold>
-      <Fold title="Properties">
+      ),
+    },
+    {
+      id: "props",
+      title: "Properties",
+      content: (
         <dl className="lib__props">
           {sheet.props.map((p) => (
             <div key={p.name}>
@@ -103,15 +83,57 @@ function Entry({ sheet, onSee }: { sheet: Sheet; onSee: (name: string) => void }
             </div>
           ))}
         </dl>
-      </Fold>
-      <Fold title="Also called">
-        <p>{sheet.aliases.join(", ")}</p>
-      </Fold>
-      {sheet.figmaNote && (
-        <Fold title="Web and Figma differ">
-          <p>{sheet.figmaNote}</p>
-        </Fold>
-      )}
+      ),
+    },
+    { id: "aliases", title: "Also called", content: <p>{sheet.aliases.join(", ")}</p> },
+    ...(sheet.figmaNote ? [{ id: "figma", title: "Web and Figma differ", content: <p>{sheet.figmaNote}</p> }] : []),
+  ];
+  return (
+    <div className="lib__sheet">
+      <p className="lib__summary">{sheet.summary}</p>
+      <ul className="lib__tags" aria-label="Purpose">
+        {sheet.purposes.map((p) => (
+          <li key={p}>
+            <Tag>{purposes[p]}</Tag>
+          </li>
+        ))}
+      </ul>
+      <p className="lib__meta">
+        Available in: {platformsOf(sheet.name).map((p) => platforms[p]).join(", ")}
+        {level && ` · Level: ${level.slice(0, -1)}`}
+      </p>
+
+      <div className="lib__context">
+        <h3 className="lib__h3">In context</h3>
+        {/* With one use there is nothing to arrange. */}
+        {uses.length > 1 && (
+          <SegmentedControl
+            className="lib__layout"
+            size="sm"
+            legend="Show the uses as"
+            value={layout}
+            onChange={(v) => onLayout(v as Layout)}
+            segments={[
+              { value: "list", label: "List" },
+              { value: "grid", label: "Grid" },
+            ]}
+          />
+        )}
+      </div>
+      <ul className={cx("lib__usages", layout === "grid" && uses.length > 1 && "lib__usages--grid")}>
+        {uses.map((u) => (
+          <li key={u.title}>
+            <p className="lib__usage-title">{u.title}</p>
+            <p className="lib__meta">{u.product ? `In the product: ${u.product}` : "Example: not on a screen yet"}</p>
+            {/* A picture of the use: not announced and not operable. The two lines above describe it. */}
+            <div className="lib__stage lib__stage--usage" aria-hidden="true" inert>
+              <div className="lib__use">{u.node}</div>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <Accordion className="lib__folds" items={folds} />
       {level && (
         <p>
           <a href={`#${level}`}>See every state in {level}</a>
@@ -149,6 +171,8 @@ export function ComponentLibrary() {
   const [platform, setPlatform] = useState<Platform | "all">("all");
   const [opened, setOpened] = useState<string | null>(null);
   const entry = sheets.find((s) => s.name === opened);
+  // Kept here, so the choice holds while moving between components.
+  const [layout, setLayout] = useState<Layout>("list");
 
   const allowed = sheets.filter((s) => (purpose === "all" || s.purposes.includes(purpose)) && (platform === "all" || platformsOf(s.name).includes(platform)));
   const found = search(allowed, query);
@@ -239,9 +263,16 @@ export function ComponentLibrary() {
         ))}
       </ul>
       <p className="lib__meta">Web and iOS availability are read from the repository. Figma was last checked on {checkedOn}.</p>
-      <Dialog open={!!entry} title={entry?.name ?? ""} closeLabel="Close" onClose={() => setOpened(null)}>
+      <Dialog
+        open={!!entry}
+        title={entry?.name ?? ""}
+        closeLabel="Close"
+        onClose={() => setOpened(null)}
+        // Placeholder until the playground exists: focusable and announced, but it does nothing yet.
+        actions={<IconButton icon={SquarePlay} label="Playground, coming soon" size="md" className="lib__soon" aria-disabled="true" />}
+      >
         {/* Keyed, so moving to another component starts with everything closed. */}
-        {entry && <Entry key={entry.name} sheet={entry} onSee={setOpened} />}
+        {entry && <Entry key={entry.name} sheet={entry} layout={layout} onLayout={setLayout} onSee={setOpened} />}
       </Dialog>
     </section>
   );

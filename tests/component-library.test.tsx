@@ -93,9 +93,24 @@ describe("ComponentLibrary", () => {
     open("Alert");
     const dialog = screen.getByRole("dialog", { name: "Alert" });
     expect(dialog.textContent).toContain("In the product: Pay invoice, review");
+    expect(document.activeElement?.getAttribute("aria-label")).toBe("Close");
     expect([...dialog.querySelectorAll("details")].every((d) => !d.open)).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+  it("offers list or grid only when there is more than one use, and keeps the choice", () => {
+    render(<ComponentLibrary />);
+    open("Switch");
+    expect(screen.queryByRole("radio", { name: "Grid" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    open("Tag");
+    fireEvent.click(screen.getByRole("radio", { name: "Grid" }));
+    expect(screen.getByRole("dialog").querySelector(".lib__usages--grid")).toBeTruthy();
+  });
+  it("shows the playground as not available yet", () => {
+    render(<ComponentLibrary />);
+    open("Tag");
+    expect(screen.getByRole("button", { name: "Playground, coming soon" }).getAttribute("aria-disabled")).toBe("true");
   });
   it("points at a component that has no sheet yet", () => {
     render(<ComponentLibrary />);

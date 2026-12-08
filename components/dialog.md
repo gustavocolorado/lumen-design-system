@@ -8,7 +8,7 @@ A window over the page for something that is looked at and then closed.
 
 1. **Backdrop:** `overlay`.
 2. **Surface:** `bg.surface`, radius `overlay`, shadow `overlay`. Up to 672 px wide; the whole screen on a phone.
-3. **Header:** title (`heading.sm`) and a close button.
+3. **Header:** title (`heading.sm`), optional icon buttons and a close button.
 4. **Body:** scrolls when it is taller than the window.
 
 ## Props
@@ -19,6 +19,7 @@ A window over the page for something that is looked at and then closed.
 | `title` | `string` | required | Names and heads the dialog |
 | `onClose` | `() => void` | required | Escape, the close button and a click outside call it |
 | `closeLabel` | `string` | `"Cerrar"` | Name of the close button |
+| `actions` | `ReactNode` | — | Icon buttons before the close button |
 
 ## When to use it
 
@@ -30,5 +31,5 @@ The [Side Sheet](side-sheet.md) spec makes the sheet the default overlay for a r
 ## Accessibility
 
 - A native modal `dialog` named by its title: the page behind is inert and focus stays inside.
-- Escape closes it, and focus returns to what opened it.
+- Focus starts on the close button. Escape closes it, and focus returns to what opened it.
 - It only fades in, so there is no movement to reduce.

@@ -1,3 +1,4 @@
+export { Accordion, type AccordionItem } from "./Accordion";
 export { AIField } from "./AIField";
 export { Dialog } from "./Dialog";
 export { Alert, type AlertStatus } from "./Alert";

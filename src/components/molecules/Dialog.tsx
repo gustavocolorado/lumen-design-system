@@ -12,6 +12,8 @@ type DialogProps = {
   onClose: () => void;
   /** Name of the close button. */
   closeLabel?: string;
+  /** Icon buttons in the header, before the close button. */
+  actions?: ReactNode;
   children: ReactNode;
   className?: string;
 };
@@ -20,7 +22,7 @@ type DialogProps = {
  * Molecule, new in Lux. A window over the page for something that is looked at and closed. It is a native modal
  * `dialog`: the page behind is inert, focus stays inside and returns to what opened it, and Escape closes it.
  */
-export function Dialog({ open, title, onClose, closeLabel = "Cerrar", children, className }: DialogProps) {
+export function Dialog({ open, title, onClose, closeLabel = "Cerrar", actions, children, className }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -30,6 +32,8 @@ export function Dialog({ open, title, onClose, closeLabel = "Cerrar", children, 
     const opener = document.activeElement as HTMLElement | null;
     if (dialog.showModal) dialog.showModal();
     else dialog.setAttribute("open", "");
+    // Focus starts on the close button, whatever else the header holds.
+    dialog.querySelector<HTMLButtonElement>(".dialog__close")?.focus();
     return () => {
       if (dialog.close) dialog.close();
       opener?.focus();
@@ -59,7 +63,10 @@ export function Dialog({ open, title, onClose, closeLabel = "Cerrar", children, 
           <h2 id={titleId} className="dialog__title">
             {title}
           </h2>
-          <IconButton icon={X} label={closeLabel} size="md" onClick={onClose} />
+          <div className="dialog__actions">
+            {actions}
+            <IconButton icon={X} label={closeLabel} size="md" className="dialog__close" onClick={onClose} />
+          </div>
         </header>
         <div className="dialog__body">{children}</div>
       </div>
