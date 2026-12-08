@@ -50,25 +50,39 @@ function Toast({ toast, onDismiss }: { toast: ToastItem; onDismiss: () => void }
   }, [paused, duration, onDismiss]);
 
   return (
-    <div
-      className="toast"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-    >
-      <Icon icon={icons[toast.status ?? "neutral"]} size="sm" />
-      <span className="toast__message">{toast.message}</span>
-      {toast.action && (
-        <button
-          type="button"
-          className="toast__action"
-          onClick={() => {
-            toast.action?.onClick();
-            onDismiss();
-          }}
-        >
-          {toast.action.label}
+    <ToastMessage
+      message={toast.message}
+      status={toast.status}
+      actionLabel={toast.action?.label}
+      onAction={() => {
+        toast.action?.onClick();
+        onDismiss();
+      }}
+      onDismiss={onDismiss}
+      onPause={setPaused}
+    />
+  );
+}
+
+type ToastMessageProps = {
+  message: string;
+  status?: ToastStatus;
+  actionLabel?: string;
+  onAction?: () => void;
+  onDismiss?: () => void;
+  /** Called with true while it is hovered or focused, so the timer can wait. */
+  onPause?: (paused: boolean) => void;
+};
+
+/** What a toast looks like, with no timer and no region. Screens use `useToast`; this is for showing it at rest. */
+export function ToastMessage({ message, status = "neutral", actionLabel, onAction, onDismiss, onPause }: ToastMessageProps) {
+  return (
+    <div className="toast" onMouseEnter={() => onPause?.(true)} onMouseLeave={() => onPause?.(false)} onFocus={() => onPause?.(true)} onBlur={() => onPause?.(false)}>
+      <Icon icon={icons[status]} size="sm" />
+      <span className="toast__message">{message}</span>
+      {actionLabel && (
+        <button type="button" className="toast__action" onClick={onAction}>
+          {actionLabel}
         </button>
       )}
       <button type="button" className="toast__dismiss" onClick={onDismiss} aria-label="Cerrar notificación">

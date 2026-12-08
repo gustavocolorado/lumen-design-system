@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { platformsOf, webComponents } from "../src/library/availability";
 import { ComponentLibrary } from "../src/library/ComponentLibrary";
+import { previews } from "../src/library/previews";
 import { search } from "../src/library/search";
 import { pending, sheets } from "../src/library/sheets";
 
@@ -17,6 +18,9 @@ describe("component sheets", () => {
   });
   it("every sheet with a web component is also in Figma", () => {
     expect(sheets.filter((s) => !platformsOf(s.name).includes("figma")).map((s) => s.name)).toEqual([]);
+  });
+  it("every sheet has a preview", () => {
+    expect(Object.keys(previews).sort()).toEqual(sheets.map((s) => s.name).sort());
   });
   it("reads iOS availability from the native files", () => {
     expect(platformsOf("Tag")).toEqual(["web", "figma", "ios"]);
@@ -70,6 +74,13 @@ describe("ComponentLibrary", () => {
     fireEvent.change(screen.getByRole("combobox", { name: "Available in" }), { target: { value: "ios" } });
     expect(names()).toEqual([]);
     expect(screen.getByRole("status").textContent).toContain("Nothing matches");
+  });
+  it("shows a preview and the name, and keeps the rest closed", () => {
+    render(<ComponentLibrary />);
+    const card = screen.getByRole("article", { name: "Switch" });
+    expect(card.querySelector("[inert]")?.getAttribute("aria-hidden")).toBe("true");
+    expect(card.querySelector("details")?.open).toBe(false);
+    expect(screen.queryAllByRole("switch")).toEqual([]);
   });
   it("points at a component that has no sheet yet", () => {
     render(<ComponentLibrary />);

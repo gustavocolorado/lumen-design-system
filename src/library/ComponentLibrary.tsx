@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Button, Card, Input, Select, Tag } from "../components/atoms";
 import { Field } from "../components/molecules";
+import { cx } from "../lib/cx";
+import { previews } from "./previews";
 import { figmaCheckedOn, platforms, platformsOf, webComponents, type Platform } from "./availability";
 import { named, search, type Match } from "./search";
 import { pending, purposes, sheets, type Prop, type Purpose, type Sheet } from "./sheets";
@@ -19,9 +21,18 @@ function Details({ sheet, onSee }: { sheet: Sheet; onSee: (name: string) => void
   return (
     <details className="lib__details">
       <summary>
-        How to use it<span className="visually-hidden">: {sheet.name}</span>
+        Details<span className="visually-hidden">: {sheet.name}</span>
       </summary>
       <div className="lib__sheet">
+        <p className="lib__summary">{sheet.summary}</p>
+        <ul className="lib__tags" aria-label="Purpose">
+          {sheet.purposes.map((p) => (
+            <li key={p}>
+              <Tag>{purposes[p]}</Tag>
+            </li>
+          ))}
+        </ul>
+        <p className="lib__meta">Available in: {platformsOf(sheet.name).map((p) => platforms[p]).join(", ")}</p>
         <div>
           <h3 className="lib__h3">Use it when</h3>
           <p>{sheet.useWhen}</p>
@@ -95,20 +106,16 @@ function Details({ sheet, onSee }: { sheet: Sheet; onSee: (name: string) => void
 
 function Result({ match, onSee }: { match: Match; onSee: (name: string) => void }) {
   const { sheet } = match;
+  const preview = previews[sheet.name];
   return (
     <li>
       <Card as="article" className="lib__card" aria-label={sheet.name}>
+        {/* A picture of the component: not announced and not operable. The name below says what it is. */}
+        <div className="lib__stage" aria-hidden="true" inert>
+          <div className={cx("lib__preview", preview.wide && "lib__preview--wide")}>{preview.node}</div>
+        </div>
         <h2 className="lib__name">{sheet.name}</h2>
         {match.reason && <p className="lib__reason">{match.reason}</p>}
-        <p className="lib__summary">{sheet.summary}</p>
-        <ul className="lib__tags" aria-label="Purpose">
-          {sheet.purposes.map((p) => (
-            <li key={p}>
-              <Tag>{purposes[p]}</Tag>
-            </li>
-          ))}
-        </ul>
-        <p className="lib__meta">Available in: {platformsOf(sheet.name).map((p) => platforms[p]).join(", ")}</p>
         <Details sheet={sheet} onSee={onSee} />
       </Card>
     </li>

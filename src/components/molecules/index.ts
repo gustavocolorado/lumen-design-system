@@ -9,7 +9,7 @@ export { CheckboxField, type CheckboxFieldProps } from "./CheckboxField";
 export { SummaryRow, type SummaryRowProps } from "./SummaryRow";
 export { NavItem, type NavItemProps } from "./NavItem";
 export { StatCard } from "./StatCard";
-export { ToastProvider, useToast } from "./Toast";
+export { ToastMessage, ToastProvider, useToast } from "./Toast";
 export { PageHeader } from "./PageHeader";
 export { SectionCard } from "./SectionCard";
 export { SummaryList, type SummaryItem } from "./SummaryList";
