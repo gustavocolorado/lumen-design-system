@@ -21,7 +21,7 @@ describe("component sheets", () => {
   });
   it("only these are missing in Figma, and each one says why", () => {
     const missing = sheets.filter((s) => !platformsOf(s.name).includes("figma"));
-    expect(missing.map((s) => s.name).sort()).toEqual(["Accordion", "Dialog", "Icon", "LumenMark"]);
+    expect(missing.map((s) => s.name).sort()).toEqual(["Accordion", "Dialog", "Icon", "LumenMark", "MultiSelect"]);
     expect(missing.every((s) => s.figmaNote)).toBe(true);
   });
   it("every sheet has a preview and at least one use in context", () => {
@@ -146,14 +146,28 @@ describe("ComponentLibrary", () => {
     type("chip");
     expect(names()[0]).toBe("Tag");
     type("");
-    fireEvent.change(screen.getByRole("combobox", { name: "Purpose" }), { target: { value: "navigation" } });
-    const navigation = sheets.filter((x) => x.purposes.includes("navigation")).map((x) => x.name);
-    expect(names()).toEqual(navigation);
-    fireEvent.change(screen.getByRole("combobox", { name: "Available in" }), { target: { value: "ios" } });
-    expect(names()).toEqual(navigation.filter((n) => platformsOf(n).includes("ios")));
+    // Any of the chosen purposes.
+    fireEvent.click(screen.getByRole("button", { name: "Purpose: All purposes" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Move between views" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Run an action" }));
+    const either = sheets.filter((x) => x.purposes.includes("navigation") || x.purposes.includes("action")).map((x) => x.name);
+    expect(names()).toEqual(either);
+    expect(screen.getByRole("button", { name: "Purpose: Run an action, Move between views" }).textContent).toBe("Run an action +1");
+    // Every one of the chosen places.
+    fireEvent.click(screen.getByRole("button", { name: "Available in: Anywhere" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Figma" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "iOS notes" }));
+    expect(names()).toEqual(either.filter((n) => platformsOf(n).includes("figma") && platformsOf(n).includes("ios")));
     type("zzzzqqq");
     expect(names()).toEqual([]);
     expect(screen.getByRole("status").textContent).toContain("Nothing matches");
+    fireEvent.click(screen.getByRole("button", { name: "Clear all" }));
+    expect(names()).toHaveLength(sheets.length);
+    expect(screen.getByRole("button", { name: "Purpose: All purposes" })).toBeTruthy();
+  });
+  it("offers no search suggestions", () => {
+    render(<ComponentLibrary />);
+    expect(screen.getByRole("region", { name: "Component library" }).textContent).not.toContain("Try:");
   });
   const open = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
 

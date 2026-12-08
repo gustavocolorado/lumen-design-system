@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { MoreHorizontal } from "lucide-react";
 import { Button, Checkbox, CurrencyInput, IconButton, Input, ProgressBar, Radio, Select, Tag, Toggle } from "../components/atoms";
 import { Count } from "../components/atoms/Count";
-import { Alert, CheckboxField, Field, ProgressMeter, RadioCard, RadioCardGroup, RadioField, SectionCard, SegmentedControl, StatCard, SummaryList, Switch, Tabs, ToastMessage } from "../components/molecules";
+import { Alert, CheckboxField, Field, ProgressMeter, RadioCard, RadioCardGroup, RadioField, SectionCard, SegmentedControl, StatCard, SummaryList, Switch, Tabs, ToastMessage, MultiSelect } from "../components/molecules";
 import { Banner, BarChart, FileUpload, Table, TaskList } from "../components/organisms";
 import { months, thousands } from "./sample";
 import { morePreviews } from "./previews-rest";
@@ -24,6 +24,7 @@ export const previews: Record<string, Preview> = {
   Field: { node: <Field label="Proveedor">{(control) => <Input {...control} defaultValue="Transportes Cerro Alto" />}</Field>, width: "medium" },
   Input: { node: <Input aria-label="Muestra" defaultValue="TCA210407Q52" /> },
   Select: { node: <Select aria-label="Muestra" defaultValue="12"><option value="12">Últimos 12 meses</option></Select> },
+  MultiSelect: { node: <MultiSelect label="Cuentas" emptyText="Todas las cuentas" options={[{ value: "a", label: "Cuenta Lumen" }]} value={["a"]} onChange={none} />, width: "medium" },
   CurrencyInput: { node: <CurrencyInput aria-label="Muestra" value={18336.4} onValueChange={none} /> },
   FileUpload: { node: <FileUpload accept={["pdf"]} maxBytes={1} hint="PDF o XML. Máximo 10 MB." onSelect={none} onReject={none} />, width: "medium" },
   RadioCard: { node: <RadioCard name="library-preview-card" value="a" title="Cuenta Lumen" description="Disponible hoy" checked onChange={none} />, width: "medium" },

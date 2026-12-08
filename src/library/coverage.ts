@@ -44,6 +44,7 @@ export const coverage: Record<string, Coverage> = {
   Field: {},
   Input: {},
   Select: { skipped: { special: noSpecial } },
+  MultiSelect: { skipped: { special: noSpecial } },
   CurrencyInput: { skipped: { alone: "It needs the label a Field gives it." } },
   FileUpload: { skipped: { special: noSpecial } },
   RadioCardGroup: { skipped: { group: "It already is the group.", special: noSpecial } },

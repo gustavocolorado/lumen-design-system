@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { Maximize2, MoreHorizontal, Plus, RotateCcw, Wallet } from "lucide-react";
 import { Button, ButtonLink, Checkbox, CurrencyInput, Halo, IconButton, Input, ProgressBar, Radio, Select, Tag, Toggle } from "../components/atoms";
 import { Count } from "../components/atoms/Count";
-import { Alert, CheckboxField, Field, ProgressMeter, RadioCard, RadioCardGroup, RadioField, SectionCard, SegmentedControl, StatCard, SummaryList, Switch, Tabs, ToastMessage } from "../components/molecules";
+import { Alert, CheckboxField, Field, ProgressMeter, RadioCard, RadioCardGroup, RadioField, SectionCard, SegmentedControl, StatCard, SummaryList, Switch, Tabs, ToastMessage, MultiSelect } from "../components/molecules";
 import { AILightCard, Banner, BarChart, FileUpload, Table, TaskList, type Task } from "../components/organisms";
 import { kinds, type Kind } from "./coverage";
 import { insights } from "./sample-rest";
@@ -439,6 +439,17 @@ const written: Record<string, Usage[]> = {
         <div className="lib__stack">
           <RadioField label="Pagar hoy" name="library-use-field" checked onChange={none} />
           <RadioField label="Programar el pago" description="Se envía en la fecha que elijas" name="library-use-field" checked={false} onChange={none} />
+        </div>
+      ),
+    },
+  ],
+  MultiSelect: [
+    {
+      kind: "alone", proposed: true, title: "One filter",
+      note: "It says what is chosen without opening it.",
+      node: (
+        <div className="lib__stack lib__stack--fill">
+          <MultiSelect label="Estatus" emptyText="Todos" options={[{ value: "pending", label: "Por pagar" }, { value: "overdue", label: "Vencidas" }]} value={["pending"]} onChange={none} />
         </div>
       ),
     },

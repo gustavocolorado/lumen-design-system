@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, ChevronUp, SquarePlay } from "lucide-react";
-import { Button, Card, IconButton, Input, Select, Tag } from "../components/atoms";
-import { Accordion, Dialog, Field, SegmentedControl, type AccordionItem } from "../components/molecules";
+import { Button, Card, IconButton, Input, Tag } from "../components/atoms";
+import { Accordion, Dialog, Field, MultiSelect, SegmentedControl, type AccordionItem } from "../components/molecules";
 import { cx } from "../lib/cx";
 import { coverage, kinds, reviewed, type Kind } from "./coverage";
 import { previews, type Preview } from "./previews";
@@ -10,8 +10,6 @@ import { figmaCheckedOn, platforms, platformsOf, webComponents, type Platform } 
 import { search, type Match } from "./search";
 import { purposes, sheets, type Prop, type Purpose, type Sheet } from "./sheets";
 import "./ComponentLibrary.css";
-
-const examples = ["chip", "avisar que algo falló", "encender o apagar", "dashboard"];
 
 const checkedOn = new Date(`${figmaCheckedOn}T12:00:00`).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 
@@ -239,28 +237,31 @@ function Result({ match, onOpen }: { match: Match; onOpen: (name: string) => voi
 /** The library view of #/components: find a component by any of its names, or by what you need to do. */
 export function ComponentLibrary() {
   const [query, setQuery] = useState("");
-  const [purpose, setPurpose] = useState<Purpose | "all">("all");
-  const [platform, setPlatform] = useState<Platform | "all">("all");
+  const [chosenPurposes, setPurposes] = useState<Purpose[]>([]);
+  const [chosenPlatforms, setPlatforms] = useState<Platform[]>([]);
   const [opened, setOpened] = useState<string | null>(null);
   const entry = sheets.find((s) => s.name === opened);
   // Kept here, so the choice holds while moving between components.
   const [layout, setLayout] = useState<Layout>("list");
 
-  const allowed = sheets.filter((s) => (purpose === "all" || s.purposes.includes(purpose)) && (platform === "all" || platformsOf(s.name).includes(platform)));
+  // Any of the purposes, but every one of the places: "web and Figma" asks for what is in both.
+  const allowed = sheets.filter(
+    (s) => (!chosenPurposes.length || chosenPurposes.some((p) => s.purposes.includes(p))) && chosenPlatforms.every((p) => platformsOf(s.name).includes(p)),
+  );
   const found = search(allowed, query);
   const onlyGuesses = found.length > 0 && found.every((m) => m.approximate);
   const asked = query.trim();
-  const filtered = purpose !== "all" || platform !== "all";
+  const filtered = chosenPurposes.length > 0 || chosenPlatforms.length > 0;
 
-  const searchFor = (text: string) => {
-    setPurpose("all");
-    setPlatform("all");
-    setQuery(text);
+  const clearAll = () => {
+    setPurposes([]);
+    setPlatforms([]);
+    setQuery("");
     document.getElementById("library-search")?.focus();
   };
 
   const summary = !found.length
-    ? `Nothing matches${asked ? ` “${asked}”` : ""}${filtered ? " with these filters" : ""}. Try what you need to do, such as “avisar que algo falló”.`
+    ? `Nothing matches${asked ? ` “${asked}”` : ""}${filtered ? " with these filters" : ""}. Describe what you need to do, or use fewer filters.`
     : onlyGuesses
       ? `No exact match for “${asked}”. Did you mean ${found.length === 1 ? "this one" : "one of these"}?`
       : `${found.length} of ${sheets.length} components`;
@@ -274,47 +275,35 @@ export function ComponentLibrary() {
         <Field id="library-search" label="Search components">
           {(control) => <Input {...control} type="search" value={query} onChange={(e) => setQuery(e.target.value)} />}
         </Field>
-        <Field label="Purpose">
-          {(control) => (
-            <Select {...control} value={purpose} onChange={(e) => setPurpose(e.target.value as Purpose | "all")}>
-              <option value="all">All purposes</option>
-              {usedPurposes.map((p) => (
-                <option key={p} value={p}>
-                  {purposes[p]}
-                </option>
-              ))}
-            </Select>
-          )}
-        </Field>
-        <Field label="Available in">
-          {(control) => (
-            <Select {...control} value={platform} onChange={(e) => setPlatform(e.target.value as Platform | "all")}>
-              <option value="all">Anywhere</option>
-              {Object.entries(platforms).map(([key, label]) => (
-                <option key={key} value={key}>
-                  {label}
-                </option>
-              ))}
-            </Select>
-          )}
-        </Field>
+        <MultiSelect
+          label="Purpose"
+          emptyText="All purposes"
+          hint="Shows what fits any of them."
+          clearLabel="Clear selection"
+          options={usedPurposes.map((p) => ({ value: p, label: purposes[p] }))}
+          value={chosenPurposes}
+          onChange={(v) => setPurposes(v as Purpose[])}
+        />
+        <MultiSelect
+          label="Available in"
+          emptyText="Anywhere"
+          hint="Shows what is in all of them."
+          clearLabel="Clear selection"
+          options={Object.entries(platforms).map(([value, label]) => ({ value, label }))}
+          value={chosenPlatforms}
+          onChange={(v) => setPlatforms(v as Platform[])}
+        />
       </div>
-      <div className="lib__examples">
-        <span className="lib__meta">Try:</span>
-        {examples.map((e) => (
-          <Button key={e} variant="ghost" size="sm" onClick={() => searchFor(e)}>
-            {e}
-          </Button>
-        ))}
+      <div className="lib__status">
+        <p className="lib__count" role="status">
+          {summary}
+        </p>
         {(asked || filtered) && (
-          <Button variant="secondary" size="sm" onClick={() => searchFor("")}>
+          <Button variant="secondary" size="sm" onClick={clearAll}>
             Clear all
           </Button>
         )}
       </div>
-      <p className="lib__count" role="status">
-        {summary}
-      </p>
       <ul className="lib__results">
         {found.map((m) => (
           <Result key={m.sheet.name} match={m} onOpen={setOpened} />
