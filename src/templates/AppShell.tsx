@@ -15,6 +15,12 @@ const items: Array<NavItemProps & { id: Section }> = [
   { id: "reportes", label: "Reportes", icon: BarChart3, href: "#/home" },
 ];
 
+/**
+ * Who is signed in on the product screens. It replaces the names in data/account.json, which is kit material
+ * and stays as it arrived; Home's "before" image (screens/home-lumen.png) shows the same ones.
+ */
+export const session = { company: "Nova Retail", userName: "Gustavo", initials: "GU" };
+
 type AppShellProps = { active: Section; children: ReactNode };
 
 /**
@@ -25,14 +31,14 @@ export function AppShell({ active, children }: AppShellProps) {
   return (
     <div className="app-shell">
       <SideNav
-        company="Grupo Andino Comercial"
+        company={session.company}
         companyMeta="México · MXN"
         items={items.map((i) => ({ ...i, active: i.id === active }))}
         footerItem={{ label: "Configuración", icon: Settings, href: "#/home" }}
         motionSwitch
       />
       <div className="app-shell__main">
-        <TopBar userInitials="MO" userName="Mariana Ortega" hasNotifications />
+        <TopBar userInitials={session.initials} userName={session.userName} hasNotifications />
         <main className="app-shell__content">{children}</main>
       </div>
     </div>

@@ -1918,7 +1918,7 @@ export function Catalog() {
                 preview: (
                   <div className="nav-states">
                     <ForcedState state="hover" index={2}>
-                      <SideNav company="Grupo Andino Comercial" companyMeta="México · MXN" items={[
+                      <SideNav company="Nova Retail" companyMeta="México · MXN" items={[
                       { label: "Inicio", icon: Home, href: "#molecules", active: true },
                       { label: "Tarjetas", icon: CreditCard, href: "#molecules" },
                       { label: "Gastos", icon: Receipt, href: "#molecules" },
@@ -1933,7 +1933,7 @@ export function Catalog() {
                 preview: (
                   <div className="nav-states">
                     <ForcedState state="focus" index={2}>
-                      <SideNav company="Grupo Andino Comercial" companyMeta="México · MXN" items={[
+                      <SideNav company="Nova Retail" companyMeta="México · MXN" items={[
                       { label: "Inicio", icon: Home, href: "#molecules", active: true },
                       { label: "Tarjetas", icon: CreditCard, href: "#molecules" },
                       { label: "Gastos", icon: Receipt, href: "#molecules" },
