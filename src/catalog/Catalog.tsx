@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight, BarChart3, CreditCard, FileText, Home, Maximize2, MoreHorizontal, Moon, Pause, Plus, Receipt, Settings, Sun, Upload, Users, Wallet } from "lucide-react";
 import { AILightChip, Button, ButtonLink, Card, ConfidenceMarker, Count, CurrencyInput, Halo, Icon, IconButton, Input, IconBadge, LumenSpark, Checkbox, Radio, Segment, ProgressBar, Select, Skeleton, Spinner, StepMarker, Tab, Tag, Toggle, ThemeScope, type HaloMode } from "../components/atoms";
-import { Accordion, AIField, Alert, CheckboxField, Dialog, Field, FileItem, NavItem, PageHeader, RadioCard, RadioCardGroup, RadioField, SummaryRow, ReadingRing, SectionCard, SegmentedControl, Stepper, StoryTimeline, Switch, ProgressMeter, StatCard, SummaryList, Tabs, useToast, type Beat } from "../components/molecules";
+import { Accordion, AIField, Alert, CheckboxField, Dialog, Field, FileItem, NavItem, PageHeader, RadioCard, RadioCardGroup, RadioField, MultiSelect, SummaryRow, ReadingRing, SectionCard, SegmentedControl, Stepper, StoryTimeline, Switch, ProgressMeter, StatCard, SummaryList, Tabs, useToast, type Beat } from "../components/molecules";
 import { Banner, BarChart, AILightCard, FileUpload, FileViewer, ReadingProgress, SideNav, Table, TaskList, ThemeSwitch, TopBar, ValidationSummary, type BarDatum, type Task } from "../components/organisms";
 import { ApplySpecimen, BannerSpecimen, ReadingSpecimen, type Tone } from "../demos/AILightSpecimens";
 import { formatMoney } from "../lib/format";
@@ -381,6 +381,7 @@ export function Catalog() {
   const [amount, setAmount] = useState<number | null>(18336.4);
   const [source, setSource] = useState("src_01");
   const [segA, setSegA] = useState("one");
+  const [statuses, setStatuses] = useState(["pending", "overdue"]);
   const [tabA, setTabA] = useState("one");
   const [tabB, setTabB] = useState("one");
   const [tabC, setTabC] = useState("ok");
@@ -1116,6 +1117,27 @@ export function Catalog() {
               { name: "Hover", preview: <ForcedState state="hover"><CheckboxField label="Guardar proveedor" checked={false} onChange={() => {}} /></ForcedState>, description: "The outline moves to border.hover." },
               { name: "Focus", preview: <ForcedState state="focus"><CheckboxField label="Guardar proveedor" checked onChange={() => {}} /></ForcedState>, description: "A 2 px ring in border.focus around the box." },
               { name: "Disabled", code: "disabled", preview: <CheckboxField label="Avisarme por SMS" description="Agrega un teléfono en tu perfil" checked={false} disabled onChange={() => {}} />, description: "Visible and inactive. The description says why." },
+            ]}
+          />
+        </Specimen>
+        <Specimen title="MultiSelect" isNew note="Several choices out of a short list, in the space of one field. The list stays open while choosing; Escape or pointing elsewhere closes it.">
+          <SpecGroup title="Live" description="Open it, pick several and remove them. The hint says whether results must match any of the choices or all of them.">
+            <MultiSelect
+              label="Estatus"
+              emptyText="Todos"
+              hint="Muestra los que tengan cualquiera."
+              options={[{ value: "pending", label: "Por pagar" }, { value: "overdue", label: "Vencidas" }, { value: "paid", label: "Pagadas" }]}
+              value={statuses}
+              onChange={setStatuses}
+            />
+          </SpecGroup>
+          <SpecTable
+            title="States"
+            nameHeader="State"
+            rows={[
+              { name: "Nothing chosen", code: "value={[]}", preview: <MultiSelect label="Cuentas" emptyText="Todas" options={[{ value: "a", label: "Cuenta Lumen" }]} value={[]} onChange={() => {}} />, description: "The empty text says that nothing is being filtered." },
+              { name: "One", preview: <MultiSelect label="Cuentas" emptyText="Todas" options={[{ value: "a", label: "Cuenta Lumen" }]} value={["a"]} onChange={() => {}} />, description: "The chosen option, by name." },
+              { name: "Several", preview: <MultiSelect label="Cuentas" emptyText="Todas" options={[{ value: "a", label: "Cuenta Lumen" }, { value: "b", label: "Línea de crédito" }]} value={["a", "b"]} onChange={() => {}} />, description: "The first one and how many more. Screen readers hear every name." },
             ]}
           />
         </Specimen>

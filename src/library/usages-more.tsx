@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { AlertTriangle, CheckCircle2, Download, Maximize2, Minimize2, MoreHorizontal, Search, X } from "lucide-react";
 import { AILightChip, Button, ButtonLink, Card, Checkbox, ConfidenceMarker, CurrencyInput, Halo, Icon, IconBadge, IconButton, Input, LumenMark, ProgressBar, Select, Skeleton, Spinner, Tag, ThemeScope } from "../components/atoms";
 import { Count } from "../components/atoms/Count";
-import { Accordion, AIField, Alert, CheckboxField, Field, FileItem, PageHeader, ProgressMeter, RadioCardGroup, RadioField, ReadingRing, SectionCard, SegmentedControl, StatCard, Stepper, StoryTimeline, SummaryList, Switch, Tabs, ToastMessage } from "../components/molecules";
+import { Accordion, AIField, Alert, CheckboxField, Field, FileItem, MultiSelect, PageHeader, ProgressMeter, RadioCardGroup, RadioField, ReadingRing, SectionCard, SegmentedControl, StatCard, Stepper, StoryTimeline, SummaryList, Switch, Tabs, ToastMessage } from "../components/molecules";
 import { AILightCard, Banner, BarChart, FileUpload, FileViewer, ReadingProgress, SideNav, Table, TaskList, TopBar, ValidationSummary, type Task } from "../components/organisms";
 import type { Kind } from "./coverage";
 import { months, thousands } from "./sample";
@@ -22,6 +22,7 @@ const end = (...children: ReactNode[]) => <div className="lib__row lib__row--end
 const stack = (...children: ReactNode[]) => <div className="lib__stack lib__stack--fill">{children}</div>;
 const onSurface = (node: ReactNode) => <Card padding="md">{node}</Card>;
 
+const statuses = [{ value: "pending", label: "Por pagar" }, { value: "overdue", label: "Vencidas" }, { value: "paid", label: "Pagadas" }];
 const task: Task = { id: "1", title: "Pagar factura de Cerro Alto", detail: "Vence 05 nov 2026", status: "Por pagar", tone: "warning" };
 const files = (...children: ReactNode[]) => <ul className="lib__files">{children}</ul>;
 const field = (label: string, value: string) => <Field key={label} label={label}>{(control) => <Input {...control} defaultValue={value} />}</Field>;
@@ -57,6 +58,11 @@ export const addedUsages: Record<string, Usage[]> = {
     use("alone", "One field of a form", "Inside a Field when the choice needs a label.", <Field label="Moneda">{(control) => <Select {...control} defaultValue="MXN"><option>MXN</option><option>USD</option></Select>}</Field>),
     use("group", "Filters side by side", "Each one narrows the same list.", row(<Select key="a" aria-label="Periodo" defaultValue="n"><option value="n">Noviembre</option></Select>, <Select key="b" aria-label="Estatus" defaultValue="t"><option value="t">Todos</option></Select>), proposal),
     use("moment", "Not available yet", "Disabled while it has nothing to offer; say why nearby.", <Field label="Cuenta" helper="Agrega una cuenta primero">{(control) => <Select {...control} disabled><option>Sin cuentas</option></Select>}</Field>, proposal),
+  ],
+  MultiSelect: [
+    use("group", "Filters side by side", "Each one narrows the same list.", stack(<MultiSelect key="a" label="Estatus" emptyText="Todos" options={statuses} value={["pending", "overdue"]} onChange={none} />, <MultiSelect key="b" label="Cuentas" emptyText="Todas las cuentas" options={statuses} value={[]} onChange={none} />), proposal),
+    use("inside", "Over a list, in its card", "Next to what it filters.", <SectionCard title="Facturas"><MultiSelect label="Estatus" emptyText="Todos" options={statuses} value={[]} onChange={none} /></SectionCard>, proposal),
+    use("moment", "While choosing", "The list stays open and each change applies at once.", <div className="lib__stack lib__stack--fill lib__room"><MultiSelect open label="Estatus" emptyText="Todos" options={statuses} value={["pending"]} onChange={none} /></div>, proposal),
   ],
   CurrencyInput: [
     use("group", "The amounts of an invoice", "Aligned in a column so they can be added by eye.", stack(money("Subtotal", 15807.24), money("IVA", 2529.16), money("Total", 18336.4)), { product: "Pay invoice, review" }),

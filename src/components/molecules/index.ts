@@ -3,6 +3,7 @@ export { AIField } from "./AIField";
 export { Dialog } from "./Dialog";
 export { Alert, type AlertStatus } from "./Alert";
 export { Field, type ControlProps, type FieldStatus } from "./Field";
+export { MultiSelect, type MultiSelectOption, type MultiSelectProps } from "./MultiSelect";
 export { FileItem, type FileStatus } from "./FileItem";
 export { RadioCardGroup, type RadioCardOption } from "./RadioCardGroup";
 export { RadioCard, type RadioCardProps } from "./RadioCard";
