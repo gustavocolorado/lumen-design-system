@@ -3,7 +3,7 @@ import { ChevronDown, ChevronUp, SquarePlay } from "lucide-react";
 import { Button, Card, IconButton, Input, Tag } from "../components/atoms";
 import { Accordion, Dialog, Field, MultiSelect, SegmentedControl, type AccordionItem } from "../components/molecules";
 import { cx } from "../lib/cx";
-import { coverage, kinds, reviewed, type Kind } from "./coverage";
+import { coverage, kinds, type Kind } from "./coverage";
 import { previews, type Preview } from "./previews";
 import { splitUses, usages } from "./usages";
 import { figmaCheckedOn, platforms, platformsOf, webComponents, type Platform } from "./availability";
@@ -128,7 +128,6 @@ function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layou
 
       <div className="lib__context">
         <h3 className="lib__h3">In context</h3>
-        {!reviewed.includes(sheet.name) && <Tag status="warning">Draft</Tag>}
         {/* With one use there is nothing to arrange. */}
         {uses.length > 1 && (
           <SegmentedControl
