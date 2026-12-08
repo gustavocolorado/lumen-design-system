@@ -1,12 +1,12 @@
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronDown, ChevronUp, SquarePlay } from "lucide-react";
+import { BookOpen, ChevronDown, ChevronUp, SquarePlay } from "lucide-react";
 import { Button, Card, IconButton, Input, Tag } from "../components/atoms";
 import { Accordion, Dialog, Field, MultiSelect, SegmentedControl, type AccordionItem } from "../components/molecules";
 import { cx } from "../lib/cx";
 import { coverage, kinds, type Kind } from "./coverage";
 import { previews, type Preview } from "./previews";
 import { Playground } from "./Playground";
-import { playgrounds } from "./playground-config";
+import { playgroundFirst, playgrounds } from "./playground-config";
 import { productLeads, shownAtFirst, splitUses, usages } from "./usages";
 import { figmaCheckedOn, platforms, platformsOf, webComponents, type Platform } from "./availability";
 import { search, type Match } from "./search";
@@ -22,7 +22,7 @@ const values = (p: Prop) => (p.options ? p.options.join(" · ") : { boolean: "tr
 type Layout = "list" | "grid";
 
 /** Everything about one component: first the context, then the long information, each part closed until asked for. */
-function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layout; onLayout: (layout: Layout) => void; onSee: (name: string) => void }) {
+function Entry({ sheet, layout, onLayout, onSee, aside }: { sheet: Sheet; layout: Layout; onLayout: (layout: Layout) => void; onSee: (name: string) => void; /** The folded information beside the uses, not under them. */ aside?: boolean }) {
   const level = webComponents.get(sheet.name);
   const uses = usages[sheet.name];
   const { first, rest } = splitUses(uses, shownAtFirst, productLeads.includes(sheet.name));
@@ -113,21 +113,8 @@ function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layou
       : []),
     ...(sheet.figmaNote ? [{ id: "figma", title: "Web and Figma differ", content: <p>{sheet.figmaNote}</p> }] : []),
   ];
-  return (
-    <div className="lib__sheet">
-      <p className="lib__summary">{sheet.summary}</p>
-      <ul className="lib__tags" aria-label="Purpose">
-        {sheet.purposes.map((p) => (
-          <li key={p}>
-            <Tag>{purposes[p]}</Tag>
-          </li>
-        ))}
-      </ul>
-      <p className="lib__meta">
-        Available in: {platformsOf(sheet.name).map((p) => platforms[p]).join(", ")}
-        {level && ` · Level: ${level.slice(0, -1)}`}
-      </p>
-
+  const examples = (
+    <>
       <div className="lib__context">
         <h3 className="lib__h3">In context</h3>
         {/* With one use there is nothing to arrange. */}
@@ -174,12 +161,43 @@ function Entry({ sheet, layout, onLayout, onSee }: { sheet: Sheet; layout: Layou
           {all ? "Show fewer" : `Show ${rest.length} more`}
         </Button>
       )}
-
+    </>
+  );
+  const information = (
+    <>
       <Accordion className="lib__folds" items={folds} />
       {level && (
         <p>
           <a href={`#${level}`}>See every state in {level}</a>
         </p>
+      )}
+    </>
+  );
+  return (
+    <div className="lib__sheet">
+      <p className="lib__summary">{sheet.summary}</p>
+      <ul className="lib__tags" aria-label="Purpose">
+        {sheet.purposes.map((p) => (
+          <li key={p}>
+            <Tag>{purposes[p]}</Tag>
+          </li>
+        ))}
+      </ul>
+      <p className="lib__meta">
+        Available in: {platformsOf(sheet.name).map((p) => platforms[p]).join(", ")}
+        {level && ` · Level: ${level.slice(0, -1)}`}
+      </p>
+
+      {aside ? (
+        <div className="lib__columns">
+          <div className="lib__main">{examples}</div>
+          <div className="lib__side">{information}</div>
+        </div>
+      ) : (
+        <>
+          {examples}
+          {information}
+        </>
       )}
     </div>
   );
@@ -242,12 +260,13 @@ export function ComponentLibrary() {
   const [chosenPlatforms, setPlatforms] = useState<Platform[]>([]);
   const [opened, setOpened] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
-  // Opening or moving to a component always starts on its uses.
+  // Opening or moving to a component starts on its uses, or on its playground where that goes first.
   const see = (name: string | null) => {
     setOpened(name);
-    setPlaying(false);
+    setPlaying(!!name && playgroundFirst.includes(name));
   };
   const entry = sheets.find((s) => s.name === opened);
+  const leads = !!entry && playgroundFirst.includes(entry.name);
   // Kept here, so the choice holds while moving between components.
   const [layout, setLayout] = useState<Layout>("list");
 
@@ -319,12 +338,29 @@ export function ComponentLibrary() {
       <p className="lib__meta">Web and iOS availability are read from the repository. Figma was last checked on {checkedOn}.</p>
       <Dialog
         open={!!entry}
+        // The trial's two columns need the room, and both views keep one width so switching doesn't jump.
+        size={leads ? "lg" : "md"}
         title={entry?.name ?? ""}
         closeLabel="Close"
         onClose={() => see(null)}
         // A pilot: where there is no playground yet, the button is focusable and announced, but does nothing.
         actions={
-          entry && playgrounds[entry.name] ? (
+          leads ? (
+            <Button
+              variant="secondary"
+              // The close button's height, so the header's actions read as one row.
+              size="md"
+              iconStart={playing ? BookOpen : SquarePlay}
+              onClick={(event) => {
+                // The other view starts from its top.
+                const body = event.currentTarget.closest("dialog")?.querySelector(".dialog__body");
+                if (body) body.scrollTop = 0;
+                setPlaying((v) => !v);
+              }}
+            >
+              {playing ? "Uses and details" : "Playground"}
+            </Button>
+          ) : entry && playgrounds[entry.name] ? (
             <IconButton icon={SquarePlay} label="Playground" size="md" aria-pressed={playing} onClick={() => setPlaying((v) => !v)} />
           ) : (
             <IconButton icon={SquarePlay} label="Playground, coming soon" size="md" className="lib__soon" aria-disabled="true" />
@@ -332,7 +368,13 @@ export function ComponentLibrary() {
         }
       >
         {/* Keyed, so moving to another component starts with everything closed. */}
-        {entry && (playing ? <Playground key={entry.name} name={entry.name} /> : <Entry key={entry.name} sheet={entry} layout={layout} onLayout={setLayout} onSee={see} />)}
+        {/* Where the playground goes first it stays mounted, so what was set there is still set on the way back. */}
+        {entry && (playing || leads) && playgrounds[entry.name] && (
+          <div key={entry.name} hidden={!playing}>
+            <Playground name={entry.name} />
+          </div>
+        )}
+        {entry && !playing && <Entry key={entry.name} sheet={entry} layout={layout} onLayout={setLayout} onSee={see} aside={leads} />}
       </Dialog>
     </section>
   );

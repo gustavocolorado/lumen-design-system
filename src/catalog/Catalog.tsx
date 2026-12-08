@@ -355,12 +355,12 @@ function storyBeats(active: 1 | 2 | 3): Beat[] {
   return base.map((b, i) => ({ ...b, state: i + 1 < active ? "done" : i + 1 === active ? "active" : "upcoming" }));
 }
 
-function DialogDemo() {
+function DialogDemo({ size }: { size?: "lg" }) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>Abrir ventana</Button>
-      <Dialog open={open} title="Resumen del pago" onClose={() => setOpen(false)}>
+      <Dialog open={open} size={size} title="Resumen del pago" onClose={() => setOpen(false)}>
         <p>Pagas $18,336.40 a Transportes Cerro Alto el 05 nov 2026.</p>
       </Dialog>
     </>
@@ -1385,7 +1385,10 @@ export function Catalog() {
           <SpecTable
             title="Open"
             nameHeader="Part"
-            rows={[{ name: "Dialog", code: "open", preview: <DialogDemo />, description: "A title, a close button and a body that scrolls. It takes the whole screen on a phone." }]}
+            rows={[
+              { name: "Dialog", code: "open", preview: <DialogDemo />, description: "A title, a close button and a body that scrolls. It takes the whole screen on a phone." },
+              { name: "Wide", code: 'size="lg"', preview: <DialogDemo size="lg" />, description: "Room for two columns. The same on a phone." },
+            ]}
           />
         </Specimen>
         <Specimen title="RadioCard" isNew note="One option that needs more than a label, as a card. Use it inside a RadioCardGroup, which names the choice.">

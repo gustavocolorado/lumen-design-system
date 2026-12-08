@@ -12,8 +12,10 @@ type DialogProps = {
   onClose: () => void;
   /** Name of the close button. */
   closeLabel?: string;
-  /** Icon buttons in the header, before the close button. */
+  /** Buttons in the header, before the close button, centered with it. The 40px size matches it. */
   actions?: ReactNode;
+  /** md (default) reads as one column; lg makes room for two. On a phone both take the whole screen. */
+  size?: "md" | "lg";
   children: ReactNode;
   className?: string;
 };
@@ -22,7 +24,7 @@ type DialogProps = {
  * Molecule, new in Lux. A window over the page for something that is looked at and closed. It is a native modal
  * `dialog`: the page behind is inert, focus stays inside and returns to what opened it, and Escape closes it.
  */
-export function Dialog({ open, title, onClose, closeLabel = "Cerrar", actions, children, className }: DialogProps) {
+export function Dialog({ open, title, onClose, closeLabel = "Cerrar", actions, size = "md", children, className }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -50,7 +52,7 @@ export function Dialog({ open, title, onClose, closeLabel = "Cerrar", actions, c
   return (
     <dialog
       ref={ref}
-      className={cx("dialog", className)}
+      className={cx("dialog", size === "lg" && "dialog--lg", className)}
       aria-labelledby={titleId}
       onClick={onClick}
       onCancel={(event) => {

@@ -47,6 +47,9 @@ function element(name: string, attrs: (string | false)[], content?: string): str
 const when = (condition: unknown, value: string) => (condition ? value : false);
 const none = () => {};
 
+/** A trial: these open on their playground, with the uses and the details one button away. */
+export const playgroundFirst = ["Button"];
+
 export const playgrounds: Record<string, Config> = {
   Button: {
     start: { children: "Pagar factura" },
