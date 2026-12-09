@@ -4,19 +4,34 @@ import axe from "axe-core";
 import { afterEach, describe, expect, it } from "vitest";
 import { ComponentLibrary } from "../src/library/ComponentLibrary";
 import { Playground } from "../src/library/Playground";
-import { controlsOf, playgrounds, startOf } from "../src/library/playground-config";
-import { sheets } from "../src/library/sheets";
+import { controlsOf, fixedOf, playgrounds, startOf } from "../src/library/playground-config";
+import { internal, sheets } from "../src/library/sheets";
 
 afterEach(cleanup);
 
 const code = () => screen.getByLabelText("Code of the example").textContent;
 
 describe("playground", () => {
-  it("offers every property of the sheet, for each component that has one", () => {
-    expect(Object.keys(playgrounds)).toEqual(["Button", "Tag", "Alert"]);
+  it("exists for every component, and accounts for every property of its sheet", () => {
+    expect(Object.keys(playgrounds).sort()).toEqual(sheets.map((s) => s.name).filter((n) => !internal.includes(n)).sort());
     for (const name of Object.keys(playgrounds)) {
       const props = sheets.find((s) => s.name === name)!.props.map((p) => p.name);
-      expect(controlsOf(name).map((c) => c.name), name).toEqual(props);
+      expect([...controlsOf(name).map((c) => c.name), ...fixedOf(name).map(([prop]) => prop)].sort(), name).toEqual(props.sort());
+    }
+  });
+
+  it.each(Object.keys(playgrounds))("%s survives every value of every control", (name) => {
+    const { render: draw, code } = playgrounds[name];
+    const start = startOf(name);
+    const tries = [start];
+    for (const control of controlsOf(name)) {
+      const values = control.type === "options" ? control.options : control.type === "boolean" ? [true, false] : ["", "abc", "-1", "999999", 'a "<b>"'];
+      for (const value of values) tries.push({ ...start, [control.name]: value });
+    }
+    const { rerender } = render(<div>{draw(start, () => {})}</div>);
+    for (const values of tries) {
+      rerender(<div>{draw(values, () => {})}</div>);
+      expect(code(values), JSON.stringify(values)).not.toMatch(/undefined|NaN|\[object/);
     }
   });
 
@@ -73,12 +88,13 @@ describe("playground", () => {
     expect(variant().value).toBe("ghost");
   });
 
-  it("has no axe violations", async () => {
-    for (const name of Object.keys(playgrounds)) {
-      const { container } = render(<main><h1>x</h1><h2>x</h2><Playground name={name} /></main>);
-      const results = await axe.run(container, { iframes: false, rules: { "color-contrast": { enabled: false } } });
-      expect(results.violations.map((v) => `${name} ${v.id}: ${v.help}`)).toEqual([]);
-      cleanup();
-    }
+  it.each(Object.keys(playgrounds))("%s has no axe violations", async (name) => {
+    const { container } = render(<main><h1>x</h1><h2>x</h2><Playground name={name} /></main>);
+    const results = await axe.run(container, {
+      iframes: false,
+      // The examples are whole components, some with their own page landmarks, shown inside this one.
+      rules: { "color-contrast": { enabled: false }, "landmark-unique": { enabled: false }, "landmark-no-duplicate-banner": { enabled: false }, "landmark-banner-is-top-level": { enabled: false }, "landmark-complementary-is-top-level": { enabled: false }, "heading-order": { enabled: false } },
+    });
+    expect(results.violations.map((v) => `${v.id}: ${v.help} -> ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
 });
