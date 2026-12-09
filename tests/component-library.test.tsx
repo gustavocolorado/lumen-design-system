@@ -178,6 +178,8 @@ describe("ComponentLibrary", () => {
     expect(screen.getByRole("region", { name: "Component library" }).textContent).not.toContain("Try:");
   });
   const open = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+  /** Components with a playground open on it: this goes on to their uses. */
+  const toUses = () => fireEvent.click(screen.getByRole("button", { name: "Uses and details", hidden: true }));
 
   it("shows only a preview and the name until a card is opened", () => {
     render(<ComponentLibrary />);
@@ -259,8 +261,10 @@ describe("ComponentLibrary", () => {
     render(<ComponentLibrary />);
     open("Alert");
     const dialog = screen.getByRole("dialog", { name: "Alert" });
-    expect(dialog.textContent).toContain("In the product: Pay invoice, a file that isn't an invoice");
+    // Focus starts on the close button, whatever view opens.
     expect(document.activeElement?.getAttribute("aria-label")).toBe("Close");
+    toUses();
+    expect(dialog.textContent).toContain("In the product: Pay invoice, a file that isn't an invoice");
     expect([...dialog.querySelectorAll("details")].every((d) => !d.open)).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("dialog")).toBeNull();
@@ -271,6 +275,7 @@ describe("ComponentLibrary", () => {
     expect(screen.queryByRole("radio", { name: "Grid" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     open("Tag");
+    toUses();
     fireEvent.click(screen.getByRole("radio", { name: "Grid" }));
     expect(screen.getByRole("dialog").querySelector(".lib__usages--grid")).toBeTruthy();
   });

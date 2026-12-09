@@ -48,18 +48,18 @@ describe("playground", () => {
     expect(code()).toContain("live");
   });
 
-  it("opens from the component's dialog and goes back to its uses", () => {
+  it.each(Object.keys(playgrounds))("opens %s on its playground, with the rest one button away", (name) => {
     render(<ComponentLibrary />);
-    fireEvent.click(screen.getByRole("button", { name: "Tag", hidden: true }));
-    const button = screen.getByRole("button", { name: "Playground", hidden: true });
-    fireEvent.click(button);
-    expect(button.getAttribute("aria-pressed")).toBe("true");
-    expect(screen.getByRole("region", { name: "Live example", hidden: true })).toBeTruthy();
-    fireEvent.click(button);
-    expect(screen.queryByRole("region", { name: "Live example", hidden: true })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name, hidden: true }));
+    const dialog = screen.getByRole("dialog", { name, hidden: true });
+    expect(dialog.className).toContain("dialog--lg");
+    expect(dialog.textContent).not.toContain("In context");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Uses and details", hidden: true }));
+    expect(dialog.textContent).toContain("In context");
+    expect(dialog.querySelector(".lib__side .lib__folds")).toBeTruthy();
   });
 
-  it("opens Button on its playground, with the rest one button away, and keeps what was set", () => {
+  it("keeps what was set when going to the uses and back", () => {
     render(<ComponentLibrary />);
     fireEvent.click(screen.getByRole("button", { name: "Button", hidden: true }));
     const dialog = screen.getByRole("dialog", { name: "Button", hidden: true });

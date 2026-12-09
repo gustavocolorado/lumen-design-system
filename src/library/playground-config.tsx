@@ -1,5 +1,5 @@
 /*
- * The playground: which components have one, what its controls start with and how the choices become a live example
+ * The playground: which components have one (they open on it, with the uses and details one button away), what its controls start with and how the choices become a live example
  * and its code. Options, booleans and texts come from the sheet's props; content and events can't be typed in, so
  * each component says here how it offers them. Sample copy is in Spanish, like the product.
  */
@@ -46,9 +46,6 @@ function element(name: string, attrs: (string | false)[], content?: string): str
 }
 const when = (condition: unknown, value: string) => (condition ? value : false);
 const none = () => {};
-
-/** A trial: these open on their playground, with the uses and the details one button away. */
-export const playgroundFirst = ["Button"];
 
 export const playgrounds: Record<string, Config> = {
   Button: {
