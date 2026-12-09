@@ -56,6 +56,44 @@ describe("playground", () => {
     expect(code()).toBe("<Button>Pagar factura</Button>");
   });
 
+  it.each(["Toggle", "Segment", "Checkbox", "CheckboxField", "Radio", "RadioField", "RadioCard"])("%s can be operated in the example, both ways", (name) => {
+    render(<Playground name={name} />);
+    const example = within(screen.getByRole("region", { name: "Live example" }));
+    const controls = () => example.getAllByRole(name === "Toggle" ? "switch" : name.startsWith("Radio") ? "radio" : "checkbox") as HTMLInputElement[];
+    const on = () => controls()[0].checked ?? controls()[0].getAttribute("aria-checked") === "true";
+    const before = on();
+    fireEvent.click(controls()[0].checked && name.startsWith("Radio") ? controls()[1] : controls()[0]);
+    expect(on()).toBe(!before);
+    fireEvent.click(name.startsWith("Radio") ? controls()[before ? 0 : 1] : controls()[0]);
+    expect(on()).toBe(before);
+  });
+
+  it("keeps what is typed in an amount, and Reset brings the start back", () => {
+    for (const name of ["CurrencyInput", "AIField"]) {
+      render(<Playground name={name} />);
+      if (name === "AIField") fireEvent.change(screen.getByRole("combobox", { name: "kind" }), { target: { value: "money" } });
+      const field = () => within(screen.getByRole("region", { name: "Live example" })).getByRole("textbox") as HTMLInputElement;
+      fireEvent.focus(field());
+      fireEvent.change(field(), { target: { value: "250" } });
+      expect(field().value, name).toBe("250");
+      fireEvent.blur(field());
+      expect(field().value, name).toBe("250.00");
+      fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+      expect(field().value, name).not.toBe("250.00");
+      cleanup();
+    }
+  });
+
+  it("closes the example with its own button, until Reset", () => {
+    render(<Playground name="Alert" />);
+    fireEvent.click(screen.getByRole("switch", { name: /onDismiss/ }));
+    const example = within(screen.getByRole("region", { name: "Live example" }));
+    fireEvent.click(example.getByRole("button", { name: /Cerrar/ }));
+    expect(example.getByText(/Cerrado/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(example.getByText("No pudimos leer la foto")).toBeTruthy();
+  });
+
   it("doesn't announce the live example, only the code says live", () => {
     render(<Playground name="Alert" />);
     fireEvent.click(screen.getByRole("switch", { name: /live/ }));

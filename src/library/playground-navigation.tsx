@@ -87,8 +87,13 @@ export const navigationPlaygrounds: Record<string, Config> = {
   Segment: {
     start: { label: "Mes", state: "selected" },
     theme: (v) => (v.tone === "inverse" ? "dark" : undefined),
-    note: () => "The look of one option. On a screen use SegmentedControl, which makes it operable.",
-    render: (v) => <Segment label={String(v.label)} state={v.state as "default" | "hover" | "selected"} size={v.size as Size} tone={v.tone as "default" | "inverse"} />,
+    note: () => "One option. The example makes it operable; on a screen use SegmentedControl, which does that for the group.",
+    render: (v, set) => (
+      <Segment label={String(v.label)} state={v.state as "default" | "hover" | "selected"} size={v.size as Size} tone={v.tone as "default" | "inverse"}>
+        {/* The slot SegmentedControl uses: the input covers the option, with its hover and focus. */}
+        <input type="checkbox" className="segment__input" aria-label={String(v.label) || "Opción"} checked={v.state === "selected"} onChange={(e) => set("state", e.target.checked ? "selected" : "default")} />
+      </Segment>
+    ),
     code: (v) => element("Segment", [attr("label", String(v.label)), ...plain("Segment", v, "state", "size", "tone")]),
   },
   SideNav: {

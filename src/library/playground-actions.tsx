@@ -1,7 +1,7 @@
 /* Icons and icon actions. Sample copy is in Spanish, like the product. */
 import { CreditCard, Home, Receipt, Upload, Wallet, X } from "lucide-react";
 import { Icon, IconBadge, IconButton, LumenMark, type IconBadgeSurface, type IconSize } from "../components/atoms";
-import { attr, choice, element, none, plain, text, type Config, type Values } from "./playground-kit";
+import { attr, choice, element, plain, text, type Config, type Values } from "./playground-kit";
 
 export const sampleIcons = { Home, Receipt, CreditCard, Wallet, Upload };
 export const iconChoice = choice("icon", "A few of the icons the product uses", Object.keys(sampleIcons));
@@ -40,12 +40,12 @@ export const actionPlaygrounds: Record<string, Config> = {
     offers: { onClose: "it closes the window", actions: "buttons of the header" },
     wide: true,
     note: () => "A picture of the dialog: a second window over this one would hide the controls.",
-    render: (v) =>
+    render: (v, set) =>
       v.open ? (
         <div className="dialog__panel lib__dialog-picture">
           <div className="dialog__header">
             <span className="dialog__title">{String(v.title)}</span>
-            <IconButton icon={X} label="Cerrar" size="md" onClick={none} />
+            <IconButton icon={X} label="Cerrar" size="md" onClick={() => set("open", false)} />
           </div>
           <div className="dialog__body">$18,336.40 a Papelería Lumbre.</div>
         </div>

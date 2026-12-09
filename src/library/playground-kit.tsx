@@ -47,6 +47,8 @@ export function element(name: string, attrs: (string | false | undefined)[], con
 
 export const when = (condition: unknown, value: string) => (condition ? value : false);
 export const none = () => {};
+/** What stays after the example's own button closed or removed it. */
+export const closed = (v: Values, closable: unknown) => (v.dismissed && closable ? <span>Cerrado. Usa Reset para verlo otra vez.</span> : null);
 /** A typed figure, kept inside its limits so a half-typed one never breaks the example. */
 export const num = (value: string | boolean, fallback = 0, min = 0, max = Number.MAX_SAFE_INTEGER) => {
   const n = Number(String(value).trim() || NaN);

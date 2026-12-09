@@ -4,7 +4,7 @@ import { Button, ButtonLink, Card, Count, ProgressBar, Skeleton, Spinner, Tag, t
 import { Accordion, FileItem, ProgressMeter, SectionCard, StatCard, SummaryList, SummaryRow, ToastMessage, type FileStatus } from "../components/molecules";
 import { Banner, BarChart, FileViewer, Table, TaskList, type Task } from "../components/organisms";
 import { months, thousands } from "./sample";
-import { attr, child, choice, element, flag, none, num, plain, text, when, type Config } from "./playground-kit";
+import { attr, child, choice, closed, element, flag, num, plain, text, when, type Config } from "./playground-kit";
 
 type Size = "sm" | "md" | "lg";
 
@@ -50,14 +50,14 @@ export const displayPlaygrounds: Record<string, Config> = {
       onDismiss: flag("onDismiss", "Shows the close button"),
     },
     wide: true,
-    render: (v) => (
+    render: (v, set) => closed(v, v.onDismiss) ?? (
       <Banner
         variant={v.variant as "info" | "aiLight"}
         eyebrow={String(v.eyebrow) || undefined}
         title={String(v.title)}
         description={String(v.description) || undefined}
         actions={v.actions ? <Button size="sm">Probar ahora</Button> : undefined}
-        onDismiss={v.onDismiss ? none : undefined}
+        onDismiss={v.onDismiss ? () => set("dismissed", true) : undefined}
       />
     ),
     code: (v) =>
@@ -68,7 +68,7 @@ export const displayPlaygrounds: Record<string, Config> = {
     offers: { action: flag("action", "Adds one action, such as undo") },
     wide: true,
     note: () => "The visual message on its own. On a screen you call useToast, which shows and removes it.",
-    render: (v) => <ToastMessage message={String(v.message)} status={v.status as "neutral" | "success" | "warning" | "critical"} actionLabel={v.action ? "Deshacer" : undefined} onAction={none} />,
+    render: (v, set) => closed(v, v.action) ?? <ToastMessage message={String(v.message)} status={v.status as "neutral" | "success" | "warning" | "critical"} actionLabel={v.action ? "Deshacer" : undefined} onAction={() => set("dismissed", true)} />,
     code: (v) =>
       `const toast = useToast();\n\ntoast({\n  message: ${JSON.stringify(v.message)},${v.status !== "neutral" ? `\n  status: "${v.status}",` : ""}${v.action ? '\n  action: { label: "Deshacer", onClick: undo },' : ""}\n});`,
   },
@@ -224,9 +224,9 @@ export const displayPlaygrounds: Record<string, Config> = {
     start: { name: "factura-lumbre.pdf", status: "success", size: "248000" },
     offers: { status: choice("status", "How the upload went", ["uploading", "success", "warning", "invalid"]), onRemove: flag("onRemove", "Shows the remove button") },
     wide: true,
-    render: (v) => (
+    render: (v, set) => closed(v, v.onRemove) ?? (
       <ul className="lib__files">
-        <FileItem name={String(v.name)} status={v.status as FileStatus} size={String(v.size) ? num(v.size) : undefined} message={String(v.message) || undefined} onRemove={v.onRemove ? none : undefined} />
+        <FileItem name={String(v.name)} status={v.status as FileStatus} size={String(v.size) ? num(v.size) : undefined} message={String(v.message) || undefined} onRemove={v.onRemove ? () => set("dismissed", true) : undefined} />
       </ul>
     ),
     code: (v) => element("FileItem", [attr("name", String(v.name)), attr("status", String(v.status)), Boolean(v.size) && `size={${num(v.size)}}`, ...plain("FileItem", v, "message"), when(v.onRemove, "onRemove={remove}")]),

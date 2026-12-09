@@ -2,7 +2,7 @@
 import { ArrowRight, CircleCheck, Plus } from "lucide-react";
 import { Button, Halo, Tag, type ButtonVariant, type TagStatus } from "../components/atoms";
 import { Alert, type AlertStatus } from "../components/molecules";
-import { attr, child, element, flag, none, text, when, type Config } from "./playground-kit";
+import { attr, child, closed, element, flag, text, when, type Config } from "./playground-kit";
 
 export const pilotPlaygrounds: Record<string, Config> = {
   Button: {
@@ -64,8 +64,8 @@ export const pilotPlaygrounds: Record<string, Config> = {
       action: { name: "action", about: "A link when reading more is optional, a button when it is the way out", type: "options", options: ["none", "link", "button"] },
       onDismiss: flag("onDismiss", "Shows the close button"),
     },
-    note: (v) => (v.live ? "The preview isn't announced, so it doesn't speak on every change. The code includes it." : v.onDismiss ? "In the preview the close button does nothing." : undefined),
-    render: (v) => (
+    note: (v) => (v.live ? "The preview isn't announced, so it doesn't speak on every change. The code includes it." : undefined),
+    render: (v, set) => closed(v, v.onDismiss) ?? (
       <Alert
         status={v.status as AlertStatus}
         title={String(v.title)}
@@ -76,7 +76,7 @@ export const pilotPlaygrounds: Record<string, Config> = {
             <Button>Subir otro archivo</Button>
           ) : undefined
         }
-        onDismiss={v.onDismiss ? none : undefined}
+        onDismiss={v.onDismiss ? () => set("dismissed", true) : undefined}
       >
         {String(v.children) || undefined}
       </Alert>

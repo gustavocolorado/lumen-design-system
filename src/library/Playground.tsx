@@ -11,6 +11,8 @@ import "./Playground.css";
 export function Playground({ name }: { name: string }) {
   const [values, setValues] = useState<Values>(() => startOf(name));
   const [copied, setCopied] = useState("");
+  // Reset starts the example over, with whatever it keeps on its own.
+  const [run, setRun] = useState(0);
   const { render, code, theme, note, wide } = playgrounds[name];
   const surface = theme?.(values);
   const snippet = code(values);
@@ -29,7 +31,7 @@ export function Playground({ name }: { name: string }) {
     }
   };
 
-  const stage = <div className={wide ? "play__use play__use--wide" : "play__use"}>{render(values, set)}</div>;
+  const stage = <div key={run} className={wide ? "play__use play__use--wide" : "play__use"}>{render(values, set)}</div>;
   const controls = controlsOf(name);
   const fixed = fixedOf(name);
   const hint = note?.(values);
@@ -51,7 +53,7 @@ export function Playground({ name }: { name: string }) {
 
       <div className="play__head">
         <h3 className="play__h3">Properties</h3>
-        <Button variant="ghost" size="sm" iconStart={RotateCcw} onClick={() => { setValues(startOf(name)); setCopied(""); }}>
+        <Button variant="ghost" size="sm" iconStart={RotateCcw} onClick={() => { setValues(startOf(name)); setCopied(""); setRun((r) => r + 1); }}>
           Reset
         </Button>
       </div>

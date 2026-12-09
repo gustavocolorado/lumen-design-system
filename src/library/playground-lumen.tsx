@@ -52,19 +52,30 @@ export const lumenPlaygrounds: Record<string, Config> = {
     start: { label: "RFC del proveedor", provenance: "read" },
     offers: { suggestion: flag("suggestion", "Lumen offers a value to accept"), message: text("message", "Why it needs attention") },
     wide: true,
-    render: (v, set) => (
-      <AIField
-        // Starts over when the kind changes: each one holds a different value.
-        key={String(v.kind)}
-        label={String(v.label)}
-        provenance={v.provenance as Provenance}
-        message={String(v.message) || undefined}
-        suggestion={v.suggestion ? { text: "Coincide con el RFC guardado de este proveedor.", actionLabel: "Usar este RFC", onAccept: () => set("provenance", "confirmed") } : undefined}
-        {...(v.kind === "money"
-          ? { kind: "money" as const, value: 18336.4, onChange: none }
-          : { kind: v.kind as "text" | "date", value: v.kind === "date" ? "05 nov 2026" : "TCA210407Q52", onChange: none })}
-      />
-    ),
+    render: (v, set) => {
+      // Typing hands the value to the person: the screen marks it as edited.
+      const edit = (key: string, typed: string) => {
+        set(key, typed);
+        set("provenance", "edited");
+      };
+      return (
+        <AIField
+          // Starts over when the kind changes: each one holds a different value.
+          key={String(v.kind)}
+          label={String(v.label)}
+          provenance={v.provenance as Provenance}
+          message={String(v.message) || undefined}
+          suggestion={v.suggestion ? { text: "Coincide con el RFC guardado de este proveedor.", actionLabel: "Usar este RFC", onAccept: () => set("provenance", "confirmed") } : undefined}
+          {...(v.kind === "money"
+            ? { kind: "money" as const, value: v.money === undefined ? 18336.4 : v.money === "" ? null : Number(v.money), onChange: (n: number | null) => edit("money", n === null ? "" : String(n)) }
+            : {
+                kind: v.kind as "text" | "date",
+                value: String(v[`typed-${v.kind}`] ?? (v.kind === "date" ? "2026-11-05" : "TCA210407Q52")),
+                onChange: (typed: string) => edit(`typed-${v.kind}`, typed),
+              })}
+        />
+      );
+    },
     code: (v) =>
       element("AIField", [attr("label", String(v.label)), attr("provenance", String(v.provenance)), ...plain("AIField", v, "kind"), "value={value}", "onChange={setValue}", when(v.suggestion, "suggestion={suggestion}"), ...plain("AIField", v, "message")]),
   },

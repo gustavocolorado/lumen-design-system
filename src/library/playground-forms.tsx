@@ -1,10 +1,10 @@
 /* Fields and choices. Sample copy is in Spanish, like the product. */
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Moon, Sun } from "lucide-react";
 import { Checkbox, ConfidenceMarker, CurrencyInput, Icon, Input, Radio, Select, Toggle, type ControlStatus } from "../components/atoms";
 import { CheckboxField, Field, MultiSelect, RadioCard, RadioCardGroup, RadioField, Switch, type FieldStatus } from "../components/molecules";
 import { FileUpload } from "../components/organisms";
-import { attr, choice, element, flag, none, num, plain, text, when, type Config } from "./playground-kit";
+import { attr, choice, element, flag, num, plain, text, when, type Config, type SetValue, type Values } from "./playground-kit";
 
 type Size = "sm" | "md" | "lg";
 
@@ -25,6 +25,13 @@ function Chosen({ label, emptyText, hint, clearLabel, count }: { label: string; 
   return <MultiSelect label={label} emptyText={emptyText} hint={hint || undefined} clearLabel={clearLabel || undefined} options={statuses.slice(0, count)} value={value} onChange={setValue} />;
 }
 
+/** A radio only lets go when another of its group is chosen, so the example brings a second one. */
+const pair = (children: ReactNode) => <div className="play__pair">{children}</div>;
+const second = "A second radio of the same group, so the choice can move as on a screen.";
+/** What was typed in the example is kept with the values, so Reset clears it too. */
+const amount = (typed: Values[string] | undefined) => (typed === undefined ? 18336.4 : typed === "" ? null : Number(typed));
+const typedAmount = (set: SetValue) => (n: number | null) => set("typed", n === null ? "" : String(n));
+
 const controlFor = {
   Input: (control: object) => <Input {...control} defaultValue="TCA210407Q52" />,
   Select: (control: object) => (
@@ -33,7 +40,7 @@ const controlFor = {
       <option value="60">60 días</option>
     </Select>
   ),
-  CurrencyInput: (control: object) => <CurrencyInput {...control} value={18336.4} onValueChange={none} />,
+  CurrencyInput: (control: object, v: Values, set: SetValue) => <CurrencyInput {...control} value={amount(v.typed)} onValueChange={typedAmount(set)} />,
 };
 const controlCode = {
   Input: "<Input {...control} />",
@@ -51,7 +58,7 @@ export const formPlaygrounds: Record<string, Config> = {
       children: choice("children", "The control inside", Object.keys(controlFor)),
     },
     wide: true,
-    render: (v) => (
+    render: (v, set) => (
       <Field
         label={String(v.label)}
         helper={String(v.helper) || undefined}
@@ -60,7 +67,7 @@ export const formPlaygrounds: Record<string, Config> = {
         required={Boolean(v.required)}
         labelAddon={v.labelAddon ? <ConfidenceMarker provenance="read" /> : undefined}
       >
-        {controlFor[v.children as keyof typeof controlFor]}
+        {(control) => controlFor[v.children as keyof typeof controlFor](control, v, set)}
       </Field>
     ),
     code: (v) =>
@@ -114,10 +121,10 @@ export const formPlaygrounds: Record<string, Config> = {
   },
   CurrencyInput: {
     start: { value: "18336.40" },
-    offers: { onValueChange: "the field keeps what you type" },
+    offers: { onValueChange: "type in the example" },
     wide: true,
-    render: (v) => (
-      <CurrencyInput aria-label="Total" value={String(v.value) ? num(v.value) : null} onValueChange={none} currency={String(v.currency) || "MXN"} controlSize={v.controlSize as Size} />
+    render: (v, set) => (
+      <CurrencyInput aria-label="Total" value={String(v.value) ? num(v.value) : null} onValueChange={(n) => set("value", n === null ? "" : String(n))} currency={String(v.currency) || "MXN"} controlSize={v.controlSize as Size} />
     ),
     code: (v) => element("CurrencyInput", ['aria-label="Total"', "value={total}", "onValueChange={setTotal}", ...plain("CurrencyInput", v, "currency", "controlSize")]),
   },
@@ -130,9 +137,9 @@ export const formPlaygrounds: Record<string, Config> = {
       children: "content under the zone",
     },
     wide: true,
-    note: () => "The example doesn't keep or send the file.",
-    render: (v) => (
-      <FileUpload accept={v.accept === "Solo imágenes" ? ["jpg", "png"] : ["pdf", "xml"]} maxBytes={num(v.maxBytes, 10485760)} hint={String(v.hint)} onSelect={none} onReject={none} disabled={Boolean(v.disabled)} />
+    note: (v) => (v.received ? `${v.received} The example doesn't keep or send the file.` : "The example doesn't keep or send the file."),
+    render: (v, set) => (
+      <FileUpload accept={v.accept === "Solo imágenes" ? ["jpg", "png"] : ["pdf", "xml"]} maxBytes={num(v.maxBytes, 10485760)} hint={String(v.hint)} onSelect={(file) => set("received", `Received ${file.name}.`)} onReject={(file, reason) => set("received", `Rejected ${file.name}: wrong ${reason}.`)} disabled={Boolean(v.disabled)} />
     ),
     code: (v) =>
       element("FileUpload", [
@@ -148,18 +155,23 @@ export const formPlaygrounds: Record<string, Config> = {
     start: { title: "Cuenta Lumen", description: "Disponible hoy", checked: true },
     offers: { aside: text("aside", "A short value at the end") },
     wide: true,
-    render: (v, set) => (
-      <RadioCard
-        name="play-card"
-        value="a"
-        title={String(v.title)}
-        description={String(v.description) || undefined}
-        aside={String(v.aside) || undefined}
-        checked={Boolean(v.checked)}
-        disabled={Boolean(v.disabled)}
-        onChange={() => set("checked", true)}
-      />
-    ),
+    note: () => second,
+    render: (v, set) =>
+      pair(
+        <>
+          <RadioCard
+            name="play-card"
+            value="a"
+            title={String(v.title)}
+            description={String(v.description) || undefined}
+            aside={String(v.aside) || undefined}
+            checked={Boolean(v.checked)}
+            disabled={Boolean(v.disabled)}
+            onChange={() => set("checked", true)}
+          />
+          <RadioCard name="play-card" value="b" title="Línea de crédito" description="Se paga en 30 días" checked={!v.checked} onChange={() => set("checked", false)} />
+        </>,
+      ),
     code: (v) =>
       element("RadioCard", ['name="cuenta"', 'value="lumen"', attr("title", String(v.title)), ...plain("RadioCard", v, "description", "aside"), `checked={${v.checked}}`, when(v.disabled, "disabled"), "onChange={setAccount}"]),
   },
@@ -200,10 +212,15 @@ export const formPlaygrounds: Record<string, Config> = {
   Toggle: {
     start: { checked: true },
     offers: { icon: flag("icon", "A sun or a moon in the thumb") },
-    note: () => "Only the track: on a screen it needs a Switch, which gives it a name and makes it operable.",
-    render: (v) => {
+    note: () => "Only the track. The example makes it operable; on a screen use a Switch, which does that and names it.",
+    render: (v, set) => {
       const track = <Toggle checked={Boolean(v.checked)} tone={v.tone as "page" | "nav"} icon={v.icon ? <Icon icon={v.checked ? Moon : Sun} size="sm" /> : undefined} disabled={Boolean(v.disabled)} />;
-      return v.tone === "nav" ? <div className="lib__nav-surface">{track}</div> : track;
+      const press = (
+        <button type="button" role="switch" aria-checked={Boolean(v.checked)} aria-label="Muestra" className="play__press" disabled={Boolean(v.disabled)} onClick={() => set("checked", !v.checked)}>
+          {track}
+        </button>
+      );
+      return v.tone === "nav" ? <div className="lib__nav-surface">{press}</div> : press;
     },
     code: (v) => element("Toggle", [`checked={${v.checked}}`, ...plain("Toggle", v, "tone"), when(v.icon, 'icon={<Icon icon={Moon} size="sm" />}'), ...plain("Toggle", v, "disabled")]),
   },
@@ -211,7 +228,7 @@ export const formPlaygrounds: Record<string, Config> = {
     start: { checked: true },
     offers: { onChange: "check it in the example" },
     render: (v, set) => (
-      <Checkbox aria-label="Seleccionar factura" checked={Boolean(v.checked)} indeterminate={Boolean(v.indeterminate)} disabled={Boolean(v.disabled)} onChange={(e) => set("checked", e.target.checked)} />
+      <Checkbox aria-label="Seleccionar factura" checked={Boolean(v.checked)} indeterminate={Boolean(v.indeterminate)} disabled={Boolean(v.disabled)} onChange={(e) => { set("checked", e.target.checked); set("indeterminate", false); }} />
     ),
     code: (v) => element("Checkbox", ['aria-label="Seleccionar factura"', `checked={${v.checked}}`, ...plain("Checkbox", v, "indeterminate", "disabled"), "onChange={select}"]),
   },
@@ -224,7 +241,10 @@ export const formPlaygrounds: Record<string, Config> = {
         checked={Boolean(v.checked)}
         indeterminate={Boolean(v.indeterminate)}
         disabled={Boolean(v.disabled)}
-        onChange={(e) => set("checked", e.target.checked)}
+        onChange={(e) => {
+          set("checked", e.target.checked);
+          set("indeterminate", false);
+        }}
       />
     ),
     code: (v) => element("CheckboxField", [attr("label", String(v.label)), ...plain("CheckboxField", v, "description"), `checked={${v.checked}}`, ...plain("CheckboxField", v, "indeterminate", "disabled"), "onChange={save}"]),
@@ -232,21 +252,33 @@ export const formPlaygrounds: Record<string, Config> = {
   Radio: {
     start: { checked: true, name: "pago" },
     offers: { onChange: "choose it in the example" },
-    render: (v, set) => <Radio aria-label="Pago único" name={`play-${v.name}`} checked={Boolean(v.checked)} disabled={Boolean(v.disabled)} onChange={() => set("checked", true)} />,
+    note: () => second,
+    render: (v, set) =>
+      pair(
+        <>
+          <Radio aria-label="Pago único" name={`play-${v.name}`} checked={Boolean(v.checked)} disabled={Boolean(v.disabled)} onChange={() => set("checked", true)} />
+          <Radio aria-label="Pago en parcialidades" name={`play-${v.name}`} checked={!v.checked} onChange={() => set("checked", false)} />
+        </>,
+      ),
     code: (v) => element("Radio", ['aria-label="Pago único"', attr("name", String(v.name)), `checked={${v.checked}}`, ...plain("Radio", v, "disabled"), "onChange={choose}"]),
   },
   RadioField: {
     start: { label: "Pago único", checked: true, name: "pago" },
-    render: (v, set) => (
-      <RadioField
-        label={String(v.label)}
-        description={String(v.description) || undefined}
-        name={`play-field-${v.name}`}
-        checked={Boolean(v.checked)}
-        disabled={Boolean(v.disabled)}
-        onChange={() => set("checked", true)}
-      />
-    ),
+    note: () => second,
+    render: (v, set) =>
+      pair(
+        <>
+          <RadioField
+            label={String(v.label)}
+            description={String(v.description) || undefined}
+            name={`play-field-${v.name}`}
+            checked={Boolean(v.checked)}
+            disabled={Boolean(v.disabled)}
+            onChange={() => set("checked", true)}
+          />
+          <RadioField label="Pago en parcialidades" name={`play-field-${v.name}`} checked={!v.checked} onChange={() => set("checked", false)} />
+        </>,
+      ),
     code: (v) => element("RadioField", [attr("label", String(v.label)), ...plain("RadioField", v, "description"), attr("name", String(v.name)), `checked={${v.checked}}`, ...plain("RadioField", v, "disabled"), "onChange={choose}"]),
   },
 };
