@@ -49,6 +49,11 @@
 .lib__stage--usage { height: auto; min-height: var(--space-24); padding: var(--space-4); margin-top: var(--space-1); }
 .lib__use { display: flex; justify-content: center; width: 100%; max-width: calc(var(--space-24) * 4); min-width: 0; }
 .lib__use > * { max-width: 100%; margin: 0; }
+/* Never stretched: the example keeps its own height, which is what gets measured and scaled. */
+.lib__fit { display: flex; align-items: flex-start; justify-content: center; width: 100%; min-width: 0; }
+/* Scaled down: drawn wider than its column, from the top left corner. */
+.lib__fit[data-scaled] { justify-content: flex-start; }
+.lib__fit[data-scaled] > .lib__use { flex: none; max-width: none; transform-origin: 0 0; }
 /* Block components take the width of the stage. A chart measures its own width, so shrunk to fit it would be empty. */
 .lib__use > :is(.lib__pair, .lib__files, .lib__fill, .ai-field, .stepper, .reading-progress, .validation-summary, .file-viewer, .file-item, .ai-light-card, .halo, .accordion, .lib__dark, .lib__dialog-picture, .field, .file-upload, .radio-card-group, .radio-card, .bar-chart, .table-wrap, .summary-list, .task-list, .progress-meter, .section-card, .card, .alert, .banner, .toast) { width: 100%; }
 @media (max-width: 639px) { .lib__stage--usage { padding: var(--space-2); } }

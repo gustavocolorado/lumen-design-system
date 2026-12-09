@@ -6,7 +6,7 @@ import { cx } from "../lib/cx";
 import { coverage, kinds, type Kind } from "./coverage";
 import { previews, type Preview } from "./previews";
 import { Playground } from "./Playground";
-import { playgroundFirst, playgrounds } from "./playground-config";
+import { playgrounds } from "./playground-config";
 import { productLeads, shownAtFirst, splitUses, usages } from "./usages";
 import { figmaCheckedOn, platforms, platformsOf, webComponents, type Platform } from "./availability";
 import { search, type Match } from "./search";
@@ -151,7 +151,7 @@ function Entry({ sheet, layout, onLayout, onSee, aside }: { sheet: Sheet; layout
             {u.proposed && <p className="lib__meta">Proposal: no screen has it yet</p>}
             {/* A picture of the use: not announced and not operable. The two lines above describe it. */}
             <div className="lib__stage lib__stage--usage" aria-hidden="true" inert>
-              <div className="lib__use">{u.node}</div>
+              <Shrink on={layout === "grid" && uses.length > 1}>{u.node}</Shrink>
             </div>
           </li>
         ))}
@@ -199,6 +199,71 @@ function Entry({ sheet, layout, onLayout, onSee, aside }: { sheet: Sheet; layout
           {information}
         </>
       )}
+    </div>
+  );
+}
+
+/** The width an example has in the list view: what a component that fills its container is drawn at before scaling. */
+const exampleWidth = 384;
+
+/**
+ * An example in a column too narrow for it: it keeps the layout it has with room and is scaled down whole, so nothing
+ * wraps or gets cut that wouldn't on a screen. What already fits stays at its own size.
+ */
+function Shrink({ on, children }: { on: boolean; children: ReactNode }) {
+  const outer = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const box = outer.current;
+    const use = inner.current;
+    if (!box || !use) return;
+    let scale = 1;
+    let width = 0;
+    const reset = () => {
+      scale = 1;
+      delete box.dataset.scaled;
+      box.style.height = "";
+      use.style.width = "";
+      use.style.transform = "";
+    };
+    const measure = () => {
+      reset();
+      width = box.clientWidth;
+      const content = use.firstElementChild as HTMLElement | null;
+      if (!on || !content || !width) return;
+      let need: number;
+      if (content.classList.contains("lib__row")) {
+        // A row would wrap: it needs its pieces side by side.
+        const pieces = [...content.children] as HTMLElement[];
+        need = pieces.reduce((sum, el) => sum + el.offsetWidth, 0) + parseFloat(getComputedStyle(content).columnGap || "0") * (pieces.length - 1);
+      } else {
+        // Filling the column means it takes whatever it is given: draw it as in the list.
+        need = content.offsetWidth >= use.clientWidth - 1 ? exampleWidth : content.offsetWidth;
+      }
+      if (need <= width) return;
+      scale = width / need;
+      box.dataset.scaled = "";
+      use.style.width = `${need}px`;
+      use.style.transform = `scale(${scale})`;
+      // A transform doesn't change the layout, so the box takes the scaled height itself.
+      box.style.height = `${use.offsetHeight * scale}px`;
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") return reset;
+    const columns = new ResizeObserver(() => box.clientWidth !== width && measure());
+    const heights = new ResizeObserver(() => scale < 1 && (box.style.height = `${use.offsetHeight * scale}px`));
+    columns.observe(box);
+    heights.observe(use);
+    document.fonts?.ready.then(measure);
+    return () => {
+      columns.disconnect();
+      heights.disconnect();
+      reset();
+    };
+  }, [on]);
+  return (
+    <div ref={outer} className="lib__fit">
+      <div ref={inner} className="lib__use">{children}</div>
     </div>
   );
 }
@@ -260,13 +325,14 @@ export function ComponentLibrary() {
   const [chosenPlatforms, setPlatforms] = useState<Platform[]>([]);
   const [opened, setOpened] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
-  // Opening or moving to a component starts on its uses, or on its playground where that goes first.
+  // Opening or moving to a component starts on its playground, or on its uses where there is none.
   const see = (name: string | null) => {
     setOpened(name);
-    setPlaying(!!name && playgroundFirst.includes(name));
+    setPlaying(!!name && name in playgrounds);
   };
   const entry = sheets.find((s) => s.name === opened);
-  const leads = !!entry && playgroundFirst.includes(entry.name);
+  // Where there is a playground it goes first.
+  const leads = !!entry && entry.name in playgrounds;
   // Kept here, so the choice holds while moving between components.
   const [layout, setLayout] = useState<Layout>("list");
 
@@ -338,12 +404,12 @@ export function ComponentLibrary() {
       <p className="lib__meta">Web and iOS availability are read from the repository. Figma was last checked on {checkedOn}.</p>
       <Dialog
         open={!!entry}
-        // The trial's two columns need the room, and both views keep one width so switching doesn't jump.
+        // The two columns need the room, and both views keep one width so switching doesn't jump.
         size={leads ? "lg" : "md"}
         title={entry?.name ?? ""}
         closeLabel="Close"
         onClose={() => see(null)}
-        // A pilot: where there is no playground yet, the button is focusable and announced, but does nothing.
+        // Where there is no playground yet, the button is focusable and announced, but does nothing.
         actions={
           leads ? (
             <Button
@@ -360,16 +426,14 @@ export function ComponentLibrary() {
             >
               {playing ? "Uses and details" : "Playground"}
             </Button>
-          ) : entry && playgrounds[entry.name] ? (
-            <IconButton icon={SquarePlay} label="Playground" size="md" aria-pressed={playing} onClick={() => setPlaying((v) => !v)} />
           ) : (
             <IconButton icon={SquarePlay} label="Playground, coming soon" size="md" className="lib__soon" aria-disabled="true" />
           )
         }
       >
         {/* Keyed, so moving to another component starts with everything closed. */}
-        {/* Where the playground goes first it stays mounted, so what was set there is still set on the way back. */}
-        {entry && (playing || leads) && playgrounds[entry.name] && (
+        {/* The playground stays mounted, so what was set there is still set on the way back. */}
+        {entry && leads && (
           <div key={entry.name} hidden={!playing}>
             <Playground name={entry.name} />
           </div>
