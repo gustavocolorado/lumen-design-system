@@ -48,6 +48,7 @@ export const moreSheets: Sheet[] = [
       { name: "icon", kind: "content", figma: "Icon", about: "Its icon" },
       { name: "href", kind: "text", about: "Where it goes" },
       { name: "active", kind: "boolean", default: "false", figma: "Active", about: "The current page" },
+      { name: "collapsed", kind: "boolean", default: "false", about: "Icon only, for a collapsed navigation" },
     ],
   },
   {
@@ -423,6 +424,7 @@ export const moreSheets: Sheet[] = [
       { name: "title", kind: "text", about: "Names it" },
       { name: "onClose", kind: "event", about: "Asked to close" },
       { name: "actions", kind: "content", about: "Icon buttons in the header" },
+      { name: "size", kind: "options", options: ["md", "lg"], default: "md", about: "672 or 960 px wide" },
     ],
     figmaNote: "Not built in Figma yet.",
   },

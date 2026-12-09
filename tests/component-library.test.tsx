@@ -279,16 +279,13 @@ describe("ComponentLibrary", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Grid" }));
     expect(screen.getByRole("dialog").querySelector(".lib__usages--grid")).toBeTruthy();
   });
-  it("shows the playground as not available yet where there is none", () => {
-    render(<ComponentLibrary />);
-    open("Banner");
-    expect(screen.getByRole("button", { name: "Playground, coming soon" }).getAttribute("aria-disabled")).toBe("true");
-  });
   it("moves to a component it is confused with, without leaving the dialog", () => {
     render(<ComponentLibrary />);
     open("Toast");
+    toUses();
     // jsdom has no inert background, so look inside the dialog.
     fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Alert", hidden: true }));
-    expect(screen.getByRole("dialog", { name: "Alert" })).toBeTruthy();
+    // The other component starts on its playground too.
+    expect(within(screen.getByRole("dialog", { name: "Alert" })).getByRole("button", { name: "Uses and details", hidden: true })).toBeTruthy();
   });
 });

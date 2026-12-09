@@ -41,7 +41,6 @@
 .lib__usages > li > p,
 .lib__folds p, .lib__folds ul, .lib__folds dl, .lib__folds dd { margin: 0; }
 .lib__folds ul { display: flex; flex-direction: column; gap: var(--space-1); padding-left: var(--space-4); }
-.lib__sheet > p > a,
 .lib__side > p > a { display: inline-flex; align-items: center; min-height: var(--space-6); color: var(--color-fg-link); }
 .lib__usages { display: flex; flex-direction: column; align-self: stretch; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
 .lib__usages > li { display: flex; flex-direction: column; gap: var(--space-1); }
@@ -99,7 +98,6 @@
 @media (max-width: 639px) { .lib__context .segmented-field { display: none; } }
 
 .lib__more { align-self: center; }
-.lib__soon { opacity: 0.5; cursor: default; }
 .lib__h3 { margin: 0 0 var(--space-1); font: var(--font-label-sm); color: var(--color-fg-medium-emphasis); }
 .lib__link { display: inline-flex; align-items: center; min-height: var(--space-6); padding: 0; border: 0; background: none; font: var(--font-label-sm); color: var(--color-fg-link); text-decoration: underline; cursor: pointer; }
 .lib__props { display: flex; flex-direction: column; gap: var(--space-3); }
@@ -120,3 +118,5 @@
 .lib__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); width: 100%; }
 .lib__dialog-picture .lib__row { margin-top: var(--space-4); }
 .lib__dialog-picture { border-radius: var(--radius-overlay); background: var(--color-bg-surface); box-shadow: var(--shadow-overlay); }
+
+@media (max-width: 639px) { .lib__wide-only { display: none; } }
